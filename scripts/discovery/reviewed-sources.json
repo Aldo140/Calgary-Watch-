@@ -7779,5 +7779,119 @@
         }
       }
     ]
+  },
+  {
+    "source": {
+      "id": "face-alberta",
+      "name": "FACE Alberta (Families of Alberta for Conductive Education)",
+      "approved": true,
+      "hosts": [
+        "facealberta.ca",
+        "www.facealberta.ca"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "face-winter-market-2026",
+        "input": {
+          "kind": "event",
+          "title": "FACE Winter Market 2026",
+          "summary": "A free holiday market in southeast Calgary with about 27 local makers, baked goods, kids' activities and photos with Santa.",
+          "description": "FACE Alberta (Families of Alberta for Conductive Education) holds its Winter Market on Sunday, December 13, 2026, from noon to 4 p.m. at #140 6046 12th Street SE. Admission is free. About 27 local vendors bring handmade gifts, jewellery, crafts and holiday finds, with baked goods, holiday activities for kids and grown-ups, and a visit from Santa for photos. A draw for two Calgary Flames tickets happens at the market. Every purchase supports FACE's programs for children and adults with neuromotor conditions. FACE's Annual General Meeting runs from 11 a.m. to noon before the market opens.",
+          "address": "#140 6046 12th Street SE, Calgary, AB",
+          "venue": "FACE Alberta",
+          "organizer": "FACE Alberta",
+          "categories": [
+            "markets",
+            "holiday",
+            "family"
+          ],
+          "tags": [
+            "holiday market",
+            "christmas market",
+            "local makers",
+            "santa photos",
+            "free"
+          ],
+          "pricing": "free",
+          "sourceUrl": "https://facealberta.ca/face-winter-market/",
+          "start": "2026-12-13T12:00:00-06:00",
+          "end": "2026-12-13T16:00:00-06:00"
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "calgary-international-folk-dancers",
+      "name": "Calgary International Folk Dancers",
+      "approved": true,
+      "hosts": [
+        "calgaryfolkdance.ca",
+        "www.calgaryfolkdance.ca"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "saturday-folk-dancing-2026-12-05",
+        "input": {
+          "kind": "event",
+          "title": "International Folk Dancing (first visit free)",
+          "summary": "Saturday afternoon international folk dancing at Sara Scout Hall: the first hour teaches beginners, no partner needed, and your first visit is free.",
+          "description": "Calgary International Folk Dancers meet on Saturday, December 5, 2026, from noon to 3 p.m. at Sara Scout Hall, 609 Rideau Road SW. The first hour (noon to 1 p.m.) is aimed at beginners, then the group teaches new dances and takes requests. Traditional dances come from around the world, and no partner or experience is needed. Your first visit is free; after that the drop-in is $15, and teens are always free. Bring non-marking shoes and a water bottle. The club dances most Saturdays from September to June, and dancing may be cancelled in extreme weather.",
+          "address": "609 Rideau Road SW, Calgary, AB",
+          "venue": "Sara Scout Hall",
+          "organizer": "Calgary International Folk Dancers",
+          "neighbourhood": "Rideau Park",
+          "categories": [
+            "community",
+            "learning",
+            "music"
+          ],
+          "tags": [
+            "folk dance",
+            "dance class",
+            "beginners",
+            "weekly",
+            "free first visit"
+          ],
+          "pricing": "free",
+          "sourceUrl": "https://calgaryfolkdance.ca/",
+          "start": "2026-12-05T12:00:00-06:00",
+          "end": "2026-12-05T15:00:00-06:00"
+        }
+      },
+      {
+        "id": "saturday-folk-dancing-2026-12-12",
+        "input": {
+          "kind": "event",
+          "title": "International Folk Dancing (first visit free)",
+          "summary": "Saturday afternoon international folk dancing at Sara Scout Hall: the first hour teaches beginners, no partner needed, and your first visit is free.",
+          "description": "Calgary International Folk Dancers meet on Saturday, December 12, 2026, from noon to 3 p.m. at Sara Scout Hall, 609 Rideau Road SW. The first hour (noon to 1 p.m.) is aimed at beginners, then the group teaches new dances and takes requests. Traditional dances come from around the world, and no partner or experience is needed. Your first visit is free; after that the drop-in is $15, and teens are always free. Bring non-marking shoes and a water bottle. The club dances most Saturdays from September to June, and dancing may be cancelled in extreme weather.",
+          "address": "609 Rideau Road SW, Calgary, AB",
+          "venue": "Sara Scout Hall",
+          "organizer": "Calgary International Folk Dancers",
+          "neighbourhood": "Rideau Park",
+          "categories": [
+            "community",
+            "learning",
+            "music"
+          ],
+          "tags": [
+            "folk dance",
+            "dance class",
+            "beginners",
+            "weekly",
+            "free first visit"
+          ],
+          "pricing": "free",
+          "sourceUrl": "https://calgaryfolkdance.ca/",
+          "start": "2026-12-12T12:00:00-06:00",
+          "end": "2026-12-12T15:00:00-06:00"
+        }
+      }
+    ]
   }
 ]

@@ -18,7 +18,7 @@ import {
   LEAD_KINDS, organizerLeads, prospectLeads, type Prospect, checkPitch, consentBasisFor, emailDomain, extractEmails, hasNoSolicitationNotice, hostOf,
   inSendWindow, isStopRequest, leadIdFor, normalizeEmail, parseBounce, sendBlocker, signature, websiteFor, type Bounce,
 } from '../lib/leads';
-import { inboxSince, outlookConfigured, replyInThread, sendNew } from '../lib/outlook';
+import { inboxSince, lastOwnMessageAt, outlookConfigured, replyInThread, sendNew } from '../lib/outlook';
 import { reportOutreach } from '../lib/hqOutreach';
 import { resendConfigured, sendViaResend } from '../lib/resend';
 import type { DiscoveryIndex, Entity } from '../lib/posts';
@@ -584,4 +584,26 @@ export async function syncReplies(db: Firestore, now: number, log: Log, index: D
     log(`reply (${classification}): ${lead.businessName}`);
   }
   await stateRef.set({ lastCheckedAt: now }, { merge: true });
+  await markAnsweredInOutlook(db, now, log);
+}
+
+/**
+ * Replies Aldo answered straight from Outlook used to stay "waiting" in HQ and in the
+ * morning digest ("2 business replies need you") until he also tapped "I answered myself".
+ * If the mailbox wrote in the thread after the business's reply, the reply is handled.
+ */
+async function markAnsweredInOutlook(db: Firestore, now: number, log: Log): Promise<void> {
+  const waiting = (await db.collection(COLLECTIONS.leads).where('lastReply.sent', '==', false).get()).docs
+    .filter(d => !d.get('lastReply.approved') && d.get('conversationId'));
+  for (const doc of waiting.slice(0, 40)) {
+    const lead = doc.data() as PartnerLead;
+    try {
+      const at = await lastOwnMessageAt(lead.conversationId!);
+      if (!at || !lead.lastReply || at <= lead.lastReply.at) continue;
+      await doc.ref.update({ 'lastReply.sent': true, lastContactAt: Math.max(at, lead.lastContactAt ?? 0), updatedAt: now, history: push(event('reply-sent', 'Answered directly in Outlook.')) });
+      log(`answered in Outlook: ${lead.businessName}`);
+    } catch (e) {
+      log(`couldn't check Outlook for ${lead.businessName}: ${e instanceof Error ? e.message : e}`);
+    }
+  }
 }

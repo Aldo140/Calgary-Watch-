@@ -1,7 +1,7 @@
 // Daily health check and the morning summary email to the founder.
 
 import { feedProblems, type FeedHealth } from '../../ingest/freshness';
-import type { Firestore } from 'firebase-admin/firestore';
+import { getFirestore, type Firestore } from 'firebase-admin/firestore';
 import type { OpsHealth, OpsPerformance, OpsPost, PartnerLead } from '../../../src/types/ops';
 import { BRANDS, brandKit } from '../lib/brand';
 import { claudeStatus } from '../lib/claude';
@@ -17,6 +17,30 @@ import { calgaryDateTimeFormat } from '../../../src/lib/calgaryTz.js';
 type Log = (m: string) => void;
 type Item = OpsHealth['items'][number];
 const DAY = 86_400_000;
+
+const FEED_NAMES: Record<string, string> = {
+  calgary_311: '311 requests', calgary_police_news: 'police news', environment_canada: 'weather alerts',
+  alberta_emergency: 'Alberta emergency alerts', global_news: 'local news', enmax_outages: 'power outages',
+  alberta_511: 'road events', aggregate_traffic_flow: 'traffic flow',
+  discovery_ingest: 'events and listings import', discovery_publication: 'site catalogue publish',
+};
+const LIVE_FEEDS = new Set(['calgary_311', 'calgary_police_news', 'environment_canada', 'alberta_emergency', 'global_news', 'enmax_outages', 'alberta_511', 'aggregate_traffic_flow']);
+
+/** One plain sentence per group instead of "calgary_311 has no recent successful publication; ...". */
+export function feedSummary(problems: string[], feeds: ReadonlyMap<string, FeedHealth>, now: number): string {
+  const ids = problems.map(p => p.split(' ')[0]);
+  const errored = new Set(problems.filter(p => p.endsWith('reported an error')).map(p => p.split(' ')[0]));
+  const age = (id: string) => {
+    const at = feeds.get(id)?.lastSuccessAt;
+    return at ? `${Math.round((now - at) / 3_600_000)} h ago` : 'never';
+  };
+  const names = (xs: string[]) => xs.map(id => `${FEED_NAMES[id] ?? id} (${errored.has(id) ? 'last run failed' : `updated ${age(id)}`})`).join(', ');
+  const live = ids.filter(id => LIVE_FEEDS.has(id)), rest = ids.filter(id => !LIVE_FEEDS.has(id));
+  const out: string[] = [];
+  if (live.length) out.push(`The live crime map is behind: ${names(live)}. GitHub has been starting these jobs hours late; the HQ clock now starts them every 30 minutes. If this repeats tomorrow, open Actions → Ingest Live Data.`);
+  if (rest.length) out.push(`Listings pipeline: ${names(rest)}. Events and listings still show; new ones wait for the next import.`);
+  return out.join(' ');
+}
 
 async function sitemapCheck(): Promise<Item> {
   try {
@@ -34,14 +58,24 @@ async function sitemapCheck(): Promise<Item> {
   }
 }
 
+/** What a recurring failure means, so the digest says more than a workflow name. */
+const KNOWN_FAILURES: Record<string, string> = {
+  'HQ agent clock (email)': 'it reads the ArctosLaunchpad repository for HQ email jobs; if GitHub has disabled that repository, Operations and live feeds still run, but HQ email answers wait',
+};
+
 async function workflowCheck(): Promise<Item> {
   const repo = process.env.GITHUB_REPOSITORY, token = process.env.GITHUB_TOKEN;
   if (!repo || !token) return { id: 'workflows', label: 'Scheduled jobs', ok: true, detail: 'Not checked outside GitHub Actions.' };
   const since = new Date(Date.now() - DAY).toISOString();
   const r = await fetch(`https://api.github.com/repos/${repo}/actions/runs?status=failure&created=>=${since}&per_page=50`, { headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json' } });
   const body: any = await r.json().catch(() => ({}));
-  const names = [...new Set((body.workflow_runs ?? []).map((w: any) => w.name))];
-  return { id: 'workflows', label: 'Scheduled jobs', ok: names.length === 0, detail: names.length ? `Failed in the last 24h: ${names.join(', ')}` : 'No failed runs in the last 24h.' };
+  const byName = new Map<string, { n: number; url: string }>();
+  for (const w of body.workflow_runs ?? []) {
+    const seen = byName.get(w.name);
+    byName.set(w.name, { n: (seen?.n ?? 0) + 1, url: seen?.url ?? w.html_url });
+  }
+  const detail = [...byName].map(([name, { n, url }]) => `${name} failed ${n === 1 ? 'once' : `${n} times`}${KNOWN_FAILURES[name] ? ` (${KNOWN_FAILURES[name]})` : ''}: ${url}`).join('; ');
+  return { id: 'workflows', label: 'Scheduled jobs', ok: byName.size === 0, detail: byName.size ? `In the last 24h, ${detail}` : 'No failed runs in the last 24h.' };
 }
 
 export async function checkHealth(db: Firestore | null, index: DiscoveryIndex, now: number, log: Log): Promise<OpsHealth> {
@@ -83,9 +117,13 @@ export async function checkHealth(db: Firestore | null, index: DiscoveryIndex, n
   items.push({ id: 'inventory', label: 'Listings next 7 days', ok: upcoming >= 5, detail: `${upcoming} dated events and market days.` });
 
   if (db) {
-    const feeds = await db.collection('ingestion_health').get();
-    const problems = feedProblems(new Map(feeds.docs.map(doc => [doc.id, doc.data() as FeedHealth])), now);
-    items.push({ id: 'feeds', label: 'Data feeds', ok: !problems.length, detail: problems.length ? problems.join('; ') : 'Expected feeds are current.' });
+    // Live feeds write to the default database; the catalogue feeds may live in a named
+    // one (scripts/ingest/check-freshness.ts reads both the same way).
+    const live = getFirestore();
+    const [own, other] = await Promise.all([db.collection('ingestion_health').get(), live === db ? null : live.collection('ingestion_health').get()]);
+    const feeds = new Map([...(other?.docs ?? []), ...own.docs].map(doc => [doc.id, doc.data() as FeedHealth]));
+    const problems = feedProblems(feeds, now);
+    items.push({ id: 'feeds', label: 'Data feeds', ok: !problems.length, detail: problems.length ? feedSummary(problems, feeds, now) : 'Live map and listings feeds are current.' });
   }
   items.push(await sitemapCheck());
   items.push(await workflowCheck());
@@ -95,6 +133,21 @@ export async function checkHealth(db: Firestore | null, index: DiscoveryIndex, n
   for (const i of items) log(`${i.ok ? 'OK  ' : 'WARN'} ${i.label}: ${i.detail}`);
   return health;
 }
+
+/**
+ * A reply that still needs Aldo: not yet answered by the agent (approved) and not marked
+ * "I answered myself" (sent). Before Dec 2026 the digest only checked `approved`, so replies
+ * he had answered himself, and leads with no reply on file, were counted for 30 days.
+ */
+export function replyNeedsYou(l: PartnerLead): boolean {
+  return (l.status === 'replied' || l.status === 'interested') && !l.doNotContact
+    && Boolean(l.lastReply) && !l.lastReply!.sent && !l.lastReply!.approved;
+}
+
+const snippet = (text: string) => {
+  const firstLines = text.split(/\n\s*(?:On .{5,120} wrote:|From: |-----Original)/)[0].replace(/\s+/g, ' ').trim();
+  return firstLines.length > 160 ? `${firstLines.slice(0, 157).trimEnd()}…` : firstLines;
+};
 
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 
@@ -124,6 +177,7 @@ export async function sendSummary(db: Firestore, health: OpsHealth, now: number,
   const posts = (await db.collection(COLLECTIONS.posts).where('updatedAt', '>=', now - 14 * DAY).get()).docs.map(d => d.data() as OpsPost);
   const leads = (await db.collection(COLLECTIONS.leads).where('updatedAt', '>=', now - 30 * DAY).get()).docs.map(d => d.data() as PartnerLead);
   const count = <T,>(xs: T[], f: (x: T) => boolean) => xs.filter(f).length;
+  const waitingReplies = leads.filter(replyNeedsYou).sort((a, b) => b.lastReply!.at - a.lastReply!.at);
 
   const lines = [
     [count(posts, p => p.status === 'drafted'), 'posts waiting for your review'],
@@ -132,7 +186,7 @@ export async function sendSummary(db: Firestore, health: OpsHealth, now: number,
     [count(posts, p => p.status === 'needs-correction'), 'published posts need a correction'],
     [count(posts, p => p.status === 'failed' || Boolean(p.error && p.status === 'approved')), 'posts failed or held'],
     [count(leads, l => l.status === 'ready' || l.status === 'follow-up-ready'), 'partner emails drafted for approval'],
-    [count(leads, l => (l.status === 'replied' || l.status === 'interested') && !l.lastReply?.approved), 'business replies need you'],
+    [waitingReplies.length, waitingReplies.length === 1 ? 'business reply needs your answer' : 'business replies need your answer'],
     [count(leads, l => l.status === 'contacted' && (l.lastContactAt ?? 0) > now - DAY), 'partner emails sent in the last 24 hours'],
     [count(leads, l => l.status === 'approved'), 'partner emails queued for the next send window'],
   ] as const;
@@ -147,6 +201,7 @@ export async function sendSummary(db: Firestore, health: OpsHealth, now: number,
   const html = `<div style="font-family:Inter,Arial,sans-serif;color:#151515;max-width:560px">
 <h2 style="font-family:'Bricolage Grotesque',Arial,sans-serif;margin:0 0 12px">${esc(subject)}</h2>
 <ul style="padding-left:18px;line-height:1.6">${lines.filter(([n]) => n > 0).map(([n, t]) => `<li><strong>${n}</strong> ${t}</li>`).join('') || '<li>Nothing waiting.</li>'}</ul>
+${waitingReplies.length ? `<h3 style="margin:18px 0 6px">Replies waiting for you</h3><ul style="padding-left:18px;line-height:1.6">${waitingReplies.slice(0, 8).map(l => `<li><strong>${esc(l.businessName)}</strong> (${esc(l.lastReply!.from)}, ${esc(when(l.lastReply!.at))}): “${esc(snippet(l.lastReply!.text))}”${l.lastReply!.suggestedBody ? ' A suggested answer is ready to approve.' : ' No suggested answer; write one or tap “I answered myself”.'}</li>`).join('')}</ul><p style="margin:0"><a href="https://calgarywatch.ca/admin?section=partners" style="color:#1554D1">Answer them in Partners → Replies</a></p>` : ''}
 ${published.length ? `<h3 style="margin:18px 0 6px">Posted in the last 24 hours</h3><ul style="padding-left:18px;line-height:1.6">${published.map(p => `<li><a href="${esc(p.permalink ?? '')}" style="color:#1554D1">${esc(p.imageText.headline)}</a> · ${p.brand === 'calgarydaily' ? '@calgarydaily' : '@calgarywatch'}</li>`).join('')}</ul>` : ''}
 ${upcoming.length ? `<h3 style="margin:18px 0 6px">Scheduled next</h3><ul style="padding-left:18px;line-height:1.6">${upcoming.map(p => `<li>${esc(when(p.scheduledFor!))} · ${esc(p.imageText.headline)}${p.reviewedByEmail?.startsWith('auto') ? ' (automatic)' : ''}</li>`).join('')}</ul>` : ''}
 ${warnings.length ? `<h3 style="margin:18px 0 6px">Health</h3><ul style="padding-left:18px;line-height:1.6">${warnings.map(w => `<li><strong>${esc(w.label)}:</strong> ${esc(w.detail)}</li>`).join('')}</ul>` : ''}

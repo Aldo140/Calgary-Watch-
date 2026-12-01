@@ -31,7 +31,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
+      # Since Nov 27, 2026 GitHub answers "Access to this repository has been disabled
+      # by GitHub staff" for ArctosLaunchpad. The clock must keep starting Operations and
+      # the live-data feeds even then, so this checkout may fail; HQ email jobs just wait.
       - uses: actions/checkout@v4
+        continue-on-error: true
         with:
           repository: Aldo140/ArctosLaunchpad
           ref: main
@@ -49,6 +53,8 @@ jobs:
           end=$((SECONDS + 5 * 3600 + 45 * 60))
           last_hourly=""
           last_daily=""
+          last_feeds=""
+          [ -f ops/agent-jobs.ts ] || echo "::warning::ArctosLaunchpad couldn't be checked out; HQ email jobs wait until it can."
           while [ "$SECONDS" -lt "$end" ]; do
             m=$((10#$(date -u +%M)))
             # Hourly, not every 30 minutes: each run's HQ snapshot costs ~200 Firestore
@@ -62,7 +68,16 @@ jobs:
               gh workflow run ops-daily.yml && echo "$(date -u +%H:%M) started Operations daily" || echo "::warning::couldn't start Operations daily"
               last_daily=$day
             fi
-            for job in $(node ops/agent-jobs.ts pending mail || true); do
+            # Live map feeds: their own crons (every 30 and 5 minutes) fire only every
+            # 9 to 13 hours (Nov 2026), so the crime map and the ops digest went stale.
+            # Half-hour slots starting at :13 and :43, like their own schedule.
+            slot="$(date -u -d '-13 min' +%Y%m%d%H)-$(( 10#$(date -u -d '-13 min' +%M) / 30 ))"
+            if [ "$slot" != "$last_feeds" ]; then
+              gh workflow run ingest-live-data.yml || echo "::warning::couldn't start Ingest Live Data"
+              gh workflow run ingest-power-outages.yml || echo "::warning::couldn't start Ingest Power Outages"
+              last_feeds=$slot
+            fi
+            [ -f ops/agent-jobs.ts ] && for job in $(node ops/agent-jobs.ts pending mail || true); do
               if gh workflow run hq-agent-mail.yml -f job="$job"; then
                 echo "$(date -u +%H:%M) started an HQ email job"
               else

@@ -117,6 +117,14 @@
 .lv-rp-what-h { padding: 14px 16px 0; font: 800 19px/1.15 var(--o-display); letter-spacing: -.02em; color: var(--o-ink); }
 .lv-rp-what-p { padding: 6px 16px 16px; font: 500 14.5px/1.5 var(--o-sans); color: var(--o-body); }
 
+/* Official record nearby */
+.lv-rp-match { display: flex; gap: 12px; padding: 14px 16px; border-radius: 20px; border: 2px solid var(--o-ink); background: #fff; }
+.lv-rp-match-icon { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; border: 2px solid var(--o-ink); background: var(--o-yellow-soft); color: var(--o-ink); }
+.lv-rp-match h3 { font: 800 17px/1.2 var(--o-display); letter-spacing: -.02em; color: var(--o-ink); }
+.lv-rp-match p { margin-top: 4px !important; font: 500 14px/1.45 var(--o-sans); color: var(--o-body); }
+.lv-rp-match a, .lv-rp-match-title { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; font: 700 13.5px/1.35 var(--o-sans); color: var(--o-blue); text-decoration: none; overflow-wrap: anywhere; }
+.lv-rp-match-title { color: var(--o-ink); }
+
 /* Is this still happening? */
 .lv-rp-ask { padding: 16px; border-radius: 20px; border: 2px solid var(--o-ink); background: var(--o-yellow-soft); box-shadow: 4px 4px 0 var(--o-yellow), 4px 4px 0 2px var(--o-ink); }
 .lv-rp-ask-head { display: flex; align-items: center; gap: 8px; color: var(--o-ink); }

@@ -27,6 +27,7 @@ import { cleanText } from '../../src/lib/cleanText.js';
 import { fetchCalgary311Crime } from './sources/calgary-311.js';
 import { fetchCalgaryPoliceNews } from './sources/calgary-police-news.js';
 import type { NormalizedIncident } from './types.js';
+import { verifyCommunityReports } from './verify-reports.js';
 import { DATA_SOURCE_BY_ID, type DataSourceId } from '../../src/config/dataSources.js';
 import { exitForQuota, isQuotaExhausted } from '../lib/quota.js';
 import { buildPulseSnapshot, PULSE_DOC, PULSE_SAMPLE } from '../../src/lib/livePulseSnapshot.js';
@@ -267,8 +268,9 @@ async function run(): Promise<void> {
 
   if (allIncidents.length === 0) {
     console.log('[ingest] No incidents to process. Done.');
+    const changed = await verifyReports(db, []);
     await writePulseSnapshot(db);
-    await writeCrimeBoard(db, []);
+    await writeCrimeBoard(db, [], changed);
     await publishSourceHealth(db, sourceResults);
     return;
   }
@@ -289,9 +291,28 @@ async function run(): Promise<void> {
     `[ingest] Done — upserted ${allIncidents.length - skipped} incident(s), ` +
       `skipped ${skipped} suppressed.`,
   );
+  const boardChanged = await verifyReports(db, allIncidents);
   await writePulseSnapshot(db);
-  await writeCrimeBoard(db, allIncidents);
+  await writeCrimeBoard(db, allIncidents, boardChanged);
   await publishSourceHealth(db, sourceResults);
+}
+
+/**
+ * Check neighbours' reports against this run's official records and count
+ * their "I saw this too" taps (src/lib/reportVerification.ts). Best effort:
+ * a failure here never fails the ingest. Returns true when a crime or
+ * emergency report changed, so the crime board picks up its new standing.
+ */
+async function verifyReports(db: Firestore, fetched: NormalizedIncident[]): Promise<boolean> {
+  try {
+    const s = await verifyCommunityReports(db, fetched, dedupKeyToDocId);
+    console.log(`[ingest] Report check: ${s.checked} neighbour report(s), ${s.updated} updated, `
+      + `${s.raised} raised, ${s.officialMatches} new official match(es).`);
+    return s.boardChanged;
+  } catch (error) {
+    console.warn('[ingest] Report check skipped:', error instanceof Error ? error.message : error);
+    return false;
+  }
 }
 
 /**
@@ -304,7 +325,7 @@ async function run(): Promise<void> {
  * posted in between still reach the map through its newest-60 query. Equality filters only, so no composite
  * index is needed. Best effort, like the pulse.
  */
-async function writeCrimeBoard(db: Firestore, fetched: NormalizedIncident[]): Promise<void> {
+async function writeCrimeBoard(db: Firestore, fetched: NormalizedIncident[], force = false): Promise<void> {
   try {
     const ref = db.collection(CRIME_BOARD_DOC.collection).doc(CRIME_BOARD_DOC.id);
     const now = Date.now();
@@ -312,7 +333,7 @@ async function writeCrimeBoard(db: Firestore, fetched: NormalizedIncident[]): Pr
     const checkedAt = current.exists ? Number(current.get('checkedAt')) : 0;
     // Feeds repeat a week of items every run; only a story newer than the board counts as news.
     const crimeArrived = fetched.some((i) => isBoardIncident(i) && (i.timestamp ?? 0) > checkedAt);
-    if (!crimeArrived && Number.isFinite(checkedAt) && now - checkedAt < CRIME_BOARD_REFRESH_MS) {
+    if (!force && !crimeArrived && Number.isFinite(checkedAt) && now - checkedAt < CRIME_BOARD_REFRESH_MS) {
       console.log('[ingest] Crime board is fresh; skipped.');
       return;
     }

@@ -110,11 +110,25 @@ service cloud.firestore {
       return ['emergency', 'crime', 'traffic', 'infrastructure', 'weather', 'gas'];
     }
 
+    // Keyboard-mash guard, server side (Dec 2026: three reports titled like
+    // "Bzbnxnsnznsjdjddjjd"). The form runs the fuller check in
+    // src/lib/reportQuality.ts; these cruder ones stop clients that skip it.
+    // A readable text has a vowel, a digit or a non-ASCII letter somewhere.
+    function hasReadableText(text) {
+      return text.matches('(?s).*[AEIOUYaeiouy0-9\\x{00C0}-\\x{FFFF}].*');
+    }
+
+    // A description is at least two words, not one long smash of keys.
+    function hasTwoWords(text) {
+      return text.matches('(?s).*[^\\s]\\s+[^\\s].*');
+    }
+
     // Content fields an incident may carry. `email` is deliberately absent:
     // reporter email lives in the admin-only incident_reporters collection.
     function isValidIncident(data) {
-      return data.title is string && data.title.size() >= 5 && data.title.size() <= 100 &&
+      return data.title is string && data.title.size() >= 5 && data.title.size() <= 100 && hasReadableText(data.title) &&
              data.description is string && data.description.size() >= 10 && data.description.size() <= 1000 &&
+             hasReadableText(data.description) && hasTwoWords(data.description) &&
              data.category in allowedCategories() &&
              data.neighborhood is string && data.neighborhood.size() >= 2 && data.neighborhood.size() <= 80 &&
              data.lat is number && data.lat >= -90 && data.lat <= 90 &&
@@ -138,8 +152,9 @@ service cloud.firestore {
     }
 
     function isValidAuthorIncidentPatch(data) {
-      return data.title is string && data.title.size() >= 5 && data.title.size() <= 100 &&
+      return data.title is string && data.title.size() >= 5 && data.title.size() <= 100 && hasReadableText(data.title) &&
              data.description is string && data.description.size() >= 10 && data.description.size() <= 1000 &&
+             hasReadableText(data.description) && hasTwoWords(data.description) &&
              data.category in allowedCategories() &&
              data.neighborhood is string && data.neighborhood.size() >= 2 && data.neighborhood.size() <= 80 &&
              data.lat is number && data.lng is number;

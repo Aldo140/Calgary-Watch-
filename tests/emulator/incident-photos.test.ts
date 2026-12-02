@@ -88,3 +88,16 @@ test('two flags remove a report from both the live query and the public detail U
   await assert.rejects(getDoc(reportAt(guest)), /permission/i);
   assert.ok((await getDoc(reportAt(reporter))).exists());
 });
+
+test('keyboard-mash reports are refused, real short ones still go through', async () => {
+  const { db } = client('u1');
+  for (const extra of [
+    { title: 'Bzbnxnsnznsjdjddjjd', description: 'Nxbxnxnxnbxxbxbzbshshshhs' },
+    { title: 'Jjfjjxj', description: 'Lock cut overnight, blue Norco.' },
+    { title: 'Bike stolen from parkade', description: 'Nxbxnxnxnbxxbxbzbshshshhs' },
+  ]) {
+    await assert.rejects(setDoc(doc(db, 'incidents', crypto.randomUUID()), incident('u1', extra)), /permission/i, extra.title);
+  }
+  await setDoc(doc(db, 'incidents', crypto.randomUUID()), incident('u1', { title: 'STOLEN HONDA ACCORD', description: 'Plate CVZ-5638, taken overnight.' }));
+  await setDoc(doc(db, 'incidents', crypto.randomUUID()), incident('u1', { title: 'Vol à l’étalage', description: 'Près du métro, été.' }));
+});

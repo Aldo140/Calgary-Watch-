@@ -3,6 +3,7 @@ import CommunityPicker, { CommunityStamp } from '@/src/components/map/CommunityP
 import { resolveReportNeighbourhood } from '@/src/lib/reportNeighbourhood';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
+import { GIBBERISH_DESCRIPTION_MESSAGE, GIBBERISH_TITLE_MESSAGE, MIN_DESCRIPTION_WORDS, SHORT_DESCRIPTION_MESSAGE, looksLikeGibberish, wordCount } from '../lib/reportQuality';
 import { X, Loader2, Navigation, MapPin, ExternalLink, WifiOff, Siren, AlertCircle, Car, Construction, CloudRain, ArrowRight, ArrowLeft, Check, Phone } from 'lucide-react';
 import { INCIDENT_CATEGORY_VALUES } from '@/src/constants';
 import { uploadIncidentPhoto } from '@/src/lib/storage';
@@ -42,11 +43,14 @@ const incidentSchema = z.object({
   title: z.string().trim()
     .min(5, 'Headline is too short')
     .max(100, 'Headline is too long')
-    .refine(v => !hasProfanity(v), 'Please keep it clean'),
+    .refine(v => !hasProfanity(v), 'Please keep it clean')
+    .refine(v => !looksLikeGibberish(v), GIBBERISH_TITLE_MESSAGE),
   description: z.string().trim()
     .min(10, 'Description must be at least 10 characters')
     .max(1000, 'Description is too long')
-    .refine(v => !hasProfanity(v), 'Please keep it clean'),
+    .refine(v => !hasProfanity(v), 'Please keep it clean')
+    .refine(v => wordCount(v) >= MIN_DESCRIPTION_WORDS, SHORT_DESCRIPTION_MESSAGE)
+    .refine(v => !looksLikeGibberish(v), GIBBERISH_DESCRIPTION_MESSAGE),
   category: z.enum(INCIDENT_CATEGORY_VALUES),
   neighborhood: z.string().trim().min(2, 'Type and pick a community, or choose “Not one of these”'),
   anonymous: z.boolean(),

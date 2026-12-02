@@ -58,6 +58,7 @@ import {
   type OrganizationChange,
   type OrganizationProjection,
   withoutSent,
+  stableJson,
 } from "../lib/organizationWorkspace";
 import {
   OWNER_BUSINESS_LIMITS,
@@ -100,7 +101,7 @@ const text = (field: string, value: unknown) =>
     : ["hours", "socials", "coordinates", "priceRange", "occurrences"].includes(
           field,
         )
-      ? JSON.stringify(value)
+      ? stableJson(value)
       : Array.isArray(value)
         ? value.join(", ")
         : String(value);

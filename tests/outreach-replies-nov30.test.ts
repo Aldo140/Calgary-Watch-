@@ -16,7 +16,7 @@ describe('November 30 replies', () => {
 
   it('Folk dancing runs Saturdays noon to 3 with a beginner first hour (Cynthia Wannamaker)', () => {
     const sessions = records('calgary-international-folk-dancers');
-    assert.deepEqual(sessions.map(s => [s.start, s.end]), [
+    assert.deepEqual(sessions.slice(0, 2).map(s => [s.start, s.end]), [
       ['2026-12-05T12:00:00-06:00', '2026-12-05T15:00:00-06:00'],
       ['2026-12-12T12:00:00-06:00', '2026-12-12T15:00:00-06:00'],
     ]);

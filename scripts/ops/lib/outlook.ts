@@ -69,6 +69,19 @@ export async function replyInThread(conversationId: string, text: string): Promi
   await call(`/users/${mailbox()}/messages/${id}/reply`, { method: 'POST', body: JSON.stringify({ comment: text }) });
 }
 
+/**
+ * When the mailbox itself last wrote in a conversation (Aldo answering by hand in Outlook),
+ * or null. Used so a reply he already answered stops showing as waiting in HQ and the digest.
+ */
+export async function lastOwnMessageAt(conversationId: string): Promise<number | null> {
+  const own = decodeURIComponent(mailbox()).toLowerCase();
+  const recent = await call(`/users/${mailbox()}/messages?$filter=${encodeURIComponent(`conversationId eq '${conversationId.replace(/'/g, "''")}'`)}&$top=50&$select=from,sentDateTime,isDraft`);
+  const times = (recent.value ?? [])
+    .filter((m: any) => !m.isDraft && String(m.from?.emailAddress?.address ?? '').toLowerCase() === own)
+    .map((m: any) => Date.parse(m.sentDateTime)).filter(Number.isFinite);
+  return times.length ? Math.max(...times) : null;
+}
+
 export interface InboundMessage { id: string; conversationId: string; from: string; subject: string; text: string; receivedAt: number }
 
 /**

@@ -7,6 +7,7 @@ import '@/src/styles/map-overlays.css';
 import { uploadIncidentPhoto } from '@/src/lib/storage';
 import CommunityPicker from '@/src/components/map/CommunityPicker';
 import { resolveReportNeighbourhood } from '@/src/lib/reportNeighbourhood';
+import { descriptionProblem } from '@/src/lib/reportQuality';
 import ReportPhoto, { releasePhoto, type PreparedPhoto } from '@/src/components/map/ReportPhoto';
 
 /** The longest an SOS waits on its photo before it goes without it. */
@@ -108,7 +109,10 @@ export default function EmergencyModal({
   }
   prevIsPinModeRef.current = isPinMode;
 
-  const canSubmit = description.trim().length >= 5 && !!activeLocation && neighborhood.trim().length >= 2;
+  const longEnough = description.trim().length >= 5;
+  // Keyboard mash ("Nxbxnxnbxx") never reaches the map, urgent or not.
+  const textProblem = longEnough ? descriptionProblem(description) : null;
+  const canSubmit = longEnough && !textProblem && !!activeLocation && neighborhood.trim().length >= 2;
 
   const handleSubmit = async () => {
     if (!canSubmit || isSubmitting || !activeLocation) return;
@@ -301,8 +305,8 @@ export default function EmergencyModal({
                         rows={3}
                         className="lv-o-input"
                       />
-                      <p className={cn('lv-em-ready', description.trim().length >= 5 && 'is-ok')}>
-                        {description.trim().length >= 5 ? 'Ready to post' : `${Math.max(0, 5 - description.trim().length)} more characters`}
+                      <p className={cn('lv-em-ready', longEnough && !textProblem && 'is-ok')}>
+                        {!longEnough ? `${Math.max(0, 5 - description.trim().length)} more characters` : textProblem ?? 'Ready to post'}
                       </p>
                     </div>
 

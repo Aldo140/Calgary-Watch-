@@ -35,6 +35,7 @@ import { buildWatchFeed } from '@/src/lib/watch';
 import { DIGEST_CATEGORY_ORDER, DIGEST_CATEGORY_LABEL } from '@/src/lib/digest';
 import { mergeWatchState, readLocalWatch, writeLocalWatch } from '@/src/lib/watchProfile';
 import { logProductEvent } from '@/src/lib/productEvents';
+import { addReportQuota } from '@/src/lib/reportQuota';
 import { enablePush, disablePush, isPushSupported, isPushConfigured, isPushEnabledHere, type PushStatus } from '@/src/lib/push';
 import { SidebarSkeleton, MapShimmer } from '@/src/components/SkeletonLoader';
 import { useCrimeStats, computeCityAverages } from '@/src/hooks/useCrimeStats';
@@ -1858,6 +1859,14 @@ export default function MapPage() {
           // that does not exist.
           const incidentRef = doc(collection(db!, path));
           const batch = writeBatch(db!);
+          // Posting limits travel in the same batch; the rules refuse the
+          // report without them (src/lib/reportQuota.ts).
+          const limited = await addReportQuota(db!, batch, user.uid);
+          if (limited) {
+            setSubmitError(limited);
+            setTimeout(() => setSubmitError(null), 8000);
+            return;
+          }
           batch.set(incidentRef, {
             title: safeTitle,
             description: safeDesc,
@@ -1923,6 +1932,14 @@ export default function MapPage() {
 
           const incidentRef = doc(collection(db!, path));
           const batch = writeBatch(db!);
+          // Posting limits travel in the same batch; the rules refuse the
+          // report without them (src/lib/reportQuota.ts).
+          const limited = await addReportQuota(db!, batch, user.uid);
+          if (limited) {
+            setSubmitError(limited);
+            setTimeout(() => setSubmitError(null), 8000);
+            return;
+          }
           batch.set(incidentRef, {
             title: safeTitle,
             description: safeDesc,

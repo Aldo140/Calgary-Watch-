@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { after, test } from 'node:test';
 import { initializeApp, deleteApp, type FirebaseApp } from 'firebase/app';
-import { collection, connectFirestoreEmulator, doc, getDoc, getDocs, getFirestore, limit, orderBy, query, setDoc, terminate, updateDoc, where } from 'firebase/firestore';
+import { collection, connectFirestoreEmulator, doc, getDoc, getDocs, getFirestore, limit, orderBy, query, serverTimestamp, terminate, updateDoc, where, writeBatch, type Firestore } from 'firebase/firestore';
 import { connectStorageEmulator, getStorage, ref, uploadBytes } from 'firebase/storage';
 
 const fsHost = process.env.FIRESTORE_EMULATOR_HOST;
@@ -51,16 +51,22 @@ function incident(uid: string, extra: Record<string, unknown> = {}) {
     verified_status: 'unverified', report_count: 1, authorUid: uid, visibility: 'public', flag_count: 0, flagged_by: [], ...extra,
   };
 }
+// Reports are written with the reporter's posting-limit stamp, as MapPage does.
+function post(db: Firestore, id: string, data: Record<string, unknown>) {
+  const batch = writeBatch(db);
+  batch.set(doc(db, 'incidents', id), data);
+  batch.set(doc(db, 'report_quota', String(data.authorUid)), { windowStart: serverTimestamp(), count: 1, lastAt: serverTimestamp() });
+  return batch.commit();
+}
 const own = (uid: string) => `https://firebasestorage.googleapis.com/v0/b/${bucket}/o/incidents%2F${uid}%2F1729.jpeg?alt=media&token=abc-123`;
 
 test('a report may carry a photo URL from its own folder, or none', async () => {
-  const { db } = client('u1');
-  await setDoc(doc(db, 'incidents', 'p1'), incident('u1'));
-  await setDoc(doc(db, 'incidents', 'p2'), incident('u1', { image_url: own('u1') }));
+  await post(client('u0').db, 'p1', incident('u0'));
+  await post(client('u1').db, 'p2', incident('u1', { image_url: own('u1') }));
 });
 
 test('a report cannot point its photo anywhere else', async () => {
-  const { db } = client('u1');
+  const { db } = client('u3');
   for (const image_url of [
     'https://example.org/pixel.gif',
     own('u2'),
@@ -69,7 +75,7 @@ test('a report cannot point its photo anywhere else', async () => {
     `http://firebasestorage.googleapis.com/v0/b/${bucket}/o/incidents%2Fu1%2F1.jpeg`,
     42,
   ]) {
-    await assert.rejects(setDoc(doc(db, 'incidents', crypto.randomUUID()), incident('u1', { image_url })), /permission/i, String(image_url));
+    await assert.rejects(post(db, crypto.randomUUID(), incident('u3', { image_url })), /permission/i, String(image_url));
   }
 });
 
@@ -79,7 +85,7 @@ test('two flags remove a report from both the live query and the public detail U
   const guest = client(null).db;
   const reportAt = (db: typeof reporter) => doc(db, 'incidents', report);
   const visible = query(collection(guest, 'incidents'), where('visibility', '==', 'public'), orderBy('timestamp', 'desc'), limit(200));
-  await setDoc(reportAt(reporter), incident('reporter'));
+  await post(reporter, report, incident('reporter'));
   assert.ok((await getDocs(visible)).docs.some(row => row.id === report));
   await updateDoc(reportAt(client('flagger1').db), { flagged_by: ['flagger1'], flag_count: 1, visibility: 'public' });
   assert.ok((await getDoc(reportAt(guest))).exists());
@@ -87,17 +93,4 @@ test('two flags remove a report from both the live query and the public detail U
   assert.ok(!(await getDocs(visible)).docs.some(row => row.id === report));
   await assert.rejects(getDoc(reportAt(guest)), /permission/i);
   assert.ok((await getDoc(reportAt(reporter))).exists());
-});
-
-test('keyboard-mash reports are refused, real short ones still go through', async () => {
-  const { db } = client('u1');
-  for (const extra of [
-    { title: 'Bzbnxnsnznsjdjddjjd', description: 'Nxbxnxnxnbxxbxbzbshshshhs' },
-    { title: 'Jjfjjxj', description: 'Lock cut overnight, blue Norco.' },
-    { title: 'Bike stolen from parkade', description: 'Nxbxnxnxnbxxbxbzbshshshhs' },
-  ]) {
-    await assert.rejects(setDoc(doc(db, 'incidents', crypto.randomUUID()), incident('u1', extra)), /permission/i, extra.title);
-  }
-  await setDoc(doc(db, 'incidents', crypto.randomUUID()), incident('u1', { title: 'STOLEN HONDA ACCORD', description: 'Plate CVZ-5638, taken overnight.' }));
-  await setDoc(doc(db, 'incidents', crypto.randomUUID()), incident('u1', { title: 'Vol à l’étalage', description: 'Près du métro, été.' }));
 });

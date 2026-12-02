@@ -7891,6 +7891,279 @@
           "start": "2026-12-12T12:00:00-06:00",
           "end": "2026-12-12T15:00:00-06:00"
         }
+      },
+      {
+        "id": "saturday-folk-dancing-2026-12-19",
+        "input": {
+          "kind": "event",
+          "title": "International Folk Dancing (first visit free)",
+          "summary": "Saturday afternoon international folk dancing at Sara Scout Hall: the first hour teaches beginners, no partner needed, and your first visit is free.",
+          "description": "Calgary International Folk Dancers meet on Saturday, December 19, 2026, from noon to 3 p.m. at Sara Scout Hall, 609 Rideau Road SW. The first hour (noon to 1 p.m.) is aimed at beginners, then the group teaches new dances and takes requests. Traditional dances come from around the world, and no partner or experience is needed. Your first visit is free; after that the drop-in is $15, and teens are always free. Bring non-marking shoes and a water bottle. The club dances most Saturdays from September to June, and dancing may be cancelled in extreme weather. This is the club's last session before the holiday break; dancing resumes January 9.",
+          "address": "609 Rideau Road SW, Calgary, AB",
+          "venue": "Sara Scout Hall",
+          "organizer": "Calgary International Folk Dancers",
+          "neighbourhood": "Rideau Park",
+          "categories": [
+            "community",
+            "learning",
+            "music"
+          ],
+          "tags": [
+            "folk dance",
+            "dance class",
+            "beginners",
+            "weekly",
+            "free first visit"
+          ],
+          "pricing": "free",
+          "sourceUrl": "https://calgaryfolkdance.ca/",
+          "start": "2026-12-19T12:00:00-06:00",
+          "end": "2026-12-19T15:00:00-06:00"
+        }
+      },
+      {
+        "id": "saturday-folk-dancing-2027-01-09",
+        "input": {
+          "kind": "event",
+          "title": "International Folk Dancing (first visit free)",
+          "summary": "Saturday afternoon international folk dancing at Sara Scout Hall: the first hour teaches beginners, no partner needed, and your first visit is free.",
+          "description": "Calgary International Folk Dancers meet on Saturday, January 9, 2027, from noon to 3 p.m. at Sara Scout Hall, 609 Rideau Road SW. The first hour (noon to 1 p.m.) is aimed at beginners, then the group teaches new dances and takes requests. Traditional dances come from around the world, and no partner or experience is needed. Your first visit is free; after that the drop-in is $15, and teens are always free. Bring non-marking shoes and a water bottle. The club dances most Saturdays from September to June, and dancing may be cancelled in extreme weather. This is the first session after the holiday break.",
+          "address": "609 Rideau Road SW, Calgary, AB",
+          "venue": "Sara Scout Hall",
+          "organizer": "Calgary International Folk Dancers",
+          "neighbourhood": "Rideau Park",
+          "categories": [
+            "community",
+            "learning",
+            "music"
+          ],
+          "tags": [
+            "folk dance",
+            "dance class",
+            "beginners",
+            "weekly",
+            "free first visit"
+          ],
+          "pricing": "free",
+          "sourceUrl": "https://calgaryfolkdance.ca/",
+          "start": "2027-01-09T12:00:00-06:00",
+          "end": "2027-01-09T15:00:00-06:00"
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "costume-alchemy",
+      "name": "Costume Alchemy",
+      "approved": true,
+      "hosts": [
+        "costumealchemy.com",
+        "www.costumealchemy.com",
+        "seelocal.ca",
+        "www.seelocal.ca"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "snow-globes-canadian-brewhouse-chestermere-2026-12-06",
+        "input": {
+          "kind": "event",
+          "title": "Holiday Snow Globe Workshop at The Canadian Brewhouse, Chestermere",
+          "summary": "Make your own liquid-filled holiday snow globe: pick miniature decorations and sparkly snow, then Kim from Costume Alchemy guides you step by step through securing, assembling and filling it.",
+          "description": "Costume Alchemy runs this hands-on workshop on Sunday, December 6, 2026, from 1 to 3 p.m. at The Canadian Brewhouse Chestermere, 180 Marina Drive, Chestermere. Make your own liquid-filled holiday snow globe: pick miniature decorations and sparkly snow, then Kim from Costume Alchemy guides you step by step through securing, assembling and filling it. All supplies are included, no experience is needed, and you take the finished globe home. Tickets are $39 including one drink and are booked through SeeLocal.",
+          "address": "180 Marina Drive, Chestermere, AB",
+          "venue": "The Canadian Brewhouse Chestermere",
+          "organizer": "Costume Alchemy",
+          "categories": [
+            "learning",
+            "arts",
+            "holiday",
+            "indoor"
+          ],
+          "tags": [
+            "snow globe",
+            "craft workshop",
+            "holiday",
+            "drink included"
+          ],
+          "pricing": "paid",
+          "sourceUrl": "https://www.seelocal.ca/experiences/shake-it-up-holiday-snow-globe-making-night-at-canadian-brewhouse/6afc4aaffa458704c4b9320c",
+          "start": "2026-12-06T13:00:00-06:00",
+          "end": "2026-12-06T15:00:00-06:00"
+        }
+      },
+      {
+        "id": "snow-globes-cleaver-2026-12-10",
+        "input": {
+          "kind": "event",
+          "title": "Holiday Snow Globe Workshop at Cleaver on 17th Ave",
+          "summary": "Make your own liquid-filled holiday snow globe: pick miniature decorations and sparkly snow, then Kim from Costume Alchemy guides you step by step through securing, assembling and filling it.",
+          "description": "Costume Alchemy runs this hands-on workshop on Thursday, December 10, 2026, from 7 to 9 p.m. at Cleaver, 524 17 Avenue SW, Calgary. Make your own liquid-filled holiday snow globe: pick miniature decorations and sparkly snow, then Kim from Costume Alchemy guides you step by step through securing, assembling and filling it. All supplies are included, no experience is needed, and you take the finished globe home. Tickets are $45 including one drink and are booked through SeeLocal.",
+          "address": "524 17 Avenue SW, Calgary, AB",
+          "venue": "Cleaver",
+          "organizer": "Costume Alchemy",
+          "categories": [
+            "learning",
+            "arts",
+            "holiday",
+            "indoor"
+          ],
+          "tags": [
+            "snow globe",
+            "craft workshop",
+            "holiday",
+            "drink included"
+          ],
+          "pricing": "paid",
+          "sourceUrl": "https://www.seelocal.ca/experiences/shake-it-up-holiday-snow-globe-making-night-at-cleaver-on-17th-ave/6afc4bd3fa458704c4b933d9",
+          "start": "2026-12-10T19:00:00-06:00",
+          "end": "2026-12-10T21:00:00-06:00",
+          "neighbourhood": "Beltline"
+        }
+      },
+      {
+        "id": "snow-globes-jungle-bird-2026-12-13",
+        "input": {
+          "kind": "event",
+          "title": "Holiday Snow Globe Workshop at Jungle Bird",
+          "summary": "Make your own liquid-filled holiday snow globe: pick miniature decorations and sparkly snow, then Kim from Costume Alchemy guides you step by step through securing, assembling and filling it.",
+          "description": "Costume Alchemy runs this hands-on workshop on Sunday, December 13, 2026, from 7 to 9 p.m. at Jungle Bird Tiki Cave & Lounge, 17 Avenue SW, Calgary. Make your own liquid-filled holiday snow globe: pick miniature decorations and sparkly snow, then Kim from Costume Alchemy guides you step by step through securing, assembling and filling it. All supplies are included, no experience is needed, and you take the finished globe home. Tickets are $39 and are booked through SeeLocal.",
+          "address": "17 Avenue SW, Calgary, AB",
+          "venue": "Jungle Bird Tiki Cave & Lounge",
+          "organizer": "Costume Alchemy",
+          "categories": [
+            "learning",
+            "arts",
+            "holiday",
+            "indoor"
+          ],
+          "tags": [
+            "snow globe",
+            "craft workshop",
+            "holiday"
+          ],
+          "pricing": "paid",
+          "sourceUrl": "https://www.seelocal.ca/experiences/shake-it-up-holiday-snow-globe-making-night-at-jungle-bird/6aff930bfa458704c4b9a9cd",
+          "start": "2026-12-13T19:00:00-06:00",
+          "end": "2026-12-13T21:00:00-06:00",
+          "neighbourhood": "Lower Mount Royal"
+        }
+      },
+      {
+        "id": "resin-ornaments-beertales-2026-12-17",
+        "input": {
+          "kind": "event",
+          "title": "UV Resin Christmas Ornament Workshop at BeerTales",
+          "summary": "Learn the basics of UV resin and make a set of three Christmas ornaments, decorated with festive clay slices, metallic foil and stickers.",
+          "description": "Costume Alchemy runs this hands-on workshop on Thursday, December 17, 2026, from 7 to 9 p.m. at BeerTales (The Waterloo Kitchen and Bar), 3975 17 Avenue SW, Calgary. Learn the basics of UV resin and make a set of three Christmas ornaments, decorated with festive clay slices, metallic foil and stickers. Kim from Costume Alchemy walks you through it from start to finish, no resin experience needed, and your ticket includes one drink. Tickets are $65 including one drink and are booked through SeeLocal.",
+          "address": "3975 17 Avenue SW, Calgary, AB",
+          "venue": "BeerTales (The Waterloo Kitchen and Bar)",
+          "organizer": "Costume Alchemy",
+          "categories": [
+            "learning",
+            "arts",
+            "holiday",
+            "indoor"
+          ],
+          "tags": [
+            "resin",
+            "ornaments",
+            "craft workshop",
+            "holiday",
+            "drink included"
+          ],
+          "pricing": "paid",
+          "sourceUrl": "https://www.seelocal.ca/experiences/uv-resin-christmas-ornament-workshop-at-beertales/6b070f520e6c3172a81530a7",
+          "start": "2026-12-17T19:00:00-06:00",
+          "end": "2026-12-17T21:00:00-06:00",
+          "neighbourhood": "Glendale"
+        }
+      },
+      {
+        "id": "resin-ornaments-fox-on-6th-2026-12-18",
+        "input": {
+          "kind": "event",
+          "title": "UV Resin Christmas Ornament Workshop at The Fox on 6th",
+          "summary": "Learn the basics of UV resin and make a set of three Christmas ornaments, decorated with festive clay slices, metallic foil and stickers.",
+          "description": "Costume Alchemy runs this hands-on workshop on Friday, December 18, 2026, from 7 to 9 p.m. at The Fox on 6th (Ramada Plaza Calgary Downtown), 708 8 Avenue SW, Calgary. Learn the basics of UV resin and make a set of three Christmas ornaments, decorated with festive clay slices, metallic foil and stickers. Kim from Costume Alchemy walks you through it from start to finish, no resin experience needed, and your ticket includes one drink. Tickets are $65 including one drink and are booked through SeeLocal.",
+          "address": "708 8 Avenue SW, Calgary, AB",
+          "venue": "The Fox on 6th (Ramada Plaza Calgary Downtown)",
+          "organizer": "Costume Alchemy",
+          "categories": [
+            "learning",
+            "arts",
+            "holiday",
+            "indoor"
+          ],
+          "tags": [
+            "resin",
+            "ornaments",
+            "craft workshop",
+            "holiday",
+            "drink included"
+          ],
+          "pricing": "paid",
+          "sourceUrl": "https://www.seelocal.ca/experiences/uv-resin-christmas-ornament-workshop-at-the-fox-on-6th/6afc4d52fa458704c4b935b7",
+          "start": "2026-12-18T19:00:00-06:00",
+          "end": "2026-12-18T21:00:00-06:00",
+          "neighbourhood": "Downtown Commercial Core"
+        }
+      },
+      {
+        "id": "pressed-flower-resin-dish-jungle-bird-2027-01-10",
+        "input": {
+          "kind": "event",
+          "title": "Pressed Flower Resin Dish Workshop at Jungle Bird",
+          "summary": "Press real flowers into resin to make your own small dish, guided by Kim from Costume Alchemy.",
+          "description": "Costume Alchemy runs this hands-on workshop on Sunday, January 10, 2027, from 7 to 9 p.m. at Jungle Bird Tiki Cave & Lounge, 17 Avenue SW, Calgary. Press real flowers into resin to make your own small dish, guided by Kim from Costume Alchemy. All materials are included and no experience is needed. Tickets go on sale through SeeLocal (Events tab at seelocal.ca); check there for the price.",
+          "address": "17 Avenue SW, Calgary, AB",
+          "venue": "Jungle Bird Tiki Cave & Lounge",
+          "organizer": "Costume Alchemy",
+          "categories": [
+            "learning",
+            "arts",
+            "indoor"
+          ],
+          "tags": [
+            "pressed flowers",
+            "resin",
+            "craft workshop"
+          ],
+          "pricing": "paid",
+          "sourceUrl": "https://seelocal.ca/",
+          "start": "2027-01-10T19:00:00-06:00",
+          "end": "2027-01-10T21:00:00-06:00",
+          "neighbourhood": "Lower Mount Royal"
+        }
+      },
+      {
+        "id": "wood-burned-charcuterie-board-jungle-bird-2027-01-24",
+        "input": {
+          "kind": "event",
+          "title": "Wood-Burned Charcuterie Board Workshop at Jungle Bird",
+          "summary": "Decorate a wooden charcuterie board using burning gel and stencils instead of a traditional wood-burning tool, then finish it with food-safe beeswax.",
+          "description": "Costume Alchemy runs this hands-on workshop on Sunday, January 24, 2027, from 7 to 9 p.m. at Jungle Bird Tiki Cave & Lounge, 17 Avenue SW, Calgary. Decorate a wooden charcuterie board using burning gel and stencils instead of a traditional wood-burning tool, then finish it with food-safe beeswax. Kim from Costume Alchemy guides you; all materials are included and no experience is needed. Tickets go on sale through SeeLocal (Events tab at seelocal.ca); check there for the price.",
+          "address": "17 Avenue SW, Calgary, AB",
+          "venue": "Jungle Bird Tiki Cave & Lounge",
+          "organizer": "Costume Alchemy",
+          "categories": [
+            "learning",
+            "arts",
+            "indoor"
+          ],
+          "tags": [
+            "wood burning",
+            "charcuterie board",
+            "craft workshop"
+          ],
+          "pricing": "paid",
+          "sourceUrl": "https://seelocal.ca/",
+          "start": "2027-01-24T19:00:00-06:00",
+          "end": "2027-01-24T21:00:00-06:00",
+          "neighbourhood": "Lower Mount Royal"
+        }
       }
     ]
   }

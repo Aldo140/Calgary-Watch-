@@ -1,70 +1,79 @@
 /**
- * Keyboard-mash guard for resident text.
+ * Keeps keyboard-mash reports off the map.
  *
- * Dec 2026: one account filed three reports titled "Bzbnxnsnznsjdjddjjd",
- * "Jxjjsjjsjs" and "Jjfjjxj" with descriptions of the same kind, and saved
- * "Bsjjsjdjjdjjjjj" as a home area. Length and profanity checks let all of
- * it through. These checks look at the words themselves: a real headline or
- * description is made of words a person could say out loud.
+ * In Dec 2026 one account posted three reports like "Jjfjjxj" /
+ * "Hzjjjzjjzkjjbvvz": letters with no real words. These checks run in the
+ * report forms before anything is written. firestore.rules carries a coarser
+ * copy (isReadableReportText) so a script that skips the form is refused too.
  *
- * Deliberately forgiving: short tokens, numbers, plates ("CVZ-5638") and
- * all-caps acronyms ("YYC", "CPS") never count against a report.
- * firestore.rules carries a cruder server-side version (a vowel in the
- * title, at least two words in the description) for clients that skip this.
+ * The bar is deliberately low: short, misspelled, all-caps or non-English
+ * reports all pass. Only text with no word-like content is stopped.
  */
 
-const VOWELS = /[aeiouy]/i;
+const VOWEL = /[aeiouy]/i;
+// Six or more consonants in a row never happens in a real word (English
+// tops out around five, e.g. "angsts"). Mirrors the rules regex.
+const CONSONANT_RUN = /[bcdfghjklmnpqrstvwxz]{6,}/i;
+// The same letter four times running ("jjjj", "hhhh").
+const REPEAT_RUN = /([a-z])\1{3,}/i;
+// Any letter outside plain ASCII (accents, Punjabi, Chinese, Arabic...). The
+// mash checks only judge Latin text, so these words always count as real.
+const NON_LATIN_LETTER = /[À-ɏͰ-￿]/;
 
-/** True when a single word looks like keyboard mashing rather than language. */
-export function isGibberishWord(raw: string): boolean {
-  const word = raw.replace(/[^\p{L}]/gu, '');
-  // Non-Latin scripts: we can't judge them, so we trust them.
-  if (!/^[a-z]+$/i.test(word)) return false;
-  if (word.length < 3) return false;
-  // Plates, acronyms and shorthand written in capitals: "CVZ", "YYC", "LRT".
-  if (word.length <= 5 && word === word.toUpperCase()) return false;
-  const lower = word.toLowerCase();
-  if (!VOWELS.test(lower)) return true;
-  if (/[^aeiouy]{5,}/.test(lower)) return true;
-  if (/(.)\1\1/.test(lower)) return true;
-  if (lower.length >= 6) {
-    const vowels = (lower.match(/[aeiouy]/g) ?? []).length;
-    if (vowels / lower.length < 0.2) return true;
+function tokens(text: string): string[] {
+  return text.split(/[^\p{L}\p{N}']+/u).filter(Boolean);
+}
+
+/** True when a single token looks like a real word, number or abbreviation. */
+export function isWordLike(token: string): boolean {
+  if (NON_LATIN_LETTER.test(token)) return true;
+  const letters = token.replace(/[^a-z]/gi, '');
+  if (letters.length === 0) return /\d/.test(token); // "5", "911", "17th"
+  if (letters.length <= 4 && letters === letters.toUpperCase() && token.length > 1) return true; // CPS, RCMP, LRT, NE
+  if (letters.length > 22) return false;
+  if (!VOWEL.test(letters)) return letters.length <= 2; // "st", "nw"
+  if (CONSONANT_RUN.test(letters) || REPEAT_RUN.test(letters)) return false;
+  // Long tokens built from only 2-3 distinct letters ("shshshhs", "bxbxbzb").
+  if (letters.length >= 7 && new Set(letters.toLowerCase()).size <= 3) return false;
+  // Mash typed on one row of keys is consonant-heavy even when a vowel slips in.
+  const vowels = letters.replace(/[^aeiouy]/gi, '').length;
+  if (letters.length >= 8 && vowels / letters.length < 0.15) return false;
+  return true;
+}
+
+function share(text: string): { words: number; total: number } {
+  const all = tokens(text);
+  return { words: all.filter(isWordLike).length, total: all.length };
+}
+
+/** Problem with a headline, or null when it reads as words. */
+export function headlineProblem(title: string): string | null {
+  const { words, total } = share(title);
+  if (total === 0 || words === 0 || words / total < 0.5) {
+    return 'Use a few real words for the headline, like "Car broken into on 17 Ave".';
   }
-  if (lower.length >= 8 && new Set(lower).size / lower.length < 0.35) return true;
-  // The same 1-3 letters over and over: "lalalala", "testtesttest", "sefsefsef".
-  if (lower.length >= 8 && /^(.{1,4})\1{2,}.{0,4}$/.test(lower)) return true;
-  return false;
+  return null;
 }
 
-function words(text: string): string[] {
-  return text.split(/[\s/,.;:!?()"“”'’\-–—]+/).filter(Boolean);
+/** Problem with a description, or null when it reads as words. */
+export function descriptionProblem(description: string): string | null {
+  const { words, total } = share(description);
+  if (total < 2 || words < 2) {
+    return 'Describe what happened in a few words so neighbours can understand it.';
+  }
+  if (words / total < 0.6) {
+    return 'This doesn\'t read as words yet. Describe what happened so neighbours can understand it.';
+  }
+  return null;
 }
 
-/** Words that can be judged: letters only, three or more of them. */
-function judgedWords(text: string): string[] {
-  return words(text).filter((w) => /^[\p{L}]{3,}$/u.test(w.replace(/[^\p{L}]/gu, '')) && !/\d/.test(w));
+/** First problem with a report's text, or null when it can be posted. */
+export function reportTextProblem(title: string, description: string): string | null {
+  return headlineProblem(title) ?? descriptionProblem(description);
 }
 
-/**
- * True when the text reads as keyboard mash. Fails when no judged word reads
- * as language, or when more than a third of the judged words are mash.
- */
+/** True when free text (e.g. a typed home area) holds no real words at all. */
 export function looksLikeGibberish(text: string): boolean {
-  const judged = judgedWords(text);
-  if (judged.length === 0) return false;
-  const bad = judged.filter(isGibberishWord).length;
-  if (bad === judged.length) return true;
-  return judged.length >= 3 && bad / judged.length > 1 / 3;
-}
-
-export const GIBBERISH_TITLE_MESSAGE = 'Use real words so neighbours know what happened';
-export const GIBBERISH_DESCRIPTION_MESSAGE = 'Describe what happened in a few real words';
-export const SHORT_DESCRIPTION_MESSAGE = 'Describe what happened in at least a few words';
-
-/** A description needs at least this many words. Matches firestore.rules (two or more). */
-export const MIN_DESCRIPTION_WORDS = 3;
-
-export function wordCount(text: string): number {
-  return words(text).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+  const { words, total } = share(text);
+  return total > 0 && words / total < 0.5;
 }

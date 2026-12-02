@@ -3,7 +3,6 @@ import CommunityPicker, { CommunityStamp } from '@/src/components/map/CommunityP
 import { resolveReportNeighbourhood } from '@/src/lib/reportNeighbourhood';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { GIBBERISH_DESCRIPTION_MESSAGE, GIBBERISH_TITLE_MESSAGE, MIN_DESCRIPTION_WORDS, SHORT_DESCRIPTION_MESSAGE, looksLikeGibberish, wordCount } from '../lib/reportQuality';
 import { X, Loader2, Navigation, MapPin, ExternalLink, WifiOff, Siren, AlertCircle, Car, Construction, CloudRain, ArrowRight, ArrowLeft, Check, Phone } from 'lucide-react';
 import { INCIDENT_CATEGORY_VALUES } from '@/src/constants';
 import { uploadIncidentPhoto } from '@/src/lib/storage';
@@ -11,6 +10,7 @@ import ReportPhoto, { releasePhoto, type PreparedPhoto } from '@/src/components/
 import { motion, AnimatePresence } from 'motion/react';
 import { CATEGORY, LIVE } from '@/src/lib/tokens';
 import { cn } from '@/src/lib/utils';
+import { descriptionProblem, headlineProblem } from '@/src/lib/reportQuality';
 import '@/src/styles/map-overlays.css';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 
@@ -29,7 +29,7 @@ type ReportStep = 'what' | 'choose' | 'pinning' | 'details' | 'photo';
 const STEP_ORDER: ReportStep[] = ['what', 'choose', 'details', 'photo'];
 const STEP_LABELS = ['What', 'Where', 'Details', 'Photo'];
 
-// Swear word filter — only thing blocking submissions
+// Swear word filter. Keyboard mash is caught by lib/reportQuality.
 const PROFANITY = [
   /\bfuck(ing|er|s)?\b/i, /\bshit\b/i, /\bass(hole)?\b/i, /\bbitch\b/i,
   /\bcunt\b/i, /\bdick\b/i, /\bpiss\b/i, /\bcock\b/i, /\bwhore\b/i,
@@ -44,13 +44,12 @@ const incidentSchema = z.object({
     .min(5, 'Headline is too short')
     .max(100, 'Headline is too long')
     .refine(v => !hasProfanity(v), 'Please keep it clean')
-    .refine(v => !looksLikeGibberish(v), GIBBERISH_TITLE_MESSAGE),
+    .superRefine((v, ctx) => { const problem = headlineProblem(v); if (problem) ctx.addIssue({ code: 'custom', message: problem }); }),
   description: z.string().trim()
     .min(10, 'Description must be at least 10 characters')
     .max(1000, 'Description is too long')
     .refine(v => !hasProfanity(v), 'Please keep it clean')
-    .refine(v => wordCount(v) >= MIN_DESCRIPTION_WORDS, SHORT_DESCRIPTION_MESSAGE)
-    .refine(v => !looksLikeGibberish(v), GIBBERISH_DESCRIPTION_MESSAGE),
+    .superRefine((v, ctx) => { const problem = descriptionProblem(v); if (problem) ctx.addIssue({ code: 'custom', message: problem }); }),
   category: z.enum(INCIDENT_CATEGORY_VALUES),
   neighborhood: z.string().trim().min(2, 'Type and pick a community, or choose “Not one of these”'),
   anonymous: z.boolean(),

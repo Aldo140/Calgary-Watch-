@@ -52,14 +52,15 @@ function tidyCase(s: string): string {
 
 export function readHomeArea(raw: string | undefined | null): HomeArea | null {
   const text = (raw ?? '').trim();
-  // Keyboard mash ("Bsjjsjdjjdjjjjj") is treated as no area at all.
-  if (!text || looksLikeGibberish(text)) return null;
+  if (!text) return null;
   if (looksLikeStreetAddress(text)) return { kind: 'address' };
   const b = bare(text) || text;
   const hit = COMMUNITY.get(key(b)) ?? COMMUNITY.get(key(b.split('/')[0]));
   if (hit) return { kind: 'community', ...hit };
   const town = TOWN.get(key(b));
   if (town) return { kind: 'nearby', name: town };
+  // Keyboard mash ("Bsjjsjdjjdjjjjj") counts as no area, so emails never greet it.
+  if (looksLikeGibberish(b)) return null;
   return { kind: 'other', name: tidyCase(b) };
 }
 

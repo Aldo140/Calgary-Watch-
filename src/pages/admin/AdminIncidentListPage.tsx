@@ -14,9 +14,9 @@
 import { adminFeedback, adminIncidents } from '@/src/lib/adminStore';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { collection, deleteDoc, doc, limit, onSnapshot, query, updateDoc } from 'firebase/firestore';
+import { collection, deleteDoc, doc, limit, onSnapshot, query, setDoc, updateDoc } from 'firebase/firestore';
 import {
-  ArrowLeft, Code2, EyeOff, FileText, Image as ImageIcon, Loader2, Lock,
+  ArrowLeft, Ban, Code2, EyeOff, FileText, Image as ImageIcon, Loader2, Lock,
   Save, Search, Trash2, UserRound, X,
 } from 'lucide-react';
 import { useAuth } from '@/src/components/FirebaseProvider';
@@ -86,6 +86,7 @@ function AdminGuard({ children }: { children: React.ReactNode }) {
 
 export default function AdminIncidentListPage() {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [params] = useSearchParams();
   const uidFilter = params.get('uid') ?? '';
 
@@ -263,6 +264,34 @@ export default function AdminIncidentListPage() {
         deletedAt: Date.now(),
       });
       adminIncidents.patch(incident.id, { visibility: 'deleted', deleted: true } as Partial<Incident>);
+      setSelectedId(null);
+    } finally {
+      setSavingId(null);
+    }
+  };
+
+  /**
+   * Stop an account posting reports (trolls, keyboard mash) and hide every
+   * report of theirs still on the map. Reversible: delete the
+   * blocked_reporters doc and unhide the reports in this list.
+   */
+  const blockReporter = async (incident: Incident) => {
+    const uid = incident.authorUid;
+    if (!db || !uid || uid === 'system' || uid === user?.uid) return;
+    const theirs = incidents.filter((i) => i.authorUid === uid && incidentVisibility(i) === 'public');
+    if (!window.confirm(`Block this reporter from posting and hide ${theirs.length} public report${theirs.length === 1 ? '' : 's'} of theirs?`)) return;
+    setSavingId(incident.id);
+    try {
+      await setDoc(doc(db, 'blocked_reporters', uid), {
+        uid,
+        reason: `Blocked from report "${incident.title.slice(0, 80)}"`,
+        blockedAt: Date.now(),
+        blockedBy: user?.uid ?? '',
+      });
+      for (const report of theirs) {
+        await updateDoc(doc(db, 'incidents', report.id), { visibility: 'deleted', deleted: true, deletedAt: Date.now() });
+        adminIncidents.patch(report.id, { visibility: 'deleted', deleted: true } as Partial<Incident>);
+      }
       setSelectedId(null);
     } finally {
       setSavingId(null);
@@ -477,6 +506,11 @@ export default function AdminIncidentListPage() {
                   onPatch={(patch) => patchDraft(selectedIncident, patch)}
                   onSave={() => saveIncident(selectedIncident)}
                   onHide={() => hideIncident(selectedIncident)}
+                  onBlock={
+                    isResidentSubmission(selectedIncident) && selectedIncident.authorUid && selectedIncident.authorUid !== user?.uid
+                      ? () => blockReporter(selectedIncident)
+                      : undefined
+                  }
                   onDelete={() => deleteIncident(selectedIncident)}
                   onViewReporter={
                     selectedIncident.authorUid
@@ -506,6 +540,7 @@ function IncidentEditor({
   onPatch,
   onSave,
   onHide,
+  onBlock,
   onDelete,
   onViewReporter,
 }: {
@@ -517,6 +552,7 @@ function IncidentEditor({
   onPatch: (patch: Partial<IncidentDraft>) => void;
   onSave: () => void;
   onHide: () => void;
+  onBlock?: () => void;
   onDelete: () => void;
   onViewReporter?: () => void;
 }) {
@@ -631,6 +667,11 @@ function IncidentEditor({
             {visible && (
               <AdminButton variant="outline" tone="attention" onClick={onHide} disabled={saving} className="flex-1">
                 <EyeOff size={14} /> Hide from map
+              </AdminButton>
+            )}
+            {onBlock && (
+              <AdminButton variant="outline" tone="critical" onClick={onBlock} disabled={saving} title="Stop this account posting reports and hide all of theirs">
+                <Ban size={14} /> Block reporter
               </AdminButton>
             )}
             {canPermanentlyDeleteIncident(incident) ? (

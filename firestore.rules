@@ -125,6 +125,42 @@ service cloud.firestore {
              data.authorUid is string;
     }
 
+    // ── Report guardrails (Dec 2026) ───────────────────────────────────────
+    // Keyboard-mash reports ("Jjfjjxj" / "Hzjjjzjjzkjjbvvz") are refused. A
+    // coarse copy of src/lib/reportQuality.ts: text must hold a vowel (or a
+    // non-ASCII letter, so other languages pass) and no run of six consonants.
+    function isReadableReportText(text) {
+      return text.matches('(?s).*([AEIOUYaeiouy]|[^\\x00-\\x7F]).*') &&
+             !text.matches('(?s).*[BCDFGHJKLMNPQRSTVWXZbcdfghjklmnpqrstvwxz]{6,}.*');
+    }
+
+    // A description needs at least two words.
+    function hasTwoWords(text) {
+      return text.matches('(?s)\\s*\\S+\\s+\\S.*');
+    }
+
+    function isReadableReport(data) {
+      return isReadableReportText(data.title) &&
+             isReadableReportText(data.description) &&
+             hasTwoWords(data.description);
+    }
+
+    // Posting limits. Every resident report writes report_quota/{uid} in the
+    // same batch; the quota rules below allow one report a minute and five per
+    // rolling day. Keep in sync with src/lib/reportQuota.ts.
+    function reportQuotaPath() {
+      return /databases/$(database)/documents/report_quota/$(request.auth.uid);
+    }
+
+    function stampsReportQuota() {
+      return existsAfter(reportQuotaPath()) &&
+             getAfter(reportQuotaPath()).data.lastAt == request.time;
+    }
+
+    function isBlockedReporter() {
+      return exists(/databases/$(database)/documents/blocked_reporters/$(request.auth.uid));
+    }
+
     // A resident photo must be a download URL for the reporter's own folder in
     // our bucket (storage.rules checks type and size there). Without this any
     // URL could be written, so a report could hotlink an image that never
@@ -142,7 +178,8 @@ service cloud.firestore {
              data.description is string && data.description.size() >= 10 && data.description.size() <= 1000 &&
              data.category in allowedCategories() &&
              data.neighborhood is string && data.neighborhood.size() >= 2 && data.neighborhood.size() <= 80 &&
-             data.lat is number && data.lng is number;
+             data.lat is number && data.lng is number &&
+             isReadableReport(data);
     }
 
     // ── Flagging ────────────────────────────────────────────────────────────
@@ -244,7 +281,11 @@ service cloud.firestore {
                     // New reports start public with a clean flag slate.
                     request.resource.data.visibility == 'public' &&
                     request.resource.data.flag_count == 0 &&
-                    request.resource.data.flagged_by == [];
+                    request.resource.data.flagged_by == [] &&
+                    // Guardrails: readable text, posting limits, blocked accounts.
+                    // Admins skip the limits but not the text check.
+                    isReadableReport(request.resource.data) &&
+                    (isAdmin() || (stampsReportQuota() && !isBlockedReporter()));
 
       // Admin moderation. Scoped by changedKeys() rather than a whole-document
       // allowlist: ingested records legitimately carry provenance fields
@@ -289,6 +330,46 @@ service cloud.firestore {
                     (resource.data.get('data_source', '') in ['official', 'system', 'demo'] ||
                      resource.data.get('authorUid', '') in ['system', 'seed', 'demo', 'community']);
     }
+
+    // Posting limits for resident reports (see stampsReportQuota). Written
+    // only alongside a report; the server clock decides every transition.
+    match /report_quota/{uid} {
+      allow get: if (isAuthenticated() && request.auth.uid == uid) || isAdmin();
+      allow list: if isAdmin();
+      allow create: if isAuthenticated() && request.auth.uid == uid &&
+                    hasOnlyAllowedFields(['windowStart', 'count', 'lastAt']) &&
+                    request.resource.data.count == 1 &&
+                    request.resource.data.windowStart == request.time &&
+                    request.resource.data.lastAt == request.time;
+      allow update: if isAuthenticated() && request.auth.uid == uid &&
+                    hasOnlyAllowedFields(['windowStart', 'count', 'lastAt']) &&
+                    request.resource.data.lastAt == request.time &&
+                    request.time > resource.data.lastAt + duration.value(60, 's') &&
+                    (
+                      // Same rolling day: count up, at most five.
+                      (request.time < resource.data.windowStart + duration.value(24, 'h') &&
+                       request.resource.data.windowStart == resource.data.windowStart &&
+                       request.resource.data.count == resource.data.count + 1 &&
+                       request.resource.data.count <= 5) ||
+                      // A new day starts a new window (23 h leaves room for clock skew).
+                      (request.time > resource.data.windowStart + duration.value(23, 'h') &&
+                       request.resource.data.windowStart == request.time &&
+                       request.resource.data.count == 1)
+                    );
+      allow delete: if isAdmin();
+    }
+
+    // Accounts barred from posting reports (trolls). Admin-written; the owner
+    // may read their own entry so the form can say why it refuses.
+    match /blocked_reporters/{uid} {
+      allow get: if (isAuthenticated() && request.auth.uid == uid) || isAdmin();
+      allow list: if isAdmin();
+      allow create, update: if isAdmin() &&
+                    hasOnlyAllowedFields(['uid', 'reason', 'blockedAt', 'blockedBy']) &&
+                    request.resource.data.uid == uid;
+      allow delete: if isAdmin();
+    }
+
 
     // Reporter identity, split out of the public incident document.
     // Written in the same batch as the incident; readable only by its author

@@ -1,4 +1,5 @@
 import { CALGARY_COMMUNITIES, type Quadrant } from '../data/calgaryCommunities';
+import { looksLikeGibberish } from './reportQuality';
 
 /**
  * Home areas as members type them: "copperfield", "Seton SE", "Varsity,
@@ -58,6 +59,8 @@ export function readHomeArea(raw: string | undefined | null): HomeArea | null {
   if (hit) return { kind: 'community', ...hit };
   const town = TOWN.get(key(b));
   if (town) return { kind: 'nearby', name: town };
+  // Keyboard mash ("Bsjjsjdjjdjjjjj") counts as no area, so emails never greet it.
+  if (looksLikeGibberish(b)) return null;
   return { kind: 'other', name: tidyCase(b) };
 }
 

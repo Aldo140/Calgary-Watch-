@@ -27828,12 +27828,18 @@
         "Delivery"
       ],
       "claimed": false,
-      "partner": false,
+      "partner": true,
       "editorialSelection": false,
       "status": "published",
       "verification": "source-checked",
-      "updatedAt": "2026-11-16T20:00:00Z",
+      "updatedAt": "2026-12-02T21:30:00Z",
       "email": "catering@unclefatih.com",
+      "sponsorshipDisclosure": "Featured partner placement, free for Uncle Fatih's Pizza through January 2027. It does not affect editorial picks.",
+      "featuredNiches": [
+        "pizza"
+      ],
+      "featuredUntil": "2027-02-01T00:00:00-06:00",
+      "featuredPlan": "trial",
       "address": "Calgary, AB",
       "phone": "403-452-8144",
       "hours": {

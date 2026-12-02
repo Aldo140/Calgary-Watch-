@@ -7891,6 +7891,64 @@
           "start": "2026-12-12T12:00:00-06:00",
           "end": "2026-12-12T15:00:00-06:00"
         }
+      },
+      {
+        "id": "saturday-folk-dancing-2026-12-19",
+        "input": {
+          "kind": "event",
+          "title": "International Folk Dancing (first visit free)",
+          "summary": "Saturday afternoon international folk dancing at Sara Scout Hall: the first hour teaches beginners, no partner needed, and your first visit is free.",
+          "description": "Calgary International Folk Dancers meet on Saturday, December 19, 2026, from noon to 3 p.m. at Sara Scout Hall, 609 Rideau Road SW. The first hour (noon to 1 p.m.) is aimed at beginners, then the group teaches new dances and takes requests. Traditional dances come from around the world, and no partner or experience is needed. Your first visit is free; after that the drop-in is $15, and teens are always free. Bring non-marking shoes and a water bottle. The club dances most Saturdays from September to June, and dancing may be cancelled in extreme weather. This is the club's last session before the holiday break; dancing resumes January 9.",
+          "address": "609 Rideau Road SW, Calgary, AB",
+          "venue": "Sara Scout Hall",
+          "organizer": "Calgary International Folk Dancers",
+          "neighbourhood": "Rideau Park",
+          "categories": [
+            "community",
+            "learning",
+            "music"
+          ],
+          "tags": [
+            "folk dance",
+            "dance class",
+            "beginners",
+            "weekly",
+            "free first visit"
+          ],
+          "pricing": "free",
+          "sourceUrl": "https://calgaryfolkdance.ca/",
+          "start": "2026-12-19T12:00:00-06:00",
+          "end": "2026-12-19T15:00:00-06:00"
+        }
+      },
+      {
+        "id": "saturday-folk-dancing-2027-01-09",
+        "input": {
+          "kind": "event",
+          "title": "International Folk Dancing (first visit free)",
+          "summary": "Saturday afternoon international folk dancing at Sara Scout Hall: the first hour teaches beginners, no partner needed, and your first visit is free.",
+          "description": "Calgary International Folk Dancers meet on Saturday, January 9, 2027, from noon to 3 p.m. at Sara Scout Hall, 609 Rideau Road SW. The first hour (noon to 1 p.m.) is aimed at beginners, then the group teaches new dances and takes requests. Traditional dances come from around the world, and no partner or experience is needed. Your first visit is free; after that the drop-in is $15, and teens are always free. Bring non-marking shoes and a water bottle. The club dances most Saturdays from September to June, and dancing may be cancelled in extreme weather. This is the first session after the holiday break.",
+          "address": "609 Rideau Road SW, Calgary, AB",
+          "venue": "Sara Scout Hall",
+          "organizer": "Calgary International Folk Dancers",
+          "neighbourhood": "Rideau Park",
+          "categories": [
+            "community",
+            "learning",
+            "music"
+          ],
+          "tags": [
+            "folk dance",
+            "dance class",
+            "beginners",
+            "weekly",
+            "free first visit"
+          ],
+          "pricing": "free",
+          "sourceUrl": "https://calgaryfolkdance.ca/",
+          "start": "2027-01-09T12:00:00-06:00",
+          "end": "2027-01-09T15:00:00-06:00"
+        }
       }
     ]
   }

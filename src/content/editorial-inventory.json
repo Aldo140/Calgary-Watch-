@@ -14671,13 +14671,15 @@
       "website": "https://www.destination-art.ca/",
       "address": "3400 14 Street NW, Calgary, AB",
       "summary": "NW Calgary art supply store with art classes.",
-      "description": "Destination Art supplies NW Calgary artists and now runs art classes.",
+      "description": "Destination Art on 14 Street NW is an all-in-one art supply shop for NW Calgary artists, and it now runs art classes. Its holiday gift picks are two Rockwell watercolour sets: the Aroma Coffee Set (Mocha, Americano and Espresso, three 8 ml tubes infused with real coffee), $55, or $44 with 20% off for Christmas, and the Blueberry natural pigment set (Star Berries, Harvest Oracle and Earth Magic, watercolour made from real blueberries), $64, or $51.20 with the Christmas discount. Prices are before tax.",
       "categories": [
         "shopping"
       ],
       "tags": [
         "art supplies",
-        "classes"
+        "classes",
+        "gifts",
+        "watercolour"
       ],
       "sources": [
         {
@@ -14685,9 +14687,24 @@
           "url": "https://www.destination-art.ca/",
           "kind": "official",
           "retrievedAt": "2026-10-30T18:00:00Z"
+        },
+        {
+          "name": "Destination Art (Mo, email Dec 1 2026)",
+          "url": "https://www.destination-art.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-02T20:30:00Z"
         }
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "https://calgarywatch.ca/images/orgs/biz-destination-art-coffee-set.webp",
+          "alt": "Rockwell Aroma Coffee watercolour swatches in Mocha, Americano and Espresso with their paint tubes"
+        },
+        {
+          "src": "https://calgarywatch.ca/images/orgs/biz-destination-art-blueberry-set.webp",
+          "alt": "Rockwell Blueberry watercolour swatches in Star Berries, Harvest Oracle and Earth Magic with their paint tubes"
+        }
+      ],
       "socials": {
         "website": "https://www.destination-art.ca/"
       },
@@ -14700,7 +14717,7 @@
       "editorialSelection": false,
       "status": "published",
       "verification": "source-checked",
-      "updatedAt": "2026-10-30T18:00:00Z",
+      "updatedAt": "2026-12-02T20:30:00Z",
       "email": "shop@destination-art.com"
     },
     {

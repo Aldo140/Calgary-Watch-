@@ -71,3 +71,9 @@ export function descriptionProblem(description: string): string | null {
 export function reportTextProblem(title: string, description: string): string | null {
   return headlineProblem(title) ?? descriptionProblem(description);
 }
+
+/** True when free text (e.g. a typed home area) holds no real words at all. */
+export function looksLikeGibberish(text: string): boolean {
+  const { words, total } = share(text);
+  return total > 0 && words / total < 0.5;
+}

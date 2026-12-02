@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { descriptionProblem, headlineProblem, isWordLike, reportTextProblem } from '../src/lib/reportQuality.js';
+import { descriptionProblem, headlineProblem, isWordLike, looksLikeGibberish, reportTextProblem } from '../src/lib/reportQuality.js';
 
 // The three reports posted on Dec 1 2026 that started this.
 const TROLL = [
@@ -46,5 +46,17 @@ describe('report text quality', () => {
   it('judges single tokens sensibly', () => {
     for (const w of ['911', '17th', 'RCMP', 'NW', "neighbour's", 'Saddletowne']) assert.ok(isWordLike(w), w);
     for (const w of ['Jjfjjxj', 'bzbnxnsnz', 'qwrtypsdfg']) assert.ok(!isWordLike(w), w);
+  });
+});
+
+describe('home area mash', () => {
+  it('reads a mashed home area as no area, but every Calgary community as real', async () => {
+    const { readHomeArea } = await import('../src/lib/homeArea.js');
+    const { CALGARY_COMMUNITIES } = await import('../src/data/calgaryCommunities.js');
+    assert.equal(readHomeArea('Bsjjsjdjjdjjjjj'), null);
+    const names = (CALGARY_COMMUNITIES as Array<{ name: string }>).map((c) => c.name);
+    assert.ok(names.length > 100);
+    for (const name of names) assert.ok(!looksLikeGibberish(name), name);
+    for (const area of ['Okotoks', 'near the Bow', 'Varsity, NW']) assert.notEqual(readHomeArea(area), null, area);
   });
 });

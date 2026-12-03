@@ -13,8 +13,16 @@ export type OrganizationChange={entityId:string;action:'edit'|'add'|'delete';cha
  * The draft left after a publish goes live: changes identical to what was sent
  * are dropped, anything edited after sending stays for the next update.
  */
+/**
+ * JSON with object keys sorted. Firestore hands maps back in its own key order,
+ * so hours/socials that only changed order must still compare equal (Nov 27:
+ * Sunalta's unchanged hours stayed "unpublished" and used 4 of 5 updates).
+ */
+export function stableJson(value:unknown):string {
+  return JSON.stringify(value,(_k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,(v as Record<string,unknown>)[k]])):v);
+}
 export function withoutSent(current:OrganizationChange[],sent:OrganizationChange[]):OrganizationChange[] {
-  const same=(a:unknown,b:unknown)=>JSON.stringify(a)===JSON.stringify(b);
+  const same=(a:unknown,b:unknown)=>stableJson(a)===stableJson(b);
   return current.flatMap(op=>{
     const s=sent.find(x=>x.entityId===op.entityId);
     if(!s)return [op];

@@ -153,6 +153,42 @@ async function watchFunnel() {
   for (const [path, n] of organic) console.log(`  ${String(n).padStart(7)}  ${path}`);
 }
 
+
+// Page views per Calgary day for the last 14 days, by traffic source, with
+// sessions and the busiest paths each week. Explains a week-over-week swing:
+// was it one source, one path, or a few sessions with very many views?
+async function traffic(): Promise<void> {
+  const since = Date.now() - 14 * 86_400_000;
+  const snap = await opsDb().collection('page_views').where('timestamp', '>=', since).select('timestamp', 'path', 'traffic_source', 'sessionId').get();
+  const day = (t: number) => new Date(t - 6 * 3_600_000).toISOString().slice(0, 10);
+  const byDay = new Map<string, Record<string, number>>();
+  const sessionsByDay = new Map<string, Set<string>>();
+  const perSession = new Map<string, number>();
+  const pathsByWeek = [new Map<string, number>(), new Map<string, number>()];
+  const weekCut = Date.now() - 7 * 86_400_000;
+  for (const d of snap.docs) {
+    const x = d.data() as { timestamp: number; path?: string; traffic_source?: string; sessionId?: string };
+    const k = day(Number(x.timestamp));
+    const row = byDay.get(k) ?? {}; const src = x.traffic_source || 'unknown';
+    row[src] = (row[src] ?? 0) + 1; row.total = (row.total ?? 0) + 1; byDay.set(k, row);
+    if (x.sessionId) { (sessionsByDay.get(k) ?? sessionsByDay.set(k, new Set()).get(k)!).add(x.sessionId); perSession.set(x.sessionId, (perSession.get(x.sessionId) ?? 0) + 1); }
+    const w = Number(x.timestamp) >= weekCut ? 1 : 0;
+    const path = (x.path ?? '').replace(/\/(claim|local|events|markets)\/.*/, '/$1/*');
+    pathsByWeek[w].set(path, (pathsByWeek[w].get(path) ?? 0) + 1);
+  }
+  const srcs = ['direct', 'organic_search', 'referral', 'social', 'email', 'campaign', 'ai_referral', 'unknown'];
+  console.log('\nPage views per Calgary day (last 14 days):');
+  console.log(`  day         ${['total', 'sessions', ...srcs].map(c => c.padStart(15)).join('')}`);
+  for (const [k, row] of [...byDay].sort()) console.log(`  ${k}  ${[row.total ?? 0, sessionsByDay.get(k)?.size ?? 0, ...srcs.map(s => row[s] ?? 0)].map(n => String(n).padStart(15)).join('')}`);
+  const heavy = [...perSession.values()].filter(n => n >= 30);
+  console.log(`\nSessions with 30+ views in 14 days: ${heavy.length} (${heavy.reduce((a, b) => a + b, 0)} views). Top: ${[...perSession.values()].sort((a, b) => b - a).slice(0, 10).join(', ')}`);
+  for (const [i, label] of [[0, 'previous 7 days'], [1, 'last 7 days']] as const) {
+    console.log(`\nTop paths, ${label}:`);
+    for (const [p, n] of [...pathsByWeek[i]].sort((a, b) => b[1] - a[1]).slice(0, 15)) console.log(`  ${String(n).padStart(6)}  ${p}`);
+  }
+}
+
+try { await traffic(); } catch (e) { console.log(isQuotaExhausted(e) ? 'Traffic skipped: quota exhausted.' : `Traffic failed: ${String(e).slice(0, 300)}`); }
 try { await timeline(); } catch (e) { console.log(`Monitoring unavailable: ${String((e as Error).message ?? e).slice(0, 300)}`); }
 try { await realtime(); } catch (e) { console.log(`Realtime metrics unavailable: ${String((e as Error).message ?? e).slice(0, 300)}`); }
 try { await watchFunnel(); } catch (e) { console.log(isQuotaExhausted(e) ? 'Watch funnel skipped: quota exhausted.' : `Watch funnel failed: ${String(e).slice(0, 300)}`); }

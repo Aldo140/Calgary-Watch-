@@ -305,3 +305,14 @@ test('after a publish goes live, edits made while it was on its way stay in the 
   assert.match(page,/disabled = readOnly \|\| busy \|\| review,/,'fields stay editable while a publish is on its way');
   assert.ok(readFileSync('.github/workflows/owner-publish-clock.yml','utf8').includes('--watch-minutes'),'an always-awake clock applies queued publishes');
 });
+
+test('hours and socials that only come back in a different key order count as sent (Sunalta, Nov 27)',async()=>{
+  const { withoutSent, stableJson } = await import('../src/lib/organizationWorkspace');
+  const draft=[{entityId:'biz',action:'edit' as const,changes:{hours:{Tuesday:'9AM-3PM',Monday:'9AM-3PM'},socials:{website:'https://a.ca/',instagram:'https://instagram.com/a'}}}];
+  const stored=[{entityId:'biz',action:'edit' as const,changes:{hours:{Monday:'9AM-3PM',Tuesday:'9AM-3PM'},socials:{instagram:'https://instagram.com/a',website:'https://a.ca/'}}}];
+  assert.deepEqual(withoutSent(draft,stored),[]);
+  assert.equal(stableJson({b:1,a:{d:2,c:[{f:1,e:2}]}}),stableJson({a:{c:[{e:2,f:1}],d:2},b:1}));
+  assert.notEqual(stableJson({a:1}),stableJson({a:2}));
+  const page=readFileSync('src/pages/OrganizationPage.tsx','utf8');
+  assert.match(page,/\? stableJson\(value\)/,'an edit that only reorders hours is not a change');
+});

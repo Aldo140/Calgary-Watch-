@@ -71,3 +71,13 @@ it('applies approved concert photos with their exact credits and original ticket
     assert.equal(applyConfirmedEventDetails([wrongFeed])[0], wrongFeed);
   }
 });
+
+it('adds Michelle Sound’s gallery page after the Contemporary Calgary source without changing the organizer link', () => {
+  const event: Event = { ...fakeEvent('tectonic-shifts-83b5fc'), sourceId: 'contemporary-calgary', sources: [{ name: 'Contemporary Calgary', url: 'https://www.contemporarycalgary.com/whats-on/tectonic-shifts', kind: 'official' }] };
+  const [updated] = applyConfirmedEventDetails([event]) as Event[];
+  assert.deepEqual(updated.sources[0], event.sources[0]);
+  assert.equal(updated.sources.length, 2);
+  assert.equal(updated.sources[1].url, 'https://ceremonialart.ca/michelle-sound-cree-metis/');
+  assert.equal(updated.sources[1].kind, 'editorial');
+  assert.deepEqual(applyConfirmedEventDetails([updated]), [updated]);
+});

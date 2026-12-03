@@ -1,6 +1,6 @@
 import type { DiscoveryEntity, EntityImage } from '../../src/types/discovery';
 
-type EventDetails = { sourceId?: string; organizer?: string; source?: { name: string; url: string }; descriptionNote?: string; image?: EntityImage };
+type EventDetails = { sourceId?: string; organizer?: string; source?: { name: string; url: string }; relatedLink?: { name: string; url: string }; descriptionNote?: string; image?: EntityImage };
 
 /** Approved editorial details for existing feed listings. Tickets and the canonical listing IDs stay with the feed. */
 const details: Readonly<Record<string, EventDetails>> = {
@@ -41,6 +41,10 @@ const details: Readonly<Record<string, EventDetails>> = {
       credit: 'Courtesy of Troupe Vertigo',
     },
   },
+  'tectonic-shifts-83b5fc': {
+    sourceId: 'contemporary-calgary',
+    relatedLink: { name: 'More of Michelle Sound’s work (Ceremonial Art)', url: 'https://ceremonialart.ca/michelle-sound-cree-metis/' },
+  },
   'calgary-roughnecks-vs-halifax-thunderbirds-bd79c5': {
     organizer: 'Calgary Roughnecks',
     source: { name: 'Calgary Roughnecks theme nights', url: 'https://calgaryroughnecks.com/theme-nights/' },
@@ -72,11 +76,13 @@ export function applyConfirmedEventDetails(entities: readonly DiscoveryEntity[])
     if (entity.kind !== 'event' || entity.status !== 'published') return entity;
     const update = details[entity.slug];
     if (!update || entity.sourceId !== (update.sourceId ?? 'ticketmaster-calgary')) return entity;
-    const { organizer, source, descriptionNote, image } = update;
+    const { organizer, source, relatedLink, descriptionNote, image } = update;
+    const withSource = source ? [{ ...source, kind: 'official' as const }, ...entity.sources.filter(existing => existing.url !== source.url)] : entity.sources;
+    const sources = relatedLink && !withSource.some(existing => existing.url === relatedLink.url) ? [...withSource, { ...relatedLink, kind: 'editorial' as const }] : withSource;
     return {
       ...entity,
       ...(organizer ? { organizer } : {}),
-      ...(source ? { sources: [{ ...source, kind: 'official' as const }, ...entity.sources.filter(existing => existing.url !== source.url)] } : {}),
+      ...(sources !== entity.sources ? { sources } : {}),
       ...(descriptionNote && !entity.description.includes(descriptionNote) ? { description: entity.description.trim() + '\n\n' + descriptionNote } : {}),
       ...(image ? { image } : {}),
     };

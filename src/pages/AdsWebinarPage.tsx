@@ -214,7 +214,7 @@ export default function AdsWebinarPage() {
           <div>
             <p className="aw-eyebrow aw-live"><span className="aw-dot" />Free live webinar · Calgary</p>
             <h1 className="aw-h1">Watch ads get <em>built</em>. Live, in a real account.</h1>
-            <p className="aw-lead">One hour. I'll set up Google and Facebook ads for a real client, step by step, and explain every choice so you can do the same for your business.</p>
+            <p className="aw-lead">One hour. I'll set up Google and Facebook ads for a real Calgary business, step by step, and explain every choice so you can do the same for your business.</p>
             <div className="aw-when">
               <div><span>Date</span><b>Fri, Dec 18</b></div>
               <div><span>Time</span><b>Noon MT</b></div>

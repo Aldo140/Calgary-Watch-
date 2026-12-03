@@ -1,6 +1,6 @@
 /**
  * Free ads webinar (Arctos Launchpad x CalgaryWatch): one live session where
- * Aldo sets up ads in a real client's account, step by step.
+ * Aldo sets up ads in a real Calgary business's ad account, step by step.
  *
  * The page (/ads-webinar) writes one registration to ADS_WEBINAR_SIGNUPS.
  * scripts/webinar/send-emails.ts (hourly, discovery-actions.yml) sends the
@@ -212,7 +212,7 @@ export function confirmationEmail(s: Pick<WebinarSignup, 'name' | 'email' | 'bus
   return mail(s.email, `You're in: free ads webinar, ${WEBINAR.whenShort}`, [
     `Hi ${esc(first(s.name))},`,
     `Thanks for signing up${s.business ? ` for ${esc(s.business)}` : ''}. You have a seat at <strong>${esc(WEBINAR.title)}</strong>, ${esc(WEBINAR.whenLabel)}, ${esc(WEBINAR.where)}.`,
-    `In one hour I'll set up ads live in a real client's account: picking the goal and budget, building a Google Search campaign, a Facebook and Instagram ad, and the tracking that tells you what's working. You'll leave with a launch checklist you can use on your own business.`,
+    `In one hour I'll set up ads live in a real Calgary business's ad account: picking the goal and budget, building a Google Search campaign, a Facebook and Instagram ad, and the tracking that tells you what's working. You'll leave with a launch checklist you can use on your own business.`,
     q,
     `Your join link is <a href="${WEBINAR.liveUrl}">${WEBINAR.liveUrl.replace('https://', '')}</a>. I'll send a reminder the day before and again an hour before. <a href="${esc(googleCalendarUrl())}">Add it to Google Calendar</a>.`,
     `See you there,<br>Aldo Ortiz<br>Arctos Launchpad and CalgaryWatch`,

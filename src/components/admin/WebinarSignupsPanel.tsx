@@ -8,6 +8,7 @@ import { Download, ExternalLink, RefreshCw } from 'lucide-react';
 import { db } from '@/src/firebase';
 import { ADS_WEBINAR_SIGNUPS, BUDGETS, WEBINAR, type WebinarSignup } from '@/src/lib/adsWebinar';
 import { adminFirestoreActionError } from '@/src/lib/firestoreErrors';
+import { useAdminInbox } from '@/src/hooks/useAdminInbox';
 import { AdminButton, Chip, EmptyState, Panel, SkeletonRows, T, mono } from './ui';
 
 type Row = WebinarSignup & { id: string };
@@ -25,6 +26,7 @@ function csv(rows: Row[]): string {
 export function WebinarSignupsPanel() {
   const [rows, setRows] = useState<Row[] | null>(null);
   const [error, setError] = useState('');
+  const cutoff = useAdminInbox().openedSince('webinar-signups');
   const load = useCallback(async () => {
     if (!db) { setRows([]); return; }
     setError(''); setRows(null);
@@ -52,6 +54,7 @@ export function WebinarSignupsPanel() {
       {rows === null ? <SkeletonRows /> : !live.length ? <EmptyState title="No sign-ups yet" body="They appear here as soon as someone registers." /> : (<>
         <div className="flex flex-wrap gap-2 mb-4">
           <Chip tone="ok">{live.length} registered</Chip>
+          {cutoff && live.some((r) => r.createdAt > cutoff) ? <Chip tone="signal">{live.filter((r) => r.createdAt > cutoff).length} new since your last visit</Chip> : null}
           <Chip>{live.filter((r) => r.website).length} with a website</Chip>
           <Chip>{live.filter((r) => r.marketingOptIn).length} want future emails</Chip>
           {byBudget.map(([b, n]) => <Chip key={b}>{b}: {n}</Chip>)}
@@ -62,7 +65,7 @@ export function WebinarSignupsPanel() {
               {['When', 'Who', 'Business', 'Industry · budget', 'Ads today', 'Question', 'Emails'].map((h) => <th key={h} className="py-2 pr-4 font-medium">{h}</th>)}
             </tr></thead>
             <tbody>{live.map((r) => (
-              <tr key={r.id} style={{ borderTop: `1px solid ${T.line}`, verticalAlign: 'top' }}>
+              <tr key={r.id} className={cutoff && r.createdAt > cutoff ? 'admin-row-new' : undefined} style={{ borderTop: `1px solid ${T.line}`, verticalAlign: 'top' }}>
                 <td className="py-2 pr-4" style={{ fontFamily: mono, whiteSpace: 'nowrap' }}>{new Date(r.createdAt).toLocaleString('en-CA', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</td>
                 <td className="py-2 pr-4"><strong>{r.name}</strong><br /><a href={`mailto:${r.email}`} style={{ color: T.muted }}>{r.email}</a></td>
                 <td className="py-2 pr-4">{r.business}{r.website && <><br /><a href={r.website} target="_blank" rel="noopener noreferrer" style={{ color: T.muted }}>{r.website.replace(/^https?:\/\//, '')}</a></>}</td>

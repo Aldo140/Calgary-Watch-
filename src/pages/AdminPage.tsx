@@ -38,6 +38,9 @@ import { isFirebaseConfigured } from '@/src/firebase';
 import { useAdminData } from '@/src/hooks/useAdminData';
 import { AdminShell, type NavItem } from '@/src/components/admin/AdminShell';
 import { AttentionQueue } from '@/src/components/admin/AttentionQueue';
+import { InboxStrip } from '@/src/components/admin/AdminInboxPanel';
+import { AdminInboxProvider, useAdminArrivals, useInboxController, useSeenState } from '@/src/hooks/useAdminInbox';
+import { badgeFor, buildInbox, landingView, unreadOf, type InboxEntry, type InboxInput } from '@/src/lib/adminInbox';
 import {WeeklyEmailPlanner} from '../components/admin/WeeklyEmailPlanner';
 import {
   AdminButton, Chip, EmptyState, Field, Figure, Panel, RecordList, SkeletonRows,
@@ -120,26 +123,49 @@ export default function AdminPage() {
   // Late-but-running GitHub schedules are expected (lib/feedHealth), not failures.
   const failingFeeds = summarizeFeeds(d.apiHealths).problems;
 
+  // Dev-only `?preview=demo` fills the inbox with sample work so the layout can be reviewed.
+  const demoInbox = Boolean(import.meta.env?.DEV) && !isFirebaseConfigured && typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('preview') === 'demo';
+  const [seen, updateSeen] = useSeenState();
+  const arrivals = useAdminArrivals(Boolean(d.isAdmin), seen);
+  const inboxInput: InboxInput = demoInbox ? DEMO_INBOX : {
+    ...work,
+    flaggedReports: d.flaggedIncidents.length,
+    pendingReports: d.pendingReviewIncidents.length,
+    failingFeeds,
+    ...arrivals,
+  };
+  const inboxKey = JSON.stringify(inboxInput);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const entries = useMemo(() => buildInbox(inboxInput), [inboxKey]);
+  const inbox = useInboxController(entries, seen, updateSeen, { section, view: params.get('view'), queue: params.get('queue') });
+
   const navItems: NavItem[] = useMemo(() => {
-    const contentWork = work.suggestions + work.failedActions + work.stuckActions;
-    const needsAttention =
-      d.flaggedIncidents.length + d.pendingReviewIncidents.length + failingFeeds + contentWork + work.claims + work.ownerUpdates + (work.socialReview??0) + (work.socialCorrections??0) + (work.readerReplies??0);
     const current:NavItem[] = [
-      { id: 'desk', label: 'Watch desk', short: 'Desk', icon: LayoutDashboard, count: needsAttention, tone: failingFeeds || work.failedActions || work.stuckActions || d.flaggedIncidents.length ? 'critical' : 'attention', group: 'Today' },
+      { id: 'desk', label: 'Watch desk', short: 'Home', icon: LayoutDashboard, group: 'Today' },
       { id: 'reports', label: 'Reports', short: 'Reports', icon: FileText, group: 'Today' },
-      { id: 'feeds', label: 'Data feeds', short: 'Feeds', icon: Zap, count: failingFeeds, tone: 'critical', group: 'Today' },
+      { id: 'feeds', label: 'Data feeds', short: 'Feeds', icon: Zap, group: 'Today' },
       { id: 'members', label: 'Members & plans', short: 'Members', icon: HeartHandshake, group: 'Audience' },
       { id: 'people', label: 'People', short: 'People', icon: Users, group: 'Audience' },
-      { id: 'planner', label: 'Email planner', short: 'Email', icon: MailPlus,count:work.readerReplies,tone:'attention', group: 'Audience' },
-      { id: 'visitors', label: 'Visitors', short: 'Visitors', icon: Globe, group: 'Audience' },
-      { id: 'demand', label: 'Search demand', short: 'Demand', icon: Search, group: 'Audience' },
-      { id: 'content', label: 'Events & markets', short: 'Events', icon: CalendarDays, group: 'Content', count: contentWork, tone: work.failedActions || work.stuckActions ? 'critical' : 'attention' },
-      { id: 'ops', label: 'Operations', short: 'Ops', icon: Bot,count:(work.socialReview??0)+(work.socialCorrections??0),tone:work.socialCorrections?'critical':'attention', group: 'Content' },
-      { id: 'partners', label: 'Local partners', short: 'Partners', icon: Store, group: 'Content', count: work.claims + work.ownerUpdates, tone: 'attention' },
+      { id: 'planner', label: 'Email planner', short: 'Email', icon: MailPlus, group: 'Audience' },
+      { id: 'visitors', label: 'Visitors', short: 'Traffic', icon: Globe, group: 'Audience' },
+      { id: 'demand', label: 'Search demand', short: 'Search', icon: Search, group: 'Audience' },
+      { id: 'content', label: 'Events & markets', short: 'Listings', icon: CalendarDays, group: 'Content' },
+      { id: 'ops', label: 'Operations', short: 'Social', icon: Bot, group: 'Content' },
+      { id: 'partners', label: 'Local partners', short: 'Partners', icon: Store, group: 'Content' },
       { id: 'city', label: 'City stats', short: 'City', icon: MapIcon, group: 'City' },
     ];
-    return ADMIN_SECTIONS.map(def=>({...current.find(i=>i.id===def.id)!,label:def.title,description:def.description,keywords:def.keywords,group:def.group}));
-  }, [d.flaggedIncidents.length, d.pendingReviewIncidents.length, failingFeeds, work]);
+    return ADMIN_SECTIONS.map(def=>{
+      const b=badgeFor(entries,seen,def.id);
+      return {...current.find(i=>i.id===def.id)!,label:def.title,description:def.description,keywords:def.keywords,group:def.group,count:b?.count,tone:b?.tone,unread:b?.unread};
+    });
+  }, [entries, seen]);
+
+  /** Sidebar/tab taps land on the tab that holds the work, unread first. */
+  const openSection=(id:Section)=>{const l=landingView(entries,seen,id);setSection(id,l.view,l.queue);};
+  const openEntry=(entry:InboxEntry)=>{
+    setSection(entry.section as Section,entry.view,entry.queue);
+    if(entry.anchor){const anchor=entry.anchor;window.setTimeout(()=>document.getElementById(anchor)?.scrollIntoView({behavior:'smooth',block:'start'}),250);}
+  };
 
   const selected=ADMIN_SECTIONS.find(item=>item.id===section)!;
 
@@ -176,10 +202,13 @@ export default function AdminPage() {
   }
 
   return (
+    <AdminInboxProvider value={inbox}>
     <AdminShell
       items={navItems}
       activeId={section}
-      onSelect={(id) => setSection(id as Section)}
+      onSelect={(id) => openSection(id as Section)}
+      onOpenEntry={openEntry}
+      onMarkAllRead={inbox.markAll}
       title={selected.title}
       subtitle={selected.description}
       onSignOut={logout}
@@ -199,7 +228,7 @@ export default function AdminPage() {
       {Object.keys(d.dataErrors).length?<details className="admin-read-warning"><summary>Some reports could not be loaded</summary>{Object.entries(d.dataErrors).map(([name,error])=><p key={name} role="alert"><strong>{name}:</strong> {error}</p>)}</details>:null}
       {work.error ? <details className="admin-read-warning"><summary>Some task counts are unavailable</summary><p role="alert">{work.error}</p></details> : null}
       <AdminSectionBoundary key={section}><Suspense fallback={<Panel title="Opening workspace"><SkeletonRows /></Panel>}>
-      {section === 'desk' && <DeskSection d={d} work={work} preview={preview} onOpen={(id, view) => setSection(id as Section, view)} tasks={deskTasks(work, () => setSection('content'), view => setSection('partners',view), queue=>setSection('ops','queue',queue),()=>setSection('planner','replies'))} />}
+      {section === 'desk' && <DeskSection d={d} work={work} preview={preview} onOpen={(id, view) => view ? setSection(id as Section, view) : openSection(id as Section)} entries={entries} onOpenEntry={openEntry} tasks={deskTasks(entries, seen, openEntry)} />}
       {section === 'planner' && <WeeklyEmailPlanner profiles={d.digestSubscribers} profilesLoading={!d.digestSubscribersLoaded} profilesError={d.digestSubscribersError} />}
       {section === 'reports' && <ReportsSection d={d} />}
       {section === 'people' && <PeopleSection d={d} />}
@@ -210,9 +239,10 @@ export default function AdminPage() {
       {section === 'ops' && <OpsWorkspace />}
       {section === 'partners' && <PartnersWorkspace />}
       {section === 'demand' && <DemandWorkspace />}
-      {section === 'members' && <MembersWorkspace d={d} onOpen={(id) => setSection(id as Section)} />}
+      {section === 'members' && <MembersWorkspace d={d} onOpen={(id) => openSection(id as Section)} />}
       </Suspense></AdminSectionBoundary>
     </AdminShell>
+    </AdminInboxProvider>
   );
 }
 
@@ -220,22 +250,25 @@ type D = ReturnType<typeof useAdminData>;
 
 // ── Watch desk ────────────────────────────────────────────────────────────────
 
-/** Content work for the desk queue, worded as what to do. */
-function deskTasks(work: AdminWorkload, openContent: () => void, openPartners?: (view?:string) => void, openSocial?:(queue:string)=>void, openReplies?:()=>void) {
-  const tasks: Array<{ id: string; tone: 'attention' | 'critical'; kind: string; title: string; detail?: string; open: () => void }> = [];
-  if (work.stuckActions) tasks.push({ id: 'stuck', tone: 'critical', kind: 'Moderation job', title: `${work.stuckActions} event change${work.stuckActions > 1 ? 's' : ''} queued over 2 hours`, detail: 'The hourly “Apply Discovery Moderation” workflow may not be running', open: openContent });
-  if (work.failedActions) tasks.push({ id: 'failed', tone: 'critical', kind: 'Moderation failed', title: `${work.failedActions} event change${work.failedActions > 1 ? 's' : ''} couldn’t be applied`, detail: 'See the reason under Recent queued changes', open: openContent });
-  if (work.ownerUpdates && openPartners) tasks.push({ id: 'owner-updates', tone: 'attention', kind: 'Business updates', title: `${work.ownerUpdates} owner update notification${work.ownerUpdates > 1 ? 's' : ''}`, detail: 'Automatically applied updates or failures; no approval needed', open: () => openPartners('updates') });
-  if ((work.pendingClaims || work.legacyUpdates) && openPartners) tasks.push({ id: 'claims', tone: 'attention', kind: 'Organizers', title: `${(work.pendingClaims??0)+(work.legacyUpdates??0)} claims or listing changes waiting`, detail: 'Confirm who they are, or apply what they sent', open: () => openPartners('claims') });
-  if (work.suggestions) tasks.push({ id: 'suggestions', tone: 'attention', kind: 'Suggestions', title: `${work.suggestions} event suggestion${work.suggestions > 1 ? 's' : ''} from residents`, detail: 'Check the source, then approve or reject', open: openContent });
-  if(work.marketRequests&&openPartners)tasks.push({id:'market-requests',tone:'attention',kind:'Market HQ',title:`${work.marketRequests} market service requests`,open:()=>openPartners('markets')});
-  if(work.socialCorrections&&openSocial)tasks.push({id:'social-corrections',tone:'critical',kind:'Instagram',title:`${work.socialCorrections} corrections to handle`,open:()=>openSocial('corrections')});
-  if(work.socialReview&&openSocial)tasks.push({id:'social-review',tone:'attention',kind:'Instagram',title:`${work.socialReview} drafts to review`,open:()=>openSocial('review')});
-  if(work.readerReplies&&openReplies)tasks.push({id:'reader-replies',tone:'attention',kind:'Email',title:`${work.readerReplies} reader replies to handle`,open:openReplies});
-  return tasks;
+/** Desk queue rows from the inbox. Reports and feeds render their own rows with actions. */
+const DESK_OWN = new Set(['flagged-reports', 'pending-reports', 'failing-feeds']);
+function deskTasks(entries: InboxEntry[], seen: Parameters<typeof unreadOf>[1], open: (e: InboxEntry) => void) {
+  return entries.filter(e => !DESK_OWN.has(e.id)).map(e => ({
+    id: e.id,
+    tone: e.tone === 'critical' ? 'critical' as const : 'attention' as const,
+    kind: unreadOf(e, seen) ? `${e.label} · New` : e.label,
+    title: e.title.charAt(0).toUpperCase() + e.title.slice(1),
+    detail: e.detail,
+    open: () => open(e),
+  }));
 }
 
-function DeskSection({ d, work, tasks, preview, onOpen }: { d: D; work:AdminWorkload; tasks: ReturnType<typeof deskTasks>; preview?: boolean; onOpen: (section: string, view?: string) => void }) {
+const DEMO_INBOX: InboxInput = {
+  pendingClaims: 2, ownerUpdates: 3, marketRequests: 1, newWebinarSignups: 4, socialCorrections: 2,
+  socialReview: 7, readerReplies: 2, suggestions: 1, newMembers: 5, pendingReports: 1,
+};
+
+function DeskSection({ d, work, tasks, preview, onOpen, entries, onOpenEntry }: { d: D; work:AdminWorkload; tasks: ReturnType<typeof deskTasks>; preview?: boolean; onOpen: (section: string, view?: string) => void; entries: InboxEntry[]; onOpenEntry: (e: InboxEntry) => void }) {
   const live = useAdminPulse(Boolean(d.isAdmin), d.user?.uid);
   const catalogue = useMemo(() => catalogueStats(discoveryRepository.list(), discoveryRepository.occurrences()), []);
   // Dev-only `?preview=demo`: the layout with the Oct 21 2026 audience snapshot
@@ -244,6 +277,7 @@ function DeskSection({ d, work, tasks, preview, onOpen }: { d: D; work:AdminWork
   const apiHealths = demo?.apiHealths ?? d.apiHealths;
   return (
     <>
+      <InboxStrip entries={entries} onOpen={onOpenEntry} />
       <AdminOverview
         name={demo ? 'Aldo' : d.user?.displayName ?? undefined}
         members={demo?.members ?? d.totalUsers}
@@ -255,10 +289,10 @@ function DeskSection({ d, work, tasks, preview, onOpen }: { d: D; work:AdminWork
         catalogue={catalogue}
         onOpen={onOpen}
       >
-        <div className="ao-queue">
+        <div className="ao-queue" id="admin-attention">
           <AttentionQueue
             emptyStatus={demo ? 'clear' : work.loading||d.loadingData?'loading':work.error||Object.values(d.dataErrors).some(Boolean)?'unavailable':'clear'}
-            tasks={demo?.tasks ?? tasks}
+            tasks={tasks}
             flagged={d.flaggedIncidents}
             pendingReview={d.pendingReviewIncidents}
             apiHealths={apiHealths}
@@ -342,7 +376,6 @@ function previewDemo() {
     health('enmax_outages', 'ok', at(200)), health('aggregate_traffic_flow', 'disabled', null), health('resend_inbound', 'ok', at(235)),
     health('calgary_traffic', 'ok', at(1)), health('water_main', 'ok', at(1)), health('open_meteo', 'ok', at(1)),
   ];
-  const noop = () => {};
   return {
     members: 84,
     pageViewsTotal: 18_420,
@@ -351,12 +384,6 @@ function previewDemo() {
       viewsByDay: [180, 204, 166, 241, 199, 230, 268, 251, 262, 233, 301, 288, 309, 320],
       signupsByDay: [0, 1, 0, 2, 0, 1, 1, 0, 2, 1, 0, 1, 2, 0] },
     apiHealths,
-    tasks: [
-      { id: 'social-corrections', tone: 'critical' as const, kind: 'Instagram', title: '11 corrections to handle', open: noop },
-      { id: 'suggestions', tone: 'attention' as const, kind: 'Suggestions', title: '2 event suggestions from residents', detail: 'Check the source, then approve or reject', open: noop },
-      { id: 'social-review', tone: 'attention' as const, kind: 'Instagram', title: '11 drafts to review', open: noop },
-      { id: 'reader-replies', tone: 'attention' as const, kind: 'Email', title: '2 reader replies to handle', open: noop },
-    ],
   };
 }
 

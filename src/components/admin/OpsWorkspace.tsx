@@ -329,7 +329,7 @@ export function OpsWorkspace() {
 
   return (
     <div className="space-y-4">
-      <WorkspaceTabs label="Social tools" value={workspace} onChange={setWorkspace} items={[{id:'queue',label:'Post queue',description:'Review, schedule and correct'},{id:'brief',label:'Request a draft',description:'Start from an official page'},{id:'health',label:'Automation health',description:'Connections and run status'},{id:'performance',label:'Performance',description:'Recent Instagram insights'},{id:'history',label:'Account history',description:'All-time published posts'}]} />
+      <WorkspaceTabs section="ops" label="Social tools" value={workspace} onChange={setWorkspace} items={[{id:'queue',label:'Post queue',description:'Review, schedule and correct'},{id:'brief',label:'Request a draft',description:'Start from an official page'},{id:'health',label:'Automation health',description:'Connections and run status'},{id:'performance',label:'Performance',description:'Recent Instagram insights'},{id:'history',label:'Account history',description:'All-time published posts'}]} />
       {workspace==='health'&&<OpsHealthPanel />}
       {workspace==='performance'&&<PerformancePanel />}
       {workspace==='history'&&<AccountHistoryPanel />}

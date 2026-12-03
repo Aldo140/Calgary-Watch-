@@ -1,4 +1,5 @@
 import {useAdminView} from '../../hooks/useAdminView';
+import {useAdminBadge} from '../../hooks/useAdminInbox';
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { ThursdayPicksPanel, useThursdayData } from './ThursdayPicksPanel';
 import { EmailGallery, useEmailManifest } from './EmailGallery';
@@ -281,6 +282,7 @@ export function WeeklyEmailPlanner({ profiles: liveProfiles, profilesLoading: li
   const [galleryFile, setGalleryFile] = useState('digest.html');
   const weeks = useMemo(() => upcomingDigestWeeks(Date.now(), 8), []);
   const [plannerView, setPlannerView] = useAdminView(['overview','emails','readers','compose','replies','rules'] as const,'overview');
+  const replyBadge = useAdminBadge('planner', 'replies');
   const [plans, setPlans] = useState<Record<string, DigestContribution>>({});
   const [selectedWeek, setSelectedWeek] = useState(weeks[0]?.weekKey ?? '');
   const [loadedPlan, setLoadedPlan] = useState<DigestContribution | null>(null);
@@ -695,12 +697,12 @@ export function WeeklyEmailPlanner({ profiles: liveProfiles, profilesLoading: li
     return calgaryDateTimeFormat('en-CA', { timeZone: 'America/Edmonton', weekday: 'short', month: 'short', day: 'numeric' }).format(at);
   }, []);
   const mondayDate = nextWeek?.label.split('–')[0].trim() ?? 'Monday';
-  const plannerViews: Array<{ id: PlannerView; label: string; count?: number }> = [
+  const plannerViews: Array<{ id: PlannerView; label: string; count?: number; unread?: number }> = [
     { id: 'overview', label: 'This week' },
     { id: 'emails', label: 'Every email', count: emailCases?.length || undefined },
     { id: 'readers', label: 'Readers', count: segments.total || undefined },
     { id: 'compose', label: dirty ? 'Opening note · draft' : 'Opening note' },
-    { id: 'replies', label: 'Replies' },
+    { id: 'replies', label: 'Replies', count: replyBadge?.count, unread: replyBadge?.unread },
     { id: 'rules', label: 'How it works' },
   ];
 
@@ -738,7 +740,7 @@ export function WeeklyEmailPlanner({ profiles: liveProfiles, profilesLoading: li
       <nav className="ep-tabs" aria-label="Email planner sections">
         {plannerViews.map((item) => (
           <button key={item.id} type="button" className="ep-tab" aria-current={plannerView === item.id ? 'page' : undefined} onClick={() => selectPlannerView(item.id)}>
-            {item.label}{item.count ? <b>{item.count}</b> : null}
+            {item.label}{item.count ? <b data-unread={item.unread ? '' : undefined}>{item.count}</b> : null}
           </button>
         ))}
       </nav>

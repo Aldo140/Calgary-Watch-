@@ -41,9 +41,9 @@ describe('Festive December fill (Dec 3)', () => {
     assert.equal(occ.length, 3);
     assert.equal(occ[2].end, '2026-12-13T16:00:00-06:00');
   });
-  it('Holiday Wonder at the BMO Centre carries the 2026 hours, closing Dec 31 at 6 pm', () => {
+  it('Holiday Wonder at the BMO Centre carries the 2026 hours, running through Dec 31', () => {
     const hw = find('holiday-wonder', 'holiday-wonder-2026').record.input;
     assert.match(hw.description, /adult night, 18\+/);
-    assert.equal(hw.end, '2026-12-31T18:00:00-06:00');
+    assert.equal(hw.end, '2027-01-01T00:00:00-06:00'); // date-only: end is the midnight after the last day
   });
 });

@@ -52,3 +52,20 @@ it('adds only the approved credited Sophia Stel press photo to her canonical lis
     },
   });
 });
+
+it('applies approved concert photos with their exact credits and original ticket details', () => {
+  const cases = [
+    ['quartetto-di-cremona-552a5c', 'calgary-pro-musica', 'quartetto-di-cremona-press-2027.webp', 'Genoa Olga Dimenshtein'],
+    ['air-supply-a-matter-of-time-canada-tour-a0d464', 'ticketmaster-calgary', 'air-supply-press-2027.webp', 'Denise Truscello'],
+    ['the-legendary-life-of-tom-petty-4ef97d', 'ticketmaster-calgary', 'clayton-bellamy-tom-petty-press-2027.webp', 'Travis Nesbitt'],
+  ] as const;
+  for (const [slug, sourceId, filename, credit] of cases) {
+    const fixture: Event = { ...fakeEvent(slug), sourceId };
+    const [updated] = applyConfirmedEventDetails([fixture]) as Event[];
+    assert.equal(updated.image?.src, '/images/events/' + filename);
+    assert.equal(updated.image?.credit, credit);
+    assert.deepEqual({ ...updated, image: undefined }, { ...fixture, image: undefined });
+    const wrongFeed = { ...fixture, sourceId: 'other-feed' };
+    assert.equal(applyConfirmedEventDetails([wrongFeed])[0], wrongFeed);
+  }
+});

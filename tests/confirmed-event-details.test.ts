@@ -27,13 +27,14 @@ it('puts each confirmed organizer link first without changing tickets, IDs or in
   }
 });
 
-it('uses the credited Men Without Hats photo and leaves unrelated or unpublished records alone', () => {
+it('uses the preferred Men Without Hats tour artwork without unnecessary credit and leaves unrelated or unpublished records alone', () => {
   const artist = fakeEvent('men-without-hats-910acd');
   const unrelated = fakeEvent('another-show');
   const archived: Event = { ...artist, status: 'archived' };
   const [updated, other, inactive] = applyConfirmedEventDetails([artist, unrelated, archived]) as Event[];
-  assert.match(updated.image?.src ?? '', /men-without-hats-approved-2027\.webp$/);
-  assert.match(updated.image?.credit ?? '', /Men Without Hats/);
+  assert.match(updated.image?.src ?? '', /men-without-hats-tour-2027\.webp$/);
+  assert.equal(updated.image?.credit, undefined);
+  assert.equal(updated.image?.presentation, 'poster');
   assert.equal(updated.tickets, artist.tickets);
   assert.equal(other, unrelated);
   assert.equal(inactive, archived);

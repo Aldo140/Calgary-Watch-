@@ -23,9 +23,9 @@ const details: Readonly<Record<string, EventDetails>> = {
   },
   'men-without-hats-910acd': {
     image: {
-      src: '/images/events/men-without-hats-approved-2027.webp',
-      alt: 'Men Without Hats band members posing together',
-      credit: 'Courtesy of Men Without Hats / Shocore Music Inc.',
+      src: '/images/events/men-without-hats-tour-2027.webp',
+      alt: 'Men Without Hats tour artwork with the band performing amid brightly coloured lights',
+      presentation: 'poster',
     },
   },
 };

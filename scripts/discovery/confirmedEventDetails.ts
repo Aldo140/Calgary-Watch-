@@ -14,11 +14,18 @@ const details: Readonly<Record<string, EventDetails>> = {
     source: { name: 'PWHL Takeover Tour: Calgary', url: 'https://www.thepwhl.com/en/takeover-tour/calgary' },
     descriptionNote: 'The league will post the schedule for additional Calgary events on its Takeover Tour page closer to game day.',
   },
+  'sophia-stel-the-greatest-tour-of-all-time-e83b32': {
+    image: {
+      src: '/images/events/sophia-stel-approved-2027.webp',
+      alt: 'Sophia Stel posing indoors with her arms raised',
+      credit: 'Courtesy of Sophia Stel / The Feldman Agency',
+    },
+  },
   'men-without-hats-910acd': {
     image: {
-      src: '/images/events/men-without-hats-approved-2027.webp',
-      alt: 'Men Without Hats band members posing together',
-      credit: 'Courtesy of Men Without Hats / Shocore Music Inc.',
+      src: '/images/events/men-without-hats-tour-2027.webp',
+      alt: 'Men Without Hats tour artwork with the band performing amid brightly coloured lights',
+      presentation: 'poster',
     },
   },
 };

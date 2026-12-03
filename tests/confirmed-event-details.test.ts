@@ -52,3 +52,32 @@ it('adds only the approved credited Sophia Stel press photo to her canonical lis
     },
   });
 });
+
+it('applies approved concert photos with their exact credits and original ticket details', () => {
+  const cases = [
+    ['quartetto-di-cremona-552a5c', 'calgary-pro-musica', 'quartetto-di-cremona-press-2027.webp', 'Genoa Olga Dimenshtein'],
+    ['air-supply-a-matter-of-time-canada-tour-a0d464', 'ticketmaster-calgary', 'air-supply-press-2027.webp', 'Denise Truscello'],
+    ['the-legendary-life-of-tom-petty-4ef97d', 'ticketmaster-calgary', 'clayton-bellamy-tom-petty-press-2027.webp', 'Travis Nesbitt'],
+    ['yamato-tamayura-61f94c', 'werklund-partner-season-2026-27', 'yamato-tamayura-press-2027.webp', 'Courtesy of YAMATO Drummers of Japan'],
+    ['troupe-vertigo-cirque-alice-with-the-calgary-phil-d4d3d2', 'ticketmaster-calgary', 'cirque-alice-trailer-2027.webp', 'Courtesy of Troupe Vertigo'],
+  ] as const;
+  for (const [slug, sourceId, filename, credit] of cases) {
+    const fixture: Event = { ...fakeEvent(slug), sourceId };
+    const [updated] = applyConfirmedEventDetails([fixture]) as Event[];
+    assert.equal(updated.image?.src, '/images/events/' + filename);
+    assert.equal(updated.image?.credit, credit);
+    assert.deepEqual({ ...updated, image: undefined }, { ...fixture, image: undefined });
+    const wrongFeed = { ...fixture, sourceId: 'other-feed' };
+    assert.equal(applyConfirmedEventDetails([wrongFeed])[0], wrongFeed);
+  }
+});
+
+it('adds Michelle Sound’s gallery page after the Contemporary Calgary source without changing the organizer link', () => {
+  const event: Event = { ...fakeEvent('tectonic-shifts-83b5fc'), sourceId: 'contemporary-calgary', sources: [{ name: 'Contemporary Calgary', url: 'https://www.contemporarycalgary.com/whats-on/tectonic-shifts', kind: 'official' }] };
+  const [updated] = applyConfirmedEventDetails([event]) as Event[];
+  assert.deepEqual(updated.sources[0], event.sources[0]);
+  assert.equal(updated.sources.length, 2);
+  assert.equal(updated.sources[1].url, 'https://ceremonialart.ca/michelle-sound-cree-metis/');
+  assert.equal(updated.sources[1].kind, 'editorial');
+  assert.deepEqual(applyConfirmedEventDetails([updated]), [updated]);
+});

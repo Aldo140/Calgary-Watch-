@@ -26,6 +26,21 @@ const details: Readonly<Record<string, EventDetails>> = {
       credit: 'Travis Nesbitt',
     },
   },
+  'yamato-tamayura-61f94c': {
+    sourceId: 'werklund-partner-season-2026-27',
+    image: {
+      src: '/images/events/yamato-tamayura-press-2027.webp',
+      alt: 'YAMATO drummers shouting mid-performance behind large red taiko drums',
+      credit: 'Courtesy of YAMATO Drummers of Japan',
+    },
+  },
+  'troupe-vertigo-cirque-alice-with-the-calgary-phil-d4d3d2': {
+    image: {
+      src: '/images/events/cirque-alice-trailer-2027.webp',
+      alt: 'A Cirque Alice acrobat in a playing-card costume balancing on hand canes against a red backdrop',
+      credit: 'Courtesy of Troupe Vertigo',
+    },
+  },
   'calgary-roughnecks-vs-halifax-thunderbirds-bd79c5': {
     organizer: 'Calgary Roughnecks',
     source: { name: 'Calgary Roughnecks theme nights', url: 'https://calgaryroughnecks.com/theme-nights/' },

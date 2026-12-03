@@ -1,9 +1,31 @@
 import type { DiscoveryEntity, EntityImage } from '../../src/types/discovery';
 
-type EventDetails = { organizer?: string; source?: { name: string; url: string }; descriptionNote?: string; image?: EntityImage };
+type EventDetails = { sourceId?: string; organizer?: string; source?: { name: string; url: string }; descriptionNote?: string; image?: EntityImage };
 
 /** Approved editorial details for existing feed listings. Tickets and the canonical listing IDs stay with the feed. */
 const details: Readonly<Record<string, EventDetails>> = {
+  'quartetto-di-cremona-552a5c': {
+    sourceId: 'calgary-pro-musica',
+    image: {
+      src: '/images/events/quartetto-di-cremona-press-2027.webp',
+      alt: 'Quartetto di Cremona standing with their instruments onstage',
+      credit: 'Genoa Olga Dimenshtein',
+    },
+  },
+  'air-supply-a-matter-of-time-canada-tour-a0d464': {
+    image: {
+      src: '/images/events/air-supply-press-2027.webp',
+      alt: 'Air Supply’s Graham Russell and Russell Hitchcock standing on a road',
+      credit: 'Denise Truscello',
+    },
+  },
+  'the-legendary-life-of-tom-petty-4ef97d': {
+    image: {
+      src: '/images/events/clayton-bellamy-tom-petty-press-2027.webp',
+      alt: 'Clayton Bellamy wearing a wide-brimmed hat in warm light',
+      credit: 'Travis Nesbitt',
+    },
+  },
   'calgary-roughnecks-vs-halifax-thunderbirds-bd79c5': {
     organizer: 'Calgary Roughnecks',
     source: { name: 'Calgary Roughnecks theme nights', url: 'https://calgaryroughnecks.com/theme-nights/' },
@@ -32,9 +54,9 @@ const details: Readonly<Record<string, EventDetails>> = {
 
 export function applyConfirmedEventDetails(entities: readonly DiscoveryEntity[]): DiscoveryEntity[] {
   return entities.map(entity => {
-    if (entity.kind !== 'event' || entity.status !== 'published' || entity.sourceId !== 'ticketmaster-calgary') return entity;
+    if (entity.kind !== 'event' || entity.status !== 'published') return entity;
     const update = details[entity.slug];
-    if (!update) return entity;
+    if (!update || entity.sourceId !== (update.sourceId ?? 'ticketmaster-calgary')) return entity;
     const { organizer, source, descriptionNote, image } = update;
     return {
       ...entity,

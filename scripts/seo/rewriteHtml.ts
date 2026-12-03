@@ -250,7 +250,7 @@ export function buildStaticRouteBody(pathname: string, now = new Date()): string
     return `<main data-prerendered-route="/ads-webinar"><article>
       <header><p>Free live webinar · Arctos Launchpad × CalgaryWatch</p>
       <h1>Watch ads get built. Live, in a real account.</h1>
-      <p>${escapeText(WEBINAR.whenLabel)}. ${escapeText(WEBINAR.where)}. Free. One hour with Aldo Ortiz of Arctos Launchpad, setting up Google Search and Facebook and Instagram ads for a real client, step by step.</p></header>
+      <p>${escapeText(WEBINAR.whenLabel)}. ${escapeText(WEBINAR.where)}. Free. One hour with Aldo Ortiz of Arctos Launchpad, setting up Google Search and Facebook and Instagram ads for a real Calgary business, step by step.</p></header>
       <section><h2>What we'll build together</h2><ol>
         <li>Pick one goal and a budget you can live with.</li>
         <li>Build a Google Search campaign: keywords, negative keywords and the ad.</li>

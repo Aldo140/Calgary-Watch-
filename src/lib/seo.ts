@@ -173,6 +173,20 @@ export const ROUTE_SEO: Record<string, SeoConfig> = {
     dateModified: SEO_REFRESH_MOD,
     image: DEFAULT_IMAGE,
   },
+  '/ads-webinar': {
+    title: 'Free Ads Webinar for Calgary Businesses, Dec 18 | Arctos Launchpad x CalgaryWatch',
+    description: 'A free one-hour live session: watch Google and Facebook ads get set up in a real client account, step by step, and leave with a launch checklist. Friday December 18, noon, online.',
+    index: true,
+    pageType: 'WebPage',
+    dateModified: '2026-12-03',
+    image: DEFAULT_IMAGE,
+  },
+  '/ads-webinar/live': {
+    title: 'Join the ads webinar | Arctos Launchpad',
+    description: 'The join link for the free ads webinar.',
+    index: false,
+    pageType: 'WebPage',
+  },
   '/plans': {
     title: 'Your Calgary plans | CalgaryWatch',
     description: 'Pick what you’re into, say “I’m going” to Calgary events, collect badges and get Thursday event picks near home.',

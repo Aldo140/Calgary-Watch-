@@ -1,0 +1,51 @@
+name: Ads webinar emails
+
+# Free ads webinar (src/lib/adsWebinar.ts, scripts/webinar/send-emails.ts):
+# confirms each new sign-up, schedules its reminders and follow-up in Resend,
+# and emails admins the new sign-ups. Two small queries when idle.
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+    inputs:
+      sample_to:
+        description: 'Only send the four emails as samples to this address'
+        required: false
+        type: string
+      reschedule:
+        description: 'Type RESCHEDULE after changing the date: cancels and re-schedules every reminder'
+        required: false
+        type: string
+      dry_run:
+        description: 'Log only, send nothing'
+        required: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ads-webinar-emails
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx tsx scripts/webinar/send-emails.ts
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIRESTORE_DATABASE_ID: ${{ secrets.VITE_FIRESTORE_DATABASE_ID }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ADMIN_ALERT_TO: ${{ vars.WEBINAR_ALERT_TO || 'aldo@calgarywatch.ca,jorti104@mtroyal.ca' }}
+          WEBINAR_SAMPLE_TO: ${{ inputs.sample_to }}
+          WEBINAR_RESCHEDULE: ${{ inputs.reschedule == 'RESCHEDULE' && '1' || '' }}
+          WEBINAR_DRY_RUN: ${{ inputs.dry_run && '1' || '' }}

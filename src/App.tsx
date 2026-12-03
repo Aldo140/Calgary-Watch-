@@ -55,6 +55,8 @@ const PicksPage = lazy(() => import('@/src/pages/PicksPage'));
 const PickDeskPage = lazy(() => import('@/src/pages/PickDeskPage'));
 const PickReviewPage = lazy(() => import('@/src/pages/PickReviewPage'));
 const PlansPage = lazy(() => import('@/src/pages/PlansPage'));
+const AdsWebinarPage = lazy(() => import('@/src/pages/AdsWebinarPage'));
+const AdsWebinarLivePage = lazy(() => import('@/src/pages/AdsWebinarLivePage'));
 
 /**
  * Handles redirects from the 404.html hack.
@@ -274,6 +276,8 @@ export default function App() {
           <Route path="/safety/:slug" element={<SafetyPage />} />
           {/* Event interests, "I'm going", badges and the Thursday picks email. */}
           <Route path="/plans" element={<PlansPage />} />
+          <Route path="/ads-webinar" element={<AdsWebinarPage />} />
+          <Route path="/ads-webinar/live" element={<AdsWebinarLivePage />} />
           {/* Reached from a link in the weekly digest, always signed out. */}
           <Route path="/unsubscribe" element={<UnsubscribePage />} />
           <Route path="/calgary-neighbourhood-watch" element={<NeighbourhoodWatchGuidePage />} />

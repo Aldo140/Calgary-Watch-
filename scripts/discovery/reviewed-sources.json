@@ -6575,8 +6575,8 @@
           "neighbourhood": "Victoria Park",
           "sourceUrl": "https://holidaywonder.ca/",
           "schedulePrecision": "date",
-          "start": "2026-12-03T18:00:00-06:00",
-          "end": "2026-12-31T18:00:00-06:00"
+          "start": "2026-12-03T00:00:00-06:00",
+          "end": "2027-01-01T00:00:00-06:00"
         }
       }
     ]
@@ -8473,8 +8473,8 @@
           "venue": "Calgary Farmers' Market South",
           "sourceUrl": "https://calgaryfarmersmarket.ca/market-event/mini-moos-at-the-market/",
           "schedulePrecision": "date",
-          "start": "2026-12-11T09:00:00-06:00",
-          "end": "2026-12-13T17:00:00-06:00"
+          "start": "2026-12-11T00:00:00-06:00",
+          "end": "2026-12-14T00:00:00-06:00"
         }
       },
       {
@@ -8502,8 +8502,8 @@
           "venue": "Calgary Farmers' Market South",
           "sourceUrl": "https://calgaryfarmersmarket.ca/market-event/mini-moos-at-the-market/",
           "schedulePrecision": "date",
-          "start": "2026-12-18T09:00:00-06:00",
-          "end": "2026-12-20T17:00:00-06:00"
+          "start": "2026-12-18T00:00:00-06:00",
+          "end": "2026-12-21T00:00:00-06:00"
         }
       }
     ]

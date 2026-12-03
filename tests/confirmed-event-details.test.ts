@@ -38,3 +38,16 @@ it('uses the credited Men Without Hats photo and leaves unrelated or unpublished
   assert.equal(other, unrelated);
   assert.equal(inactive, archived);
 });
+
+it('adds only the approved credited Sophia Stel press photo to her canonical listing', () => {
+  const event = fakeEvent('sophia-stel-the-greatest-tour-of-all-time-e83b32');
+  const [updated] = applyConfirmedEventDetails([event]) as Event[];
+  assert.deepEqual(updated, {
+    ...event,
+    image: {
+      src: '/images/events/sophia-stel-approved-2027.webp',
+      alt: 'Sophia Stel posing indoors with her arms raised',
+      credit: 'Courtesy of Sophia Stel / The Feldman Agency',
+    },
+  });
+});

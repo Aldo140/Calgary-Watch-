@@ -159,6 +159,8 @@ export interface BoardEntry extends Pick<Incident,
   image_url?: string;
   /** A neighbour's report: the map re-checks it is still public before showing it. */
   member?: boolean;
+  /** A neighbour's report: the official record that lines up with it (src/lib/reportVerification.ts). */
+  official_match?: Incident['official_match'];
   related_count?: number;
   related_sources?: string[];
   related_ids?: string[];
@@ -194,6 +196,7 @@ function toEntry(incident: Incident): BoardEntry {
     image_url: incident.image_url,
     member: member || undefined,
   };
+  if (member && incident.official_match) entry.official_match = incident.official_match;
   return entry;
 }
 

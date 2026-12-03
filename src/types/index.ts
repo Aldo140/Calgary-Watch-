@@ -136,6 +136,15 @@ export interface Incident {
   feedback_last_active?: number | null;
   /** Distinct residents who left any feedback — the true one-per-user count. */
   feedback_total?: number;
+  /**
+   * The closest official record (police release, 311 request, 511 event,
+   * weather or emergency alert) that lines up with this neighbour's report in
+   * place and time. Written by the ingest job (src/lib/reportVerification.ts).
+   * Shown as "an official record nearby", never as police verification.
+   */
+  official_match?: OfficialMatch | null;
+  /** When the ingest job last changed this report's standing. */
+  verification_checked_at?: number;
   deletedAt?: number;
   deletedBy?: string;
   /** @deprecated Superseded by `visibility`. Retained for old documents. */
@@ -160,6 +169,19 @@ export interface Incident {
   expires_at?: number;
   /** Precision of the displayed pin; demo reports use neighbourhood anchors. */
   location_precision?: 'exact' | 'neighborhood';
+}
+
+/** See Incident.official_match. */
+export interface OfficialMatch {
+  /** The official record's incident id. */
+  id: string;
+  title: string;
+  source_name: string;
+  source_url?: string;
+  /** Metres between the two pins; null when matched by community name only. */
+  distance_m: number | null;
+  /** Official record time minus report time, in minutes (negative = before). */
+  minutes_apart: number;
 }
 
 export interface CommunityStats {

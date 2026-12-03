@@ -4,7 +4,7 @@ import { findNearestCamera, type TrafficCamera } from '@/src/hooks/useTrafficCam
 import {
   X, Share2, Navigation, ExternalLink, User, AlertCircle, Link, Twitter, Mail, MessageCircle, Facebook, Flag,
   ArrowRight, ArrowUpRight, MapPinned, MessageSquarePlus, Check, Eye, Activity, CircleCheck, Video, Phone,
-  CalendarDays, Home, Radio, Sparkles, LogIn,
+  CalendarDays, Home, Radio, Sparkles, LogIn, Landmark,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { formatRelativeTime } from '@/src/lib/format';
@@ -16,6 +16,7 @@ import { db } from '@/src/firebase';
 import { useMyIncidentFeedback } from '@/src/hooks/useIncidentFeedback';
 import { feedbackSummary, incidentFeedbackAggregate, type FeedbackKind } from '@/src/lib/feedback';
 import { recordFeedback } from '@/src/lib/feedbackClient';
+import { officialMatchLine } from '@/src/lib/reportVerification';
 import { CATEGORY, LIVE } from '@/src/lib/tokens';
 import { areaPulse, reportClock, reportGuide } from '@/src/lib/reportGuide';
 import { compassFrom, distanceLabel } from '@/src/lib/nearMe';
@@ -127,6 +128,16 @@ interface IncidentDetailPanelProps {
   onViewNeighborhood: (neighborhood: string) => void;
   onReportIncident: (incident: Incident) => void;
   onOpenCamera: (camera: TrafficCamera) => void;
+}
+
+function safeHttpUrl(raw: string | undefined): string | null {
+  if (!raw) return null;
+  try {
+    const parsed = new URL(raw);
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? parsed.toString() : null;
+  } catch {
+    return null;
+  }
 }
 
 export default function IncidentDetailPanel({
@@ -451,6 +462,26 @@ export default function IncidentDetailPanel({
                 <h3 className="lv-rp-what-h">{guide.whatTitle}</h3>
                 <p className="lv-rp-what-p">{guide.what}</p>
               </section>
+
+              {/* An official record that lines up in place and time, found by the
+                  ingest job (src/lib/reportVerification.ts). Shown as what it is,
+                  a record nearby, never as police verification. */}
+              {!isSystem && !isDemo && incident.official_match && (
+                <section className="lv-rp-match" aria-label="Official record nearby">
+                  <span className="lv-rp-match-icon" aria-hidden="true"><Landmark size={18} strokeWidth={2.4} /></span>
+                  <div>
+                    <h3>Official record nearby</h3>
+                    <p>{officialMatchLine(incident.official_match)}</p>
+                    {(() => {
+                      const url = safeHttpUrl(incident.official_match.source_url);
+                      const label = incident.official_match.title;
+                      return url
+                        ? <a href={url} target="_blank" rel="noopener noreferrer">{label} <ExternalLink size={13} aria-hidden="true" /></a>
+                        : <span className="lv-rp-match-title">{label}</span>;
+                    })()}
+                  </div>
+                </section>
+              )}
 
               {/* Resident lifecycle — only for community reports; official feeds
                   are not corroborated this way. */}

@@ -40,6 +40,7 @@ import {
 import { weekAgenda } from '../../src/lib/discoveryCalendar.js';
 import type { DiscoveryEntity } from '../../src/types/discovery';
 import { calgaryDateTimeFormat } from '../../src/lib/calgaryTz.js';
+import { WEBINAR } from '../../src/lib/adsWebinar.js';
 import { BEST_CATEGORIES } from '../../src/content/bestOf.js';
 import { allShelves, askFor, pickDeskPath, shelfFor } from '../../src/lib/cwPicks.js';
 import { deskFaq, deskIndexable, seoNounInline } from '../../src/lib/pickSeo.js';
@@ -245,6 +246,21 @@ function routeSections(pathname: string, now: Date): string {
  */
 export function buildStaticRouteBody(pathname: string, now = new Date()): string {
   if (pathname === BEST_PATH || pathname.startsWith(`${BEST_PATH}/`)) return bestStaticBody(pathname);
+  if (pathname === '/ads-webinar') {
+    return `<main data-prerendered-route="/ads-webinar"><article>
+      <header><p>Free live webinar · Arctos Launchpad × CalgaryWatch</p>
+      <h1>Watch ads get built. Live, in a real account.</h1>
+      <p>${escapeText(WEBINAR.whenLabel)}. ${escapeText(WEBINAR.where)}. Free. One hour with Aldo Ortiz of Arctos Launchpad, setting up Google Search and Facebook and Instagram ads for a real client, step by step.</p></header>
+      <section><h2>What we'll build together</h2><ol>
+        <li>Pick one goal and a budget you can live with.</li>
+        <li>Build a Google Search campaign: keywords, negative keywords and the ad.</li>
+        <li>Set up a Facebook and Instagram ad.</li>
+        <li>Connect tracking so calls, forms and bookings are counted.</li>
+        <li>Your questions, live.</li></ol>
+      <p>Everyone who signs up gets the replay and the launch checklist by email. No ad account or ad spend needed to attend.</p></section>
+      <p>${staticLink('/ads-webinar#register', 'Save your free seat')}</p>
+    </article></main>`;
+  }
   if (pathname === '/picks' || pathname.startsWith('/picks/')) return picksStaticBody(pathname);
   if (pathname === SAFETY_PATH || pathname.startsWith(`${SAFETY_PATH}/`)) return safetyStaticBody(pathname);
   if (pathname.startsWith(`${SPOTLIGHT_PATH}/`)) return spotlightStaticBody(pathname);

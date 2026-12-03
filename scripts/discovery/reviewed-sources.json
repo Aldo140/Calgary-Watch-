@@ -1615,6 +1615,36 @@
         }
       },
       {
+        "id": "holiday-bells-winter-dreams-2026-12-05",
+        "input": {
+          "kind": "event",
+          "tags": [
+            "orchestra",
+            "choir",
+            "classical",
+            "holiday",
+            "date night"
+          ],
+          "categories": [
+            "music",
+            "holiday",
+            "indoor"
+          ],
+          "address": "225 8 Avenue SE, Calgary, AB",
+          "venue": "Jack Singer Concert Hall, Werklund Centre",
+          "neighbourhood": "Downtown",
+          "organizer": "Calgary Philharmonic Orchestra",
+          "pricing": "paid",
+          "endTimeEstimated": true,
+          "title": "Holiday Bells + Winter Dreams",
+          "summary": "Rachmaninoff’s The Bells and Tchaikovsky’s “Winter Daydreams” symphony, with the Calgary Phil Chorus.",
+          "description": "Geoffrey Paterson leads the orchestra, the Calgary Philharmonic Chorus and soloists in Rachmaninoff’s choral work The Bells, then Tchaikovsky’s Symphony No. 1, “Winter Daydreams”. Saturday, December 5, 2026 at 7:30 p.m. in the Jack Singer Concert Hall.",
+          "sourceUrl": "https://calgaryphil.com/events/holiday-bells-winter-dreams-2026-12-05-730-pm/",
+          "start": "2026-12-05T19:30:00-06:00",
+          "end": "2026-12-05T21:45:00-06:00"
+        }
+      },
+      {
         "id": "traditional-christmas-2026-12-10",
         "input": {
           "kind": "event",
@@ -1643,6 +1673,74 @@
           "start": "2026-12-10T20:00:00-06:00",
           "end": "2026-12-10T21:30:00-06:00",
           "endTimeEstimated": true
+        }
+      },
+      {
+        "id": "salute-to-vienna-2027-01-01-1100-am",
+        "input": {
+          "kind": "event",
+          "tags": [
+            "orchestra",
+            "new year",
+            "waltz",
+            "ballet",
+            "date night"
+          ],
+          "categories": [
+            "music",
+            "holiday",
+            "indoor"
+          ],
+          "organizer": "Calgary Philharmonic Orchestra",
+          "pricing": "paid",
+          "title": "Salute to Vienna New Year’s Concert",
+          "summary": "Strauss waltzes, European singers and dancers, and the Calgary Phil on New Year’s Day at the Jack Singer Concert Hall.",
+          "description": "Salute to Vienna New Year’s Concert returns to the Jack Singer Concert Hall on Friday, January 1, 2027, with shows at 11 a.m. and 3:30 p.m. European singers, ballroom and ballet dancers and the Strauss Symphony of Canada, featuring the Calgary Philharmonic, play overtures, arias and duets by Johann Strauss Jr., including the Blue Danube Waltz. This listing is the 11 a.m. show. Tickets are $69 to $130 through the Calgary Phil box office (403-571-0849). Presented by Glatz Loft Concerts.",
+          "address": "205 8 Avenue SE, Calgary, AB",
+          "venue": "Jack Singer Concert Hall, Werklund Centre",
+          "neighbourhood": "Downtown East Village",
+          "sourceUrl": "https://calgaryphil.com/events/salute-to-vienna-new-years-concert-2027-01-01-1100-am/",
+          "start": "2027-01-01T11:00:00-06:00",
+          "end": "2027-01-01T13:00:00-06:00",
+          "endTimeEstimated": true,
+          "priceRange": [
+            69,
+            130
+          ]
+        }
+      },
+      {
+        "id": "salute-to-vienna-2027-01-01-330-pm",
+        "input": {
+          "kind": "event",
+          "tags": [
+            "orchestra",
+            "new year",
+            "waltz",
+            "ballet",
+            "date night"
+          ],
+          "categories": [
+            "music",
+            "holiday",
+            "indoor"
+          ],
+          "organizer": "Calgary Philharmonic Orchestra",
+          "pricing": "paid",
+          "title": "Salute to Vienna New Year’s Concert",
+          "summary": "Strauss waltzes, European singers and dancers, and the Calgary Phil on New Year’s Day at the Jack Singer Concert Hall.",
+          "description": "Salute to Vienna New Year’s Concert returns to the Jack Singer Concert Hall on Friday, January 1, 2027, with shows at 11 a.m. and 3:30 p.m. European singers, ballroom and ballet dancers and the Strauss Symphony of Canada, featuring the Calgary Philharmonic, play overtures, arias and duets by Johann Strauss Jr., including the Blue Danube Waltz. This listing is the 3:30 p.m. show. Tickets are $69 to $130 through the Calgary Phil box office (403-571-0849). Presented by Glatz Loft Concerts.",
+          "address": "205 8 Avenue SE, Calgary, AB",
+          "venue": "Jack Singer Concert Hall, Werklund Centre",
+          "neighbourhood": "Downtown East Village",
+          "sourceUrl": "https://calgaryphil.com/events/salute-to-vienna-new-years-concert-2027-01-01-330-pm/",
+          "start": "2027-01-01T15:30:00-06:00",
+          "end": "2027-01-01T17:30:00-06:00",
+          "endTimeEstimated": true,
+          "priceRange": [
+            69,
+            130
+          ]
         }
       }
     ]
@@ -6458,7 +6556,9 @@
             "christmas lights",
             "holiday",
             "kids",
-            "indoor"
+            "indoor",
+            "santa",
+            "christmas market"
           ],
           "categories": [
             "family",
@@ -6468,16 +6568,15 @@
           "organizer": "Holiday Wonder",
           "pricing": "paid",
           "title": "Holiday Wonder at the BMO Centre",
-          "summary": "An indoor Christmas light festival at Stampede Park, Dec. 3–31, 2026.",
-          "description": "Holiday Wonder fills the BMO Centre with an indoor festival of lights for its second year, running December 3 to 31, 2026. Last year’s edition had a snowball arena, a Christmas post office and photos with Santa.\n\nThis listing covers the run, not a single session: check Holiday Wonder’s site for daily hours and timed tickets before you go.",
+          "summary": "An indoor Christmas light festival in the BMO Centre at Stampede Park, Dec. 3–31, 2026, with Santa visits included and a new European Christmas Village.",
+          "description": "Holiday Wonder fills the BMO Centre at Stampede Park with an indoor Christmas festival for its second year, December 3 to 31, 2026. This year adds a European Christmas Village with local vendors, handmade gifts and European holiday food. Giant light displays, photos with Santa (included in the ticket this year), Frosty’s Snowzone indoor “snowball” fight, a Christmas post office, Santa’s Workshop crafts, a holiday ride simulator and the Snowflake Forest are all inside. Kids 3 and under get in free.\n\nHours: Dec. 3, 6–9 p.m.; Dec. 4, 5–9 p.m.; Dec. 5, noon–9 p.m.; Dec. 6, 10 a.m.–6 p.m.; Dec. 10 (adult night, 18+) and 11, 5–9 p.m.; Dec. 12, 10 a.m.–9 p.m.; Dec. 13, 10 a.m.–6 p.m.; Dec. 17 and 18, 2–9 p.m. (sensory-friendly hours 2–5 p.m. on Dec. 17); Dec. 19–23, 10 a.m.–9 p.m.; Dec. 24, 10 a.m.–4 p.m.; Dec. 26–30, noon–8 p.m.; Dec. 31, noon–6 p.m. (New Year’s Eve celebration). Closed Dec. 7–9, 14–16 and 25. Tickets are sold online through Holiday Wonder’s site.",
           "address": "20 Roundup Way SE, Calgary, AB",
           "venue": "BMO Centre, Stampede Park",
           "neighbourhood": "Victoria Park",
           "sourceUrl": "https://holidaywonder.ca/",
           "schedulePrecision": "date",
-          "endTimeEstimated": true,
-          "start": "2026-12-03T00:00:00-06:00",
-          "end": "2027-01-01T00:00:00-06:00"
+          "start": "2026-12-03T18:00:00-06:00",
+          "end": "2026-12-31T18:00:00-06:00"
         }
       }
     ]
@@ -8163,6 +8262,248 @@
           "start": "2027-01-24T19:00:00-06:00",
           "end": "2027-01-24T21:00:00-06:00",
           "neighbourhood": "Lower Mount Royal"
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "city-of-calgary-nye",
+      "name": "The City of Calgary — New Year’s Eve",
+      "approved": true,
+      "hosts": [
+        "www.calgary.ca"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "calgary-nye-2026",
+        "input": {
+          "kind": "event",
+          "tags": [
+            "new year's eve",
+            "fireworks",
+            "free",
+            "kids",
+            "skating",
+            "date night"
+          ],
+          "categories": [
+            "holiday",
+            "family",
+            "outdoor",
+            "community"
+          ],
+          "organizer": "The City of Calgary",
+          "pricing": "free",
+          "title": "New Year’s Eve 2026 Downtown: Fireworks at Prince’s Island Park",
+          "summary": "The City’s free New Year’s Eve party at Eau Claire Plaza and Prince’s Island Park, with a kids’ countdown at 8 p.m. and midnight fireworks.",
+          "description": "The City of Calgary rings in 2027 with free festivities at Eau Claire Plaza and Prince’s Island Park on Thursday, December 31, 2026, starting at 7 p.m. There are family activities, a countdown for kids at 8 p.m., live entertainment, food trucks and an outdoor skating and dance party.\n\nFireworks launch from Prince’s Island Park at midnight, timed to music on CJSW 90.9 FM. Watch from Eau Claire Plaza or the park, or catch the City’s livestream from 11:55 p.m. Admission is free; dress for the cold.",
+          "address": "101 Barclay Parade SW, Calgary, AB",
+          "venue": "Eau Claire Plaza and Prince’s Island Park",
+          "neighbourhood": "Eau Claire",
+          "sourceUrl": "https://www.calgary.ca/events/new-years-eve.html",
+          "start": "2026-12-31T19:00:00-06:00",
+          "end": "2027-01-01T00:30:00-06:00",
+          "endTimeEstimated": true
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "christmas-at-the-nation",
+      "name": "Christmas at the Nation",
+      "approved": true,
+      "hosts": [
+        "christmasatthenation.ca",
+        "www.christmasatthenation.ca"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "christmas-at-the-nation-2026",
+        "input": {
+          "kind": "market",
+          "title": "Christmas at the Nation 2026",
+          "summary": "The Tsuut’ina Nation’s holiday market, Dec. 11–13: more than 200 Indigenous and local artists and makers, dance performances, Elder storytelling and photos with Santa.",
+          "description": "The sixth annual Christmas at the Nation holiday market runs December 11, 12 and 13, 2026 at the 7 Chiefs Sportsplex and Chief Jim Starlight Centre on the Tsuut’ina Nation, with more than 200 Indigenous and local artists and makers.\n\nHours: Friday and Saturday 11 a.m. to 7 p.m., Sunday 11 a.m. to 4 p.m. Tsuut’ina Nation dance performances run at 1, 3 and 5 p.m. on Friday and Saturday (noon and 2 p.m. Sunday), and Elders share stories in a large indoor tipi at noon and 4 p.m. on Friday and Saturday. There are photos with Santa, wandering holiday characters and a food concession; the Coca-Cola Holiday Caravan stops by Saturday from 11 a.m. to 1 p.m.\n\nAdmission is $10 at the door (cash, debit or credit); kids 12 and under are free. Parking is free.",
+          "address": "19 Bullhead Road, Tsuut’ina Nation, AB",
+          "venue": "7 Chiefs Sportsplex & Chief Jim Starlight Centre",
+          "organizer": "7 Chiefs Sportsplex & Chief Jim Starlight Centre",
+          "sourceUrl": "https://christmasatthenation.ca/",
+          "categories": [
+            "market",
+            "holiday",
+            "shopping"
+          ],
+          "tags": [
+            "christmas market",
+            "indigenous artists",
+            "makers market",
+            "indoor"
+          ],
+          "amenities": [
+            "Indigenous artists and makers",
+            "Photos with Santa",
+            "Dance performances",
+            "Elder storytelling",
+            "Food concession",
+            "Free parking",
+            "Indoor"
+          ],
+          "parking": "Free parking at the 7 Chiefs Sportsplex & Chief Jim Starlight Centre.",
+          "familyFriendly": true,
+          "occurrences": [
+            {
+              "sourceRecordId": "christmas-at-the-nation:2026-12-11",
+              "start": "2026-12-11T11:00:00-06:00",
+              "end": "2026-12-11T19:00:00-06:00",
+              "cancelled": false
+            },
+            {
+              "sourceRecordId": "christmas-at-the-nation:2026-12-12",
+              "start": "2026-12-12T11:00:00-06:00",
+              "end": "2026-12-12T19:00:00-06:00",
+              "cancelled": false
+            },
+            {
+              "sourceRecordId": "christmas-at-the-nation:2026-12-13",
+              "start": "2026-12-13T11:00:00-06:00",
+              "end": "2026-12-13T16:00:00-06:00",
+              "cancelled": false
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "calgary-farmers-market-events",
+      "name": "Calgary Farmers' Market events",
+      "approved": true,
+      "hosts": [
+        "calgaryfarmersmarket.ca",
+        "www.calgaryfarmersmarket.ca"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "grinchmas-cfm-south-2026",
+        "input": {
+          "kind": "event",
+          "tags": [
+            "grinch",
+            "christmas",
+            "kids",
+            "free",
+            "photos"
+          ],
+          "categories": [
+            "holiday",
+            "family",
+            "indoor"
+          ],
+          "organizer": "Calgary Farmers' Market",
+          "pricing": "free",
+          "title": "Grinchmas at Calgary Farmers’ Market South",
+          "summary": "Meet the Grinch and take a photo at CFM South’s Christmas Market, Saturday, December 12, 11 a.m. to 2 p.m.",
+          "description": "The Grinch visits Calgary Farmers’ Market South on Saturday, December 12, 2026, from 11 a.m. to 2 p.m. Meet him, take a photo and watch what trouble he gets into around the market. Calgary Jazz Academy plays a Grinch-inspired set 3 to 4:30 p.m. Wear your favourite festive outfit; entry to the market is free, and the Christmas Market has more than 50 extra local vendors this season.",
+          "address": "510 77 Ave SE, Calgary, AB",
+          "venue": "Calgary Farmers' Market South",
+          "sourceUrl": "https://calgaryfarmersmarket.ca/market-event/grinchmas-returns/",
+          "start": "2026-12-12T11:00:00-06:00",
+          "end": "2026-12-12T14:00:00-06:00"
+        }
+      },
+      {
+        "id": "grinchmas-cfm-west-2026",
+        "input": {
+          "kind": "event",
+          "tags": [
+            "grinch",
+            "christmas",
+            "kids",
+            "free",
+            "photos"
+          ],
+          "categories": [
+            "holiday",
+            "family",
+            "indoor"
+          ],
+          "organizer": "Calgary Farmers' Market",
+          "pricing": "free",
+          "title": "Grinchmas at Calgary Farmers’ Market West",
+          "summary": "Meet the Grinch and take a photo at CFM West’s Christmas Market, Sunday, December 13, 11 a.m. to 2 p.m.",
+          "description": "The Grinch visits Calgary Farmers’ Market West on Sunday, December 13, 2026, from 11 a.m. to 2 p.m. Meet him, take a photo and watch what trouble he gets into around the market. Calgary Jazz Academy plays a Grinch-inspired set 1 to 2:30 p.m. Wear your favourite festive outfit; entry to the market is free, and the Christmas Market has more than 50 extra local vendors this season.",
+          "address": "25 Greenbriar Dr NW, Calgary, AB",
+          "venue": "Calgary Farmers' Market West",
+          "sourceUrl": "https://calgaryfarmersmarket.ca/market-event/grinchmas-returns/",
+          "start": "2026-12-13T11:00:00-06:00",
+          "end": "2026-12-13T14:00:00-06:00"
+        }
+      },
+      {
+        "id": "mini-moos-cfm-south-2026-12-11",
+        "input": {
+          "kind": "event",
+          "tags": [
+            "highland cows",
+            "animals",
+            "christmas",
+            "kids",
+            "free"
+          ],
+          "categories": [
+            "holiday",
+            "family",
+            "indoor"
+          ],
+          "organizer": "Calgary Farmers' Market",
+          "pricing": "free",
+          "title": "Mini Moos at Calgary Farmers’ Market South (Dec. 11–13)",
+          "summary": "Mini Highland cows visit CFM South’s Christmas Market all day, Friday to Sunday, Dec. 11–13.",
+          "description": "Mini Highland cows visit Calgary Farmers’ Market South all day during market hours (9 a.m. to 5 p.m.) from Friday to Sunday, December 11–13, 2026. Bring the kids and a camera, then browse the Christmas Market vendors and pick up holiday dinner essentials. Entry to the market is free. The Grinch is also at South on Saturday, December 12, from 11 a.m. to 2 p.m.",
+          "address": "510 77 Ave SE, Calgary, AB",
+          "venue": "Calgary Farmers' Market South",
+          "sourceUrl": "https://calgaryfarmersmarket.ca/market-event/mini-moos-at-the-market/",
+          "schedulePrecision": "date",
+          "start": "2026-12-11T09:00:00-06:00",
+          "end": "2026-12-13T17:00:00-06:00"
+        }
+      },
+      {
+        "id": "mini-moos-cfm-south-2026-12-18",
+        "input": {
+          "kind": "event",
+          "tags": [
+            "highland cows",
+            "animals",
+            "christmas",
+            "kids",
+            "free"
+          ],
+          "categories": [
+            "holiday",
+            "family",
+            "indoor"
+          ],
+          "organizer": "Calgary Farmers' Market",
+          "pricing": "free",
+          "title": "Mini Moos at Calgary Farmers’ Market South (Dec. 18–20)",
+          "summary": "Mini Highland cows visit CFM South’s Christmas Market all day, Friday to Sunday, Dec. 18–20.",
+          "description": "Mini Highland cows visit Calgary Farmers’ Market South all day during market hours (9 a.m. to 5 p.m.) from Friday to Sunday, December 18–20, 2026. Bring the kids and a camera, then browse the Christmas Market vendors and pick up holiday dinner essentials. Entry to the market is free.",
+          "address": "510 77 Ave SE, Calgary, AB",
+          "venue": "Calgary Farmers' Market South",
+          "sourceUrl": "https://calgaryfarmersmarket.ca/market-event/mini-moos-at-the-market/",
+          "schedulePrecision": "date",
+          "start": "2026-12-18T09:00:00-06:00",
+          "end": "2026-12-20T17:00:00-06:00"
         }
       }
     ]

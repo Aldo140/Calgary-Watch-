@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import { it } from 'node:test';
+import { applyConfirmedEventDetails } from '../scripts/discovery/confirmedEventDetails.ts';
+import type { Event } from '../src/types/discovery.ts';
+
+const fakeEvent = (slug: string) => ({
+  id: 'canonical-id', kind: 'event', status: 'published', sourceId: 'ticketmaster-calgary',
+  slug, description: 'Feed description.', organizer: 'Placeholder',
+  tickets: 'https://www.ticketmaster.ca/event/test',
+  sources: [{ name: 'Ticketmaster', url: 'https://www.ticketmaster.ca/event/test', kind: 'editorial' }],
+} as Event);
+
+it('puts each confirmed organizer link first without changing tickets, IDs or inventory count', () => {
+  const fixtures = [
+    [fakeEvent('calgary-roughnecks-vs-halifax-thunderbirds-bd79c5'), 'https://calgaryroughnecks.com/theme-nights/'],
+    [fakeEvent('pwhl-takeover-tour-ottawa-charge-at-hamilton-havoc-d8a921'), 'https://www.thepwhl.com/en/takeover-tour/calgary'],
+  ] as const;
+  for (const [event, url] of fixtures) {
+    const [updated, ...others] = applyConfirmedEventDetails([event]) as Event[];
+    assert.equal(others.length, 0);
+    assert.equal(updated.id, event.id);
+    assert.equal(updated.tickets, event.tickets);
+    assert.equal(updated.sources[0].url, url);
+    assert.equal(updated.sources[0].kind, 'official');
+    assert.deepEqual(updated.sources.slice(1), event.sources);
+    assert.deepEqual(applyConfirmedEventDetails([updated]), [updated]);
+  }
+});
+
+it('uses the credited Men Without Hats photo and leaves unrelated or unpublished records alone', () => {
+  const artist = fakeEvent('men-without-hats-910acd');
+  const unrelated = fakeEvent('another-show');
+  const archived: Event = { ...artist, status: 'archived' };
+  const [updated, other, inactive] = applyConfirmedEventDetails([artist, unrelated, archived]) as Event[];
+  assert.match(updated.image?.src ?? '', /men-without-hats-approved-2027\.webp$/);
+  assert.match(updated.image?.credit ?? '', /Men Without Hats/);
+  assert.equal(updated.tickets, artist.tickets);
+  assert.equal(other, unrelated);
+  assert.equal(inactive, archived);
+});

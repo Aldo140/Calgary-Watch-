@@ -1,3 +1,4 @@
+import { applyConfirmedEventDetails } from './confirmedEventDetails';
 import {mergePartnerUpdates} from './partnerUpdates';
 import { mergeOrganizationContent, mergeOrganizationOccurrences, ORGANIZATION_LIVE, type OrganizationProjection } from '../../src/lib/organizationWorkspace';
 import { ownerEditTargets, applyOwnerOccurrences, applyOwnerContent, OWNER_CONTENT } from '../../src/lib/ownerListingEdits';
@@ -118,7 +119,7 @@ const snapshot = domain.publishSnapshot([...byId.values()], [...occById.values()
 const editorial = await editorialEntities();
 // Stamped last, over every source, so nothing a feed or entity document says about itself survives.
 const verified = ownerVerification(claims.approved, claims.marks);
-const merged = mergePartnerUpdates([...editorial,...snapshot.entities] as unknown as import('../../src/types/discovery').DiscoveryEntity[]);
+const merged = applyConfirmedEventDetails(mergePartnerUpdates([...editorial,...snapshot.entities] as unknown as import('../../src/types/discovery').DiscoveryEntity[]));
 // Organizers busy enough on their own calendars get a public profile on Local (src/lib/feedOrganizers.ts).
 // A profile an approved claim points at survives a thin month.
 const feedProfiles = feedOrganizerProfiles(merged, Date.now(), new Set(claims.approved.flatMap(c => [c.entityId, c.approvedOrganizationId ?? ''])));

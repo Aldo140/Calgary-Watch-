@@ -58,6 +58,8 @@ it('applies approved concert photos with their exact credits and original ticket
     ['quartetto-di-cremona-552a5c', 'calgary-pro-musica', 'quartetto-di-cremona-press-2027.webp', 'Genoa Olga Dimenshtein'],
     ['air-supply-a-matter-of-time-canada-tour-a0d464', 'ticketmaster-calgary', 'air-supply-press-2027.webp', 'Denise Truscello'],
     ['the-legendary-life-of-tom-petty-4ef97d', 'ticketmaster-calgary', 'clayton-bellamy-tom-petty-press-2027.webp', 'Travis Nesbitt'],
+    ['yamato-tamayura-61f94c', 'werklund-partner-season-2026-27', 'yamato-tamayura-press-2027.webp', 'Courtesy of YAMATO Drummers of Japan'],
+    ['troupe-vertigo-cirque-alice-with-the-calgary-phil-d4d3d2', 'ticketmaster-calgary', 'cirque-alice-trailer-2027.webp', 'Courtesy of Troupe Vertigo'],
   ] as const;
   for (const [slug, sourceId, filename, credit] of cases) {
     const fixture: Event = { ...fakeEvent(slug), sourceId };

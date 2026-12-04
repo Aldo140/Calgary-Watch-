@@ -1,6 +1,6 @@
 import React from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowLeft, Bell, LayoutGrid, LogOut, Search, X } from "lucide-react";
+import { ArrowLeft, Bell, Check, LayoutGrid, LogOut, Pencil, Search, X } from "lucide-react";
 import { matchesAdminNavigation } from "../../lib/adminNavigation";
 import { calgaryDateTimeFormat } from "../../lib/calgaryTz";
 import type { InboxEntry } from "../../lib/adminInbox";
@@ -37,6 +37,28 @@ export function AdminCount({ count, tone, unread }: { count?: number; tone?: Ton
       {count > 99 ? "99+" : count}
     </b>
   );
+}
+
+/** Phone tab bar: which three workspaces sit beside Inbox. Saved per device. */
+const HOTBAR_KEY = "cw-admin-hotbar-v1";
+export const HOTBAR_SLOTS = 3;
+export const DEFAULT_HOTBAR = ["desk", "partners", "content"];
+function readHotbar(): string[] {
+  try {
+    const v = JSON.parse(localStorage.getItem(HOTBAR_KEY) ?? "null");
+    if (Array.isArray(v) && v.every((x) => typeof x === "string")) return v.slice(0, HOTBAR_SLOTS);
+  } catch {
+    /* private mode or bad JSON: use the default */
+  }
+  return DEFAULT_HOTBAR;
+}
+function useHotbar() {
+  const [ids, setIds] = React.useState<string[]>(readHotbar);
+  const save = (next: string[]) => {
+    setIds(next);
+    try { localStorage.setItem(HOTBAR_KEY, JSON.stringify(next)); } catch { /* ignore */ }
+  };
+  return [ids, save] as const;
 }
 
 function useDialog(open: boolean, close: () => void, ref: React.RefObject<HTMLDivElement | null>, returnTo: React.RefObject<HTMLElement | null>) {
@@ -91,6 +113,8 @@ export function AdminShell({
 }) {
   const navigate = useNavigate();
   const inbox = useAdminInbox();
+  const [hotbar, setHotbar] = useHotbar();
+  const [editing, setEditing] = React.useState(false);
   const [sheet, setSheet] = React.useState<"tools" | "inbox" | null>(null),
     [search, setSearch] = React.useState(""),
     [now, setNow] = React.useState(Date.now());
@@ -98,7 +122,7 @@ export function AdminShell({
     inboxRef = React.useRef<HTMLDivElement>(null),
     trigger = React.useRef<HTMLElement | null>(null),
     main = React.useRef<HTMLElement>(null);
-  const close = () => setSheet(null);
+  const close = () => { setSheet(null); setEditing(false); };
   useDialog(sheet === "tools", close, toolsRef, trigger);
   useDialog(sheet === "inbox", close, inboxRef, trigger);
   React.useEffect(() => {
@@ -147,9 +171,14 @@ export function AdminShell({
   const empty = !filtered.length ? (
     <p className="admin-nav-empty">No matching tools. Try “claims”, “email” or “reports”.</p>
   ) : null;
-  const primary = ["desk", "partners", "content"]
-    .map((id) => items.find((i) => i.id === id))
+  const primary = hotbar
+    .map((id) => items.find((i) => i.id === id && !i.href))
     .filter((i): i is NavItem => !!i);
+  const togglePin = (item: NavItem) => {
+    if (hotbar.includes(item.id)) setHotbar(hotbar.filter((id) => id !== item.id));
+    else if (hotbar.length < HOTBAR_SLOTS) setHotbar([...hotbar, item.id]);
+  };
+  const split = Math.ceil(primary.length / 2);
   const moreActive = !primary.some((i) => i.id === activeId);
   const unread = inbox.unread;
   const bell = (className: string) => (
@@ -229,7 +258,9 @@ export function AdminShell({
       </aside>
       <div className="admin-canvas">
         <header className="admin-header">
-          <img className="admin-header-mark" src="/images/brand/calgarywatch-city-spark-v2.webp" width="34" height="34" alt="" />
+          <Link className="admin-header-home" to="/" aria-label="Back to CalgaryWatch home">
+            <img className="admin-header-mark" src="/images/brand/calgarywatch-city-spark-v2.webp" width="34" height="34" alt="" />
+          </Link>
           <div className="admin-heading">
             <p>CalgaryWatch / Admin</p>
             <h1>{title}</h1>
@@ -243,7 +274,7 @@ export function AdminShell({
         </main>
       </div>
       <nav className="admin-mobile-tabs" aria-label="Frequent admin tools">
-        {primary.slice(0, 2).map((item) => <TabButton key={item.id} item={item} active={activeId === item.id} onClick={() => go(item)} />)}
+        {primary.slice(0, split).map((item) => <TabButton key={item.id} item={item} active={activeId === item.id} onClick={() => go(item)} />)}
         <button
           type="button"
           className="admin-tab-inbox"
@@ -258,7 +289,7 @@ export function AdminShell({
           </span>
           <span>Inbox</span>
         </button>
-        {primary.slice(2).map((item) => <TabButton key={item.id} item={item} active={activeId === item.id} onClick={() => go(item)} />)}
+        {primary.slice(split).map((item) => <TabButton key={item.id} item={item} active={activeId === item.id} onClick={() => go(item)} />)}
         <button
           type="button"
           aria-label="All admin tools"
@@ -280,7 +311,26 @@ export function AdminShell({
                 <X size={20} />
               </button>
             </div>
-            {searchBox(true)}
+            <div className={editing ? "admin-hotbar-edit is-editing" : "admin-hotbar-edit"}>
+              {editing ? (
+                <p>
+                  <strong>Your tab bar</strong>
+                  Tap up to {HOTBAR_SLOTS} tools. {hotbar.length}/{HOTBAR_SLOTS} picked.
+                </p>
+              ) : (
+                <p>
+                  <strong>Tab bar</strong>
+                  {primary.map((i) => i.short ?? i.label).join(", ") || "Empty"}
+                </p>
+              )}
+              {editing ? (
+                <button type="button" className="admin-hotbar-reset" onClick={() => setHotbar(DEFAULT_HOTBAR)}>Reset</button>
+              ) : null}
+              <button type="button" className="admin-hotbar-toggle" aria-pressed={editing} onClick={() => setEditing(!editing)}>
+                {editing ? <><Check size={15} /> Done</> : <><Pencil size={14} /> Edit</>}
+              </button>
+            </div>
+            {editing ? null : searchBox(true)}
             {groups.map((group) => (
               <section key={group} className="admin-tool-group">
                 <h3>{group}</h3>
@@ -289,6 +339,26 @@ export function AdminShell({
                     .filter((i) => (i.group || "Workspaces") === group)
                     .map((item) => {
                       const Icon = item.icon;
+                      const slot = hotbar.indexOf(item.id);
+                      if (editing) {
+                        const full = slot < 0 && hotbar.length >= HOTBAR_SLOTS;
+                        return (
+                          <button
+                            type="button"
+                            key={item.id}
+                            className="admin-tool-pin"
+                            data-id={item.id}
+                            aria-pressed={slot >= 0}
+                            disabled={!!item.href || full}
+                            onClick={() => togglePin(item)}
+                          >
+                            <span className="admin-tool-icon"><Icon size={20} /></span>
+                            <strong>{item.label}</strong>
+                            <small>{item.href ? "Opens a page, can't pin" : slot >= 0 ? `In tab bar, slot ${slot + 1}` : full ? "Remove one first" : "Tap to add"}</small>
+                            {slot >= 0 ? <b className="admin-pin-badge">{slot + 1}</b> : null}
+                          </button>
+                        );
+                      }
                       return (
                         <button
                           type="button"

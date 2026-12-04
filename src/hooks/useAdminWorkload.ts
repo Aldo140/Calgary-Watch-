@@ -13,6 +13,9 @@ import {
 } from "firebase/firestore";
 import { db } from "@/src/firebase";
 
+/** Corrections older than this stop notifying (they stay listed in Social publishing). */
+export const CORRECTION_WINDOW_MS = 14 * 86_400_000;
+
 export interface AdminWorkload {
   error?: string;
   loading?: boolean;
@@ -114,12 +117,18 @@ export function useAdminWorkload(enabled: boolean): AdminWorkload {
                 where("status", "==", "drafted"),
               ),
             ),
+          // Corrections on posts from weeks ago (past "today" roundups) are
+          // not worth fixing on Instagram, so only recent ones notify. They
+          // still list in Social publishing. A small queue: one read per row.
           socialCorrections: () =>
-            count(
+            getDocs(
               query(
                 collection(database, "ops_queue"),
                 where("status", "==", "needs-correction"),
+                limit(200),
               ),
+            ).then((s) =>
+              s.docs.filter((d) => Number(d.data().updatedAt ?? 0) > Date.now() - CORRECTION_WINDOW_MS).length,
             ),
           readerReplies: () =>
             count(

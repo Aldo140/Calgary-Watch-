@@ -73,7 +73,7 @@ export function buildInbox(input: InboxInput): InboxEntry[] {
     { id: 'failed-actions', section: 'content', kind: 'queue', tone: 'critical', label: 'Listings',
       count: n(input.failedActions), title: `${plural(n(input.failedActions), 'listing change')} couldn’t be applied`, detail: 'See the reason under Recent queued changes.' },
     { id: 'social-corrections', section: 'ops', view: 'queue', queue: 'corrections', kind: 'queue', tone: 'critical', label: 'Instagram',
-      count: n(input.socialCorrections), title: `${plural(n(input.socialCorrections), 'post correction')} to handle`, detail: 'Published posts that need a fix.' },
+      count: n(input.socialCorrections), title: `${plural(n(input.socialCorrections), 'post correction')} to handle`, detail: 'Posts from the last 14 days that need a fix.' },
     { id: 'claims', section: 'partners', view: 'claims', kind: 'queue', tone: 'attention', label: 'Claims',
       count: n(input.pendingClaims) + n(input.legacyUpdates), title: `${plural(n(input.pendingClaims) + n(input.legacyUpdates), 'claim')} waiting for you`, detail: 'Confirm who they are, then approve.' },
     { id: 'pending-reports', section: 'desk', anchor: 'admin-attention', kind: 'queue', tone: 'attention', label: 'Reports',

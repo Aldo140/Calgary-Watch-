@@ -1522,3 +1522,62 @@
   .admin-tool-dialog,
   .admin-inbox-backdrop { animation: none; }
 }
+
+/* ── iPhone polish (Dec 3 screenshot): docked bar, compact strip and hero ───── */
+@media (max-width: 900px) {
+  /* Docked to the bottom edge, so nothing peeks out underneath it. */
+  .admin-mobile-tabs {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    inset-inline: 0;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    border-radius: 20px 20px 0 0;
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(13, 27, 41, 0.97);
+    box-shadow: 0 -10px 30px -18px rgba(7, 18, 29, 0.55);
+    align-items: center;
+  }
+  .admin-mobile-tabs button { min-height: 52px; }
+  /* Inbox sits in the bar instead of floating over the content. */
+  .admin-tab-inbox-orb {
+    width: 44px;
+    height: 32px;
+    margin-top: 0;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px -8px rgba(85, 199, 215, 0.9);
+  }
+  .admin-mobile-tabs .admin-tab-inbox-orb b { top: -6px; right: -12px; }
+  .admin-main { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+  .admin-header { padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); }
+
+  /* Needs you: smaller cards, a fade that says "swipe", no dead gap below. */
+  .admin-section-content > .admin-strip { margin: -2px -12px -12px; }
+  .admin-strip h2 { margin-bottom: 6px; font-size: 11px; }
+  .admin-strip ul {
+    gap: 8px;
+    padding: 2px 12px 4px;
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+    mask-image: linear-gradient(90deg, #000 85%, transparent);
+  }
+  .admin-strip li:last-child { padding-right: 36px; }
+  .admin-strip button { width: 118px; min-height: 86px; padding: 10px 11px; border-radius: 16px; }
+  .admin-strip button[data-unread] { box-shadow: none; }
+  .admin-strip button[data-unread]::after { top: 9px; right: 9px; font-size: 8px; padding: 2px 5px; }
+  .admin-strip b { font-size: 22px; }
+  .admin-strip small { margin-top: 4px; font-size: 9.5px; }
+  .admin-strip span { font-size: 12px; }
+
+  /* Hero: same story, about two thirds of the height. */
+  .ao-hero-inner { padding: 16px 16px 14px; }
+  .ao-hero-title { font-size: 19px; }
+  .ao-hero-figure { margin-top: 8px; gap: 10px; }
+  .ao-hero-number { font-size: 54px; }
+  .ao-hero-trend { margin-top: 8px; }
+  .ao-hero-trend .ao-bars { height: 34px; }
+  .ao-hero-stats { margin-top: 10px; gap: 6px; }
+  .ao-hero-stats button { min-height: 66px; padding: 8px 10px; }
+  .ao-hero-stats strong { font-size: 20px; margin-top: 0; }
+  .ao-hero-stats button > svg { display: none; }
+}

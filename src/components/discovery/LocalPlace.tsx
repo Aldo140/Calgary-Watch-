@@ -30,6 +30,8 @@ import { OwnerPitch, PlanIt, StoryCard } from './ProfileExtras';
 import { isOwnerVerified } from '../../lib/verified';
 import { spotlightForProfile } from '../../lib/spotlights';
 import { SpotlightCard } from '../spotlight/SpotlightCard';
+import { featureForEntity } from '../../lib/features';
+import { FeatureCard } from '../feature/FeatureCard';
 import { MEMBER_VISITS } from '../../data/memberVisits';
 import { MemberVisitCard } from './MemberVisitCard';
 
@@ -106,6 +108,7 @@ export function LocalPlace({ place, all, occurrences }: { place: Business; all: 
   }, []);
   const note = place.partner ? undefined : LOCAL_NOTES[place.id];
   const spotlight = spotlightForProfile(place.id);
+  const feature = featureForEntity(place);
   const site = place.website || place.sources.find(s => s.kind === 'official')?.url;
   const season = place.socials.season;
   const instagram = place.socials.instagram && /^https:\/\//.test(place.socials.instagram) ? place.socials.instagram : undefined;
@@ -248,6 +251,7 @@ export function LocalPlace({ place, all, occurrences }: { place: Business; all: 
 
         {MEMBER_VISITS[place.id] ? <MemberVisitCard visit={MEMBER_VISITS[place.id]} name={name} /> : null}
         {spotlight ? <SpotlightCard spotlight={spotlight} at="profile" entities={all} compact /> : null}
+        {feature ? <FeatureCard feature={feature} at="profile" /> : null}
         {spot ? <NextUp date={spot} now={now} count={ahead.count} onNow={spot === ahead.onNow} /> : null}
         {spot ? <PlanIt date={spot} place={place} /> : null}
 

@@ -8747,5 +8747,192 @@
         }
       }
     ]
+  },
+  {
+    "source": {
+      "id": "comedy-cave",
+      "name": "The Comedy Cave",
+      "approved": true,
+      "hosts": [
+        "comedycave.com",
+        "www.showpass.com",
+        "showpass.com"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "comedy-cave-jarvis-zawatsky-2026-12",
+        "input": {
+          "kind": "event",
+          "venue": "The Comedy Cave",
+          "address": "1020 8 Avenue SW, Calgary, AB",
+          "neighbourhood": "Downtown West End",
+          "organizer": "The Comedy Cave",
+          "pricing": "paid",
+          "title": "Jarvis Zawatsky at The Comedy Cave",
+          "tags": [
+            "comedy",
+            "stand-up comedy",
+            "comedy club",
+            "date night"
+          ],
+          "categories": [
+            "arts",
+            "nightlife",
+            "indoor"
+          ],
+          "priceRange": [
+            15,
+            15
+          ],
+          "summary": "Saskatchewan comic Jarvis Zawatsky headlines Calgary’s comedy club, Dec. 7 to 12: relatable stand-up about his generation, dating, family and growing up on the Prairies.",
+          "description": "Jarvis Zawatsky is the headliner at The Comedy Cave from Monday, December 7 to Saturday, December 12, 2026. The Cave describes his set as relatable stand-up about his generation, dating, family and growing up on the Prairies.\n\nShows are at 7:30 pm, with general admission at $15 on Showpass (Monday is The Workshop open mic with a buy-one, get-one-half-off ticket). The Dinner & Show Experience adds a rib dinner at 6:30 pm ($39.99 for two). Acts are subject to change.",
+          "sourceUrl": "https://www.showpass.com/performing-december-7-gene-harding/",
+          "tickets": "https://www.showpass.com/o/comedy-cave/",
+          "start": "2026-12-07T19:30:00-06:00",
+          "end": "2026-12-12T21:00:00-06:00"
+        }
+      },
+      {
+        "id": "comedy-cave-nick-viagas-2026-12",
+        "input": {
+          "kind": "event",
+          "venue": "The Comedy Cave",
+          "address": "1020 8 Avenue SW, Calgary, AB",
+          "neighbourhood": "Downtown West End",
+          "organizer": "The Comedy Cave",
+          "pricing": "paid",
+          "title": "Nick Viagas at The Comedy Cave",
+          "tags": [
+            "comedy",
+            "stand-up comedy",
+            "comedy club",
+            "date night"
+          ],
+          "categories": [
+            "arts",
+            "nightlife",
+            "indoor"
+          ],
+          "priceRange": [
+            15,
+            15
+          ],
+          "summary": "New York comic Nick Viagas headlines The Comedy Cave, Dec. 14 to 19: sharp observations, smart storytelling and an offbeat perspective.",
+          "description": "Nick Viagas, a New York comedian, headlines The Comedy Cave from Monday, December 14 to Saturday, December 19, 2026. He’s a regular at The Stand and New York Comedy Club, runs the monthly show Struggle Bus with Ivy Wolk at Sesh Comedy, and made his TV debut this year on Comics Unleashed (CBS).\n\nShows are at 7:30 pm with general admission at $15 on Showpass. Acts are subject to change.",
+          "sourceUrl": "https://www.showpass.com/performing-december-14-nick-viagas/",
+          "tickets": "https://www.showpass.com/o/comedy-cave/",
+          "start": "2026-12-14T19:30:00-06:00",
+          "end": "2026-12-19T21:00:00-06:00"
+        }
+      },
+      {
+        "id": "comedy-cave-local-showcase-christmas-2026",
+        "input": {
+          "kind": "event",
+          "venue": "The Comedy Cave",
+          "address": "1020 8 Avenue SW, Calgary, AB",
+          "neighbourhood": "Downtown West End",
+          "organizer": "The Comedy Cave",
+          "pricing": "paid",
+          "title": "Local Showcase: Christmas at The Comedy Cave (open Christmas Day)",
+          "tags": [
+            "comedy",
+            "stand-up comedy",
+            "christmas",
+            "holiday",
+            "local comedians"
+          ],
+          "categories": [
+            "arts",
+            "nightlife",
+            "holiday",
+            "indoor"
+          ],
+          "priceRange": [
+            10,
+            10
+          ],
+          "summary": "$10 local stand-up every night of the Christmas break, Dec. 22 to 26 and 29 to 30, including Christmas Eve, Christmas Day and Boxing Day.",
+          "description": "The Comedy Cave stays open through the Christmas break with Local Showcase: experienced Calgary comedians getting more stage time and working out new material. Shows are at 7:30 pm on December 22, 23, 24, 25, 26, 29 and 30, 2026, at $10 general admission.\n\nYes, the Cave is open on Christmas Day: “the presents are opened, the turkey’s been carved, someone’s asleep on the couch,” as the club puts it, so it’s time for comedy.",
+          "sourceUrl": "https://www.showpass.com/dec-25th-local-showcase-merry-christmas-yes-were-open/",
+          "tickets": "https://www.showpass.com/o/comedy-cave/",
+          "start": "2026-12-22T19:30:00-06:00",
+          "end": "2026-12-30T21:00:00-06:00"
+        }
+      },
+      {
+        "id": "comedy-cave-nye-dinner-show-gala-2026",
+        "input": {
+          "kind": "event",
+          "venue": "The Comedy Cave",
+          "address": "1020 8 Avenue SW, Calgary, AB",
+          "neighbourhood": "Downtown West End",
+          "organizer": "The Comedy Cave",
+          "pricing": "paid",
+          "title": "NYE Early Dinner & Show Gala at The Comedy Cave",
+          "tags": [
+            "comedy",
+            "new year's eve",
+            "nye",
+            "dinner and show",
+            "champagne toast"
+          ],
+          "categories": [
+            "arts",
+            "nightlife",
+            "holiday",
+            "food",
+            "indoor"
+          ],
+          "priceRange": [
+            45,
+            45
+          ],
+          "summary": "Dinner, three comedians headlined by Gerard Michaels, and an East Coast New Year’s countdown with a champagne toast. $45 + GST.",
+          "description": "The Comedy Cave’s early New Year’s Eve: dinner, three hand-picked comedians headlined by Gerard Michaels, and an East Coast countdown complete with a champagne toast, wrapping up before 10 pm. Tickets are $45 plus GST on Showpass.\n\nPrefer to see midnight at the club? The NYE Countdown Show starts at 10 pm.",
+          "sourceUrl": "https://www.showpass.com/the-caves-nye-early-dinner-show-gala/",
+          "tickets": "https://www.showpass.com/the-caves-nye-early-dinner-show-gala/",
+          "start": "2026-12-31T18:00:00-06:00",
+          "end": "2026-12-31T21:45:00-06:00"
+        }
+      },
+      {
+        "id": "comedy-cave-nye-countdown-show-2026",
+        "input": {
+          "kind": "event",
+          "venue": "The Comedy Cave",
+          "address": "1020 8 Avenue SW, Calgary, AB",
+          "neighbourhood": "Downtown West End",
+          "organizer": "The Comedy Cave",
+          "pricing": "paid",
+          "title": "NYE Countdown Show at The Comedy Cave",
+          "tags": [
+            "comedy",
+            "new year's eve",
+            "nye",
+            "countdown",
+            "champagne toast"
+          ],
+          "categories": [
+            "arts",
+            "nightlife",
+            "holiday",
+            "indoor"
+          ],
+          "priceRange": [
+            25,
+            25
+          ],
+          "summary": "Laugh your way into 2027: three comedians headlined by Gerard Michaels and a midnight champagne toast. $25 + GST.",
+          "description": "The Comedy Cave’s New Year’s Eve Countdown Show features three comedians headlined by Gerard Michaels, and a midnight champagne toast to welcome 2027. Tickets are $25 plus GST on Showpass.",
+          "sourceUrl": "https://www.showpass.com/the-caves-nye-early-dinner-show-gala-2/",
+          "tickets": "https://www.showpass.com/the-caves-nye-early-dinner-show-gala-2/",
+          "start": "2026-12-31T22:00:00-06:00",
+          "end": "2026-12-31T23:55:00-06:00"
+        }
+      }
+    ]
   }
 ]

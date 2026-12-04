@@ -29,6 +29,8 @@ import { GoingButton } from '../plans/GoingButton';
 import { ThursdayNudge } from '../plans/ThursdayNudge';
 import { SpotlightCard } from '../spotlight/SpotlightCard';
 import { spotlightForEntity } from '../../lib/spotlights';
+import { featureForEntity } from '../../lib/features';
+import { FeatureCard } from '../feature/FeatureCard';
 import '../../styles/home.css';
 import '../../styles/home-board.css';
 import '../../styles/markets.css';
@@ -125,6 +127,7 @@ export function EventDetail({ event, all }: { event: Event; all: readonly Discov
   const photo = eventArtwork(event, all);
   const organization = organizerProfile(event, all);
   const spotlight = spotlightForEntity(event);
+  const feature = featureForEntity(event);
   const orgShelf = organization ? SHELVES.find(sh => sh.id === shelfOf(organization)) : undefined;
   const lead = event.summary && event.summary !== event.title && !event.summary.startsWith(`${event.title}, listed by`) ? event.summary : '';
   const description = event.description && event.description !== event.summary ? event.description : lead || event.description;
@@ -208,6 +211,7 @@ export function EventDetail({ event, all }: { event: Event; all: readonly Discov
           </section>
 
           {spotlight ? <SpotlightCard spotlight={spotlight} at="event-page" entities={all} compact /> : null}
+          {feature ? <FeatureCard feature={feature} at="event-page" /> : null}
 
           {organization && orgShelf ? (
             <section className="mk-dsec mk-runby" data-reveal aria-labelledby="ld-runby">

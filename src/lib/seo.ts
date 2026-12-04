@@ -15,6 +15,8 @@ import { DEFAULT_SHARE_ALT, DEFAULT_SHARE_IMAGE, SHARE_CARD, shareCardFor } from
 import { SAFETY_PATH, SAFETY_TOPICS, SAFETY_UPDATED } from '@/src/content/safetyTopics';
 import { safetyJsonLd, safetyPath } from './safety';
 import { SPOTLIGHTS } from '@/src/content/spotlights';
+import { FEATURES } from '@/src/content/features';
+import { featurePath } from './features';
 import { spotlightBySlug, spotlightJsonLd, spotlightPath, SPOTLIGHT_PATH } from './spotlights';
 import { LOCAL_SERVICES } from '../data/localServices';
 import { allShelves, shelfFor } from './cwPicks';
@@ -263,6 +265,10 @@ for (const s of SPOTLIGHTS) {
     image: DEFAULT_IMAGE,
   };
 }
+// Paid holiday Features: indexed (they are the business's holiday listing), disclosed as paid on the page.
+for (const f of FEATURES) {
+  ROUTE_SEO[featurePath(f)] = { title: f.seo.title, description: f.seo.description, index: true, pageType: 'WebPage', dateModified: f.updated, image: DEFAULT_IMAGE };
+}
 // Pick desks (2026-11-12): a desk with 3+ checked companies is the page for "best <trade> Calgary",
 // unless a Best of Calgary list already covers that service (one page per intent). Thinner desks stay noindex.
 const SEO_YEAR = new Date().getFullYear();
@@ -331,6 +337,10 @@ for (const t of SAFETY_TOPICS) {
 
 for (const s of SPOTLIGHTS) {
   ROUTE_BREADCRUMBS[spotlightPath(s)] = [{ name: 'Home', item: `${PRODUCTION_ORIGIN}/` }, { name: 'Events', item: `${PRODUCTION_ORIGIN}/events` }, { name: s.name, item: `${PRODUCTION_ORIGIN}${spotlightPath(s)}` }];
+}
+
+for (const f of FEATURES) {
+  ROUTE_BREADCRUMBS[featurePath(f)] = [{ name: 'Home', item: `${PRODUCTION_ORIGIN}/` }, { name: 'Events', item: `${PRODUCTION_ORIGIN}/events` }, { name: f.name, item: `${PRODUCTION_ORIGIN}${featurePath(f)}` }];
 }
 
 ROUTE_BREADCRUMBS['/picks'] = [{ name: 'Home', item: `${PRODUCTION_ORIGIN}/` }, { name: 'Who to call', item: `${PRODUCTION_ORIGIN}/picks` }];

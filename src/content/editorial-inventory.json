@@ -20540,38 +20540,79 @@
       "name": "The Comedy Cave",
       "website": "https://comedycave.com/",
       "address": "1020 8 Avenue SW, Calgary, AB",
-      "summary": "Calgary's comedy club, live six nights a week.",
-      "description": "Comedy Cave is Calgary's comedy club, celebrating 25 years with live comedy six nights a week on 8 Avenue SW.",
+      "summary": "Calgary’s comedy club for 25 years: a new headliner every week, six nights a week, on 8 Avenue SW.",
+      "description": "The Comedy Cave has been Calgary’s comedy club since 2003, with professional stand-up six nights a week and more than 75 comedians a year from across Canada and the United States, in the West Downtown Entertainment District on 8 Avenue SW.\n\nMondays are The Workshop, a curated open mic that mixes seasoned pros with new voices. The rest of the week a new headliner takes the stage, and the Dinner & Show Experience pairs a rib dinner with the show ($39.99 for two, $59.99 for four). The Laugh Your Pass Off membership is $45 for the rest of 2026 and all of 2027.\n\nFor the 2026 holidays the Cave is open on Christmas Day, runs a Local Showcase through the break, and has two New Year’s Eve shows headlined by Gerard Michaels. It also hosts Christmas parties and private events for 8 to 110 guests. Phone: 403-287-1120.",
       "categories": [
         "nightlife",
+        "arts",
         "food"
       ],
       "tags": [
-        "comedy"
+        "comedy",
+        "comedy club",
+        "stand-up comedy",
+        "open mic",
+        "date night",
+        "christmas party venue",
+        "new year's eve"
       ],
       "sources": [
         {
           "name": "The Comedy Cave",
           "url": "https://comedycave.com/",
           "kind": "official",
-          "retrievedAt": "2026-11-03T16:00:00Z"
+          "retrievedAt": "2026-12-04T16:00:00Z"
+        },
+        {
+          "name": "Comedy Cave on Showpass",
+          "url": "https://www.showpass.com/o/comedy-cave/",
+          "kind": "official",
+          "retrievedAt": "2026-12-04T16:00:00Z"
+        },
+        {
+          "name": "Comedy Cave: Christmas Party Venue",
+          "url": "https://comedycave.com/christmas-party/",
+          "kind": "official",
+          "retrievedAt": "2026-12-04T16:00:00Z"
         }
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/features/comedy-cave/cover.webp",
+          "alt": "Comedy Cave 25th anniversary logo"
+        }
+      ],
       "socials": {
-        "website": "https://comedycave.com/"
+        "website": "https://comedycave.com/",
+        "instagram": "https://www.instagram.com/thecomedycaveyyc/",
+        "facebook": "https://www.facebook.com/ComedyCave/",
+        "tickets": "https://www.showpass.com/o/comedy-cave/"
       },
       "services": [
-        "Bar",
-        "Regular nights"
+        "Live stand-up comedy",
+        "Dinner & show",
+        "Christmas parties",
+        "Private events",
+        "Open mic"
       ],
       "claimed": false,
-      "partner": false,
+      "partner": true,
       "editorialSelection": false,
       "status": "published",
       "verification": "source-checked",
-      "updatedAt": "2026-11-03T16:00:00Z",
-      "email": "thecomedycave@gmail.com"
+      "updatedAt": "2026-12-04T16:00:00Z",
+      "email": "thecomedycave@gmail.com",
+      "phone": "403-287-1120",
+      "featuredNiches": [
+        "comedy",
+        "comedy club",
+        "stand up",
+        "standup",
+        "comedy show",
+        "open mic"
+      ],
+      "featuredUntil": "2027-01-02T00:00:00-06:00",
+      "featuredPlan": "paid"
     },
     {
       "id": "biz-the-royal-bankview",

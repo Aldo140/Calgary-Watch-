@@ -1450,7 +1450,8 @@
   .admin-tool-dialog { border-radius: 26px 26px 0 0; animation: admin-sheet-up 0.24s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
   /* Needs-you strip */
-  .admin-strip { display: block; margin: 0 -12px -4px; }
+  .admin-strip { display: block; margin: 0 -12px -14px; }
+  .admin-desk-loadmore { display: none !important; }
   .admin-strip h2 {
     margin: 0 14px 8px;
     font-size: 12px;

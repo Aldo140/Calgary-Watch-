@@ -72,12 +72,22 @@ it('applies approved concert photos with their exact credits and original ticket
   }
 });
 
-it('adds Michelle Sound’s gallery page after the Contemporary Calgary source without changing the organizer link', () => {
+it('adds Michelle Sound’s and Sanaz Mazinani’s artist pages after the Contemporary Calgary source without changing the organizer link', () => {
   const event: Event = { ...fakeEvent('tectonic-shifts-83b5fc'), sourceId: 'contemporary-calgary', sources: [{ name: 'Contemporary Calgary', url: 'https://www.contemporarycalgary.com/whats-on/tectonic-shifts', kind: 'official' }] };
   const [updated] = applyConfirmedEventDetails([event]) as Event[];
   assert.deepEqual(updated.sources[0], event.sources[0]);
-  assert.equal(updated.sources.length, 2);
+  assert.equal(updated.sources.length, 3);
   assert.equal(updated.sources[1].url, 'https://ceremonialart.ca/michelle-sound-cree-metis/');
   assert.equal(updated.sources[1].kind, 'editorial');
+  assert.equal(updated.sources[2].url, 'https://www.sanazmazinani.com/thresholdii');
   assert.deepEqual(applyConfirmedEventDetails([updated]), [updated]);
+});
+
+it('adds the approved Clarion and Ira Glass press photos', () => {
+  const clarion: Event = { ...fakeEvent('clarion-c028b8'), sourceId: 'ticketmaster-calgary' };
+  const ira: Event = { ...fakeEvent('stories-for-a-saturday-night-10f04b'), sourceId: 'werklund-partner-season-2026-27' };
+  const [c, i] = applyConfirmedEventDetails([clarion, ira]) as Event[];
+  assert.equal(c.image?.credit, 'Marcus Felix');
+  assert.equal(i.image?.src, '/images/events/ira-glass-press-2027.webp');
+  assert.match(i.description, /funny stories with feelings/);
 });

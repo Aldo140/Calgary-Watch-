@@ -21,10 +21,21 @@ function decodeOnce(s: string): string {
   });
 }
 
+/**
+ * Page builders like Squarespace put <style> blocks inside the event body, so a
+ * tag-stripped body can carry raw CSS ("#block-yui_3_17… { --opacity: 100%; … }")
+ * that readers then see as code in the middle of the description.
+ */
+function stripCss(s: string): string {
+  return s
+    .replace(/<(style|script)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/[#.][A-Za-z_][\w-]*[^{}\n]{0,200}\{[^{}]*:[^{}]*\}/g, ' ');
+}
+
 function repair(input: string): string {
   let s = input;
   for (let i = 0; i < 3 && /&(#x?[0-9a-f]+|[a-z]+);/i.test(s); i++) s = decodeOnce(s);
-  return s
+  return stripCss(s)
     .replace(/Â(?=[\s\u00a0])/g, '')        // UTF-8 nbsp read as Windows-1252
     .replace(/â€™/g, '’').replace(/â€œ/g, '“').replace(/â€\u009d/g, '”').replace(/â€“/g, '–').replace(/â€”/g, '—')
     // The same punctuation when the feed's bytes came through as C1 controls ("Â\x80\x93").

@@ -11,6 +11,10 @@ import type { CrimeStatEntry, CrimeYearEntry } from '../src/hooks/useCrimeStats.
 import {
   bandFor,
   buildRankings,
+  compareLine,
+  multiple,
+  perResidentBoard,
+  perThousand,
   displayName,
   findBySlug,
   formatInterval,
@@ -199,5 +203,50 @@ describe('rankNudge', () => {
     assert.equal(shouldShowRankNudge({ signedIn: true, pathname: '/neighbourhoods-guide', done: false }), true);
     assert.equal(opensGame('/check-your-community'), true);
     assert.equal(opensGame('/events'), false);
+  });
+});
+
+describe('per 1,000 residents', () => {
+  // beltline 1000 reports / 25,000 people = 40; bowness 300 / 10,000 = 30;
+  // mckenzie towne is still growing; erin woods is too small; nothing for the rest.
+  const population = new Map([
+    ['beltline', { pop: 25000 }],
+    ['bowness', { pop: 10000 }],
+    ['mckenzie towne', { pop: 14000, growing: true }],
+    ['erin woods', { pop: 800 }],
+  ]);
+  const r = buildRankings(stats, yearly, population);
+  const by = (k: string) => r.find((x) => x.key === k)!;
+
+  it('rates and ranks only communities with a fair population figure', () => {
+    assert.deepEqual(by('beltline').perK, { rate: 40, rank: 1, count: 2, pop: 25000 });
+    assert.deepEqual(by('bowness').perK, { rate: 30, rank: 2, count: 2, pop: 10000 });
+  });
+
+  it('says why a community has no rate', () => {
+    assert.equal(by('mckenzie towne').perK, null);
+    assert.equal(by('mckenzie towne').perKMissing, 'growing');
+    assert.equal(by('erin woods').perKMissing, 'small');
+    assert.equal(buildRankings(stats, yearly, new Map())[0].perKMissing, 'not-counted');
+    assert.equal(by('beltline').perKMissing, null);
+  });
+
+  it('rounds rates to whole numbers from 10 up', () => {
+    assert.equal(perThousand(9429, 25129), 375);
+    assert.equal(perThousand(37, 10000), 3.7);
+  });
+
+  it('boards by rate, highest first', () => {
+    assert.deepEqual(perResidentBoard(r).map((x) => x.key), ['beltline', 'bowness']);
+  });
+
+  it('puts comparisons in words', () => {
+    assert.equal(multiple(1000, 300), '3.3×');
+    assert.equal(multiple(300, 600), 'half');
+    assert.equal(multiple(300, 1000), '30%');
+    assert.equal(multiple(105, 100), null);
+    assert.equal(compareLine(by('beltline'), by('bowness')), 'Beltline had 3.3× as many reports to the City as Bowness');
+    assert.equal(compareLine(by('beltline'), by('bowness'), true), 'Beltline had 1.3× as many reports per resident as Bowness');
+    assert.equal(compareLine(by('bowness'), by('mckenzie towne')), 'Bowness and McKenzie Towne had about the same number of reports to the City');
   });
 });

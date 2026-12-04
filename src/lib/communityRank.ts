@@ -1,4 +1,5 @@
 import type { CrimeStatEntry, CrimeYearEntry } from '../hooks/useCrimeStats';
+import census from '../generated/community-population.json';
 
 /**
  * Rankings behind /check-your-community.
@@ -27,7 +28,32 @@ export interface CommunityRank {
   year: number;
   /** Last full year vs the one before it, or null when there's too little to compare. */
   change: { pct: number; from: number; to: number; fromYear: number; toYear: number } | null;
+  /** Reports per 1,000 residents and the rank on that measure, or null with the reason in `perKMissing`. */
+  perK: { rate: number; rank: number; count: number; pop: number } | null;
+  perKMissing: PerKMissing | null;
 }
+
+/**
+ * Why a community has no per-resident figure. The 2019 civic census is the
+ * newest population count the City publishes, so communities built or still
+ * filling in since then would show rates that are far too high.
+ */
+export type PerKMissing = 'not-counted' | 'growing' | 'small';
+
+export const PER_K_MISSING_LABEL: Record<PerKMissing, string> = {
+  'not-counted': 'No 2019 census population (mostly industrial, parkland or built since 2019)',
+  growing: 'Still growing since the 2019 census, so a per-resident figure would overstate it',
+  small: 'Fewer than 1,000 residents in 2019, too few for a fair per-resident figure',
+};
+
+export interface CensusPopulation { pop: number; growing?: boolean }
+
+/** 2019 civic census, keyed like the 311 data (lowercase community name). */
+export const CENSUS_POPULATION: Map<string, CensusPopulation> = new Map(Object.entries((census as { communities: Record<string, CensusPopulation> }).communities));
+export const CENSUS_YEAR = (census as { year: number }).year;
+
+/** Below this many residents a per-1,000 rate swings on a handful of reports. */
+export const MIN_PER_K_POPULATION = 1000;
 
 export type RankBand = 'Hot' | 'High' | 'Elevated' | 'Calm';
 
@@ -70,15 +96,41 @@ function yearChange(years: CrimeYearEntry[] | undefined, latestYear: number): Co
   return { pct: Math.round(((to - from) / from) * 100), from, to, fromYear: prev.year, toYear: last.year };
 }
 
+/** Whole numbers once a rate reaches 10; one decimal below that. */
+export function perThousand(total: number, pop: number): number {
+  const rate = (total / pop) * 1000;
+  return rate >= 10 ? Math.round(rate) : Math.round(rate * 10) / 10;
+}
+
+function perKMissing(p: CensusPopulation | undefined): PerKMissing | null {
+  if (!p) return 'not-counted';
+  if (p.growing) return 'growing';
+  if (p.pop < MIN_PER_K_POPULATION) return 'small';
+  return null;
+}
+
 export function buildRankings(
   stats: Map<string, CrimeStatEntry>,
   yearly: Map<string, CrimeYearEntry[]>,
+  population: Map<string, CensusPopulation> = CENSUS_POPULATION,
 ): CommunityRank[] {
   // Namespaced keys (edmonton:…) belong to other cities.
   const rows = [...stats.entries()]
     .filter(([key, e]) => !key.includes(':') && e.crime + e.disorder > 0)
     .map(([key, e]) => ({ key, e, total: e.crime + e.disorder }))
     .sort((a, b) => b.total - a.total || a.key.localeCompare(b.key));
+
+  // Per-resident ranking, over the communities with a fair population figure.
+  const rated = rows
+    .filter((row) => !perKMissing(population.get(row.key)))
+    .map((row) => ({ key: row.key, pop: population.get(row.key)!.pop, rate: perThousand(row.total, population.get(row.key)!.pop) }))
+    .sort((a, b) => b.rate - a.rate || a.key.localeCompare(b.key));
+  const perK = new Map<string, NonNullable<CommunityRank['perK']>>();
+  let perRank = 0;
+  rated.forEach((x, i) => {
+    if (i === 0 || x.rate !== rated[i - 1].rate) perRank = i + 1;
+    perK.set(x.key, { rate: x.rate, rank: perRank, count: rated.length, pop: x.pop });
+  });
 
   const count = rows.length;
   let rank = 0;
@@ -98,8 +150,40 @@ export function buildRankings(
       band: bandFor(rank, count),
       year: row.e.year,
       change: yearChange(yearly.get(row.key), row.e.year),
+      perK: perK.get(row.key) ?? null,
+      perKMissing: perK.has(row.key) ? null : perKMissing(population.get(row.key)),
     };
   });
+}
+
+/** Highest reports per 1,000 residents first. */
+export function perResidentBoard(rankings: CommunityRank[], limit = 10): CommunityRank[] {
+  return rankings.filter((r) => r.perK).sort((a, b) => a.perK!.rank - b.perK!.rank || a.key.localeCompare(b.key)).slice(0, limit);
+}
+
+/**
+ * `a` as a multiple of `b`, for "had 2.4× as many reports as": "2.4×", "half",
+ * "60%", or null when the two are within 10% of each other.
+ */
+export function multiple(a: number, b: number): string | null {
+  if (a <= 0 || b <= 0) return null;
+  const x = a / b;
+  if (x >= 0.9 && x <= 1.1) return null;
+  if (x > 1) return `${x >= 10 ? Math.round(x) : x.toFixed(1)}×`;
+  if (x >= 0.45 && x <= 0.55) return 'half';
+  return `${Math.round(x * 100)}%`;
+}
+
+export function compareLine(a: CommunityRank, b: CommunityRank, perResident = false): string {
+  const [x, y] = perResident && a.perK && b.perK ? [a.perK.rate, b.perK.rate] : [a.total, b.total];
+  const m = multiple(x, y);
+  const what = perResident ? 'reports per resident' : 'reports to the City';
+  return m ? `${a.name} had ${m} as many ${what} as ${b.name}` : `${a.name} and ${b.name} had about the same number of ${what}`;
+}
+
+export function compareText(a: CommunityRank, b: CommunityRank): string {
+  const per = a.perK && b.perK ? ` ${compareLine(a, b, true)}.` : '';
+  return `${compareLine(a, b)} this year.${per} How does yours compare?`;
 }
 
 export function findBySlug(rankings: CommunityRank[], slug: string | null | undefined): CommunityRank | undefined {

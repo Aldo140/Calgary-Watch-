@@ -124,10 +124,10 @@ export const ROUTE_SEO: Record<string, SeoConfig> = {
   '/check-your-community': {
     title: 'Where Does Your Calgary Community Rank? | CalgaryWatch',
     description:
-      'Type your Calgary community, guess where it ranks for 311 reports, then see the answer, the trend and how it stacks up against your neighbours.',
+      'Type your Calgary community, guess where it ranks for 311 reports, then see the answer, the rate per 1,000 residents, the trend, and compare it side by side with any other community.',
     index: true,
     pageType: 'WebPage',
-    dateModified: '2026-10-08',
+    dateModified: '2026-12-04',
     image: DEFAULT_IMAGE,
   },
   '/admin': {

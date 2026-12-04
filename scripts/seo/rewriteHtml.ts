@@ -419,7 +419,7 @@ export function buildStaticRouteBody(pathname: string, now = new Date()): string
     },
     '/check-your-community': {
       heading: 'Where does your community rank?',
-      copy: 'Type your Calgary community and guess where it lands for City of Calgary 311 reports this year, then see the answer, how it changed over the last full year, and how it compares with the communities either side. Rankings are totals, not per resident, so busy areas like downtown and around the airport rank higher. These are 311 requests, not police crime statistics, and CalgaryWatch is not affiliated with the City or Calgary Police.',
+      copy: 'Type your Calgary community and guess where it lands for City of Calgary 311 reports this year, then see the answer, how it changed over the last full year, its rate per 1,000 residents, and how it compares side by side with any other community. The main rank counts every report, so busy areas like downtown and around the airport rank higher; the per-resident rate, from the City’s 2019 civic census, evens that out and leaves out communities that have grown since. These are 311 requests, not police crime statistics, and CalgaryWatch is not affiliated with the City or Calgary Police.',
       links: [['/map', 'See it on the live map'], ['/coverage', 'Where the data comes from']],
     },
     '/about': {

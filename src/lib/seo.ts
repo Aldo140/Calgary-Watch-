@@ -14,6 +14,8 @@ import { BEST_PATH, bestCategory, bestIndexJsonLd, bestItemListJsonLd, bestPath 
 import { DEFAULT_SHARE_ALT, DEFAULT_SHARE_IMAGE, SHARE_CARD, shareCardFor } from './shareImage';
 import { SAFETY_PATH, SAFETY_TOPICS, SAFETY_UPDATED } from '@/src/content/safetyTopics';
 import { safetyJsonLd, safetyPath } from './safety';
+import { snapshotRankings, SNAPSHOT_UPDATED } from './communitySnapshot';
+import { communityDescription, communityPath, communityTitle, MIN_INDEXED_REPORTS } from './communityPages';
 import { SPOTLIGHTS } from '@/src/content/spotlights';
 import { FEATURES } from '@/src/content/features';
 import { featurePath } from './features';
@@ -330,6 +332,20 @@ export const ROUTE_BREADCRUMBS: Record<string, { name: string; item: string }[]>
   ],
 };
 
+// One page per Calgary community (/check-your-community/:slug), from the 311
+// snapshot taken at deploy. Quiet communities are rendered but not indexed.
+for (const r of snapshotRankings()) {
+  const path = communityPath(r.slug);
+  ROUTE_SEO[path] = {
+    title: communityTitle(r),
+    description: communityDescription(r),
+    index: r.total >= MIN_INDEXED_REPORTS,
+    pageType: 'WebPage',
+    ...(SNAPSHOT_UPDATED ? { dateModified: SNAPSHOT_UPDATED.slice(0, 10) } : {}),
+    image: DEFAULT_IMAGE,
+  };
+  ROUTE_BREADCRUMBS[path] = [{ name: 'Home', item: `${PRODUCTION_ORIGIN}/` }, { name: 'Check Your Community', item: `${PRODUCTION_ORIGIN}/check-your-community` }, { name: r.name, item: `${PRODUCTION_ORIGIN}${path}` }];
+}
 ROUTE_BREADCRUMBS[SAFETY_PATH] = [{ name: 'Home', item: `${PRODUCTION_ORIGIN}/` }, { name: 'Calgary safety news', item: `${PRODUCTION_ORIGIN}${SAFETY_PATH}` }];
 for (const t of SAFETY_TOPICS) {
   ROUTE_BREADCRUMBS[safetyPath(t)] = [...ROUTE_BREADCRUMBS[SAFETY_PATH], { name: t.label, item: `${PRODUCTION_ORIGIN}${safetyPath(t)}` }];
@@ -359,7 +375,7 @@ export const PRERENDER_ROUTES = Object.entries(ROUTE_SEO)
  * Public utility pages also need correct first-response robots/canonical tags.
  * They are rendered as static files but deliberately excluded from the sitemap.
  */
-export const PRERENDER_OUTPUT_ROUTES = [...PRERENDER_ROUTES, '/unsubscribe', '/plans', ...Object.keys(ROUTE_SEO).filter(route => DISCOVERY_SECTIONS.some(s => route.startsWith(s.path)) || route === '/search')];
+export const PRERENDER_OUTPUT_ROUTES = [...PRERENDER_ROUTES, '/unsubscribe', '/plans', ...snapshotRankings().filter(r => r.total < MIN_INDEXED_REPORTS).map(r => communityPath(r.slug)), ...Object.keys(ROUTE_SEO).filter(route => DISCOVERY_SECTIONS.some(s => route.startsWith(s.path)) || route === '/search')];
 
 /**
  * The SEO config for a route, with its link-preview card: listings, hubs and

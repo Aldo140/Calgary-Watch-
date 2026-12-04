@@ -10,7 +10,7 @@ export const fmt = (n: number) => n.toLocaleString('en-CA');
 export const reducedMotion = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 export function pageLink(r?: CommunityRank, extra = ''): string {
-  return `${window.location.origin}${PATH}${r ? `?c=${r.slug}` : ''}${extra}`;
+  return `${window.location.origin}${PATH}${r ? `/${r.slug}` : ''}${extra}`;
 }
 
 /** Each band's lead colour, from its cover duotone. */

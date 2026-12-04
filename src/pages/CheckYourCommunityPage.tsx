@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Gamepad2, Play, Sparkles } from 'lucide-react';
 import { SiteLayout } from '../components/site/SiteLayout';
 import { useCrimeStats } from '../hooks/useCrimeStats';
@@ -23,14 +23,22 @@ import { Cover, useShapes } from '../components/check/Cover';
 import { HigherLower } from '../components/check/HigherLower';
 import { Wrapped } from '../components/check/Wrapped';
 import { Compare } from '../components/check/Compare';
-import { CommunityPicker, fmt, reducedMotion, ShareActions, shuffled, useCountTo, useMedia, useScrollLock } from '../components/check/shared';
+import { CRIME_DATA_NOTE } from '../lib/communityPages';
+import { CommunityPicker, fmt, PATH, reducedMotion, ShareActions, shuffled, useCountTo, useMedia, useScrollLock } from '../components/check/shared';
 import '../styles/check-community.css';
 
 type Shapes = Map<string, string>;
 
-/** URL params for a compared pair: ?c=first&vs=second. */
-function pairParams(a?: CommunityRank, b?: CommunityRank): Record<string, string> {
-  return { ...(a ? { c: a.slug } : {}), ...(b ? { vs: b.slug } : {}) };
+/** A community's own page, with the second of a compared pair: /check-your-community/first?vs=second. */
+function pairPath(a?: CommunityRank, b?: CommunityRank): string {
+  return `${PATH}${a ? `/${a.slug}` : ''}${b ? `?vs=${b.slug}` : ''}`;
+}
+
+/** The community in the path, plus the compared one and the game flag from the query. */
+function useSelection(rankings: CommunityRank[]) {
+  const { slug } = useParams();
+  const [params] = useSearchParams();
+  return { selected: findBySlug(rankings, slug), versus: findBySlug(rankings, params.get('vs')), params };
 }
 
 /** A name sealed behind a tap. Not knowing is the point. */
@@ -176,6 +184,7 @@ function FinePrint() {
         <li><b>Totals and per resident.</b> The main rank counts every report, so big, busy communities rank higher partly because more people live, work and pass through them. Downtown, the airport and areas around hospitals and LRT stations collect a lot of requests for that reason. The per-1,000-residents figure evens that out.</li>
         <li><b>Population.</b> Per-resident figures use the City's {CENSUS_YEAR} civic census, the newest count by community the City publishes. We leave out communities still growing since then, communities built after it, and those under 1,000 residents: their rates would read far higher than life there really is.</li>
         <li><b>Trends</b> compare the last two full years and skip communities under 100 requests a year, where small numbers swing wildly.</li>
+        <li><b>Looking for crime statistics?</b> {CRIME_DATA_NOTE}</li>
         <li><b>Not official.</b> CalgaryWatch isn't affiliated with the City of Calgary or Calgary Police. In an emergency, call 911.</li>
       </ul>
     </section>
@@ -289,9 +298,8 @@ function DeskReveal({ r, rankings, shapes, guess, onOpen, onPlay }: { r: Communi
 }
 
 function Desktop({ rankings, isLoading }: { rankings: CommunityRank[]; isLoading: boolean }) {
-  const [params, setParams] = useSearchParams();
-  const selected = findBySlug(rankings, params.get('c'));
-  const versus = findBySlug(rankings, params.get('vs'));
+  const navigate = useNavigate();
+  const { selected, versus, params } = useSelection(rankings);
   const compareRef = useRef<HTMLElement>(null);
   const [phase, setPhase] = useState<'guess' | 'reveal'>('reveal');
   const [guess, setGuess] = useState(1);
@@ -319,10 +327,10 @@ function Desktop({ rankings, isLoading }: { rankings: CommunityRank[]; isLoading
     setLocked(null);
     setGuess(Math.round(r.count / 2));
     setPhase(withGuess ? 'guess' : 'reveal');
-    setParams({ c: r.slug });
+    navigate(pairPath(r));
     topRef.current?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth' });
   };
-  const close = () => { setLocked(null); setParams({}); };
+  const close = () => { setLocked(null); navigate(PATH); };
   const play = (from?: CommunityRank) => { setGameStart(from); setGameKey((k) => k + 1); gameRef.current?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth' }); };
   const tint = selected ? BAND_DUOTONE[selected.band].from : '#5038a0';
 
@@ -375,7 +383,7 @@ function Desktop({ rankings, isLoading }: { rankings: CommunityRank[]; isLoading
         </section>
 
         <section ref={compareRef} className="cyc-vs-wrap">
-          {rankings.length > 0 && <Compare rankings={rankings} shapes={shapes} a={selected} b={versus} onChange={(a, b) => { setPhase('reveal'); setParams(pairParams(a, b), { replace: true }); }} />}
+          {rankings.length > 0 && <Compare rankings={rankings} shapes={shapes} a={selected} b={versus} onChange={(a, b) => { setPhase('reveal'); navigate(pairPath(a, b), { replace: true }); }} />}
         </section>
 
         {selected && phase === 'reveal' && <Boards rankings={rankings} shapes={shapes} onOpen={(r) => open(r)} />}
@@ -417,9 +425,8 @@ function CoverWall({ rankings, shapes }: { rankings: CommunityRank[]; shapes: Sh
 }
 
 function Mobile({ rankings, isLoading }: { rankings: CommunityRank[]; isLoading: boolean }) {
-  const [params, setParams] = useSearchParams();
-  const selected = findBySlug(rankings, params.get('c'));
-  const versus = findBySlug(rankings, params.get('vs'));
+  const navigate = useNavigate();
+  const { selected, versus, params } = useSelection(rankings);
   const [wrapOpen, setWrapOpen] = useState(false);
   const [gameOpen, setGameOpen] = useState(false);
   const [gameStart, setGameStart] = useState<CommunityRank | undefined>();
@@ -439,7 +446,7 @@ function Mobile({ rankings, isLoading }: { rankings: CommunityRank[]; isLoading:
   useEffect(() => { if (selected && !seen) { setWrapOpen(!params.get('vs')); setSeen(true); } }, [selected, seen, params]);
   useEffect(() => { if (params.get('play') && rankings.length) setGameOpen(true); }, [params, rankings.length]);
 
-  const open = (r: CommunityRank) => { setParams({ c: r.slug }); setWrapOpen(true); setSeen(true); };
+  const open = (r: CommunityRank) => { navigate(pairPath(r)); setWrapOpen(true); setSeen(true); };
 
   return (
     <div className="cyc cyc-mob">
@@ -467,7 +474,7 @@ function Mobile({ rankings, isLoading }: { rankings: CommunityRank[]; isLoading:
         <Teasers rankings={rankings} onOpen={open} />
         <Shelf rankings={rankings} shapes={shapes} onOpen={open} limit={10} title="Or pick a cover" />
         <div ref={compareRef}>
-          {rankings.length > 0 && <Compare rankings={rankings} shapes={shapes} a={selected} b={versus} onChange={(a, b) => { setSeen(true); setParams(pairParams(a, b), { replace: true }); }} />}
+          {rankings.length > 0 && <Compare rankings={rankings} shapes={shapes} a={selected} b={versus} onChange={(a, b) => { setSeen(true); navigate(pairPath(a, b), { replace: true }); }} />}
         </div>
         {seen && <Boards rankings={rankings} shapes={shapes} onOpen={open} />}
         <MoreFromUs />
@@ -483,7 +490,7 @@ function Mobile({ rankings, isLoading }: { rankings: CommunityRank[]; isLoading:
           shapes={shapes}
           onClose={() => setWrapOpen(false)}
           onPlay={() => { setWrapOpen(false); setGameStart(selected); setGameOpen(true); }}
-          onAnother={() => { setWrapOpen(false); setParams({}); requestAnimationFrame(() => pickerRef.current?.querySelector('input')?.focus()); }}
+          onAnother={() => { setWrapOpen(false); navigate(PATH); requestAnimationFrame(() => pickerRef.current?.querySelector('input')?.focus()); }}
         />
       )}
       {gameOpen && (
@@ -497,6 +504,16 @@ function Mobile({ rankings, isLoading }: { rankings: CommunityRank[]; isLoading:
 
 export default function CheckYourCommunityPage() {
   const { stats, yearlyStats, isLoading } = useCrimeStats();
+  const [params] = useSearchParams();
+  const navigate = useNavigate();
+  // Links from before communities had their own pages: ?c=slug → /check-your-community/slug.
+  const legacy = params.get('c');
+  useEffect(() => {
+    if (!legacy) return;
+    const rest = new URLSearchParams(params);
+    rest.delete('c');
+    navigate(`${PATH}/${encodeURIComponent(legacy)}${rest.toString() ? `?${rest}` : ''}`, { replace: true });
+  }, [legacy, params, navigate]);
   const rankings = useMemo(() => buildRankings(stats, yearlyStats), [stats, yearlyStats]);
   const mobile = useMedia('(max-width: 760px)');
   return (

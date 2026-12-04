@@ -21,7 +21,7 @@ import { parsePostal, quadrantTypo, QUADRANT_PHRASES, TOWNS, type PostalGuess, t
 
 export interface CommunityMatch {
   community: CalgaryCommunity;
-  /** Same slug /check-your-community?c= and /map?area= take. */
+  /** Same slug /check-your-community/:slug and /map?area= take. */
   slug: string;
   via: 'name' | 'alias' | 'typo';
 }

@@ -1200,7 +1200,7 @@ function WhatToDoSection({
           </Link>
         )}
         {isCalgary && slug && (
-          <Link to={`/check-your-community?c=${slug}`} className="lv-area-link">
+          <Link to={`/check-your-community/${slug}`} className="lv-area-link">
             <Compass size={18} strokeWidth={2} aria-hidden="true" />
             <span><b>Know your community</b><small>A year of {communityName}&rsquo;s reports to the City</small></span>
             <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />

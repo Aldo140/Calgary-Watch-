@@ -285,6 +285,7 @@ export default function App() {
           <Route path="/calgary-neighbourhood-watch" element={<NeighbourhoodWatchGuidePage />} />
           <Route path="/airdrie-crime-map" element={<AirdrieCrimeMapPage />} />
           <Route path="/check-your-community" element={<CheckYourCommunityPage />} />
+          <Route path="/check-your-community/:slug" element={<CheckYourCommunityPage />} />
           {/* Redirect unknown paths to landing page */}
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

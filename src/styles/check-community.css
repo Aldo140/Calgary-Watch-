@@ -504,3 +504,6 @@
   .cyc .cyc-vs-table tbody th { width: 34%; font-size: 13px; }
   .cyc .cyc-vs-table td b { font-size: 21px; }
 }
+.cyc .cyc-vs-try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; font: 600 14px Inter, sans-serif; color: var(--sub); }
+.cyc .cyc-vs-try button { padding: 8px 14px; border-radius: 999px; background: var(--bg-3); color: #fff; font: 700 14px Inter, sans-serif; }
+.cyc .cyc-vs-try button:hover { background: #333; }

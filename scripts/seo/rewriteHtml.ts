@@ -38,6 +38,9 @@ import {
   type CoverageSource,
 } from '../../src/content/coverage.js';
 import { weekAgenda } from '../../src/lib/discoveryCalendar.js';
+import { snapshotRankings, SNAPSHOT_UPDATED } from '../../src/lib/communitySnapshot.js';
+import { CHECK_PATH, communityFacts, communityPath, compareSuggestions, CRIME_DATA_NOTE } from '../../src/lib/communityPages.js';
+import { ladder, toSlug } from '../../src/lib/communityRank.js';
 import type { DiscoveryEntity } from '../../src/types/discovery';
 import { calgaryDateTimeFormat } from '../../src/lib/calgaryTz.js';
 import { WEBINAR } from '../../src/lib/adsWebinar.js';
@@ -221,6 +224,10 @@ function routeSections(pathname: string, now: Date): string {
       return weekPlannerHtml(now);
     case '/community':
       return `<section><h2>Questions people ask</h2>${faqList(COMMUNITY_FAQS)}</section>`;
+    case CHECK_PATH: {
+      const all = [...snapshotRankings()].sort((a, b) => a.name.localeCompare(b.name));
+      return `<section><h2>Every Calgary community</h2><ul>${all.map((r) => `<li>${staticLink(communityPath(r.slug), r.name)}</li>`).join('')}</ul></section>`;
+    }
     case '/coverage':
       return `<section><h2>Official feeds collected by our server</h2>${sourceTable(COVERAGE_SERVER_SOURCES)}</section>
         <section><h2>Layers loaded when you open the map</h2>${sourceTable(COVERAGE_BROWSER_SOURCES)}</section>
@@ -264,6 +271,7 @@ export function buildStaticRouteBody(pathname: string, now = new Date()): string
   }
   if (pathname === '/picks' || pathname.startsWith('/picks/')) return picksStaticBody(pathname);
   if (pathname === SAFETY_PATH || pathname.startsWith(`${SAFETY_PATH}/`)) return safetyStaticBody(pathname);
+  if (pathname.startsWith(`${CHECK_PATH}/`)) return communityStaticBody(pathname);
   if (pathname.startsWith(`${SPOTLIGHT_PATH}/`)) return spotlightStaticBody(pathname);
   if (pathname.startsWith(`${FEATURE_PATH}/`)) return featureStaticBody(pathname);
   if (pathname === AIRDRIE_GUIDE_PATH) {
@@ -447,6 +455,28 @@ export function buildStaticRouteBody(pathname: string, now = new Date()): string
   if (!summary) return '';
   const links = summary.links.map(([href, label]) => staticLink(href, label)).join(' · ');
   return `<main data-prerendered-route="${escapeAttr(pathname)}"><article><h1>${escapeText(summary.heading)}</h1><p>${escapeText(summary.copy)}</p><p>${links}</p>${routeSections(pathname, now)}</article></main>`;
+}
+
+/** /check-your-community/:slug, mirroring the community's page: rank, facts, the ranking around it, compare, sources. */
+export function communityStaticBody(pathname: string): string {
+  const rankings = snapshotRankings();
+  const r = rankings.find((x) => communityPath(x.slug) === pathname);
+  if (!r) return '';
+  const facts = communityFacts(r).map(([label, value]) => fact(label, escapeText(value))).join('');
+  const around = ladder(rankings, r.key, 3).map((x) => `<li>#${x.rank} ${x.key === r.key ? `<strong>${escapeText(x.name)}</strong>` : staticLink(communityPath(x.slug), x.name)}: ${x.total.toLocaleString('en-CA')} reports</li>`).join('');
+  const compare = compareSuggestions(rankings, r).map((x) => staticLink(`${communityPath(r.slug)}?vs=${x.slug}`, `${r.name} vs ${x.name}`)).join(' · ');
+  const hood = discoveryRepository.list().find((e) => e.kind === 'neighbourhood' && toSlug(e.title) === r.slug);
+  const updated = SNAPSHOT_UPDATED ? ` Counts as of ${newsDay.format(new Date(SNAPSHOT_UPDATED))}; the live page refreshes them from the City daily.` : '';
+  return `<main data-prerendered-route="${escapeAttr(pathname)}"><article>
+    <header><p>Check your community · Calgary · ${r.year}</p><h1>${escapeText(r.name)}</h1>
+    <p>${escapeText(r.name)} is #${r.rank} of ${r.count} Calgary communities for reports to the City so far in ${r.year}: ${r.total.toLocaleString('en-CA')} 311 requests, from potholes and graffiti to noise and safety concerns.</p></header>
+    <dl>${facts}</dl>
+    <section><h2>Around ${escapeText(r.name)} in the ranking</h2><ol>${around}</ol></section>
+    <section><h2>Compare ${escapeText(r.name)}</h2><p>${compare}</p></section>
+    <section><h2>Looking for crime statistics?</h2><p>${escapeText(CRIME_DATA_NOTE)}</p><p>Call 911 for an emergency or a crime in progress. For Calgary police matters that are not in progress, call 403-266-1234.</p></section>
+    <p>${[hood ? staticLink(entityPath(hood), `${r.name} neighbourhood guide`) : '', staticLink(`/map?area=${r.slug}`, `${r.name} on the live map`), staticLink(CHECK_PATH, 'Every Calgary community')].filter(Boolean).join(' · ')}</p>
+    <p>Source: City of Calgary Open Data, 311 service requests by community; population from the City’s 2019 civic census. These are requests residents made, not police crime statistics. CalgaryWatch isn’t affiliated with the City of Calgary or Calgary Police.${escapeText(updated)}</p>
+  </article></main>`;
 }
 
 /** /spotlight/:slug, mirroring SpotlightPage: headline, dek, how to go, official links and sources. */

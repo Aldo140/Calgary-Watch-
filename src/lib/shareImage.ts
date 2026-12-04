@@ -9,6 +9,10 @@ import { BEST_PATH, bestCategory, publishersOf, rankPlaces } from './bestOf';
 import { BEST_CATEGORIES } from '../content/bestOf';
 import { SPOTLIGHTS } from '../content/spotlights';
 import { SPOTLIGHT_PATH, spotlightBySlug, spotlightPath } from './spotlights';
+import { snapshotRankings } from './communitySnapshot';
+import { CHECK_PATH, changeWords } from './communityPages';
+import { BAND_DUOTONE } from './coverArt';
+import { BAND_LABEL } from './communityRank';
 
 /**
  * Link-preview cards: the picture that shows up when someone shares a
@@ -223,7 +227,30 @@ export function allShareCards(repository: DiscoveryRepository, now = new Date())
     bestIndexCard(),
     ...BEST_CATEGORIES.map(c => bestCard(c.slug)!),
     ...SPOTLIGHTS.map(s => spotlightCard(s.slug)!),
+    ...snapshotRankings().map(r => communityCard(r.slug)!),
   ];
+}
+
+/** A community's rank as the big mark, on its band's colours, with the per-resident rate and trend. */
+function communityCard(slug: string): ShareCard | undefined {
+  const r = snapshotRankings().find(x => x.slug === slug);
+  if (!r) return undefined;
+  const path = `${CHECK_PATH}/${r.slug}`;
+  const band = BAND_DUOTONE[r.band];
+  return {
+    path: cardPath(path), theme: 'local', label: `Check your community · ${r.year}`,
+    title: r.name,
+    lines: [
+      `#${r.rank} of ${r.count} for reports to the City`,
+      r.perK ? `${r.perK.rate.toLocaleString('en-CA')} per 1,000 residents` : `${r.total.toLocaleString('en-CA')} reports so far this year`,
+      ...(r.change ? [changeWords(r)!.split(':')[0]] : []),
+    ],
+    pill: BAND_LABEL[r.band],
+    mark: `#${r.rank}`,
+    colors: { from: band.from, to: band.to, ink: '#ffffff' },
+    footer: `calgarywatch.ca${path}`,
+    alt: `${r.name}: #${r.rank} of ${r.count} Calgary communities for reports to the City in ${r.year}. CalgaryWatch.`,
+  };
 }
 
 function bestCard(slug: string): ShareCard | undefined {
@@ -270,6 +297,7 @@ export function shareCardFor(pathname: string, repository: DiscoveryRepository, 
   if (clean === BEST_PATH) return bestIndexCard();
   if (clean.startsWith(`${BEST_PATH}/`)) return bestCard(clean.slice(BEST_PATH.length + 1));
   if (clean.startsWith(`${SPOTLIGHT_PATH}/`)) return spotlightCard(clean.slice(SPOTLIGHT_PATH.length + 1));
+  if (clean.startsWith(`${CHECK_PATH}/`)) return communityCard(clean.slice(CHECK_PATH.length + 1));
   const [section, slug] = clean.split('/').filter(Boolean);
   const kind = DISCOVERY_SECTIONS.find(s => s.path === `/${section}`)?.kind;
   const entity = kind && slug ? repository.find(kind, slug) : undefined;

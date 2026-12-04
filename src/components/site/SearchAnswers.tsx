@@ -75,7 +75,7 @@ function CommunityCard({ match, intent, reports, boundaries, now }: { match: Com
         <p className="cw-answer-lead">What neighbours, police and the City have posted about {community.name}, newest first.</p>
         <div className="cw-answer-actions">
           <Link className="cw-answer-primary" to={`/map?area=${slug}`}>See {community.name} on the live map <ArrowUpRight size={16} aria-hidden="true" /></Link>
-          <Link to={`/check-your-community?c=${slug}`}>A year of reports to the City</Link>
+          <Link to={`/check-your-community/${slug}`}>A year of reports to the City</Link>
           <Link to="/map?settings=alerts"><Bell size={15} aria-hidden="true" /> Alerts for my area</Link>
         </div>
       </div>
@@ -268,7 +268,7 @@ function StreetCard({ street, reports, now }: { street: StreetGuess; reports: La
           <div className="cw-answer-actions">
             <Link className="cw-answer-primary" to={`/search?q=${encodeURIComponent(hood.community.name.toLowerCase())}`}>Reports in {hood.community.name} <ArrowUpRight size={16} aria-hidden="true" /></Link>
             <Link to={`/map?area=${hood.slug}`}>Open the live map there</Link>
-            <Link to={`/check-your-community?c=${hood.slug}`}>A year of reports to the City</Link>
+            <Link to={`/check-your-community/${hood.slug}`}>A year of reports to the City</Link>
           </div>
         )}
       </div>

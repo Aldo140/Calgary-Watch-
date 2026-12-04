@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { ArrowLeftRight, Check, Link2, Share2, X } from 'lucide-react';
 import { compareLine, compareText, PER_K_MISSING_LABEL, type CommunityRank } from '../../lib/communityRank';
+import { compareSuggestions } from '../../lib/communityPages';
 import { Cover } from './Cover';
 import { CommunityPicker, fmt, pageLink } from './shared';
 
 /**
  * Two communities side by side: totals, per resident, what people reported,
- * and the trend. The pair lives in the URL (?c=…&vs=…) so a comparison can be
+ * and the trend. The pair lives in the URL (/check-your-community/first?vs=second) so a comparison can be
  * sent to a neighbour as a link.
  */
 
@@ -37,7 +38,7 @@ export function Compare({ rankings, shapes, a, b, onChange }: {
 
   const share = async () => {
     if (!both) return;
-    const url = pageLink(both[0], `&vs=${both[1].slug}`);
+    const url = pageLink(both[0], `?vs=${both[1].slug}`);
     const text = compareText(both[0], both[1]);
     if (typeof navigator.share === 'function') {
       try { await navigator.share({ title: `${both[0].name} vs ${both[1].name}`, text, url }); return; } catch { /* dismissed */ }
@@ -64,6 +65,12 @@ export function Compare({ rankings, shapes, a, b, onChange }: {
         <span className="cyc-vs-mark" aria-hidden="true">vs</span>
         <Slot r={b} rankings={rankings} shape={b && shapes.get(b.key)} onPick={(r) => onChange(a, r)} onClear={() => onChange(a, undefined)} placeholder="Second community" />
       </div>
+
+      {a && !b && (
+        <p className="cyc-vs-try">Try {a.name} against
+          {compareSuggestions(rankings, a).map((x) => <button key={x.key} type="button" onClick={() => onChange(a, x)}>{x.name}</button>)}
+        </p>
+      )}
 
       {both && (
         <>

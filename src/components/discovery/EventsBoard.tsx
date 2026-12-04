@@ -21,6 +21,8 @@ import { discoveryRepository } from '../../data/discovery';
 import { resolvePicks } from '../../lib/dateNight';
 import { activeSpotlight } from '../../lib/spotlights';
 import { SpotlightCard } from '../spotlight/SpotlightCard';
+import { activeFeature } from '../../lib/features';
+import { FeatureCard } from '../feature/FeatureCard';
 import { eventArtwork, listingImageSrc } from '../../lib/organizations';
 import '../../styles/home.css';
 import '../../styles/home-board.css';
@@ -94,6 +96,7 @@ export function EventsBoard({ title, items, upcoming, when, interests, query, pe
   const now = useMemo(() => new Date(), []);
   const today = calgaryDate(now);
   const spotlight = activeSpotlight(now);
+  const feature = activeFeature(now);
   const board = useMemo(() => buildEventsBoard(items, now), [items, now]);
   const reduce = useReducedMotion();
   const [shown, setShown] = useState(() => initialDayCount(board.days));
@@ -207,6 +210,8 @@ export function EventsBoard({ title, items, upcoming, when, interests, query, pe
         {!query && spotlight ? <SpotlightCard spotlight={spotlight} at="events" entities={discoveryRepository.list()} compact /> : null}
 
         {!query ? <DateNight now={now} period={period} /> : null}
+
+        {!query && feature ? <FeatureCard feature={feature} at="events" /> : null}
 
         {board.running.length ? <Running events={board.running} now={now} /> : null}
 

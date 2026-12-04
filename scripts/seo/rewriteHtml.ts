@@ -46,6 +46,7 @@ import { allShelves, askFor, pickDeskPath, shelfFor } from '../../src/lib/cwPick
 import { deskFaq, deskIndexable, seoNounInline } from '../../src/lib/pickSeo.js';
 import { SERVICE_GROUPS, type ServiceGroup } from '../../src/data/localServices.js';
 import { SPOTLIGHT_PATH, spotlightBySlug } from '../../src/lib/spotlights.js';
+import { FEATURE_PATH, featureBySlug } from '../../src/lib/features.js';
 import { BEST_PATH, bestCategory, bestPath, publishersOf, rankPlaces, sourceOf, sourcesFor } from '../../src/lib/bestOf.js';
 import { SAFETY_CONTACTS, SAFETY_FAQS, SAFETY_PATH, SAFETY_TOPICS } from '../../src/content/safetyTopics.js';
 import { NEWS_FEEDS } from '../../src/content/newsFeeds.js';
@@ -264,6 +265,7 @@ export function buildStaticRouteBody(pathname: string, now = new Date()): string
   if (pathname === '/picks' || pathname.startsWith('/picks/')) return picksStaticBody(pathname);
   if (pathname === SAFETY_PATH || pathname.startsWith(`${SAFETY_PATH}/`)) return safetyStaticBody(pathname);
   if (pathname.startsWith(`${SPOTLIGHT_PATH}/`)) return spotlightStaticBody(pathname);
+  if (pathname.startsWith(`${FEATURE_PATH}/`)) return featureStaticBody(pathname);
   if (pathname === AIRDRIE_GUIDE_PATH) {
     const comparisons = AIRDRIE_MAP_COMPARISON.map((row) => `
       <tr>
@@ -457,6 +459,23 @@ function spotlightStaticBody(pathname: string): string {
     <section><h2>How to go</h2><p>${escapeText(`${s.venue.name}, ${s.venue.address}. ${s.venue.hours}.${s.links[0]?.note ? ` ${s.links[0].note}.` : ''}`)}</p></section>
     <section><h2>What’s next</h2><p>${escapeText(s.future)}</p></section>
     <section><h2>Official links</h2><ul>${links}</ul></section><section><h2>Sources</h2><ul>${sources}</ul></section>
+    <p>${staticLink('/events', 'Events in Calgary this week')} · ${staticLink('/date-night', 'Date night ideas')}</p></article></main>`;
+}
+
+/** /feature/:slug, mirroring FeaturePage: lineup, New Year's Eve, offers, visit, disclosure and sources. */
+function featureStaticBody(pathname: string): string {
+  const f = featureBySlug(pathname.split('/')[2]);
+  if (!f) return '';
+  const shows = f.shows.map(s => `<li><h3>${escapeText(`${s.act}, ${s.when}`)}</h3><p>${escapeText(s.line)}</p><p>${escapeText([s.time, s.price].filter(Boolean).join(' · '))} · ${staticLink(s.url, 'Tickets')}</p></li>`).join('');
+  const nye = f.nye.options.map(o => `<li>${escapeText(`${o.name}, ${o.time}, ${o.price}: ${o.detail}`)} ${staticLink(o.url, 'Tickets')}</li>`).join('');
+  const offers = f.offers.map(o => `<li>${escapeText(`${o.title} (${o.price}): ${o.detail}`)} ${staticLink(o.url, o.cta)}</li>`).join('');
+  const sources = f.sources.map(s => `<li>${staticLink(s.url, `${s.publisher}: ${s.label}`)}</li>`).join('');
+  return `<main data-prerendered-route="${escapeAttr(pathname)}"><article><p>${escapeText(f.label)}</p><h1>${escapeText(f.title)}</h1><p>${escapeText(f.dek)}</p>
+    <section><h2>December lineup</h2><ol>${shows}</ol></section>
+    <section><h2>${escapeText(f.nye.title)}</h2><p>${escapeText(f.nye.headlinerLine)}</p><ul>${nye}</ul></section>
+    <section><h2>Gift ideas</h2><ul>${offers}</ul></section>
+    <section><h2>Find it</h2><p>${escapeText(`${f.visit.address}, ${f.visit.area}. ${f.visit.hours} Phone ${f.visit.phone}.`)}</p></section>
+    <p>${escapeText(f.disclosure)}</p><section><h2>Sources</h2><ul>${sources}</ul></section>
     <p>${staticLink('/events', 'Events in Calgary this week')} · ${staticLink('/date-night', 'Date night ideas')}</p></article></main>`;
 }
 

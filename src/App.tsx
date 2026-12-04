@@ -46,6 +46,7 @@ const PartnersPage = lazy(() => import('@/src/pages/PartnersPage'));
 const DateNightPage = lazy(() => import('@/src/pages/DateNightPage'));
 const BestOfPage = lazy(() => import('@/src/pages/BestOfPage'));
 const SpotlightPage = lazy(() => import('@/src/pages/SpotlightPage'));
+const FeaturePage = lazy(() => import('@/src/pages/FeaturePage'));
 const SafetyPage = lazy(() => import('@/src/pages/SafetyPage'));
 const NeighbourhoodWatchGuidePage = lazy(() => import('@/src/pages/NeighbourhoodWatchGuidePage'));
 const AirdrieCrimeMapPage = lazy(() => import('@/src/pages/AirdrieCrimeMapPage'));
@@ -272,6 +273,7 @@ export default function App() {
           <Route path="/picks/:service" element={<PickDeskPage />} />
           <Route path="/review" element={<PickReviewPage />} />
           <Route path="/spotlight/:slug" element={<SpotlightPage />} />
+          <Route path="/feature/:slug" element={<FeaturePage />} />
           <Route path="/safety" element={<SafetyPage />} />
           <Route path="/safety/:slug" element={<SafetyPage />} />
           {/* Event interests, "I'm going", badges and the Thursday picks email. */}

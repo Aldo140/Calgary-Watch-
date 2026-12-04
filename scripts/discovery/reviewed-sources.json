@@ -8507,5 +8507,245 @@
         }
       }
     ]
+  },
+  {
+    "source": {
+      "id": "cf-market-mall",
+      "name": "CF Market Mall",
+      "approved": true,
+      "hosts": [
+        "shops.cadillacfairview.com"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "cf-market-mall-visits-with-santa-2026",
+        "input": {
+          "kind": "event",
+          "venue": "CF Market Mall",
+          "address": "3625 Shaganappi Trail NW, Calgary, AB",
+          "neighbourhood": "Varsity",
+          "title": "Visits with Santa at CF Market Mall",
+          "organizer": "CF Market Mall",
+          "pricing": "paid",
+          "priceRange": [
+            17.5,
+            17.5
+          ],
+          "tags": [
+            "santa",
+            "santa photos",
+            "holiday",
+            "kids",
+            "indoor",
+            "christmas"
+          ],
+          "categories": [
+            "family",
+            "holiday",
+            "indoor"
+          ],
+          "summary": "Book a photo visit with Santa in his new Mail Room set at Centre Court, Nov. 13 to Dec. 23, 2026. $17.50 includes five digital photos.",
+          "description": "Santa is at CF Market Mall’s Centre Court (by Sephora and Reitmans) from November 13 to December 23, 2026, in a brand-new “Santa’s Mail Room” set where the North Pole letters get sorted. Visits are booked by time slot: tickets are $17.50 and include five digital photos, and every visit comes with a holiday treat from Purdys.\n\nHours: Monday to Saturday 11 a.m. to 7 p.m., Sunday 11 a.m. to 6 p.m. Slots fill quickly, so book ahead and arrive a few minutes early. Free surface parking and heated underground parking are on site.\n\nFamilies who need a quieter visit can book Sensitive Santa before the mall opens on Sunday, December 6.",
+          "sourceUrl": "https://shops.cadillacfairview.com/property/cf-market-mall/news-events/e/holiday-visits-with-santa-2026",
+          "tickets": "https://events.cadillacfairview.com/book?inventoryGroup=1253486109&inventory=1094194192&sid=XUqpx26m&lang=EN",
+          "schedulePrecision": "date",
+          "start": "2026-11-13T00:00:00-06:00",
+          "end": "2026-12-24T00:00:00-06:00"
+        }
+      },
+      {
+        "id": "cf-market-mall-sensitive-santa-2026-12-06",
+        "input": {
+          "kind": "event",
+          "venue": "CF Market Mall",
+          "address": "3625 Shaganappi Trail NW, Calgary, AB",
+          "neighbourhood": "Varsity",
+          "title": "Sensitive Santa at CF Market Mall",
+          "organizer": "CF Market Mall",
+          "pricing": "paid",
+          "priceRange": [
+            10,
+            10
+          ],
+          "tags": [
+            "santa",
+            "sensory friendly",
+            "autism",
+            "holiday",
+            "kids",
+            "charity"
+          ],
+          "categories": [
+            "family",
+            "holiday",
+            "community",
+            "indoor"
+          ],
+          "summary": "A quiet, calm Santa visit before the mall opens, for kids and adults with sensory needs. $10, all proceeds to Autism Alliance Canada.",
+          "description": "Sensitive Santa is a quieter, calmer visit with Santa for people with sensory needs. Appointments run at Centre Court before CF Market Mall opens, so there are no crowds or mall noise. The last 2026 date is Sunday, December 6 (the first was November 29).\n\nThe $10 booking fee includes the visit and five digital photos, and all proceeds go to Autism Alliance Canada. Space is very limited, so book a time slot ahead on the mall’s Sensitive Santa page.",
+          "sourceUrl": "https://shops.cadillacfairview.com/property/cf-market-mall/news-events/e/holiday-visits-with-senstive-santa-2026",
+          "tickets": "https://events.cadillacfairview.com/book?inventoryGroup=1253486109&inventory=1959704814&sid=c3P1x26m&lang=EN",
+          "schedulePrecision": "date",
+          "start": "2026-12-06T00:00:00-06:00",
+          "end": "2026-12-07T00:00:00-06:00"
+        }
+      },
+      {
+        "id": "cf-market-mall-mrs-claus-2026-12-05",
+        "input": {
+          "kind": "event",
+          "venue": "CF Market Mall",
+          "address": "3625 Shaganappi Trail NW, Calgary, AB",
+          "neighbourhood": "Varsity",
+          "title": "Meet Mrs. Claus at CF Market Mall",
+          "organizer": "CF Market Mall",
+          "pricing": "free",
+          "tags": [
+            "mrs. claus",
+            "holiday",
+            "kids",
+            "free",
+            "indoor",
+            "christmas"
+          ],
+          "categories": [
+            "family",
+            "holiday",
+            "indoor"
+          ],
+          "summary": "Mrs. Claus roams CF Market Mall Saturday and Sunday, Dec. 5 and 6, noon to 4 p.m. Free; bring your own camera.",
+          "description": "Mrs. Claus is out around CF Market Mall on weekends this season, starting from Centre Court, to share holiday cheer with shoppers. This listing covers Saturday, December 5 and Sunday, December 6, 2026, from noon to 4 p.m. both days.\n\nIt’s free and there’s nothing to book: elves are on hand to help you take photos on your own phone. Her last weekend is December 19 and 20.",
+          "sourceUrl": "https://shops.cadillacfairview.com/property/cf-market-mall/news-events/e/holiday-visits-with-ms-claus-2026",
+          "schedulePrecision": "date",
+          "start": "2026-12-05T00:00:00-06:00",
+          "end": "2026-12-07T00:00:00-06:00"
+        }
+      },
+      {
+        "id": "cf-market-mall-mrs-claus-2026-12-12",
+        "input": {
+          "kind": "event",
+          "venue": "CF Market Mall",
+          "address": "3625 Shaganappi Trail NW, Calgary, AB",
+          "neighbourhood": "Varsity",
+          "title": "Meet Mrs. Claus at CF Market Mall",
+          "organizer": "CF Market Mall",
+          "pricing": "free",
+          "tags": [
+            "mrs. claus",
+            "holiday",
+            "kids",
+            "free",
+            "indoor",
+            "christmas"
+          ],
+          "categories": [
+            "family",
+            "holiday",
+            "indoor"
+          ],
+          "summary": "Mrs. Claus roams CF Market Mall Saturday and Sunday, Dec. 12 and 13, noon to 4 p.m. Free; bring your own camera.",
+          "description": "Mrs. Claus is out around CF Market Mall on weekends this season, starting from Centre Court, to share holiday cheer with shoppers. This listing covers Saturday, December 12 and Sunday, December 13, 2026, from noon to 4 p.m. both days.\n\nIt’s free and there’s nothing to book: elves are on hand to help you take photos on your own phone. Her last weekend is December 19 and 20.",
+          "sourceUrl": "https://shops.cadillacfairview.com/property/cf-market-mall/news-events/e/holiday-visits-with-ms-claus-2026",
+          "schedulePrecision": "date",
+          "start": "2026-12-12T00:00:00-06:00",
+          "end": "2026-12-14T00:00:00-06:00"
+        }
+      },
+      {
+        "id": "cf-market-mall-mrs-claus-2026-12-19",
+        "input": {
+          "kind": "event",
+          "venue": "CF Market Mall",
+          "address": "3625 Shaganappi Trail NW, Calgary, AB",
+          "neighbourhood": "Varsity",
+          "title": "Meet Mrs. Claus at CF Market Mall",
+          "organizer": "CF Market Mall",
+          "pricing": "free",
+          "tags": [
+            "mrs. claus",
+            "holiday",
+            "kids",
+            "free",
+            "indoor",
+            "christmas"
+          ],
+          "categories": [
+            "family",
+            "holiday",
+            "indoor"
+          ],
+          "summary": "Mrs. Claus roams CF Market Mall Saturday and Sunday, Dec. 19 and 20, noon to 4 p.m. Free; bring your own camera.",
+          "description": "Mrs. Claus is out around CF Market Mall on weekends this season, starting from Centre Court, to share holiday cheer with shoppers. This listing covers Saturday, December 19 and Sunday, December 20, 2026, from noon to 4 p.m. both days.\n\nIt’s free and there’s nothing to book: elves are on hand to help you take photos on your own phone. Her last weekend is December 19 and 20.",
+          "sourceUrl": "https://shops.cadillacfairview.com/property/cf-market-mall/news-events/e/holiday-visits-with-ms-claus-2026",
+          "schedulePrecision": "date",
+          "start": "2026-12-19T00:00:00-06:00",
+          "end": "2026-12-21T00:00:00-06:00"
+        }
+      },
+      {
+        "id": "cf-market-mall-nespresso-holiday-2026-12-05",
+        "input": {
+          "kind": "event",
+          "venue": "Nespresso Boutique, CF Market Mall",
+          "address": "3625 Shaganappi Trail NW, Calgary, AB",
+          "neighbourhood": "Varsity",
+          "title": "Holiday Magic at Nespresso, CF Market Mall",
+          "organizer": "Nespresso",
+          "pricing": "free",
+          "tags": [
+            "coffee",
+            "holiday",
+            "tasting",
+            "prizes",
+            "free",
+            "indoor"
+          ],
+          "categories": [
+            "food",
+            "holiday",
+            "shopping"
+          ],
+          "summary": "Festive coffee tastings, chocolate bites and a prize wheel at the Nespresso boutique in CF Market Mall, Saturday Dec. 5.",
+          "description": "The Nespresso boutique at CF Market Mall celebrates the season on Saturday, December 5, 2026, with tastings of its new festive coffees, chocolate bites and a spin-the-wheel prize draw. No reservation needed; drop in any time during regular boutique hours.",
+          "sourceUrl": "https://shops.cadillacfairview.com/property/cf-market-mall/news-events/e/holiday-magic-at-nespresso",
+          "schedulePrecision": "date",
+          "start": "2026-12-05T00:00:00-06:00",
+          "end": "2026-12-06T00:00:00-06:00"
+        }
+      },
+      {
+        "id": "cf-market-mall-samsung-reach-for-the-galaxy-2026",
+        "input": {
+          "kind": "event",
+          "venue": "Samsung Experience Store, CF Market Mall",
+          "address": "3625 Shaganappi Trail NW, Calgary, AB",
+          "neighbourhood": "Varsity",
+          "title": "Samsung Reach for the Galaxy holiday event, CF Market Mall",
+          "organizer": "Samsung",
+          "pricing": "free",
+          "tags": [
+            "holiday",
+            "claw machine",
+            "prizes",
+            "tech",
+            "free",
+            "indoor"
+          ],
+          "categories": [
+            "holiday",
+            "shopping"
+          ],
+          "summary": "A holiday claw machine with prizes at the Samsung Experience Store in CF Market Mall, Dec. 19 and 20.",
+          "description": "The Samsung Experience Store at CF Market Mall hosts its Reach for the Galaxy holiday event on Saturday, December 19 and Sunday, December 20, 2026. Try the holiday claw machine for a chance at prizes (first come, first served, while supplies last) and browse gift ideas and the latest Galaxy devices.",
+          "sourceUrl": "https://shops.cadillacfairview.com/property/cf-market-mall/news-events/e/samsung-reach-for-the-galaxy",
+          "schedulePrecision": "date",
+          "start": "2026-12-19T00:00:00-06:00",
+          "end": "2026-12-21T00:00:00-06:00"
+        }
+      }
+    ]
   }
 ]

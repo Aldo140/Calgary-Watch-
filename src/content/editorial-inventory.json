@@ -7997,6 +7997,86 @@
       "updatedAt": "2026-10-25T06:55:57Z"
     },
     {
+      "id": "biz-cf-market-mall",
+      "kind": "business",
+      "slug": "cf-market-mall",
+      "title": "CF Market Mall",
+      "name": "CF Market Mall",
+      "website": "https://shops.cadillacfairview.com/property/cf-market-mall/",
+      "address": "3625 Shaganappi Trail NW, Calgary, AB T3A 0E2",
+      "neighbourhood": "Varsity",
+      "summary": "Northwest Calgary’s Cadillac Fairview shopping centre at Shaganappi Trail and 32 Avenue NW, with seasonal family events like Santa visits, Sensitive Santa and Mrs. Claus.",
+      "description": "CF Market Mall is a Cadillac Fairview shopping centre in Varsity, in northwest Calgary, reached from Shaganappi Trail and 32 Avenue NW. It has free surface parking, heated underground parking and family stalls, a Host Services booth by Old Navy and the kids’ playground (with free wheelchairs), and free public Wi-Fi.\n\nThe mall runs seasonal programs at Centre Court. For the 2026 holidays that means booked Visits with Santa in a new Santa’s Mail Room set (Nov. 13 to Dec. 23), a quieter Sensitive Santa before opening with proceeds to Autism Alliance Canada, and Mrs. Claus roaming the mall on weekends. Stores inside, like Nespresso and Samsung, add their own in-store events. Upcoming dates are listed below.\n\nHours: Monday to Friday 10 a.m. to 9 p.m., Saturday 10 a.m. to 8 p.m., Sunday 10 a.m. to 6 p.m. Holiday hours: Christmas Eve 10 a.m. to 5 p.m., closed Christmas Day, Boxing Day 8 a.m. to 9 p.m., New Year’s Eve 10 a.m. to 5 p.m., New Year’s Day 10 a.m. to 6 p.m. Guest Services: 403-288-5466.",
+      "categories": [
+        "shopping"
+      ],
+      "tags": [
+        "organization",
+        "search-gap",
+        "shopping centre",
+        "mall",
+        "Market Mall",
+        "Cadillac Fairview",
+        "santa",
+        "holiday events",
+        "NW"
+      ],
+      "sources": [
+        {
+          "name": "CF Market Mall",
+          "url": "https://shops.cadillacfairview.com/property/cf-market-mall/",
+          "kind": "official",
+          "retrievedAt": "2026-12-04T00:12:00Z"
+        },
+        {
+          "name": "CF Market Mall — News & Events",
+          "url": "https://shops.cadillacfairview.com/property/cf-market-mall/news-events",
+          "kind": "official",
+          "retrievedAt": "2026-12-04T00:12:00Z"
+        },
+        {
+          "name": "CF Market Mall — Holiday",
+          "url": "https://shops.cadillacfairview.com/property/cf-market-mall/holiday",
+          "kind": "official",
+          "retrievedAt": "2026-12-04T00:12:00Z"
+        },
+        {
+          "name": "CF Market Mall — Visitor Information",
+          "url": "https://shops.cadillacfairview.com/property/cf-market-mall/visitor-info",
+          "kind": "official",
+          "retrievedAt": "2026-12-04T00:12:00Z"
+        },
+        {
+          "name": "CF Market Mall — Contact Us",
+          "url": "https://shops.cadillacfairview.com/property/cf-market-mall/contact-us",
+          "kind": "official",
+          "retrievedAt": "2026-12-04T00:12:00Z"
+        }
+      ],
+      "images": [],
+      "socials": {
+        "website": "https://shops.cadillacfairview.com/property/cf-market-mall/",
+        "whatsOn": "https://shops.cadillacfairview.com/property/cf-market-mall/news-events"
+      },
+      "services": [
+        "Seasonal family events",
+        "Visits with Santa",
+        "Sensitive Santa",
+        "CF SHOP! gift cards",
+        "Free public Wi-Fi",
+        "Free wheelchairs at Host Services",
+        "Free and heated underground parking"
+      ],
+      "phone": "403-288-5466",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-04T00:12:00Z",
+      "updatedAt": "2026-12-04T00:12:00Z"
+    },
+    {
       "id": "biz-montgomery-on-the-bow-bia",
       "kind": "business",
       "slug": "montgomery-on-the-bow-bia",

@@ -55,7 +55,7 @@ export function BusinessReportPanel() {
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead><tr className="text-left text-[0.68rem] uppercase" style={{ color: T.muted, fontFamily: mono }}>
-              <th className="px-4 py-2">Trade</th><th className="px-2 py-2 text-right">Listed</th><th className="px-2 py-2 text-right">White pages</th><th className="px-2 py-2 text-right">Verified</th><th className="px-4 py-2">Niche owner</th>
+              <th className="px-4 py-2">Trade</th><th className="px-2 py-2 text-right">Listed</th><th className="px-2 py-2 text-right whitespace-nowrap">White pages</th><th className="px-2 py-2 text-right">Verified</th><th className="px-4 py-2 whitespace-nowrap">Niche owner</th>
             </tr></thead>
             <tbody>{report.trades.map(r => (
               <tr key={r.trade} className="border-t" style={{ borderColor: T.line }}>
@@ -63,7 +63,7 @@ export function BusinessReportPanel() {
                 <td className="px-2 py-2 text-right tabular-nums">{r.total}</td>
                 <td className="px-2 py-2 text-right tabular-nums">{r.whitePages || ''}</td>
                 <td className="px-2 py-2 text-right tabular-nums">{r.verified || ''}</td>
-                <td className="px-4 py-2">{r.featured.length ? r.featured.map(f => f.title).join(', ') : <span style={{ color: T.muted }}>Open · <Link className="underline" to={`/search?q=${encodeURIComponent(r.trade)}`} target="_blank">see search</Link></span>}</td>
+                <td className="px-4 py-2 whitespace-nowrap">{r.featured.length ? r.featured.map(f => f.title).join(', ') : <span style={{ color: T.muted }}>Open · <Link className="underline" to={`/search?q=${encodeURIComponent(r.trade)}`} target="_blank">see search</Link></span>}</td>
               </tr>
             ))}</tbody>
           </table>

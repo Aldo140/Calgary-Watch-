@@ -1,5 +1,6 @@
 import {useAdminView} from '../../hooks/useAdminView';
 import {useAdminBadge} from '../../hooks/useAdminInbox';
+import { useActiveTabInView } from './WorkspaceTabs';
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { ThursdayPicksPanel, useThursdayData } from './ThursdayPicksPanel';
 import { EmailGallery, useEmailManifest } from './EmailGallery';
@@ -283,6 +284,8 @@ export function WeeklyEmailPlanner({ profiles: liveProfiles, profilesLoading: li
   const weeks = useMemo(() => upcomingDigestWeeks(Date.now(), 8), []);
   const [plannerView, setPlannerView] = useAdminView(['overview','emails','readers','compose','replies','rules'] as const,'overview');
   const replyBadge = useAdminBadge('planner', 'replies');
+  const tabsRef = useRef<HTMLElement>(null);
+  useActiveTabInView(tabsRef, plannerView);
   const [plans, setPlans] = useState<Record<string, DigestContribution>>({});
   const [selectedWeek, setSelectedWeek] = useState(weeks[0]?.weekKey ?? '');
   const [loadedPlan, setLoadedPlan] = useState<DigestContribution | null>(null);
@@ -737,7 +740,7 @@ export function WeeklyEmailPlanner({ profiles: liveProfiles, profilesLoading: li
 
   return (
     <div className="ep">
-      <nav className="ep-tabs" aria-label="Email planner sections">
+      <nav className="ep-tabs" aria-label="Email planner sections" ref={tabsRef}>
         {plannerViews.map((item) => (
           <button key={item.id} type="button" className="ep-tab" aria-current={plannerView === item.id ? 'page' : undefined} onClick={() => selectPlannerView(item.id)}>
             {item.label}{item.count ? <b data-unread={item.unread ? '' : undefined}>{item.count}</b> : null}

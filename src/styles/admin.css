@@ -1581,3 +1581,101 @@
   .ao-hero-stats strong { font-size: 20px; margin-top: 0; }
   .ao-hero-stats button > svg { display: none; }
 }
+
+/* ── Phone padding (Dec 4): breathing room on every admin page ─────────────── */
+@media (max-width: 900px) {
+  .admin-main { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+  .admin-workspace-tabs { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; scroll-padding-inline: 16px; }
+  .admin-section-content > .admin-strip { margin-left: -16px; margin-right: -16px; }
+  .admin-strip h2 { margin-left: 16px; margin-right: 16px; }
+  .admin-strip ul { padding-left: 16px; padding-right: 16px; scroll-padding-inline: 16px; }
+  .admin-shell .admin-panel-header { padding: 16px 16px 12px; }
+  .admin-shell .admin-panel-body.admin-panel-padded { padding: 16px; }
+}
+
+/* Logo in the phone header goes home. */
+.admin-header-home { display: none; }
+@media (max-width: 900px) {
+  .admin-header-home { display: block; flex-shrink: 0; border-radius: 10px; line-height: 0; -webkit-tap-highlight-color: transparent; }
+  .admin-header-home:active { transform: scale(0.94); }
+  .admin-header-home:focus-visible { outline: 2px solid var(--cw-cyan); outline-offset: 2px; }
+}
+
+/* Tab bar editor in the tools sheet. */
+.admin-hotbar-edit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 6px 10px;
+  padding: 10px 10px 10px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.admin-hotbar-edit.is-editing { background: rgba(85, 199, 215, 0.12); border-color: rgba(85, 199, 215, 0.4); }
+.admin-hotbar-edit p { flex: 1; min-width: 0; margin: 0; font-size: 12px; color: #93adc2; line-height: 1.35; }
+.admin-hotbar-edit strong { display: block; color: #fff; font-size: 13px; }
+.admin-hotbar-edit button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.admin-hotbar-edit .admin-hotbar-toggle[aria-pressed="true"] { background: var(--cw-cyan); border-color: transparent; color: #06202c; }
+.admin-hotbar-edit .admin-hotbar-reset { color: #93adc2; }
+.admin-tool-grid > .admin-tool-pin[aria-pressed="true"] { background: rgba(85, 199, 215, 0.16); border-color: var(--cw-cyan); }
+.admin-tool-grid > .admin-tool-pin:disabled { opacity: 0.4; cursor: default; }
+.admin-pin-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--cw-cyan);
+  color: #06202c;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* Email planner tabs on phones: one sticky swipe row, like every other workspace. */
+@media (max-width: 900px) {
+  .admin-shell .ep-tabs {
+    position: sticky;
+    top: calc(63px + env(safe-area-inset-top));
+    z-index: 20;
+    display: flex;
+    gap: 6px;
+    margin: -14px -16px 8px;
+    padding: 10px 16px;
+    overflow-x: auto;
+    scroll-padding-inline: 16px;
+    background: linear-gradient(#f4f6f8 80%, rgba(244, 246, 248, 0));
+  }
+  .admin-shell .ep-tab {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid #d5dfe7;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: none;
+    font-size: 13px;
+    white-space: nowrap;
+    transform: none;
+  }
+  .admin-shell .ep-tab:hover { transform: none; box-shadow: none; }
+  .admin-shell .ep-tab[aria-current="page"] { background: #0d1b29; border-color: #0d1b29; color: #fff; box-shadow: none; }
+  .admin-shell .ep-tab[aria-current="page"] b { background: #fff; color: #0d1b29; }
+  .admin-shell .ep-tab b[data-unread] { background: var(--cw-critical, #d64545); color: #fff; }
+}

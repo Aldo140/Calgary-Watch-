@@ -224,7 +224,7 @@ export default function AdminPage() {
         </>
       }
     >
-      {d.moreIncidents && ["desk", "reports", "people"].includes(section) && <div className="flex flex-wrap items-center gap-2"><span>Report breakdowns cover loaded records. {d.storedIncidentCount === null ? "" : d.storedIncidentCount.toLocaleString() + " total stored reports."}</span><AdminButton variant="outline" onClick={() => { if (db) void adminIncidents.loadMore(db); }}>Load more reports</AdminButton></div>}
+      {d.moreIncidents && ["desk", "reports", "people"].includes(section) && <div className={cn("flex flex-wrap items-center gap-2", section === "desk" && "admin-desk-loadmore")}><span>Report breakdowns cover loaded records. {d.storedIncidentCount === null ? "" : d.storedIncidentCount.toLocaleString() + " total stored reports."}</span><AdminButton variant="outline" onClick={() => { if (db) void adminIncidents.loadMore(db); }}>Load more reports</AdminButton></div>}
       {Object.keys(d.dataErrors).length?<details className="admin-read-warning"><summary>Some reports could not be loaded</summary>{Object.entries(d.dataErrors).map(([name,error])=><p key={name} role="alert"><strong>{name}:</strong> {error}</p>)}</details>:null}
       {work.error ? <details className="admin-read-warning"><summary>Some task counts are unavailable</summary><p role="alert">{work.error}</p></details> : null}
       <AdminSectionBoundary key={section}><Suspense fallback={<Panel title="Opening workspace"><SkeletonRows /></Panel>}>

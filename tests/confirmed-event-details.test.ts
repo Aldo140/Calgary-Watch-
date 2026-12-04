@@ -72,15 +72,25 @@ it('applies approved concert photos with their exact credits and original ticket
   }
 });
 
-it('adds Michelle Sound’s and Sanaz Mazinani’s artist pages after the Contemporary Calgary source without changing the organizer link', () => {
+it('adds Michelle Sound’s, Sanaz Mazinani’s and Shaheer Zazai’s artist pages after the Contemporary Calgary source without changing the organizer link', () => {
   const event: Event = { ...fakeEvent('tectonic-shifts-83b5fc'), sourceId: 'contemporary-calgary', sources: [{ name: 'Contemporary Calgary', url: 'https://www.contemporarycalgary.com/whats-on/tectonic-shifts', kind: 'official' }] };
   const [updated] = applyConfirmedEventDetails([event]) as Event[];
   assert.deepEqual(updated.sources[0], event.sources[0]);
-  assert.equal(updated.sources.length, 3);
+  assert.equal(updated.sources.length, 4);
   assert.equal(updated.sources[1].url, 'https://ceremonialart.ca/michelle-sound-cree-metis/');
   assert.equal(updated.sources[1].kind, 'editorial');
   assert.equal(updated.sources[2].url, 'https://www.sanazmazinani.com/thresholdii');
+  assert.equal(updated.sources[3].url, 'https://www.patelbrown.com/shaheerzazai');
   assert.deepEqual(applyConfirmedEventDetails([updated]), [updated]);
+});
+
+it('adds the Green Fools Jack and the Beanstalk art to both Calgary Pro Musica family concerts', () => {
+  for (const slug of ['jack-and-the-beanstalk-calgary-pro-musica-family-concert-1-pm-e32109', 'jack-and-the-beanstalk-calgary-pro-musica-family-concert-3-30-pm-6e66a7']) {
+    const event: Event = { ...fakeEvent(slug), sourceId: 'calgary-pro-musica' };
+    const [updated] = applyConfirmedEventDetails([event]) as Event[];
+    assert.equal(updated.image?.src, '/images/events/jack-and-the-beanstalk-green-fools-2027.webp');
+    assert.equal(updated.image?.credit, 'Courtesy of Green Fools Theatre');
+  }
 });
 
 it('adds the approved Clarion and Ira Glass press photos', () => {

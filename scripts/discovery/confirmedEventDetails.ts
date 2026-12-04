@@ -2,6 +2,12 @@ import type { DiscoveryEntity, EntityImage } from '../../src/types/discovery';
 
 type EventDetails = { sourceId?: string; organizer?: string; source?: { name: string; url: string }; relatedLinks?: Array<{ name: string; url: string }>; descriptionNote?: string; image?: EntityImage };
 
+const JACK_IMAGE: EntityImage = {
+  src: '/images/events/jack-and-the-beanstalk-green-fools-2027.webp',
+  alt: 'Illustration of a red-haired boy climbing a giant beanstalk surrounded by violins and music notes',
+  credit: 'Courtesy of Green Fools Theatre',
+};
+
 /** Approved editorial details for existing feed listings. Tickets and the canonical listing IDs stay with the feed. */
 const details: Readonly<Record<string, EventDetails>> = {
   'quartetto-di-cremona-552a5c': {
@@ -57,11 +63,20 @@ const details: Readonly<Record<string, EventDetails>> = {
       credit: 'Courtesy of Troupe Vertigo',
     },
   },
+  'jack-and-the-beanstalk-calgary-pro-musica-family-concert-1-pm-e32109': {
+    sourceId: 'calgary-pro-musica',
+    image: JACK_IMAGE,
+  },
+  'jack-and-the-beanstalk-calgary-pro-musica-family-concert-3-30-pm-6e66a7': {
+    sourceId: 'calgary-pro-musica',
+    image: JACK_IMAGE,
+  },
   'tectonic-shifts-83b5fc': {
     sourceId: 'contemporary-calgary',
     relatedLinks: [
       { name: 'More of Michelle Sound’s work (Ceremonial Art)', url: 'https://ceremonialart.ca/michelle-sound-cree-metis/' },
       { name: 'Sanaz Mazinani: Threshold II', url: 'https://www.sanazmazinani.com/thresholdii' },
+      { name: 'Shaheer Zazai at Patel Brown', url: 'https://www.patelbrown.com/shaheerzazai' },
     ],
   },
   'calgary-roughnecks-vs-halifax-thunderbirds-bd79c5': {

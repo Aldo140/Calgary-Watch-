@@ -1,6 +1,6 @@
 import type { DiscoveryEntity, EntityImage } from '../../src/types/discovery';
 
-type EventDetails = { sourceId?: string; organizer?: string; source?: { name: string; url: string }; relatedLink?: { name: string; url: string }; descriptionNote?: string; image?: EntityImage };
+type EventDetails = { sourceId?: string; organizer?: string; source?: { name: string; url: string }; relatedLinks?: Array<{ name: string; url: string }>; descriptionNote?: string; image?: EntityImage };
 
 /** Approved editorial details for existing feed listings. Tickets and the canonical listing IDs stay with the feed. */
 const details: Readonly<Record<string, EventDetails>> = {
@@ -26,6 +26,22 @@ const details: Readonly<Record<string, EventDetails>> = {
       credit: 'Travis Nesbitt',
     },
   },
+  'clarion-c028b8': {
+    image: {
+      src: '/images/events/clarion-live-press-2027.webp',
+      alt: 'Clarion playing live under blue stage lights in front of a crowd',
+      credit: 'Marcus Felix',
+    },
+  },
+  'stories-for-a-saturday-night-10f04b': {
+    sourceId: 'werklund-partner-season-2026-27',
+    descriptionNote: 'This American Life host Ira Glass brings a night of storytelling in the style he pioneered on the radio show: funny stories with feelings, about people who may as well be your neighbours, your friends, or you. Longtime listeners and first-timers alike are welcome.',
+    image: {
+      src: '/images/events/ira-glass-press-2027.webp',
+      alt: 'Ira Glass in red glasses holding a coffee cup in a wood-panelled diner booth',
+      credit: 'McCausland, courtesy of The Steven Barclay Agency',
+    },
+  },
   'yamato-tamayura-61f94c': {
     sourceId: 'werklund-partner-season-2026-27',
     image: {
@@ -43,7 +59,10 @@ const details: Readonly<Record<string, EventDetails>> = {
   },
   'tectonic-shifts-83b5fc': {
     sourceId: 'contemporary-calgary',
-    relatedLink: { name: 'More of Michelle Sound’s work (Ceremonial Art)', url: 'https://ceremonialart.ca/michelle-sound-cree-metis/' },
+    relatedLinks: [
+      { name: 'More of Michelle Sound’s work (Ceremonial Art)', url: 'https://ceremonialart.ca/michelle-sound-cree-metis/' },
+      { name: 'Sanaz Mazinani: Threshold II', url: 'https://www.sanazmazinani.com/thresholdii' },
+    ],
   },
   'calgary-roughnecks-vs-halifax-thunderbirds-bd79c5': {
     organizer: 'Calgary Roughnecks',
@@ -76,9 +95,10 @@ export function applyConfirmedEventDetails(entities: readonly DiscoveryEntity[])
     if (entity.kind !== 'event' || entity.status !== 'published') return entity;
     const update = details[entity.slug];
     if (!update || entity.sourceId !== (update.sourceId ?? 'ticketmaster-calgary')) return entity;
-    const { organizer, source, relatedLink, descriptionNote, image } = update;
+    const { organizer, source, relatedLinks = [], descriptionNote, image } = update;
     const withSource = source ? [{ ...source, kind: 'official' as const }, ...entity.sources.filter(existing => existing.url !== source.url)] : entity.sources;
-    const sources = relatedLink && !withSource.some(existing => existing.url === relatedLink.url) ? [...withSource, { ...relatedLink, kind: 'editorial' as const }] : withSource;
+    const extra = relatedLinks.filter(link => !withSource.some(existing => existing.url === link.url)).map(link => ({ ...link, kind: 'editorial' as const }));
+    const sources = extra.length ? [...withSource, ...extra] : withSource;
     return {
       ...entity,
       ...(organizer ? { organizer } : {}),

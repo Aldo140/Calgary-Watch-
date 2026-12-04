@@ -7702,6 +7702,38 @@
           "start": "2027-01-15T00:00:00-06:00",
           "end": "2027-02-07T00:00:00-06:00"
         }
+      },
+      {
+        "id": "rat-academy-2-gnaw-and-order-2027",
+        "input": {
+          "kind": "event",
+          "title": "Rat Academy 2: Gnaw and Order",
+          "summary": "Fingers and Shrimp, the last two rats in Alberta, are back at the High Performance Rodeo in Batrabbit's scrappy comedy sequel.",
+          "description": "Evicted from their Whyte Avenue alley, Fingers and Shrimp go looking for a new home and end up taking the law into their own tiny paws. Written and performed by Katie Yoner and Dayna Lea Hoffmann with director Joseph McManus, the sequel to the award-winning Rat Academy premiered at the 2025 Edmonton Fringe after a NextFest preview. No need to have seen the first show.\n\nPresented by One Yellow Rabbit at the High Performance Rodeo, Jan. 19–23, 2027, nightly at 7:30 pm in the Heather Edwards Theatre at Contemporary Calgary. Runs 85 minutes. Tickets from $49 adult and $25 student/arts worker through Werklund Centre. Recommended for ages 8+; mature themes and loud noises.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/events/rat-academy-2-gnaw-and-order-2027.webp",
+            "alt": "Illustration of a rat reaching its nose up toward a human hand against a glowing red, yellow and green background",
+            "credit": "Courtesy of Batrabbit Productions"
+          },
+          "organizer": "One Yellow Rabbit",
+          "address": "701 11 Street SW, Calgary, AB",
+          "venue": "Heather Edwards Theatre, Contemporary Calgary",
+          "sourceUrl": "https://www.oyr.org/productions/rat-academy-2",
+          "tickets": "https://werklundcentre.ca/events/rat-academy-2-gnaw-and-order",
+          "categories": [
+            "arts",
+            "theatre"
+          ],
+          "tags": [
+            "festival",
+            "theatre",
+            "comedy",
+            "date night"
+          ],
+          "pricing": "paid",
+          "start": "2027-01-19T19:30:00-06:00",
+          "end": "2027-01-23T20:55:00-06:00"
+        }
       }
     ]
   },

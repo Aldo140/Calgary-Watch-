@@ -1679,3 +1679,184 @@
   .admin-shell .ep-tab[aria-current="page"] b { background: #fff; color: #0d1b29; }
   .admin-shell .ep-tab b[data-unread] { background: var(--cw-critical, #d64545); color: #fff; }
 }
+
+/* ══ Admin v3 (Dec 4): one calm design system, phone first ════════════════════
+   White cards on a cool grey canvas, navy for "you are here", one accent per
+   meaning (red fix, amber waiting, blue info, green fine). Numbers in Bricolage. */
+.admin-shell {
+  --v3-card-shadow: 0 1px 2px rgba(16, 30, 44, 0.04), 0 10px 28px -20px rgba(16, 30, 44, 0.35);
+  --v3-line: #e3e9ef;
+  --v3-ink: #0f1c2a;
+  --v3-muted: #5f7184;
+  --v3-critical: #d0412f;
+  --v3-attention: #d4880f;
+  --v3-signal: #1f6fd1;
+  --v3-ok: #22895a;
+}
+
+/* Shared panels and stat tiles: softer, rounder, same on every page. */
+.admin-shell .admin-panel {
+  border-color: var(--v3-line) !important;
+  border-radius: 20px;
+  box-shadow: var(--v3-card-shadow);
+}
+.admin-shell .admin-panel-header { border-color: var(--v3-line) !important; }
+.admin-shell .admin-panel-heading h2 { font-size: 16px; letter-spacing: -0.015em; color: var(--v3-ink) !important; }
+.admin-shell .admin-stat {
+  border-color: var(--v3-line) !important;
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: var(--v3-card-shadow);
+}
+.admin-shell .admin-stat > span:first-child { letter-spacing: 0.06em; font-size: 10.5px; color: var(--v3-muted) !important; }
+.admin-shell .admin-stat .admin-figure { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; }
+
+/* ── Overview ── */
+.ao .ao-kpi,
+.ao .ao-health,
+.ao-tools { border-color: var(--v3-line); box-shadow: var(--v3-card-shadow); }
+.ao-kpi { border-radius: 20px; }
+.ao-kpi-head { font-weight: 600; color: var(--v3-muted); }
+.ao-kpi-head svg { width: 26px; height: 26px; padding: 6px; border-radius: 9px; background: #eaf2fc; color: var(--v3-signal); }
+.ao-kpi-number { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.035em; color: var(--v3-ink); }
+.ao .ao-health { border-radius: 20px; }
+
+.ao-share { display: block; height: 4px; margin-top: 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+.ao-share > i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #55c7d7, #a5e3ff); }
+.ao-hero-stats button { align-items: stretch; }
+
+/* Catalogue: calm white tiles, the colour lives in the icon and number. */
+.ao-tile {
+  --tile: var(--v3-signal);
+  min-height: 118px;
+  background: #fff !important;
+  color: var(--v3-ink) !important;
+  border: 1px solid var(--v3-line);
+  box-shadow: var(--v3-card-shadow);
+}
+.ao-tile::after { background: color-mix(in srgb, var(--tile) 9%, transparent); right: -26px; bottom: -26px; width: 92px; height: 92px; }
+.ao-tile > svg { width: 34px; height: 34px; padding: 8px; border-radius: 11px; color: var(--tile); background: color-mix(in srgb, var(--tile) 12%, white); }
+.ao-tile strong { color: var(--tile); font-size: 32px; }
+.ao-tile span { color: var(--v3-ink); }
+.ao-tile small { color: var(--v3-muted); opacity: 1; }
+.ao-tile-events { --tile: #1554d1; }
+.ao-tile-markets { --tile: #c4561d; }
+.ao-tile-local { --tile: #1f8a5b; }
+.ao-tile-areas { --tile: #6b4fc7; }
+
+/* Needs you */
+.ny {
+  background: #fff;
+  border: 1px solid var(--v3-line);
+  border-radius: 22px;
+  padding: 18px 16px 8px;
+  box-shadow: var(--v3-card-shadow);
+}
+.ny-head { display: flex; align-items: center; gap: 12px; }
+.ny-head > div { flex: 1; min-width: 0; }
+.ny-head h2 { margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 21px; font-weight: 800; letter-spacing: -0.03em; color: var(--v3-ink); }
+.ny-head p { margin: 2px 0 0; font-size: 13px; color: var(--v3-muted); }
+.ny-total {
+  display: grid;
+  place-items: center;
+  min-width: 46px;
+  height: 46px;
+  padding: 0 8px;
+  border-radius: 15px;
+  background: linear-gradient(160deg, #13304b, #0d1b29);
+  color: #fff;
+  font: 800 20px/1 'Bricolage Grotesque', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 8px 18px -10px rgba(13, 27, 41, 0.8);
+}
+.ny-meter { display: flex; gap: 3px; height: 6px; margin: 14px 0 4px; }
+.ny-meter span { min-width: 8px; border-radius: 99px; }
+.ny-meter [data-tone="critical"], .ny [data-tone="critical"] { --tone: var(--v3-critical); }
+.ny-meter [data-tone="attention"], .ny [data-tone="attention"] { --tone: var(--v3-attention); }
+.ny-meter [data-tone="signal"], .ny [data-tone="signal"] { --tone: var(--v3-signal); }
+.ny-meter span { background: var(--tone); }
+.ny-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 14px 0 2px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--v3-muted);
+}
+.ny-group h3::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--tone); }
+.ny ul { list-style: none; margin: 0; padding: 0; }
+.ny li + li button { border-top: 1px solid #eef2f6; }
+.ny li button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 2px;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  color: var(--v3-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+.ny li button:active { background: #f5f8fb; }
+.ny-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 11%, white);
+}
+.ny li button[data-unread] .ny-icon {
+  color: #fff;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--tone) 88%, white), var(--tone));
+  box-shadow: 0 6px 14px -8px var(--tone);
+}
+.ny-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.ny-text strong { font-size: 15px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+.ny-text small { font-size: 12.5px; color: var(--v3-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ny li em {
+  flex-shrink: 0;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  border-radius: 99px;
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 12%, white);
+}
+.ny-go { flex-shrink: 0; color: #a3b3c2; }
+.ny-clear { display: flex; align-items: center; gap: 12px; padding: 14px 0 10px; }
+.ny-clear > span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: #e6f5ed; color: var(--v3-ok); }
+.ny-clear strong { font-size: 15px; color: var(--v3-ink); }
+.ny-clear p { margin: 2px 0 0; font-size: 12.5px; color: var(--v3-muted); }
+
+/* Phone order: hero, what needs you, reach, health, moderation, catalogue. */
+@media (max-width: 1099px) {
+  .ao-col { display: contents; }
+  .ao-hero { order: 1; }
+  .ao-needs { order: 2; }
+  .ao-kpis { order: 3; }
+  .ao-health { order: 4; }
+  .ao-queue { order: 5; }
+  .ao-catalogue { order: 6; }
+  .ao-tools { order: 7; }
+}
+@media (max-width: 900px) {
+  /* The tab bar and All tools already do this job on a phone. */
+  .ao-tools { display: none; }
+  .ao { gap: 12px; }
+  .ao-hero-stats button { min-height: 78px; }
+  .ny { padding: 16px 14px 6px; }
+  .ao-kpi-wide .ao-kpi-number { font-size: 38px; }
+  .ao-kpi-number { font-size: 30px; }
+}

@@ -43,7 +43,10 @@ export function AttentionQueue({
   deletingId,
   tasks,
   emptyStatus='clear',
+  hideWhenEmpty = false,
 }: {
+  /** The overview lists queues in "Needs you"; this then only shows reports to moderate. */
+  hideWhenEmpty?: boolean;
   emptyStatus?:'loading'|'unavailable'|'clear';
   flagged: Incident[];
   pendingReview: Incident[];
@@ -151,11 +154,12 @@ export function AttentionQueue({
   items.sort((a, b) => a.rank - b.rank || (b.ts ?? 0) - (a.ts ?? 0));
 
   const critical = items.filter((i) => i.tone === 'critical').length;
+  if (hideWhenEmpty && items.length === 0) return null;
   const shown = items.slice(0, 12);
 
   return (
     <Panel
-      title="Needs attention"
+      title={hideWhenEmpty ? 'Reports to moderate' : 'Needs attention'}
       subtitle={
         items.length === 0
           ? emptyStatus==='clear'?'The checked queues have no open work.':emptyStatus==='loading'?'Checking the work queues…':'Some queues could not be checked. Review the errors above.'

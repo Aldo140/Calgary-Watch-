@@ -38,9 +38,9 @@ import { isFirebaseConfigured } from '@/src/firebase';
 import { useAdminData } from '@/src/hooks/useAdminData';
 import { AdminShell, type NavItem } from '@/src/components/admin/AdminShell';
 import { AttentionQueue } from '@/src/components/admin/AttentionQueue';
-import { InboxStrip } from '@/src/components/admin/AdminInboxPanel';
+import { NeedsYou } from '@/src/components/admin/NeedsYou';
 import { AdminInboxProvider, useAdminArrivals, useInboxController, useSeenState } from '@/src/hooks/useAdminInbox';
-import { badgeFor, buildInbox, landingView, unreadOf, type InboxEntry, type InboxInput } from '@/src/lib/adminInbox';
+import { badgeFor, buildInbox, landingView, type InboxEntry, type InboxInput } from '@/src/lib/adminInbox';
 import {WeeklyEmailPlanner} from '../components/admin/WeeklyEmailPlanner';
 import {
   AdminButton, Chip, EmptyState, Field, Figure, Panel, RecordList, SkeletonRows,
@@ -228,7 +228,7 @@ export default function AdminPage() {
       {Object.keys(d.dataErrors).length?<details className="admin-read-warning"><summary>Some reports could not be loaded</summary>{Object.entries(d.dataErrors).map(([name,error])=><p key={name} role="alert"><strong>{name}:</strong> {error}</p>)}</details>:null}
       {work.error ? <details className="admin-read-warning"><summary>Some task counts are unavailable</summary><p role="alert">{work.error}</p></details> : null}
       <AdminSectionBoundary key={section}><Suspense fallback={<Panel title="Opening workspace"><SkeletonRows /></Panel>}>
-      {section === 'desk' && <DeskSection d={d} work={work} preview={preview} onOpen={(id, view) => view ? setSection(id as Section, view) : openSection(id as Section)} entries={entries} onOpenEntry={openEntry} tasks={deskTasks(entries, seen, openEntry)} />}
+      {section === 'desk' && <DeskSection d={d} work={work} preview={preview} onOpen={(id, view) => view ? setSection(id as Section, view) : openSection(id as Section)} entries={entries} onOpenEntry={openEntry} />}
       {section === 'planner' && <WeeklyEmailPlanner profiles={d.digestSubscribers} profilesLoading={!d.digestSubscribersLoaded} profilesError={d.digestSubscribersError} />}
       {section === 'reports' && <ReportsSection d={d} />}
       {section === 'people' && <PeopleSection d={d} />}
@@ -250,25 +250,12 @@ type D = ReturnType<typeof useAdminData>;
 
 // ── Watch desk ────────────────────────────────────────────────────────────────
 
-/** Desk queue rows from the inbox. Reports and feeds render their own rows with actions. */
-const DESK_OWN = new Set(['flagged-reports', 'pending-reports', 'failing-feeds']);
-function deskTasks(entries: InboxEntry[], seen: Parameters<typeof unreadOf>[1], open: (e: InboxEntry) => void) {
-  return entries.filter(e => !DESK_OWN.has(e.id)).map(e => ({
-    id: e.id,
-    tone: e.tone === 'critical' ? 'critical' as const : 'attention' as const,
-    kind: unreadOf(e, seen) ? `${e.label} · New` : e.label,
-    title: e.title.charAt(0).toUpperCase() + e.title.slice(1),
-    detail: e.detail,
-    open: () => open(e),
-  }));
-}
-
 const DEMO_INBOX: InboxInput = {
   pendingClaims: 2, ownerUpdates: 3, marketRequests: 1, newWebinarSignups: 4, socialCorrections: 2,
   socialReview: 7, readerReplies: 2, suggestions: 1, newMembers: 5, pendingReports: 1,
 };
 
-function DeskSection({ d, work, tasks, preview, onOpen, entries, onOpenEntry }: { d: D; work:AdminWorkload; tasks: ReturnType<typeof deskTasks>; preview?: boolean; onOpen: (section: string, view?: string) => void; entries: InboxEntry[]; onOpenEntry: (e: InboxEntry) => void }) {
+function DeskSection({ d, work, preview, onOpen, entries, onOpenEntry }: { d: D; work:AdminWorkload; preview?: boolean; onOpen: (section: string, view?: string) => void; entries: InboxEntry[]; onOpenEntry: (e: InboxEntry) => void }) {
   const live = useAdminPulse(Boolean(d.isAdmin), d.user?.uid);
   const catalogue = useMemo(() => catalogueStats(discoveryRepository.list(), discoveryRepository.occurrences()), []);
   // Dev-only `?preview=demo`: the layout with the Oct 21 2026 audience snapshot
@@ -277,7 +264,6 @@ function DeskSection({ d, work, tasks, preview, onOpen, entries, onOpenEntry }: 
   const apiHealths = demo?.apiHealths ?? d.apiHealths;
   return (
     <>
-      <InboxStrip entries={entries} onOpen={onOpenEntry} />
       <AdminOverview
         name={demo ? 'Aldo' : d.user?.displayName ?? undefined}
         members={demo?.members ?? d.totalUsers}
@@ -288,11 +274,12 @@ function DeskSection({ d, work, tasks, preview, onOpen, entries, onOpenEntry }: 
         apiHealths={apiHealths}
         catalogue={catalogue}
         onOpen={onOpen}
+        needs={<NeedsYou entries={entries} onOpen={onOpenEntry} loading={!demo && (work.loading || d.loadingData)} />}
       >
         <div className="ao-queue" id="admin-attention">
           <AttentionQueue
+            hideWhenEmpty
             emptyStatus={demo ? 'clear' : work.loading||d.loadingData?'loading':work.error||Object.values(d.dataErrors).some(Boolean)?'unavailable':'clear'}
-            tasks={tasks}
             flagged={d.flaggedIncidents}
             pendingReview={d.pendingReviewIncidents}
             apiHealths={apiHealths}

@@ -283,8 +283,13 @@ const COMMUNITY_PHRASES = new Set(CALGARY_COMMUNITIES.flatMap(c => [c.name, ...(
 
 const KIND_ORDER: EntityKind[] = ['event', 'market', 'business', 'guide', 'neighbourhood'];
 
+/** "cf market mall" or "the plaza theatre" names the place "market mall" / "plaza theatre". */
+export function namesPlace(title: string, phrase: string): boolean {
+  return title.split(' ').filter(w => w.length > 2 && w !== 'the').join(' ') === phrase;
+}
+
 export function searchListings(entities: readonly DiscoveryEntity[], occurrences: readonly MarketOccurrence[], q: string, now = new Date()): ListingResults {
-  const query = parseListingQuery(q);
+  let query = parseListingQuery(q);
   const empty: ListingResults = { groups: {}, total: 0, partial: false };
   if (!query.words.length && !query.kinds.length && !query.when && !query.free) return empty;
 
@@ -294,6 +299,10 @@ export function searchListings(entities: readonly DiscoveryEntity[], occurrences
   type Hit = { e: DiscoveryEntity; score: number; matched: number; sure: number; at: number };
   const hits: Hit[] = [];
   const phrase = normalizeWords(expandAbbreviations(q)).join(' ');
+  // "market mall" is a place we list, not "markets" + "mall": keep every word, drop the kind filter.
+  if (query.kinds.length && phrase.includes(' ') && entities.some(e => e.kind === 'business' && namesPlace(normalizeWords(e.title).join(' '), phrase))) {
+    query = { ...query, kinds: [], words: phrase.split(' ').filter(w => !STOP.has(w)).map(stem) };
+  }
   // "Panorama Hills" is a place, not two keywords: listings have to name it.
   const placeName = query.words.length > 1 && COMMUNITY_PHRASES.has(phrase) ? phrase : null;
   // "908 17 ave sw #212": someone looking up the business at that address.
@@ -317,6 +326,8 @@ export function searchListings(entities: readonly DiscoveryEntity[], occurrences
     if (query.kinds.includes(e.kind)) score += 6;
     const title = x.fields[0][2];
     if (phrase.length > 2 && title.includes(phrase)) score += title.startsWith(phrase) ? 12 : 8;
+    // "market mall" → CF Market Mall itself: a place named exactly what was typed (give or take "the" or a short brand prefix) beats listings held there.
+    if (e.kind === 'business' && phrase.includes(' ') && namesPlace(title, phrase)) score += 6;
     score += Math.min(3, (e.scores?.featured ?? 0) + (e.scores?.editorial ?? 0));
     // Verified by the organization: a notch up, never past a better match (verified.ts).
     score += verifiedBoost(e, 'search', now.getTime());

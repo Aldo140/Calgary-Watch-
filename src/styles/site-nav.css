@@ -1,4 +1,11 @@
 /*
+ * --cw-nav-h is the header's height once you scroll, shared with every sticky bar
+ * that tucks under it (profile tabs, day strips, rails). Keep the two in step.
+ */
+:root { --cw-nav-h: 64px; }
+@media (max-width: 640px) { :root { --cw-nav-h: 62px; } }
+
+/*
  * Site header. New class names (cw-nav-*) so none of discovery.css's older
  * .cw-header / .cw-mobile-nav rules (and their breakpoint overrides) apply.
  */
@@ -134,8 +141,9 @@
   .cw-nav-sheet { display: none; }
 }
 @media (max-width: 640px) {
-  .cw-nav { --nav-h: 62px; }
-  .cw-nav[data-scrolled='true'] { --nav-h: 58px; }
+  /* One height on phones: a header that shrinks as you scroll reflows the whole page
+     mid-scroll, and iOS Safari shows that as sticky bars shaking. */
+  .cw-nav, .cw-nav[data-scrolled='true'] { --nav-h: var(--cw-nav-h); transition: background .3s, border-color .3s, color .3s; }
   .cw-nav .cw-wrap.cw-nav-bar { padding-left: 16px; padding-right: 10px; gap: 10px; }
   .cw-nav .cw-wordmark { font-size: 18px; gap: 7px; }
   .cw-nav .cw-wordmark-logo { width: 28px; height: 28px; }

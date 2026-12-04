@@ -17,7 +17,7 @@
   .cw-loc.lp .h-tear-paper { fill: var(--night); }
 
   /* ── Hero: the cover, the name, three numbers and a player row ───────── */
-  .cw-loc.lp .lp-hero { min-height: 100svh; display: flex; flex-direction: column; padding-top: calc(62px + 14px); }
+  .cw-loc.lp .lp-hero { min-height: 100svh; display: flex; flex-direction: column; padding-top: calc(var(--cw-nav-h) + 14px); }
   .cw-loc.lp .lp-hero-in { flex: 1; display: flex; flex-direction: column; justify-content: center; }
   .cw-loc.lp .lp-building { display: none; }
   .cw-loc.lp .lp-hero-copy {
@@ -103,7 +103,7 @@
   /* ── The ribbon and tabs, on the night page ─────────────────────────── */
   .cw-loc.lp .lp-ribbon { background: var(--hi); margin-top: -6px; }
   .cw-loc.lp .lp-ribbon span { color: var(--hink); }
-  .cw-loc.lp .lp-tabs { background: rgba(11, 14, 21, .86); border-bottom: 1px solid var(--line); }
+  .cw-loc.lp .lp-tabs { background: rgb(11, 14, 21); border-bottom: 1px solid var(--line); }
   .cw-loc.lp .lp-tabs a { color: rgba(255, 255, 255, .78); border-color: transparent; background: rgba(255, 255, 255, .07); }
   .cw-loc.lp .lp-tabs a[aria-current] { background: var(--hi); border-color: var(--hi); color: var(--hink); }
   .cw-loc.lp .lp-tabs a[aria-current] span { background: var(--hink); color: var(--hi); }
@@ -259,6 +259,12 @@
   /* The cover lifts away as the hero scrolls off, where the browser can tie motion to scrolling. */
   @supports (animation-timeline: view()) {
     .cw-loc.lp .lp-m-cover { animation: lpm-exit linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+  }
+  /* iOS Safari works scroll-linked animations out on the main thread, on every scroll
+     frame, and that is enough to make the sticky tabs shake. Skip them on iOS. */
+  @supports (-webkit-touch-callout: none) {
+    .cw-loc.lp .lp-m-cover { animation: none; }
+    .cw-loc.lp .lp-dock > .lp-dock-bar { display: none; }
   }
 }
 

@@ -17,8 +17,10 @@
 
 /* ── Sticky tabs ─────────────────────────────────────────────────────── */
 .lp-tabs {
-  position: sticky; top: var(--nav-h, 64px); z-index: 25; margin-top: -1px;
-  background: rgba(250, 248, 243, .92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  /* Flush under the header, solid, no backdrop blur: a gap above the bar or a second
+     blurred sticky layer under the blurred header makes iOS Safari shake it on scroll. */
+  position: sticky; top: var(--cw-nav-h); z-index: 25; margin-top: -1px;
+  background: rgb(250, 248, 243);
   border-bottom: 2px solid var(--ink);
 }
 .lp-tabs-in { display: flex; gap: 6px; padding-top: 10px; padding-bottom: 10px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
@@ -219,7 +221,7 @@
   display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 80px); align-items: start;
   margin-top: clamp(80px, 9vw, 128px); padding-top: clamp(28px, 3vw, 40px); border-top: 2px solid var(--ink);
 }
-.lp-spread-cover { position: sticky; top: calc(var(--nav-h, 64px) + 90px); margin: 0; }
+.lp-spread-cover { position: sticky; top: calc(var(--cw-nav-h) + 90px); margin: 0; }
 .lp-spread-cover .pc {
   box-shadow: 14px 14px 0 var(--ink); transform: rotate(var(--tilt, -1deg));
   transition: transform .9s cubic-bezier(.2, 1.2, .3, 1), box-shadow .3s, opacity .6s;

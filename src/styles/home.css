@@ -300,7 +300,7 @@
   .cw-home2 .cw-wrap { padding-left: 16px; padding-right: 16px; }
   .cw-home2 .h-daily-head { flex-direction: column; }
   .cw-home2 .h-daily-logo { width: 60px; height: 60px; }
-  .cw-home2 .h-hero { margin-top: -62px; min-height: 900px; padding: calc(62px + 28px) 0 120px; }
+  .cw-home2 .h-hero { margin-top: calc(-1 * var(--cw-nav-h)); min-height: 900px; padding: calc(var(--cw-nav-h) + 28px) 0 120px; }
   .cw-home2 .h-hero h1 { font-size: clamp(44px, 12.8vw, 62px); }
   .cw-home2 .h-summary { margin: 16px 0 20px; font-size: 16px; }
   /* iOS reduces the small viewport while Safari/Chrome bars are visible. At

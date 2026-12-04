@@ -5,6 +5,16 @@ import {WorkspaceTabs} from './WorkspaceTabs';
 import {AdminSnapshotNotice} from './AdminSnapshotNotice';
 import { firestoreActionError } from '@/src/lib/firestoreErrors';
 /**
+ * Post images live on the repo's ops-media branch. The site's CSP allows
+ * cdn.jsdelivr.net but not raw.githubusercontent.com, so previews go through
+ * jsDelivr's mirror of the same file (same mapping as scripts/ops/lib/firebase.ts cdnUrl).
+ */
+export function opsMediaUrl(url: string): string {
+  const m = url.match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+\/[^/]+)\/ops-media\/(.+)$/);
+  return m ? `https://cdn.jsdelivr.net/gh/${m[1]}@ops-media/${m[2]}` : url;
+}
+
+/**
  * Operations: the @calgarydaily post queue (CalgaryWatch's sister account; there
  * is no separate CalgaryWatch Instagram), how the account is doing, and the
  * agent's health. The GitHub Actions jobs in scripts/ops/ draft, render and
@@ -65,7 +75,7 @@ function PostCard({ post }: { post: OpsPost }) {
     <article className="grid gap-4 md:grid-cols-[260px_1fr] p-4 border-b last:border-b-0" style={{ borderColor: T.line }}>
       <div className="w-full max-w-[240px] mx-auto md:mx-0 md:max-w-none">
         {post.imageUrl
-          ? <a href={post.imageUrl} target="_blank" rel="noreferrer"><img src={post.imageUrl} alt={post.altText} className="w-full rounded-lg border" style={{ borderColor: T.line, aspectRatio: '4 / 5', objectFit: 'cover' }} /></a>
+          ? <a href={opsMediaUrl(post.imageUrl)} target="_blank" rel="noreferrer"><img src={opsMediaUrl(post.imageUrl)} alt={post.altText} className="w-full rounded-lg border" style={{ borderColor: T.line, aspectRatio: '4 / 5', objectFit: 'cover' }} /></a>
           : <div className="w-full rounded-lg grid place-items-center" style={{ aspectRatio: '4 / 5', background: T.surface, color: T.muted }}><ImageIcon size={22} /></div>}
         {(post.imageUrls?.length ?? 0) > 1 && (
           <div className="mt-2">
@@ -73,7 +83,7 @@ function PostCard({ post }: { post: OpsPost }) {
             <div className="grid grid-cols-5 gap-1">
               {post.imageUrls!.map((u, i) => (
                 <a key={u} href={u} target="_blank" rel="noreferrer" title={`Slide ${i + 1}`}>
-                  <img src={u} alt={`Slide ${i + 1}`} className="w-full rounded border" style={{ borderColor: T.line, aspectRatio: '4 / 5', objectFit: 'cover' }} />
+                  <img src={opsMediaUrl(u)} alt={`Slide ${i + 1}`} className="w-full rounded border" style={{ borderColor: T.line, aspectRatio: '4 / 5', objectFit: 'cover' }} />
                 </a>
               ))}
             </div>

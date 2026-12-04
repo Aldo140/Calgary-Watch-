@@ -109,7 +109,7 @@
 .ev .ev-chips a[aria-current='page'] { background: var(--b-blue); color: #fff; }
 
 /* ── Day strip: sticks under the nav, follows the scroll ────────────── */
-.ev-strip { position: sticky; top: var(--nav-h, 64px); z-index: 20; margin-top: 30px; background: var(--b-paper); border-bottom: 2px solid var(--b-ink); }
+.ev-strip { position: sticky; top: var(--cw-nav-h); z-index: 20; margin-top: 30px; background: var(--b-paper); border-bottom: 2px solid var(--b-ink); }
 .ev-strip-in { display: flex; align-items: center; gap: 14px; padding-top: 10px; padding-bottom: 10px; }
 .ev-strip-label { flex: none; font: 700 11px/1.2 var(--h-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--h-muted); }
 .ev-strip-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px 4px 5px 2px; }
@@ -157,7 +157,7 @@
 .ev-run-place { font: 500 12.5px/1.3 Inter, sans-serif; color: var(--h-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* A day. */
-.ev-day { margin-top: clamp(30px, 4.5vw, 52px); scroll-margin-top: calc(var(--nav-h, 64px) + 92px); }
+.ev-day { margin-top: clamp(30px, 4.5vw, 52px); scroll-margin-top: calc(var(--cw-nav-h) + 92px); }
 .ev-main > div:first-child .ev-day, .ev-running + div .ev-day { margin-top: 0; }
 .cw-site .ev-day-head { padding-bottom: 12px; margin-bottom: 18px; border-bottom: 2px solid var(--b-ink); }
 .ev-day-date { color: var(--b-ink); }
@@ -305,7 +305,7 @@
   .ev-run-art { width: 66px; height: 66px; }
 
   .cw-site .ev-sec-head h2, .cw-site .ev-day-head { font-size: 25px; }
-  .ev-day { scroll-margin-top: calc(var(--nav-h, 64px) + 84px); }
+  .ev-day { scroll-margin-top: calc(var(--cw-nav-h) + 84px); }
   .ev-day-head small { margin-left: 0; flex-basis: 100%; }
 
   .ev-lead-card { grid-template-columns: minmax(0, 1fr); border-radius: 22px; box-shadow: 5px 5px 0 var(--b-ink); margin-bottom: 14px; }

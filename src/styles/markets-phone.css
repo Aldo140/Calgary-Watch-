@@ -87,11 +87,11 @@
   .mk .mk-deck-dots button.is-on { width: 24px; background: var(--sun); border-color: var(--sun); }
 
   /* ── Day scrubber: sticky under the header while you browse ─────────── */
-  .mk-browse { scroll-margin-top: 58px; }
+  .mk-browse { scroll-margin-top: var(--cw-nav-h); }
   .mk-index .mk-week { display: none; }
   .mk-scrub {
-    display: block; position: sticky; top: 57px; z-index: 30; margin: -40px -16px 0; padding: 12px 0 10px;
-    background: rgba(250, 248, 243, .9); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px);
+    display: block; position: sticky; top: var(--cw-nav-h); z-index: 30; margin: -40px -16px 0; padding: 12px 0 10px;
+    background: rgb(250, 248, 243);
     border-bottom: 2px solid var(--ink); border-radius: 22px 22px 0 0;
   }
   .mk-scrub-strip { position: relative; display: flex; gap: 6px; overflow-x: auto; padding: 0 16px; scrollbar-width: none; }

@@ -211,9 +211,9 @@
   .ld-dir-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .ld-rail { display: contents; }
   .ld-rail-list {
-    position: sticky; top: 60px; z-index: 20; flex-direction: row; gap: 8px; margin: 0 -20px; padding: 10px 20px;
+    position: sticky; top: var(--cw-nav-h); z-index: 20; flex-direction: row; gap: 8px; margin: 0 -20px; padding: 10px 20px;
     overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain;
-    background: rgba(250, 248, 243, .94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1.5px solid rgba(21, 21, 21, .08);
+    background: rgb(250, 248, 243); border-bottom: 1.5px solid rgba(21, 21, 21, .08);
   }
   .ld-rail-list::-webkit-scrollbar { display: none; }
   .cw-loc .ld-rail-list a { flex: none; padding: 6px 12px 6px 6px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font-size: 14px; white-space: nowrap; }

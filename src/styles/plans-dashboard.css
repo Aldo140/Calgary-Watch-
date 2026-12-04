@@ -467,8 +467,8 @@
 
 /* Desktop tab bar: sticks under the site header. */
 .pd-tabs {
-  position: sticky; top: 63px; z-index: 30; margin-top: clamp(36px, 4vw, 56px);
-  background: rgba(250, 248, 243, .9); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px);
+  position: sticky; top: var(--cw-nav-h); z-index: 30; margin-top: clamp(36px, 4vw, 56px);
+  background: rgb(250, 248, 243);
   border-top: 2px solid transparent; border-bottom: 2px solid transparent; transition: border-color .25s, background .25s;
 }
 .pd-tabs[data-scrolled='true'] { border-bottom-color: var(--b-ink); }

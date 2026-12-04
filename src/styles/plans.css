@@ -650,6 +650,10 @@
     .pl-row, .pl-timeline li { animation: pl-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; animation-delay: 0s; }
     .pl-badges li { animation-timeline: view(); animation-range: entry 10% entry 70%; animation-delay: 0s; animation-duration: auto; animation-timing-function: linear; }
   }
+  /* Not on iOS Safari: scroll-linked animations run on its main thread and shake sticky bars. */
+  @supports (animation-timeline: view()) and (-webkit-touch-callout: none) {
+    .pl-row, .pl-timeline li, .pl-badges li { animation: none; }
+  }
 }
 
 @media (max-width: 980px) {

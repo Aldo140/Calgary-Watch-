@@ -108,8 +108,8 @@ export function Figure({
         : value;
   return (
     <span
-      className={cn('font-semibold tabular-nums leading-none tracking-tight', sizes[size], className)}
-      style={{ fontFamily: mono, color: toneColor[tone] }}
+      className={cn('admin-figure font-semibold tabular-nums leading-none tracking-tight', sizes[size], className)}
+      style={{ fontFamily: size === 'lg' || size === 'xl' ? display : mono, color: toneColor[tone] }}
     >
       {shown}
       {unit && (
@@ -197,7 +197,7 @@ export function StatTile({
     <Tag
       onClick={onClick}
       className={cn(
-        'text-left rounded-xl border p-3 flex flex-col gap-1.5 min-w-0 w-full',
+        'admin-stat text-left rounded-xl border p-3 flex flex-col gap-1.5 min-w-0 w-full',
         onClick && 'transition-colors hover:border-slate-400 focus-visible:outline-2 focus-visible:outline-offset-2',
       )}
       style={{ background: T.card, borderColor: T.line, outlineColor: T.signal }}

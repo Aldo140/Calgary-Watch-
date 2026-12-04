@@ -38,6 +38,8 @@ export interface OverviewProps {
   onOpen: (section: string, view?: string) => void;
   /** The attention queue, rendered between the health card and the catalogue. */
   children?: ReactNode;
+  /** The to-do list ("Needs you"), right under the hero on a phone. */
+  needs?: ReactNode;
 }
 
 function greeting(now: number) {
@@ -76,13 +78,19 @@ function Bars({ data, label }: { data?: number[]; label: string }) {
   );
 }
 
+/** Thin bar under a hero stat: its share of all members. */
+function Share({ value }: { value?: number }) {
+  if (value === undefined) return null;
+  return <i className="ao-share" aria-hidden><i style={{ width: `${Math.max(3, Math.min(100, value))}%` }} /></i>;
+}
+
 function Delta({ value }: { value: number | null }) {
   if (value === null) return null;
   return <span className={`ao-delta ${value >= 0 ? 'is-up' : 'is-down'}`}>{value >= 0 ? '▲' : '▼'} {Math.abs(value)}% vs last week</span>;
 }
 
 export function AdminOverview({
-  name, members, pulse, pageViewsTotal, residentReports, reportsToday, apiHealths, catalogue, now = Date.now(), onOpen, children,
+  name, members, pulse, pageViewsTotal, residentReports, reportsToday, apiHealths, catalogue, now = Date.now(), onOpen, children, needs,
 }: OverviewProps) {
   const first = name?.trim().split(/\s+/)[0];
   const date = calgaryDateTimeFormat('en-CA', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'America/Edmonton' }).format(now);
@@ -116,6 +124,7 @@ export function AdminOverview({
                 <MailPlus size={15} aria-hidden />
                 <strong>{fmt(pulse.monday)}</strong>
                 <span>Monday email{pct(pulse.monday, members) !== undefined ? ` · ${pct(pulse.monday, members)}%` : ''}</span>
+                <Share value={pct(pulse.monday, members)} />
               </button>
             </li>
             <li>
@@ -123,6 +132,7 @@ export function AdminOverview({
                 <CalendarDays size={15} aria-hidden />
                 <strong>{fmt(pulse.thursday)}</strong>
                 <span>Event picks{pct(pulse.thursday, members) !== undefined ? ` · ${pct(pulse.thursday, members)}%` : ''}</span>
+                <Share value={pct(pulse.thursday, members)} />
               </button>
             </li>
             <li>
@@ -130,6 +140,7 @@ export function AdminOverview({
                 <Ticket size={15} aria-hidden />
                 <strong>{fmt(pulse.plans)}</strong>
                 <span>“I’m going” plans</span>
+                <Share value={members && pulse.plans !== undefined ? Math.min(100, Math.round((pulse.plans / members) * 100)) : undefined} />
               </button>
             </li>
           </ul>
@@ -159,6 +170,7 @@ export function AdminOverview({
       </div>
 
       <div className="ao-col">
+      {needs ? <div className="ao-needs">{needs}</div> : null}
       <section className={`ao-health ${healthTone}`} aria-labelledby="ao-health-title">
         <div className="ao-health-head">
           <span className="ao-health-icon" aria-hidden>{feeds.problems ? <TriangleAlert size={18} /> : <Wifi size={18} />}</span>

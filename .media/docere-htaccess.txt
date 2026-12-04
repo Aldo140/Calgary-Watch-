@@ -1,0 +1,58 @@
+# BEGIN GD-SSL
+<IfModule mod_rewrite.c>
+Options +FollowSymLinks
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP_USER_AGENT} ^(.+)$
+RewriteCond %{SERVER_NAME} ^docerewellness\.com$ [OR]
+RewriteCond %{SERVER_NAME} ^l5g\.571\.myftpupload\.com$
+RewriteRule .* https://%{SERVER_NAME}%{REQUEST_URI} [R=301,L]
+Header add Strict-Transport-Security "max-age=300"
+Header always set Content-Security-Policy "upgrade-insecure-requests"
+</IfModule>
+# END GD-SSL
+# BEGIN WordPress
+# The directives (lines) between "BEGIN WordPress" and "END WordPress" are
+# dynamically generated, and should only be modified via WordPress filters.
+# Any changes to the directives between these markers will be overwritten.
+# END WordPress
+# BEGIN Docere static site (Nov 2026). To go back to WordPress: delete this block.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^refreshing\-alcohol\-free\-summer\-drinks/?$ /project/refreshing-alcohol-free-summer-drinks/ [R=301,L,NE]
+RewriteRule ^about\-us/?$ /about.html [R=301,L,NE]
+RewriteRule ^about\-us/clinic\-staff/?$ /about.html [R=301,L,NE]
+RewriteRule ^about\-us/practitioners/?$ /practitioners.html [R=301,L,NE]
+RewriteRule ^about\-us/privacy\-policy/?$ /privacy.html [R=301,L,NE]
+RewriteRule ^about\-us/testimonials/?$ /reviews.html [R=301,L,NE]
+RewriteRule ^contact\-us/?$ /contact.html [R=301,L,NE]
+RewriteRule ^patient\-resources/?$ /patient-resources.html [R=301,L,NE]
+RewriteRule ^patient\-resources/clinic\-promotions/?$ /patient-resources.html [R=301,L,NE]
+RewriteRule ^patient\-resources/forms/?$ /patient-resources.html [R=301,L,NE]
+RewriteRule ^patient\-resources/online\-booking/?$ /patient-resources.html [R=301,L,NE]
+RewriteRule ^resources/?$ /learn.html [R=301,L,NE]
+RewriteRule ^resources/blogs/?$ /blog.html [R=301,L,NE]
+RewriteRule ^blog/?$ /blog.html [R=301,L,NE]
+RewriteRule ^resources/naet\-ebook/?$ /learn.html [R=301,L,NE]
+RewriteRule ^resources/docere\-wellness\-podcast/?$ /learn.html [R=301,L,NE]
+RewriteRule ^services/?$ /services.html [R=301,L,NE]
+RewriteRule ^services/bio\-identical\-hormone\-therapy/?$ /svc-bhrt.html [R=301,L,NE]
+RewriteRule ^services/complementary\-therapies/?$ /services.html [R=301,L,NE]
+RewriteRule ^services/complementary\-therapies/acupuncture/?$ /svc-acupuncture.html [R=301,L,NE]
+RewriteRule ^services/iv\-treatments/?$ /svc-iv-therapy.html [R=301,L,NE]
+RewriteRule ^services/naturopathic\-medicine/?$ /svc-naturopathic.html [R=301,L,NE]
+RewriteRule ^services/naturopathic\-medicine/naturopathic/?$ /svc-naturopathic.html [R=301,L,NE]
+RewriteRule ^services/naturopathic\-medicine/functional\-medicine/?$ /svc-functional-medicine.html [R=301,L,NE]
+RewriteRule ^services/naturopathic\-medicine/holistic\-nutritionist/?$ /svc-nutrition.html [R=301,L,NE]
+RewriteRule ^services/naturopathic\-medicine/vein\-therapy\-sclerotherapy/?$ /svc-sclerotherapy.html [R=301,L,NE]
+RewriteRule ^services/psychological\-services/?$ /svc-psychology.html [R=301,L,NE]
+RewriteRule ^services/weight\-management\-program/?$ /svc-weight-management.html [R=301,L,NE]
+RewriteRule ^treatments/?$ /services.html [R=301,L,NE]
+RewriteRule ^treatments/conditions\-we\-treat/?$ /conditions.html [R=301,L,NE]
+RewriteRule ^treatments/docere\-wellness\-summer\-shot\-bar/?$ /svc-shot-bar.html [R=301,L,NE]
+RewriteRule ^category/wellness\-recipe/?$ /blog.html [R=301,L,NE]
+RewriteRule ^project/?$ /blog.html [R=301,L,NE]
+RewriteRule ^category/(.*)$ /blog.html [R=301,L,NE]
+RewriteRule ^tag/(.*)$ /blog.html [R=301,L,NE]
+</IfModule>
+# END Docere static site

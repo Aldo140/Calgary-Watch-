@@ -8966,5 +8966,94 @@
         }
       }
     ]
+  },
+  {
+    "source": {
+      "id": "calgary-free-reformed-church",
+      "name": "Calgary Free Reformed Church",
+      "approved": true,
+      "hosts": [
+        "sermonaudio.com",
+        "www.sermonaudio.com"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "christmas-day-2026",
+        "input": {
+          "kind": "event",
+          "address": "2419 54 Ave SW, Calgary, AB T3E 1M3",
+          "venue": "Calgary Free Reformed Church",
+          "organizer": "Calgary Free Reformed Church",
+          "pricing": "free",
+          "title": "Calgary Free Reformed Church Christmas Day Service",
+          "summary": "A traditional 10 a.m. Christmas Day service at Calgary Free Reformed Church in southwest Calgary.",
+          "description": "Calgary Free Reformed Church holds its traditional Christmas Day service on Friday, December 25, 2026, at 10 a.m. at 2419 54 Ave SW. Everyone is welcome.",
+          "sourceUrl": "https://sermonaudio.com/solo/calgaryfrc/",
+          "categories": [
+            "community",
+            "holiday",
+            "family"
+          ],
+          "tags": [
+            "christmas day",
+            "church"
+          ],
+          "start": "2026-12-25T10:00:00-06:00",
+          "end": "2026-12-25T11:30:00-06:00"
+        }
+      },
+      {
+        "id": "new-years-eve-2026",
+        "input": {
+          "kind": "event",
+          "address": "2419 54 Ave SW, Calgary, AB T3E 1M3",
+          "venue": "Calgary Free Reformed Church",
+          "organizer": "Calgary Free Reformed Church",
+          "pricing": "free",
+          "title": "Calgary Free Reformed Church New Year's Eve Service",
+          "summary": "A 7 p.m. New Year's Eve service at Calgary Free Reformed Church in southwest Calgary.",
+          "description": "Calgary Free Reformed Church holds a New Year's Eve service on Thursday, December 31, 2026, at 7 p.m. at 2419 54 Ave SW. Everyone is welcome.",
+          "sourceUrl": "https://sermonaudio.com/solo/calgaryfrc/",
+          "categories": [
+            "community",
+            "holiday",
+            "family"
+          ],
+          "tags": [
+            "new years eve",
+            "church"
+          ],
+          "start": "2026-12-31T19:00:00-06:00",
+          "end": "2026-12-31T20:30:00-06:00"
+        }
+      },
+      {
+        "id": "new-years-day-2027",
+        "input": {
+          "kind": "event",
+          "address": "2419 54 Ave SW, Calgary, AB T3E 1M3",
+          "venue": "Calgary Free Reformed Church",
+          "organizer": "Calgary Free Reformed Church",
+          "pricing": "free",
+          "title": "Calgary Free Reformed Church New Year's Day Service",
+          "summary": "A 10 a.m. New Year's Day service at Calgary Free Reformed Church in southwest Calgary.",
+          "description": "Calgary Free Reformed Church holds a New Year's Day service on Friday, January 1, 2027, at 10 a.m. at 2419 54 Ave SW. Everyone is welcome.",
+          "sourceUrl": "https://sermonaudio.com/solo/calgaryfrc/",
+          "categories": [
+            "community",
+            "holiday",
+            "family"
+          ],
+          "tags": [
+            "new years day",
+            "church"
+          ],
+          "start": "2027-01-01T10:00:00-06:00",
+          "end": "2027-01-01T11:30:00-06:00"
+        }
+      }
+    ]
   }
 ]

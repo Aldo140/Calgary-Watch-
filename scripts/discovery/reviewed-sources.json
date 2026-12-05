@@ -7734,6 +7734,39 @@
           "start": "2027-01-19T19:30:00-06:00",
           "end": "2027-01-23T20:55:00-06:00"
         }
+      },
+      {
+        "id": "playlist-ivan-coyote-2027",
+        "input": {
+          "kind": "event",
+          "title": "Playlist: Ivan Coyote",
+          "summary": "Ivan Coyote's stories about the songs that shaped them, with Clyde Petersen's animations, at the High Performance Rodeo.",
+          "description": "Some songs never leave us. In Playlist, writer and performer Ivan Coyote shares stories of the songs that shaped them, from music drifting out of the kitchen radio to their parents' record collection and the lyrics of an elementary school musical, and the clues they held to a queer future. Longtime collaborator Clyde Petersen's animations bring the stories to life, moving between hilarious and heartbreaking.\n\nCo-presented by One Yellow Rabbit and Wordfest at the High Performance Rodeo, Feb. 2–3, 2027, at 7:30 pm in the Engineered Air Theatre at Werklund Centre. Runs 77 minutes. Tickets $49 adult and $25 student/arts worker through Werklund Centre. Recommended for ages 13+; strong language and references to cannabis use.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/events/playlist-ivan-coyote-2027.webp",
+            "alt": "Illustrated poster of Ivan Coyote lying back with eyes closed, wearing headphones and a PLAYLIST T-shirt, a cassette player beside them",
+            "credit": "Poster by Clyde Petersen",
+            "presentation": "poster"
+          },
+          "organizer": "One Yellow Rabbit",
+          "address": "205 8 Avenue SE, Calgary, AB",
+          "venue": "Engineered Air Theatre, Werklund Centre",
+          "sourceUrl": "https://www.oyr.org/productions/playlist",
+          "tickets": "https://werklundcentre.ca/events/playlist",
+          "categories": [
+            "arts",
+            "theatre"
+          ],
+          "tags": [
+            "festival",
+            "theatre",
+            "storytelling",
+            "music"
+          ],
+          "pricing": "paid",
+          "start": "2027-02-02T19:30:00-06:00",
+          "end": "2027-02-03T20:47:00-06:00"
+        }
       }
     ]
   },

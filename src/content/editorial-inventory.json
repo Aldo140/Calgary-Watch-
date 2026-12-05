@@ -12390,7 +12390,13 @@
           "retrievedAt": "2026-11-20T18:00:00Z"
         }
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/orgs/verb-theatre-brightest-star-2026.webp",
+          "alt": "Meg Farhall as Gloria on a Nativity-pageant stage with a cut-out donkey, sheep and a glowing star in The Brightest Most Shiniest Star You Ever Did See",
+          "credit": "Mike Tan"
+        }
+      ],
       "socials": {
         "website": "https://www.verbtheatre.com/"
       },
@@ -21248,9 +21254,9 @@
       "title": "Map Town",
       "name": "Map Town",
       "website": "https://www.maptown.com/",
-      "address": "400 5 Avenue SW, Calgary, AB",
-      "summary": "Canada's largest map store, since 1989.",
-      "description": "Map Town on 5 Avenue SW has been Canada's largest map store since 1989.",
+      "address": "Calgary, AB",
+      "summary": "Calgary map seller since 1989, now online only.",
+      "description": "Map Town has sold maps from Calgary since 1989. It no longer has a walk-in store and now sells online only, with phone support at 403-266-2241.",
       "categories": [
         "shopping"
       ],
@@ -40797,6 +40803,51 @@
       "verifiedAt": "2026-11-25T13:10:00-06:00",
       "updatedAt": "2026-11-25T13:10:00-06:00",
       "phone": "+1 403-272-4570"
+    },
+    {
+      "id": "biz-calgary-free-reformed-church",
+      "kind": "business",
+      "slug": "calgary-free-reformed-church",
+      "title": "Calgary Free Reformed Church",
+      "name": "Calgary Free Reformed Church",
+      "website": "https://sermonaudio.com/solo/calgaryfrc/",
+      "address": "2419 54 Ave SW, Calgary, AB T3E 1M3",
+      "summary": "A Reformed congregation in southwest Calgary with two Sunday services, plus Christmas Day and New Year's services.",
+      "description": "Calgary Free Reformed Church at 2419 54 Ave SW holds Sunday worship at 9:30 a.m. and 4 p.m. This Christmas it holds a traditional Christmas Day service at 10 a.m., a New Year's Eve service at 7 p.m. and a New Year's Day service at 10 a.m. Everyone is welcome.",
+      "categories": [
+        "community",
+        "family"
+      ],
+      "tags": [
+        "organization",
+        "church",
+        "southwest calgary"
+      ],
+      "sources": [
+        {
+          "name": "Calgary Free Reformed Church",
+          "url": "https://sermonaudio.com/solo/calgaryfrc/",
+          "kind": "official",
+          "retrievedAt": "2026-12-05T19:30:00Z"
+        }
+      ],
+      "images": [],
+      "socials": {
+        "website": "https://sermonaudio.com/solo/calgaryfrc/"
+      },
+      "services": [
+        "Sunday worship",
+        "Christmas Day service",
+        "New Year's services"
+      ],
+      "email": "calgaryfrcna@gmail.com",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-05T19:30:00Z",
+      "updatedAt": "2026-12-05T19:30:00Z"
     }
   ]
 }

@@ -40848,6 +40848,89 @@
       "verification": "source-checked",
       "verifiedAt": "2026-12-05T19:30:00Z",
       "updatedAt": "2026-12-05T19:30:00Z"
+    },
+    {
+      "id": "biz-stride-gallery",
+      "kind": "business",
+      "slug": "stride-gallery",
+      "title": "Stride Gallery",
+      "name": "Stride Gallery",
+      "summary": "A not-for-profit, artist-run gallery in the Beltline for experimental contemporary art, with free exhibitions, artist talks and studio residencies.",
+      "description": "Stride Gallery is a not-for-profit, artist-run centre on the second floor of 625 11 Avenue SW in the Beltline. It shows experimental, risk-taking contemporary art in its Main Space and Project Space, runs a studio residency programme, and hosts artist talks and community conversations. Admission is free, and the gallery is elevator accessible with wheelchair-accessible washrooms.\n\nOn now: Claudia Chagoya's Shorn, an exhibition about the cultural meaning of cutting hair, with an experimental video and artworks made from human hair, runs until December 19, 2026. Chagoya gives an artist talk on Saturday, December 12 at 2 p.m. Mide Kadiri is the gallery's studio resident until January 5, 2027.\n\nGallery hours are Wednesday to Friday, 11 a.m. to 6 p.m., and Saturday, noon to 5 p.m.",
+      "address": "625 11 Avenue SW, Unit 220, Calgary, AB T2R 0E1",
+      "neighbourhood": "Beltline",
+      "website": "https://www.stride.ab.ca/",
+      "email": "mell@stride.ab.ca",
+      "phone": "403-262-8507",
+      "hours": {
+        "Wednesday": "11:00–18:00",
+        "Thursday": "11:00–18:00",
+        "Friday": "11:00–18:00",
+        "Saturday": "12:00–17:00"
+      },
+      "categories": [
+        "arts",
+        "gallery",
+        "culture"
+      ],
+      "tags": [
+        "contemporary art",
+        "artist-run centre",
+        "exhibitions",
+        "free",
+        "Beltline",
+        "artist talks",
+        "residency"
+      ],
+      "services": [
+        "Contemporary art exhibitions",
+        "Artist talks and opening receptions",
+        "Studio residencies",
+        "Event space rental"
+      ],
+      "socials": {
+        "website": "https://www.stride.ab.ca/"
+      },
+      "images": [
+        {
+          "src": "/images/orgs/stride-shorn-claudia-chagoya-2026.webp",
+          "alt": "Gold scissors resting between two lengths of cut brown hair, from Claudia Chagoya's exhibition Shorn",
+          "credit": "Photo by Leia Guo, courtesy of Stride Gallery"
+        }
+      ],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-06T19:45:00Z",
+      "updatedAt": "2026-12-06T19:45:00Z",
+      "sources": [
+        {
+          "name": "Stride Gallery",
+          "url": "https://www.stride.ab.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-06T19:45:00Z"
+        },
+        {
+          "name": "Stride Gallery — about",
+          "url": "https://www.stride.ab.ca/information/",
+          "kind": "official",
+          "retrievedAt": "2026-12-06T19:45:00Z"
+        },
+        {
+          "name": "Shorn — Claudia Chagoya",
+          "url": "https://www.stride.ab.ca/shorn/",
+          "kind": "official",
+          "retrievedAt": "2026-12-06T19:45:00Z"
+        },
+        {
+          "name": "Shorn artist talk",
+          "url": "https://www.stride.ab.ca/shorn-artist-talk-with-claudia-chagoya/",
+          "kind": "official",
+          "retrievedAt": "2026-12-06T19:45:00Z"
+        }
+      ]
     }
   ]
 }

@@ -9088,5 +9088,88 @@
         }
       }
     ]
+  },
+  {
+    "source": {
+      "id": "stride-gallery",
+      "name": "Stride Gallery",
+      "approved": true,
+      "hosts": [
+        "www.stride.ab.ca",
+        "stride.ab.ca"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "shorn-claudia-chagoya-2026",
+        "input": {
+          "kind": "event",
+          "organizer": "Stride Gallery",
+          "venue": "Stride Gallery",
+          "address": "625 11 Avenue SW, Unit 220, Calgary, AB T2R 0E1",
+          "neighbourhood": "Beltline",
+          "pricing": "free",
+          "categories": [
+            "arts",
+            "indoor"
+          ],
+          "tags": [
+            "contemporary art",
+            "Beltline",
+            "free",
+            "artist-run"
+          ],
+          "sourceUrl": "https://www.stride.ab.ca/shorn/",
+          "title": "Shorn — Claudia Chagoya",
+          "summary": "Claudia Chagoya's exhibition on the meaning of cutting hair, with an experimental video and artworks made from human hair, at Stride Gallery.",
+          "description": "Shorn, by Calgary-based Mexican artist Claudia Chagoya, explores the cultural significance of cutting hair, and artistic expression and memorialization as acts of protest. It brings together an experimental video of conversations with community members who gave their hair for the project, and artworks made with that hair, touching on identity, motherhood, heritage, mourning and transformation.\n\nThis is an exhibition date range, not continuous opening hours. Visit during gallery hours: Wednesday to Friday, 11 a.m. to 6 p.m., and Saturday, noon to 5 p.m. Admission is free. Chagoya gives an artist talk on December 12 at 2 p.m.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/orgs/stride-shorn-claudia-chagoya-2026.webp",
+            "alt": "Gold scissors resting between two lengths of cut brown hair",
+            "credit": "Photo by Leia Guo, courtesy of Stride Gallery"
+          },
+          "start": "2026-12-06T00:00:00-06:00",
+          "end": "2026-12-20T00:00:00-06:00",
+          "schedulePrecision": "date",
+          "endTimeEstimated": true
+        }
+      },
+      {
+        "id": "shorn-artist-talk-2026-12-12",
+        "input": {
+          "kind": "event",
+          "organizer": "Stride Gallery",
+          "venue": "Stride Gallery",
+          "address": "625 11 Avenue SW, Unit 220, Calgary, AB T2R 0E1",
+          "neighbourhood": "Beltline",
+          "pricing": "free",
+          "categories": [
+            "arts",
+            "indoor",
+            "talks",
+            "learning"
+          ],
+          "tags": [
+            "artist talk",
+            "contemporary art",
+            "Beltline",
+            "free"
+          ],
+          "sourceUrl": "https://www.stride.ab.ca/shorn-artist-talk-with-claudia-chagoya/",
+          "title": "Shorn Artist Talk with Claudia Chagoya",
+          "summary": "Claudia Chagoya talks about her practice and her exhibition Shorn at Stride Gallery in the Beltline.",
+          "description": "Artist Claudia Chagoya talks about her practice and her current exhibition, Shorn: the concepts, themes and techniques behind the work, the personal stories that shaped it, and where the project goes next. Chagoya is a Mexican interdisciplinary artist from Zacatecas, based in Mohkinstsis (Calgary), whose practice uses textiles, salt, rose petals and human hair.\n\nSaturday, December 12, 2026, 2 to 3 p.m. at Stride Gallery, 220 – 625 11 Avenue SW. Free. Shorn is on show until December 19.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/events/stride-shorn-artist-talk-2026.webp",
+            "alt": "Poster for Claudia Chagoya's Shorn artist talk: hands holding a small knitted jacket made of hair on a stand",
+            "credit": "Stride Gallery",
+            "presentation": "poster"
+          },
+          "start": "2026-12-12T14:00:00-06:00",
+          "end": "2026-12-12T15:00:00-06:00"
+        }
+      }
+    ]
   }
 ]

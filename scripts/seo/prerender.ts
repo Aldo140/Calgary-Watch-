@@ -28,7 +28,10 @@ import { PRERENDER_OUTPUT_ROUTES, PRERENDER_ROUTES, PRODUCTION_ORIGIN } from '..
 import { discoveryRepository } from '../../src/data/discovery.js';
 import { entityPath } from '../../src/lib/discovery.js';
 import { buildSitemap } from '../../src/lib/discoverySeo.js';
-import { outputPathForRoute, renderNotFoundHtml, renderRouteHtml } from './rewriteHtml.js';
+import { outputPathForRoute, renderMovedHtml, renderNotFoundHtml, renderRetiredHtml, renderRouteHtml } from './rewriteHtml.js';
+import inventory from '../../src/generated/discovery-index.json';
+import type { DiscoveryEntity } from '../../src/types/discovery';
+import { entryFor, mergeLedger, parseLedger, RETIRED_LEDGER_PATH, successorPath, type RetiredEntry } from '../../src/lib/retiredPages.js';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const DIST = join(REPO_ROOT, 'dist');
@@ -60,10 +63,66 @@ async function run(): Promise<void> {
     console.log(`[prerender] ${route} → ${outPath.replace(REPO_ROOT + '/', '')}`);
   }
 
+  written += await writeRetiredPages(new Set([...PRERENDER_OUTPUT_ROUTES, '/submit', ...discoveryRepository.list().map(entityPath), ...claimRoutes]));
   await writeFile(join(DIST, '404.html'), renderNotFoundHtml(shell), 'utf8');
   console.log(`[prerender] Wrote ${written} page(s) and 404.html.`);
   // Verified discovery inventory will be passed here by the publishing adapter.
   await writeFile(join(DIST, 'sitemap.xml'), buildSitemap(PRERENDER_ROUTES, discoveryIndexingEnabled ? discoveryRepository.list().filter(e => sitemapInventory(e)) : [], PRODUCTION_ORIGIN), 'utf8');
+}
+
+/** The ledger the last deploy published; the checked-in seed when the live site can't be read. */
+async function previousLedger(): Promise<RetiredEntry[]> {
+  const seed = parseLedger(JSON.parse(await readFile(join(REPO_ROOT, 'scripts/seo/retired-pages-seed.json'), 'utf8')));
+  if (process.env.RETIRED_LEDGER_OFFLINE === '1') return seed;
+  try {
+    const res = await fetch(`${PRODUCTION_ORIGIN}${RETIRED_LEDGER_PATH}`, { signal: AbortSignal.timeout(15_000) });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const live = parseLedger(await res.json());
+    console.log(`[prerender] Retired-page ledger: ${live.length} entries from the live site.`);
+    return mergeLedger(seed, live, new Date(0));
+  } catch (error) {
+    console.warn(`[prerender] Live retired-page ledger unavailable (${error instanceof Error ? error.message : String(error)}); using the checked-in seed.`);
+    return seed;
+  }
+}
+
+/**
+ * Old event and market URLs keep working (src/lib/retiredPages.ts): a listing republished
+ * under a new ID redirects there; anything else gets a noindex "has ended" page.
+ */
+async function writeRetiredPages(taken: Set<string>): Promise<number> {
+  const now = new Date();
+  const visible = discoveryRepository.list();
+  const byId = new Map(visible.map(e => [e.id, e]));
+  const raw = (inventory.entities as DiscoveryEntity[]).filter(e => (e.kind === 'event' || e.kind === 'market') && e.status === 'published' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(String(e.slug ?? '')));
+  const current = raw.flatMap(e => {
+    const org = (e as { organizerEntityId?: string }).organizerEntityId;
+    const profile = org ? byId.get(org) : undefined;
+    const entry = entryFor(e, entityPath(e), profile ? entityPath(profile) : undefined, now);
+    return entry ? [entry] : [];
+  });
+  const visiblePaths = new Set(visible.map(entityPath));
+  // Only pages that actually went live are remembered.
+  const ledger = mergeLedger(await previousLedger(), current.filter(e => visiblePaths.has(e.path)), now);
+  // Listings still in the inventory but not published (stale source) also need a page.
+  const known = new Map(ledger.map(e => [e.path, e]));
+  for (const e of current) if (!visiblePaths.has(e.path) && !known.has(e.path)) known.set(e.path, e);
+  const sectionPath = (kind: string, slug: string) => entityPath({ kind, slug } as DiscoveryEntity);
+  let moved = 0, ended = 0;
+  for (const entry of known.values()) {
+    if (taken.has(entry.path) || visiblePaths.has(entry.path)) continue;
+    const target = successorPath(entry.path, visible as unknown as { kind: string; slug: string; start?: string; end?: string }[], sectionPath, now);
+    if (!target && entry.redirectOnly) continue;
+    const html = target ? renderMovedHtml(target, entry.title, PRODUCTION_ORIGIN) : renderRetiredHtml(entry, now);
+    const outPath = join(DIST, outputPathForRoute(entry.path));
+    await mkdir(dirname(outPath), { recursive: true });
+    await writeFile(outPath, html, 'utf8');
+    if (target) moved++; else ended++;
+  }
+  await mkdir(join(DIST, 'seo'), { recursive: true });
+  await writeFile(join(DIST, RETIRED_LEDGER_PATH), JSON.stringify({ version: 1, updatedAt: now.toISOString(), entries: ledger }), 'utf8');
+  console.log(`[prerender] Retired pages: ${moved} redirected to a newer listing, ${ended} "has ended" pages; ledger ${ledger.length} entries.`);
+  return moved + ended;
 }
 
 run().catch((error) => {

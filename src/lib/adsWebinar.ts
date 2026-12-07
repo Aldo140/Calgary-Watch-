@@ -215,6 +215,7 @@ export function confirmationEmail(s: Pick<WebinarSignup, 'name' | 'email' | 'bus
     `In one hour I'll set up ads live in a real Calgary business's ad account: picking the goal and budget, building a Google Search campaign, a Facebook and Instagram ad, and the tracking that tells you what's working. You'll leave with a launch checklist you can use on your own business.`,
     q,
     `Your join link is <a href="${WEBINAR.liveUrl}">${WEBINAR.liveUrl.replace('https://', '')}</a>. I'll send a reminder the day before and again an hour before. <a href="${esc(googleCalendarUrl())}">Add it to Google Calendar</a>.`,
+    `Know another Calgary owner who'd get something out of this? Forward this email, or send them <a href="${WEBINAR.pageUrl}?via=friend">${WEBINAR.pageUrl.replace('https://', '')}</a>. It's free for them too.`,
     `See you there,<br>Aldo Ortiz<br>Arctos Launchpad and CalgaryWatch`,
   ], { label: 'Save the join link', href: WEBINAR.liveUrl });
 }
@@ -226,6 +227,7 @@ export function reminderDayBefore(s: Pick<WebinarSignup, 'name' | 'email'>): Web
     `Quick reminder: the free ads webinar is tomorrow, ${esc(WEBINAR.whenLabel)}.`,
     `To get the most out of it, have your Google and Meta (Facebook) logins handy if you have them, and think of the one service or product you'd most like more customers for. We'll use that as your example while I build mine.`,
     `Join here: <a href="${WEBINAR.liveUrl}">${WEBINAR.liveUrl.replace('https://', '')}</a>`,
+    `Something came up? No problem. Reply to this email and I'll send you the replay and the checklist after.`,
     `Aldo`,
   ], { label: 'Join link', href: WEBINAR.liveUrl }, sendAt);
 }

@@ -74,6 +74,32 @@ const Check = () => (<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" 
 type Form = { name: string; email: string; business: string; website: string; industry: string; budget: string; adUse: string[]; question: string; marketingOptIn: boolean };
 const EMPTY: Form = { name: '', email: '', business: '', website: '', industry: '', budget: '', adUse: [], question: '', marketingOptIn: false };
 
+const SHARE_URL = `${WEBINAR.pageUrl}?via=share`;
+const SHARE_TEXT = `Free live webinar for Calgary business owners: watch Google and Facebook ads get set up in a real account, ${WEBINAR.whenShort}.`;
+
+/** After sign-up: one tap to pass the seat link to another owner (tracked as via=share). */
+function ShareBox() {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(SHARE_URL); setCopied(true); window.setTimeout(() => setCopied(false), 2500); } catch { /* clipboard blocked: the link is shown anyway */ }
+  };
+  const mailto = `mailto:?subject=${encodeURIComponent('Free ads webinar, Fri Dec 18')}&body=${encodeURIComponent(`${SHARE_TEXT}
+
+${SHARE_URL}`)}`;
+  const wa = `https://wa.me/?text=${encodeURIComponent(`${SHARE_TEXT} ${SHARE_URL}`)}`;
+  return (
+    <div className="aw-share">
+      <p className="aw-eyebrow" style={{ color: 'var(--rust-deep)', margin: '0 0 6px' }}>Know another owner who'd use this?</p>
+      <p className="aw-fine" style={{ margin: '0 0 10px' }}>Send them a seat. It's free for them too.</p>
+      <div className="aw-cal">
+        <button type="button" onClick={copy}>{copied ? 'Link copied ✓' : 'Copy link'}</button>
+        <a href={mailto}>Email it</a>
+        <a href={wa} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+    </div>
+  );
+}
+
 function SignupCard() {
   const [f, setF] = useState<Form>(EMPTY);
   const [step, setStep] = useState<1 | 2 | 3>(1);
@@ -95,8 +121,6 @@ function SignupCard() {
   };
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!f.industry) { setErr('Pick the closest industry.'); return; }
-    if (!f.budget) { setErr('Pick a budget range. "Not sure yet" is fine.'); return; }
     if (!db) { setErr('Sign-up is offline right now. Email aldo@calgarywatch.ca and we will add you.'); return; }
     setErr(''); setBusy(true);
     try {
@@ -121,19 +145,19 @@ function SignupCard() {
           <label className="aw-field"><span>Business name</span><input className="aw-input" autoComplete="organization" value={f.business} onChange={(e) => set('business', e.target.value)} /></label>
           <label className="aw-field"><span>Website <small>(optional)</small></span><input className="aw-input" inputMode="url" autoComplete="url" placeholder="yourbusiness.ca" value={f.website} onChange={(e) => set('website', e.target.value)} /></label>
           {err && <p className="aw-err" role="alert">{err}</p>}
-          <button className="aw-btn" type="submit" style={{ width: '100%' }} disabled={!f.name || !isEmail(f.email.trim()) || !f.business}>Next: your ads →</button>
+          <button className="aw-btn" type="submit" style={{ width: '100%' }} disabled={!f.name || !isEmail(f.email.trim()) || !f.business}>Next →</button>
         </form>
       )}
       {step === 2 && (
         <form onSubmit={submit} noValidate>
           <p className="aw-eyebrow" style={{ color: 'var(--rust-deep)', margin: '0 0 10px' }}>Step 2 of 2 · Your ads</p>
           <h3>So I can make it about you</h3>
-          <p className="aw-sub">I'll shape the examples around what people sign up with.</p>
-          <label className="aw-field"><span>Industry</span>
+          <p className="aw-sub">All optional. I'll shape the examples around what people sign up with.</p>
+          <label className="aw-field"><span>Industry <small>(optional)</small></span>
             <select className="aw-select" value={f.industry} onChange={(e) => set('industry', e.target.value)}>
               <option value="">Choose one</option>{INDUSTRIES.map((i) => <option key={i}>{i}</option>)}
             </select></label>
-          <label className="aw-field"><span>Monthly ad budget</span>
+          <label className="aw-field"><span>Monthly ad budget <small>(optional)</small></span>
             <select className="aw-select" value={f.budget} onChange={(e) => set('budget', e.target.value)}>
               <option value="">Choose one</option>{BUDGETS.map((b) => <option key={b}>{b}</option>)}
             </select></label>
@@ -156,12 +180,13 @@ function SignupCard() {
         <div className="aw-done" role="status">
           <p className="aw-eyebrow" style={{ color: 'var(--pine)', margin: 0 }}>You're registered</p>
           <p className="aw-big">See you <em>Friday</em>, {f.name.trim().split(' ')[0]}.</p>
-          <p className="aw-sub" style={{ margin: 0 }}>{WEBINAR.whenLabel}. A confirmation is on its way to {f.email.trim()}, with reminders the day before and an hour before.</p>
+          <p className="aw-sub" style={{ margin: 0 }}>{WEBINAR.whenLabel}. A confirmation is on its way to {f.email.trim()} (it can take a few hours to arrive), with reminders the day before and an hour before.</p>
           <div className="aw-cal">
             <a href={googleCalendarUrl()} target="_blank" rel="noopener noreferrer">+ Google Calendar</a>
             <a href={icsHref} download="ads-webinar.ics">+ Apple / Outlook</a>
           </div>
           <p className="aw-fine">Your join link: <a href={WEBINAR.liveUrl}>{WEBINAR.liveUrl.replace('https://', '')}</a>. It opens 15 minutes before we start.</p>
+          <ShareBox />
         </div>
       )}
     </div>
@@ -305,7 +330,7 @@ export default function AdsWebinarPage() {
           <h2 className="aw-h2">Good to know</h2>
           <div className="aw-faq">
             <details><summary>Is it really free?</summary><p>Yes. No payment details, no ad spend, nothing to buy to attend. At the very end I'll take two minutes to say how Arctos helps if you'd rather have us set it up for you. That's it.</p></details>
-            <details><summary>Whose account are you using?</summary><p>A real Arctos client who agreed to let us build in the open. Anything private (billing, customer details) stays off screen.</p></details>
+            <details><summary>Whose account are you using?</summary><p>A real, live ad account for a real Calgary business, so you see the actual settings and not a slideshow. Anything private (billing, customer details) stays off screen.</p></details>
             <details><summary>Do I need a Google Ads or Meta account?</summary><p>No. If you have one, keep your logins handy and you can follow along. If not, the checklist walks you through creating them afterwards.</p></details>
             <details><summary>Will there be a recording?</summary><p>Yes. Everyone who signs up gets the replay and the checklist by email, so sign up even if you can't make it live.</p></details>
             <details><summary>Will this guarantee me more customers?</summary><p>No one honest can promise that. What you'll get is a setup that follows Google's and Meta's own guidelines, and tracking that shows you what's working so you can decide what to keep paying for.</p></details>

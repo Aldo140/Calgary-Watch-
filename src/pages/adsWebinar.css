@@ -192,3 +192,7 @@
   .aw *, .aw *::before, .aw *::after { animation: none !important; transition: none !important; }
   .aw-reveal { opacity: 1; transform: none; }
 }
+
+/* After sign-up: pass the seat link on */
+.aw-share { margin-top: 22px; padding-top: 18px; border-top: 1px solid #0d1b1e1f; }
+.aw-cal button { display: inline-flex; align-items: center; min-height: 46px; padding: 0 16px; border-radius: 4px; border: 1px solid #0d1b1e33; background: #fff; font: 600 14px/1 var(--sans); color: var(--ink); cursor: pointer; }

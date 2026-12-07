@@ -7767,6 +7767,46 @@
           "start": "2027-02-02T19:30:00-06:00",
           "end": "2027-02-03T20:47:00-06:00"
         }
+      },
+      {
+        "id": "slugs-creepy-boys-2027",
+        "input": {
+          "kind": "event",
+          "organizer": "One Yellow Rabbit",
+          "venue": "The Studio at Vertigo Theatre",
+          "address": "115 9 Avenue SE, Calgary, AB",
+          "neighbourhood": "Downtown",
+          "pricing": "paid",
+          "categories": [
+            "arts",
+            "theatre",
+            "comedy",
+            "nightlife"
+          ],
+          "tags": [
+            "festival",
+            "theatre",
+            "comedy",
+            "High Performance Rodeo",
+            "18+"
+          ],
+          "sourceUrl": "https://www.oyr.org/productions/slugs",
+          "title": "SLUGS by Creepy Boys (High Performance Rodeo)",
+          "summary": "Creepy Boys (S.E. Grummett and Sam Kruger) try to make a show about absolutely nothing: techno-punk music, clown chaos, trash puppets and live camera magic. 18+.",
+          "description": "SLUGS starts with a simple idea, a show about absolutely nothing, and spirals into something much stranger: an anarchic fever dream of techno-punk music, clown chaos, trash puppets and live camera magic from the award-winning performance and comedy duo Creepy Boys, S.E. Grummett and Sam Kruger. Music by Shirley Gnome, Sam Kruger and S.E. Grummett. One Yellow Rabbit and Verb Theatre co-present it at the 2027 High Performance Rodeo, produced by Creepy Boys.\n\nWednesday, January 27 to Saturday, January 30, 2027, 8 p.m. nightly at The Studio at Vertigo Theatre. About 60 minutes. Tickets are $49 for adults and $25 for students and arts workers, sold through the Werklund Centre.\n\nAges 18+ only: the show is explicit and includes full nudity, scenes of a sexual nature, strong language, audience participation, flashing lights, prop firearms and sudden loud sounds.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/orgs/slugs-creepy-boys-2027.webp",
+            "alt": "S.E. Grummett and Sam Kruger of Creepy Boys in glossy coloured costumes, with plastic streamers falling from their mouth and eye, in front of a green hedge",
+            "credit": "Photo by Bokeh Media, courtesy of Creepy Boys"
+          },
+          "priceRange": [
+            25,
+            49
+          ],
+          "start": "2027-01-27T20:00:00-06:00",
+          "end": "2027-01-30T21:00:00-06:00",
+          "endTimeEstimated": true
+        }
       }
     ]
   },

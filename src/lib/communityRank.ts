@@ -217,11 +217,12 @@ export interface Teasers {
 /**
  * Whether a community's change belongs on a "rises" or "improved" list. New
  * communities still filling in report more each year because more people
- * live there, and industrial land, parks and the airport have no residents;
- * neither says anything about how a neighbourhood is doing.
+ * live there, and industrial land, parks and the airport have few or no
+ * residents; neither says anything about how a neighbourhood is doing. So
+ * only communities with a per-resident rate count.
  */
 export function trendComparable(r: CommunityRank): boolean {
-  return !!r.change && r.perKMissing !== 'growing' && r.perKMissing !== 'not-counted';
+  return !!r.change && !!r.perK;
 }
 
 export function teasers(rankings: CommunityRank[]): Teasers {

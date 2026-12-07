@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Gamepad2, RotateCcw, X } from 'lucide-react';
 import {
   BAND_LABEL,
+  CENSUS_YEAR,
   formatInterval,
   guessVerdict,
   ladder,
@@ -17,7 +18,16 @@ import { BAND_DUOTONE } from '../../lib/coverArt';
  * big fact per screen, with the guess built in and a card to post at the end.
  */
 
-type SlideId = 'cover' | 'guess' | 'reveal' | 'cadence' | 'mix' | 'trend' | 'ladder' | 'share';
+type SlideId = 'cover' | 'guess' | 'reveal' | 'perk' | 'cadence' | 'mix' | 'trend' | 'ladder' | 'share';
+
+/** Whether counting residents moves a community up or down the list, by share of the list. */
+function perResidentNote(r: CommunityRank): string {
+  if (!r.perK) return '';
+  const shift = r.perK.rank / r.perK.count - r.rank / r.count;
+  if (shift > 0.05) return 'Lower down than on total reports: busy, but a lot of people live here.';
+  if (shift < -0.05) return 'Higher up than on total reports: fewer people, so each report counts for more.';
+  return 'About the same spot either way.';
+}
 
 function RevealNumber({ rank, from }: { rank: number; from: number }) {
   const n = useCountTo(rank, from, 1400);
@@ -42,7 +52,7 @@ export function Wrapped({ r, rankings, shape, shapes, onClose, onPlay, onAnother
   const rungs = ladder(rankings, r.key, 2);
   const mixTotal = Math.max(1, r.safety + r.property + r.other);
 
-  const slides = useMemo<SlideId[]>(() => ['cover', 'guess', 'reveal', ...(minutes ? ['cadence' as const] : []), 'mix', ...(r.change ? ['trend' as const] : []), 'ladder', 'share'], [minutes, r.change]);
+  const slides = useMemo<SlideId[]>(() => ['cover', 'guess', 'reveal', ...(r.perK ? ['perk' as const] : []), ...(minutes ? ['cadence' as const] : []), 'mix', ...(r.change ? ['trend' as const] : []), 'ladder', 'share'], [minutes, r.change, r.perK]);
   const id = slides[i];
   const go = (d: number) => setI((x) => Math.max(0, Math.min(slides.length - 1, x + d)));
 
@@ -114,6 +124,14 @@ export function Wrapped({ r, rankings, shape, shapes, onClose, onPlay, onAnother
             <p className="cyc-wr-rank"><RevealNumber rank={r.rank} from={locked ?? r.count} /></p>
             <p className="cyc-wr-of">of {r.count} Calgary communities</p>
             <p className="cyc-wr-verdict">{locked === null ? `In the ${BAND_LABEL[r.band].toLowerCase()} for reports.` : `You said #${locked}. ${guessVerdict(locked, r.rank)}`}</p>
+          </>
+        )}
+
+        {id === 'perk' && r.perK && (
+          <>
+            <p className="cyc-wr-kicker">Counting the people who live there</p>
+            <p className="cyc-wr-big"><b>{fmt(r.perK.rate)}</b>reports per 1,000 residents</p>
+            <p className="cyc-wr-sub">#{r.perK.rank} of {r.perK.count} on that measure. {perResidentNote(r)} Population from the {CENSUS_YEAR} civic census.</p>
           </>
         )}
 

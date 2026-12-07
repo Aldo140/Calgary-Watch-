@@ -200,7 +200,7 @@ export function neighbourhoodFor(market: Pick<Market, 'title' | 'venue' | 'neigh
   return near ? { hood: near, nearby: true } : null;
 }
 
-/** The community name the City's 311 data uses, as /check-your-community?c= expects it. */
+/** The community name the City's 311 data uses, as /check-your-community/:slug expects it. */
 const COMMUNITY_ALIASES: Record<string, string> = { bridgeland: 'bridgeland/riverside', 'bridgeland-riverside': 'bridgeland/riverside' };
 
 export function communityFor(market: Pick<Market, 'neighbourhood'>): { name: string; slug: string } | null {

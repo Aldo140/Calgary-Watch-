@@ -4,7 +4,7 @@
  *
  * Names follow the City's community boundary dataset (surr-xmvs), lowercased
  * there, title-cased here. toSlug(name) therefore lands on the same
- * /check-your-community?c= slug the 311 rankings use. Quadrant is the one
+ * /check-your-community/:slug the 311 rankings use. Quadrant is the one
  * residents say out loud ("Coral Springs NE"), not the City's sector.
  *
  * Aliases are what people actually call a place when the official name isn't

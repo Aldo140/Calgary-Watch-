@@ -411,7 +411,7 @@ export function MarketsBoard({ items, all, occurrences, period, query }: {
               <strong>Know the neighbourhood before you go.</strong>
               {hoods.length ? <p className="mk-hood-chips">{hoods.map(h => <Link key={h.id} to={entityPath(h)}>{h.title}</Link>)}</p> : null}
               <p className="mk-safety"><ShieldCheck size={16} aria-hidden="true" /> How each market’s community ranks on 311 reports:</p>
-              <p className="mk-hood-chips is-ghost">{communities.map(c => <Link key={c.slug} to={`/check-your-community?c=${c.slug}`}>{c.name}</Link>)}</p>
+              <p className="mk-hood-chips is-ghost">{communities.map(c => <Link key={c.slug} to={`/check-your-community/${c.slug}`}>{c.name}</Link>)}</p>
             </div>
           </div>
         </section>

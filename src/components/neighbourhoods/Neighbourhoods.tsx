@@ -532,7 +532,7 @@ export function NeighbourhoodDetail({ hood, all, occurrences }: { hood: Neighbou
               <p>What neighbours and the City reported nearby, kept in one place. Reports aren’t a score; they’re a reason to say hello to the people next door.</p>
               <ul>
                 <li><Link to={mapTo}><Radio size={17} aria-hidden="true" /> Reports on the live map <ArrowRight size={15} aria-hidden="true" /></Link></li>
-                <li><Link to={`/check-your-community?c=${toSlug(hood.title)}`}><Eye size={17} aria-hidden="true" /> How it compares this year <ArrowRight size={15} aria-hidden="true" /></Link></li>
+                <li><Link to={`/check-your-community/${toSlug(hood.title)}`}><Eye size={17} aria-hidden="true" /> How it compares this year <ArrowRight size={15} aria-hidden="true" /></Link></li>
                 <li><Link to="/plans?email=monday#emails"><Mail size={17} aria-hidden="true" /> Monday email, near home <ArrowRight size={15} aria-hidden="true" /></Link></li>
                 <li><Link to="/calgary-neighbourhood-watch"><BookOpen size={17} aria-hidden="true" /> Start a block watch <ArrowRight size={15} aria-hidden="true" /></Link></li>
               </ul>

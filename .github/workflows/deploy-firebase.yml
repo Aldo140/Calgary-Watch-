@@ -92,6 +92,13 @@ jobs:
         continue-on-error: true
         run: npm run news:crime
 
+      # 311 counts by community for the /check-your-community/:slug pages and
+      # their preview cards. City Open Data, no keys; keeps the committed
+      # snapshot if the City's API is down.
+      - name: Export community 311 counts
+        continue-on-error: true
+        run: npm run data:community-ranks
+
       # "Popular right now" in the search boxes, from the last 30 days of
       # anonymous searches (at most 1,500 reads). Logs counts, never terms.
       - name: Export popular searches

@@ -366,7 +366,7 @@ export function LocalPlace({ place, all, occurrences }: { place: Business; all: 
               </Link>
             ) : null}
             {community ? (
-              <Link to={`/check-your-community?c=${community.slug}`} className="lx-tile">
+              <Link to={`/check-your-community/${community.slug}`} className="lx-tile">
                 <small>{pad(++n)} · Safety</small>
                 <strong>How {community.name} ranks</strong>
                 <span>Its 311 reports against every Calgary community</span>

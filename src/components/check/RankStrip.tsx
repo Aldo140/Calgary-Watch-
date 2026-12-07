@@ -20,7 +20,7 @@ export default function RankStrip({ focus }: { focus?: string }) {
   const mine = focus ? searchCommunities(rankings, focus, 1)[0] : undefined;
   const shelf = useMemo(() => shuffled(rankings).filter((r) => r.key !== mine?.key).slice(0, mine ? 4 : 6), [rankings, mine]);
   if (!rankings.length) return null;
-  const go = (slug: string) => navigate(`${PATH}?c=${slug}`);
+  const go = (slug: string) => navigate(`${PATH}/${slug}`);
 
   return (
     <section className="cyc cyc-strip" aria-labelledby="cyc-strip-title">
@@ -37,7 +37,7 @@ export default function RankStrip({ focus }: { focus?: string }) {
       <ul className="cyc-strip-covers">
         {mine && (
           <li className="is-mine">
-            <Link to={`${PATH}?c=${mine.slug}`} className="cyc-card">
+            <Link to={`${PATH}/${mine.slug}`} className="cyc-card">
               <Cover r={mine} shape={shapes.get(mine.key)} label="?" />
               <b>{mine.name}</b>
               <small>Guess its rank</small>
@@ -46,7 +46,7 @@ export default function RankStrip({ focus }: { focus?: string }) {
         )}
         {shelf.map((r) => (
           <li key={r.key}>
-            <Link to={`${PATH}?c=${r.slug}`} className="cyc-card">
+            <Link to={`${PATH}/${r.slug}`} className="cyc-card">
               <Cover r={r} shape={shapes.get(r.key)} label="?" />
               <b>{r.name}</b>
               <small>Guess its rank</small>

@@ -231,6 +231,18 @@ describe('per 1,000 residents', () => {
     assert.equal(by('beltline').perKMissing, null);
   });
 
+  it('leaves growing and unpopulated communities off the rises and improved lists', () => {
+    const withTrend = buildRankings(stats, new Map([
+      ['beltline', [yr(2024, 1000), yr(2025, 1300), yr(2026, 1)]],
+      ['bowness', [yr(2024, 400), yr(2025, 300), yr(2026, 1)]],
+      ['mckenzie towne', [yr(2024, 200), yr(2025, 600), yr(2026, 1)]],
+    ]), population);
+    assert.deepEqual(movers(withTrend, 'up').map((x) => x.key), ['beltline']);
+    assert.deepEqual(movers(withTrend, 'down').map((x) => x.key), ['bowness']);
+    assert.equal(teasers(withTrend).biggestJump?.key, 'beltline');
+    assert.deepEqual(movers(buildRankings(stats, yearly, new Map()), 'up'), []);
+  });
+
   it('rounds rates to whole numbers from 10 up', () => {
     assert.equal(perThousand(9429, 25129), 375);
     assert.equal(perThousand(37, 10000), 3.7);

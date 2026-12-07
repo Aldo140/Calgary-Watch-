@@ -214,8 +214,18 @@ export interface Teasers {
   biggestJump?: CommunityRank;
 }
 
+/**
+ * Whether a community's change belongs on a "rises" or "improved" list. New
+ * communities still filling in report more each year because more people
+ * live there, and industrial land, parks and the airport have no residents;
+ * neither says anything about how a neighbourhood is doing.
+ */
+export function trendComparable(r: CommunityRank): boolean {
+  return !!r.change && r.perKMissing !== 'growing' && r.perKMissing !== 'not-counted';
+}
+
 export function teasers(rankings: CommunityRank[]): Teasers {
-  const changed = rankings.filter((r) => r.change);
+  const changed = rankings.filter(trendComparable);
   const byChange = [...changed].sort((a, b) => a.change!.pct - b.change!.pct);
   const drop = byChange[0];
   const jump = byChange[byChange.length - 1];
@@ -228,7 +238,7 @@ export function teasers(rankings: CommunityRank[]): Teasers {
 
 export function movers(rankings: CommunityRank[], direction: 'down' | 'up', limit = 5): CommunityRank[] {
   return rankings
-    .filter((r) => r.change && (direction === 'down' ? r.change.pct < 0 : r.change.pct > 0))
+    .filter((r) => trendComparable(r) && (direction === 'down' ? r.change!.pct < 0 : r.change!.pct > 0))
     .sort((a, b) => (direction === 'down' ? a.change!.pct - b.change!.pct : b.change!.pct - a.change!.pct))
     .slice(0, limit);
 }

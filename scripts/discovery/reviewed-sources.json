@@ -7807,6 +7807,46 @@
           "end": "2027-01-30T21:00:00-06:00",
           "endTimeEstimated": true
         }
+      },
+      {
+        "id": "performance-review-2027",
+        "input": {
+          "kind": "event",
+          "organizer": "One Yellow Rabbit",
+          "venue": "Rosso Stephen Avenue",
+          "address": "140 8 Avenue SE, Calgary, AB T2G 5J2",
+          "neighbourhood": "Downtown",
+          "pricing": "paid",
+          "categories": [
+            "arts",
+            "theatre",
+            "comedy",
+            "indoor"
+          ],
+          "tags": [
+            "festival",
+            "theatre",
+            "High Performance Rodeo",
+            "immersive",
+            "solo show"
+          ],
+          "sourceUrl": "https://www.oyr.org/productions/performance-review",
+          "title": "Performance Review (High Performance Rodeo)",
+          "summary": "Rosamund Small's award-winning solo show about seven of the worst days at seven different jobs, performed up close in a working coffee shop.",
+          "description": "On a young woman's first day at her first job, a man tips her $15. The next day, he tips her $100. It's the first of seven stories about seven of the worst days at seven different jobs in Performance Review, an award-winning solo show created and performed by playwright Rosamund Small and directed by Mitchell Cushman. Inspired by true events and performed up close in a working coffee shop, it finds dark comedy in the uncomfortable realities of working life. The Toronto premiere sold out and was nominated for a Dora Award for Outstanding New Play. One Yellow Rabbit presents it at the 2027 High Performance Rodeo as an Outside the March experience.\n\nTuesday, February 2 to Saturday, February 6, 2027, 8 p.m. nightly at Rosso Stephen Avenue (140 8 Avenue SE). About 70 minutes. Tickets are $49 for adults and $25 for students and arts workers, sold through the Werklund Centre.\n\nContent note: the show includes power dynamics and sexual violence, told through storytelling; nothing graphic is shown or acted out.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/orgs/performance-review-rosamund-small-2027.webp",
+            "alt": "Rosamund Small in an apron, sipping from a green cup behind a coffee bar in Performance Review",
+            "credit": "Photo by Dahlia Katz, courtesy of Outside the March"
+          },
+          "priceRange": [
+            25,
+            49
+          ],
+          "start": "2027-02-02T20:00:00-06:00",
+          "end": "2027-02-06T21:10:00-06:00",
+          "endTimeEstimated": true
+        }
       }
     ]
   },

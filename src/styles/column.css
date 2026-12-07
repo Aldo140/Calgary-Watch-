@@ -1,0 +1,34 @@
+/* /advice/:slug "Ask a pro" columns: a calm, readable article on the brand page kit. */
+.col-wrap { max-width: 720px; margin: 0 auto; padding: 32px 20px 72px; color: #151515; }
+.col-byline { font-size: 0.95rem; color: #565a61; margin: 0 0 28px; padding-bottom: 18px; border-bottom: 1px solid #d8d9d7; }
+.col-byline a { color: #1554d1; font-weight: 600; }
+.col-body p { font-size: 1.125rem; line-height: 1.7; margin: 0 0 1.1em; }
+.col-body h2 { font-family: 'Bricolage Grotesque', Inter, Arial, sans-serif; font-size: 1.55rem; line-height: 1.2; margin: 1.8em 0 0.6em; letter-spacing: -0.01em; }
+.col-photo { margin: 28px auto; max-width: 420px; }
+.col-photo img { width: 100%; height: auto; border-radius: 18px; display: block; box-shadow: 0 18px 40px rgba(13, 27, 41, 0.18); }
+.col-photo figcaption { font-size: 0.92rem; color: #565a61; margin-top: 10px; line-height: 1.5; }
+.col-photo figcaption small { display: block; font-size: 0.8rem; margin-top: 2px; }
+.col-try { display: flex; gap: 16px; align-items: flex-start; background: #0d1b29; color: #fff; border-radius: 20px; padding: 22px 24px; margin: 36px 0 28px; }
+.col-try svg { color: #ffdf4f; flex: none; margin-top: 2px; }
+.col-try p { margin: 0; font-size: 1.12rem; line-height: 1.55; }
+.col-try .col-try-label { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.78rem; font-weight: 700; color: #55c7d7; margin-bottom: 6px; }
+.col-bio { border-top: 1px solid #d8d9d7; padding-top: 18px; font-size: 1rem; line-height: 1.6; }
+.col-bio a { color: #1554d1; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
+.col-bio-links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 12px; }
+.col-sources { margin-top: 32px; font-size: 0.95rem; color: #3a3d42; }
+.col-sources h2 { font-size: 1.05rem; margin: 0 0 8px; }
+.col-sources ul { padding-left: 18px; margin: 0 0 14px; line-height: 1.7; }
+.col-sources a { color: #1554d1; }
+.col-note { color: #565a61; font-size: 0.88rem; }
+@media (max-width: 640px) {
+  .col-wrap { padding: 22px 18px 56px; }
+  .col-body p { font-size: 1.06rem; }
+  .col-body h2 { font-size: 1.35rem; }
+  .col-try { padding: 18px; }
+}
+.col .bp-hero h1 { font-size: clamp(36px, 5.4vw, 68px); line-height: 1; max-width: 18ch; }
+.col .col-body p, .col .col-try p, .col .col-bio p { margin-bottom: 1.1em; }
+.col .col-try p { margin-bottom: 0; }
+.col .col-body h2 { margin: 1.8em 0 .6em; }
+.col .col-sources ul { margin: 0 0 14px; }
+.col a:not(.bp-btn) { color: #1554d1; }

@@ -47,6 +47,7 @@ import { deskFaq, deskIndexable, seoNounInline } from '../../src/lib/pickSeo.js'
 import { SERVICE_GROUPS, type ServiceGroup } from '../../src/data/localServices.js';
 import { SPOTLIGHT_PATH, spotlightBySlug } from '../../src/lib/spotlights.js';
 import { FEATURE_PATH, featureBySlug } from '../../src/lib/features.js';
+import { COLUMN_PATH, columnBySlug } from '../../src/lib/columns.js';
 import { BEST_PATH, bestCategory, bestPath, publishersOf, rankPlaces, sourceOf, sourcesFor } from '../../src/lib/bestOf.js';
 import { SAFETY_CONTACTS, SAFETY_FAQS, SAFETY_PATH, SAFETY_TOPICS } from '../../src/content/safetyTopics.js';
 import { NEWS_FEEDS } from '../../src/content/newsFeeds.js';
@@ -266,6 +267,7 @@ export function buildStaticRouteBody(pathname: string, now = new Date()): string
   if (pathname === SAFETY_PATH || pathname.startsWith(`${SAFETY_PATH}/`)) return safetyStaticBody(pathname);
   if (pathname.startsWith(`${SPOTLIGHT_PATH}/`)) return spotlightStaticBody(pathname);
   if (pathname.startsWith(`${FEATURE_PATH}/`)) return featureStaticBody(pathname);
+  if (pathname.startsWith(`${COLUMN_PATH}/`)) return columnStaticBody(pathname);
   if (pathname === AIRDRIE_GUIDE_PATH) {
     const comparisons = AIRDRIE_MAP_COMPARISON.map((row) => `
       <tr>
@@ -460,6 +462,19 @@ function spotlightStaticBody(pathname: string): string {
     <section><h2>What’s next</h2><p>${escapeText(s.future)}</p></section>
     <section><h2>Official links</h2><ul>${links}</ul></section><section><h2>Sources</h2><ul>${sources}</ul></section>
     <p>${staticLink('/events', 'Events in Calgary this week')} · ${staticLink('/date-night', 'Date night ideas')}</p></article></main>`;
+}
+
+/** /advice/:slug, mirroring ColumnPage: byline, the author's text, the try-tonight test, bio and official links. */
+function columnStaticBody(pathname: string): string {
+  const c = columnBySlug(pathname.split('/')[2]);
+  if (!c) return '';
+  const body = c.body.map(b => b.kind === 'h' ? `<h2>${escapeText(b.text)}</h2>` : b.kind === 'photo' ? `<figure><img src="${escapeAttr(b.src)}" alt="${escapeAttr(b.alt)}" loading="lazy"><figcaption>${escapeText(`${b.caption} ${b.credit}`)}</figcaption></figure>` : `<p>${escapeText(b.text)}</p>`).join('');
+  const sources = c.sources.map(s => `<li>${staticLink(s.url, `${s.publisher}: ${s.label}`)}</li>`).join('');
+  return `<main data-prerendered-route="${escapeAttr(pathname)}"><article><p>Ask a pro · Home safety</p><h1>${escapeText(c.title)}</h1><p>${escapeText(c.dek)}</p>
+    <p>By ${escapeText(`${c.author.name}, ${c.author.role}, `)}${staticLink(c.author.url, c.author.business)}</p>${body}
+    <p><strong>Try this tonight:</strong> ${escapeText(c.tryThis)}</p><p>${escapeText(c.bio)} ${staticLink(c.author.url, c.author.url.replace(/^https?:\/\//, ''))}</p>
+    <section><h2>Official pages mentioned</h2><ul>${sources}</ul></section>
+    <p>${staticLink(`/local/${c.profileId.replace(/^biz-/, '')}`, `${c.author.business} on CalgaryWatch`)}${c.safetyTopic ? ` · ${staticLink(`/safety/${c.safetyTopic}`, 'Calgary break-ins: what to do')}` : ''}</p></article></main>`;
 }
 
 /** /feature/:slug, mirroring FeaturePage: lineup, New Year's Eve, offers, visit, disclosure and sources. */

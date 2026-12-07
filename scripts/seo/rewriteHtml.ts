@@ -419,7 +419,7 @@ export function buildStaticRouteBody(pathname: string, now = new Date()): string
     },
     '/date-night': {
       heading: 'Date night in Calgary.',
-      copy: 'Date night ideas in Calgary, from the organizers’ own listings: Theatre Calgary’s Little Shop of Horrors, Wordfest’s Literary Death Match, the 18+ Friday evenings at the Spruce Meadows International Christmas Market, Alberta Ballet’s Nutcracker with the Calgary Philharmonic, and concerts at the Saddledome. Plus arts and nights out on this week and free ideas like the Bow River walk, Inglewood and Kensington. Picks are CalgaryWatch’s own and never paid for.',
+      copy: 'Date night ideas in Calgary, from the organizers’ own listings: the 18+ Friday evenings at the Spruce Meadows International Christmas Market and Alberta Ballet’s Nutcracker with the Calgary Philharmonic. Plus arts and nights out on this week and free ideas like the Bow River walk, Inglewood and Kensington. Picks are CalgaryWatch’s own and never paid for.',
       links: [['/events', 'Events this week'], ['/events/this-weekend', 'This weekend in Calgary'], ['/neighbourhoods', 'Neighbourhoods'], ['/partners', 'How we pick']],
     },
     '/map': {

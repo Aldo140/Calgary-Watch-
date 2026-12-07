@@ -7,7 +7,7 @@ import { claimPresentation } from '../../lib/claimPresentation';
 import { ListingArtwork } from '../entity/ListingArtwork';
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, BadgePercent, CalendarDays, Instagram, PhoneCall, Check, Clock, ExternalLink, Globe, Layers, MapPin, Navigation, Phone, Mail, Quote, Search, Share2, Store, Ticket } from 'lucide-react';
+import { ArrowUpRight, BadgePercent, CalendarDays, Instagram, PhoneCall, Check, Clock, ExternalLink, Globe, Layers, MapPin, Navigation, Phone, Mail, Quote, Search, Share2, Store, Ticket, PenLine } from 'lucide-react';
 import type { Business, DiscoveryEntity, Event, MarketOccurrence } from '../../types/discovery';
 import { entityPath } from '../../lib/discovery';
 import { organizerEvents, organizerMarkets, organizationVisitAddress, profilePhoto, publicOrganizationEvents } from '../../lib/organizations';
@@ -31,6 +31,7 @@ import { isOwnerVerified } from '../../lib/verified';
 import { spotlightForProfile } from '../../lib/spotlights';
 import { SpotlightCard } from '../spotlight/SpotlightCard';
 import { featureForEntity } from '../../lib/features';
+import { columnForProfile, columnPath } from '../../lib/columns';
 import { FeatureCard } from '../feature/FeatureCard';
 import { MEMBER_VISITS } from '../../data/memberVisits';
 import { MemberVisitCard } from './MemberVisitCard';
@@ -109,6 +110,7 @@ export function LocalPlace({ place, all, occurrences }: { place: Business; all: 
   const note = place.partner ? undefined : LOCAL_NOTES[place.id];
   const spotlight = spotlightForProfile(place.id);
   const feature = featureForEntity(place);
+  const column = columnForProfile(place.id);
   const site = place.website || place.sources.find(s => s.kind === 'official')?.url;
   const season = place.socials.season;
   const instagram = place.socials.instagram && /^https:\/\//.test(place.socials.instagram) ? place.socials.instagram : undefined;
@@ -252,6 +254,7 @@ export function LocalPlace({ place, all, occurrences }: { place: Business; all: 
         {MEMBER_VISITS[place.id] ? <MemberVisitCard visit={MEMBER_VISITS[place.id]} name={name} /> : null}
         {spotlight ? <SpotlightCard spotlight={spotlight} at="profile" entities={all} compact /> : null}
         {feature ? <FeatureCard feature={feature} at="profile" /> : null}
+        {column ? <div className="lp-fact lp-fact-offer lp-column"><small><PenLine size={14} aria-hidden="true" />Ask a pro: written by {column.author.name}</small><span><Link to={columnPath(column)}><b>{column.title}</b></Link> {column.dek}</span></div> : null}
         {spot ? <NextUp date={spot} now={now} count={ahead.count} onNow={spot === ahead.onNow} /> : null}
         {spot ? <PlanIt date={spot} place={place} /> : null}
 

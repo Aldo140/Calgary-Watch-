@@ -32,6 +32,7 @@ export type ProductEventName =
   | 'spotlight_read'
   /** Paid holiday Features (src/lib/features.ts): `feature` slug, `at` placement, `link` id. */
   | 'feature_link_click'
+  | 'column_link_click'
   | 'feature_card_click'
   | 'feature_card_seen'
   /** Call or Website on a service list (src/lib/cwPicks.ts): `list`, `place` key, `via`, `contact`, `followup` yes/no. Never the reader. */

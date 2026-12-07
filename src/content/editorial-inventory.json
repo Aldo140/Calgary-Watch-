@@ -12390,7 +12390,13 @@
           "retrievedAt": "2026-11-20T18:00:00Z"
         }
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/orgs/verb-theatre-brightest-star-2026.webp",
+          "alt": "Meg Farhall as Gloria on a Nativity-pageant stage with a cut-out donkey, sheep and a glowing star in The Brightest Most Shiniest Star You Ever Did See",
+          "credit": "Mike Tan"
+        }
+      ],
       "socials": {
         "website": "https://www.verbtheatre.com/"
       },
@@ -21248,9 +21254,9 @@
       "title": "Map Town",
       "name": "Map Town",
       "website": "https://www.maptown.com/",
-      "address": "400 5 Avenue SW, Calgary, AB",
-      "summary": "Canada's largest map store, since 1989.",
-      "description": "Map Town on 5 Avenue SW has been Canada's largest map store since 1989.",
+      "address": "Calgary, AB",
+      "summary": "Calgary map seller since 1989, now online only.",
+      "description": "Map Town has sold maps from Calgary since 1989. It no longer has a walk-in store and now sells online only, with phone support at 403-266-2241.",
       "categories": [
         "shopping"
       ],
@@ -27117,8 +27123,8 @@
       "title": "Chairman's Steakhouse",
       "name": "Chairman's Steakhouse",
       "website": "https://chairmans.ca/",
-      "summary": "Steakhouse at Westman Village.",
-      "description": "Chairman's Steakhouse at Westman Village is a fine-dining steakhouse from Vintage Group.",
+      "summary": "Fine-dining steakhouse at Westman Village in Mahogany, with a dining room, a walk-in lounge and weekday lunch through January.",
+      "description": "Chairman's Steakhouse is Vintage Group's fine-dining steakhouse at Westman Village in Mahogany, in southeast Calgary. The kitchen centres on premium cuts of beef with sides, entrees, appetizers and desserts, alongside a deep wine list and cocktails. There are two rooms: the dining room takes reservations, while the lounge and its lakeside patio are first come, first served with a more casual menu. For a limited time (November 2 to January 29) Chairman's also opens for weekday lunch, Monday to Friday from 11:30 am to 2 pm; groups of six or fewer book on OpenTable, and larger or corporate lunches go through the restaurant. The dining room and patio keep a polished business-casual dress code. Private events, gift cards and reservations are handled through chairmans.ca or by phone.",
       "categories": [
         "food"
       ],
@@ -27130,7 +27136,7 @@
           "name": "Chairman's Steakhouse",
           "url": "https://chairmans.ca/",
           "kind": "official",
-          "retrievedAt": "2026-11-05T05:30:00Z"
+          "retrievedAt": "2026-12-07T02:30:00Z"
         }
       ],
       "images": [],
@@ -27138,7 +27144,10 @@
         "website": "https://chairmans.ca/"
       },
       "services": [
-        "Dining",
+        "Dining room",
+        "Lounge",
+        "Weekday lunch (Nov to Jan)",
+        "Private events",
         "Gift cards"
       ],
       "claimed": false,
@@ -27146,9 +27155,21 @@
       "editorialSelection": false,
       "status": "published",
       "verification": "source-checked",
-      "updatedAt": "2026-11-05T05:30:00Z",
+      "updatedAt": "2026-12-07T02:30:00Z",
       "email": "events@chairmans.ca",
-      "address": "Calgary, AB"
+      "address": "Westman Village, Mahogany, Calgary, AB",
+      "neighbourhood": "Mahogany",
+      "quadrant": "SE",
+      "phone": "825-710-7157",
+      "hours": {
+        "Monday": "4:30 p.m.–11 p.m.",
+        "Tuesday": "4:30 p.m.–11 p.m.",
+        "Wednesday": "4:30 p.m.–11 p.m.",
+        "Thursday": "4:30 p.m.–midnight",
+        "Friday": "4:30 p.m.–midnight",
+        "Saturday": "4:30 p.m.–midnight",
+        "Sunday": "4:30 p.m.–10 p.m."
+      }
     },
     {
       "id": "biz-velet-bike-ski-cafe",
@@ -40797,6 +40818,134 @@
       "verifiedAt": "2026-11-25T13:10:00-06:00",
       "updatedAt": "2026-11-25T13:10:00-06:00",
       "phone": "+1 403-272-4570"
+    },
+    {
+      "id": "biz-calgary-free-reformed-church",
+      "kind": "business",
+      "slug": "calgary-free-reformed-church",
+      "title": "Calgary Free Reformed Church",
+      "name": "Calgary Free Reformed Church",
+      "website": "https://sermonaudio.com/solo/calgaryfrc/",
+      "address": "2419 54 Ave SW, Calgary, AB T3E 1M3",
+      "summary": "A Reformed congregation in southwest Calgary with two Sunday services, plus Christmas Day and New Year's services.",
+      "description": "Calgary Free Reformed Church at 2419 54 Ave SW holds Sunday worship at 9:30 a.m. and 4 p.m. This Christmas it holds a traditional Christmas Day service at 10 a.m., a New Year's Eve service at 7 p.m. and a New Year's Day service at 10 a.m. Everyone is welcome.",
+      "categories": [
+        "community",
+        "family"
+      ],
+      "tags": [
+        "organization",
+        "church",
+        "southwest calgary"
+      ],
+      "sources": [
+        {
+          "name": "Calgary Free Reformed Church",
+          "url": "https://sermonaudio.com/solo/calgaryfrc/",
+          "kind": "official",
+          "retrievedAt": "2026-12-05T19:30:00Z"
+        }
+      ],
+      "images": [],
+      "socials": {
+        "website": "https://sermonaudio.com/solo/calgaryfrc/"
+      },
+      "services": [
+        "Sunday worship",
+        "Christmas Day service",
+        "New Year's services"
+      ],
+      "email": "calgaryfrcna@gmail.com",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-05T19:30:00Z",
+      "updatedAt": "2026-12-05T19:30:00Z"
+    },
+    {
+      "id": "biz-stride-gallery",
+      "kind": "business",
+      "slug": "stride-gallery",
+      "title": "Stride Gallery",
+      "name": "Stride Gallery",
+      "summary": "A not-for-profit, artist-run gallery in the Beltline for experimental contemporary art, with free exhibitions, artist talks and studio residencies.",
+      "description": "Stride Gallery is a not-for-profit, artist-run centre on the second floor of 625 11 Avenue SW in the Beltline. It shows experimental, risk-taking contemporary art in its Main Space and Project Space, runs a studio residency programme, and hosts artist talks and community conversations. Admission is free, and the gallery is elevator accessible with wheelchair-accessible washrooms.\n\nOn now: Claudia Chagoya's Shorn, an exhibition about the cultural meaning of cutting hair, with an experimental video and artworks made from human hair, runs until December 19, 2026. Chagoya gives an artist talk on Saturday, December 12 at 2 p.m. Mide Kadiri is the gallery's studio resident until January 5, 2027.\n\nGallery hours are Wednesday to Friday, 11 a.m. to 6 p.m., and Saturday, noon to 5 p.m.",
+      "address": "625 11 Avenue SW, Unit 220, Calgary, AB T2R 0E1",
+      "neighbourhood": "Beltline",
+      "website": "https://www.stride.ab.ca/",
+      "email": "mell@stride.ab.ca",
+      "phone": "403-262-8507",
+      "hours": {
+        "Wednesday": "11:00–18:00",
+        "Thursday": "11:00–18:00",
+        "Friday": "11:00–18:00",
+        "Saturday": "12:00–17:00"
+      },
+      "categories": [
+        "arts",
+        "gallery",
+        "culture"
+      ],
+      "tags": [
+        "contemporary art",
+        "artist-run centre",
+        "exhibitions",
+        "free",
+        "Beltline",
+        "artist talks",
+        "residency"
+      ],
+      "services": [
+        "Contemporary art exhibitions",
+        "Artist talks and opening receptions",
+        "Studio residencies",
+        "Event space rental"
+      ],
+      "socials": {
+        "website": "https://www.stride.ab.ca/"
+      },
+      "images": [
+        {
+          "src": "/images/orgs/stride-shorn-claudia-chagoya-2026.webp",
+          "alt": "Gold scissors resting between two lengths of cut brown hair, from Claudia Chagoya's exhibition Shorn",
+          "credit": "Photo by Leia Guo, courtesy of Stride Gallery"
+        }
+      ],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-06T19:45:00Z",
+      "updatedAt": "2026-12-06T19:45:00Z",
+      "sources": [
+        {
+          "name": "Stride Gallery",
+          "url": "https://www.stride.ab.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-06T19:45:00Z"
+        },
+        {
+          "name": "Stride Gallery — about",
+          "url": "https://www.stride.ab.ca/information/",
+          "kind": "official",
+          "retrievedAt": "2026-12-06T19:45:00Z"
+        },
+        {
+          "name": "Shorn — Claudia Chagoya",
+          "url": "https://www.stride.ab.ca/shorn/",
+          "kind": "official",
+          "retrievedAt": "2026-12-06T19:45:00Z"
+        },
+        {
+          "name": "Shorn artist talk",
+          "url": "https://www.stride.ab.ca/shorn-artist-talk-with-claudia-chagoya/",
+          "kind": "official",
+          "retrievedAt": "2026-12-06T19:45:00Z"
+        }
+      ]
     }
   ]
 }

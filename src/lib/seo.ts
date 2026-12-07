@@ -19,6 +19,8 @@ import { communityDescription, communityPath, communityTitle, MIN_INDEXED_REPORT
 import { SPOTLIGHTS } from '@/src/content/spotlights';
 import { FEATURES } from '@/src/content/features';
 import { featurePath } from './features';
+import { COLUMNS } from '@/src/content/columns';
+import { columnPath } from './columns';
 import { spotlightBySlug, spotlightJsonLd, spotlightPath, SPOTLIGHT_PATH } from './spotlights';
 import { LOCAL_SERVICES } from '../data/localServices';
 import { allShelves, shelfFor } from './cwPicks';
@@ -271,6 +273,10 @@ for (const s of SPOTLIGHTS) {
 for (const f of FEATURES) {
   ROUTE_SEO[featurePath(f)] = { title: f.seo.title, description: f.seo.description, index: true, pageType: 'WebPage', dateModified: f.updated, image: DEFAULT_IMAGE };
 }
+// "Ask a pro" columns: a Calgary tradesperson's own advice, evergreen and indexed.
+for (const c of COLUMNS) {
+  ROUTE_SEO[columnPath(c)] = { title: c.seo.title, description: c.seo.description, index: true, pageType: 'WebPage', dateModified: c.updated, image: DEFAULT_IMAGE };
+}
 // Pick desks (2026-11-12): a desk with 3+ checked companies is the page for "best <trade> Calgary",
 // unless a Best of Calgary list already covers that service (one page per intent). Thinner desks stay noindex.
 const SEO_YEAR = new Date().getFullYear();
@@ -357,6 +363,10 @@ for (const s of SPOTLIGHTS) {
 
 for (const f of FEATURES) {
   ROUTE_BREADCRUMBS[featurePath(f)] = [{ name: 'Home', item: `${PRODUCTION_ORIGIN}/` }, { name: 'Events', item: `${PRODUCTION_ORIGIN}/events` }, { name: f.name, item: `${PRODUCTION_ORIGIN}${featurePath(f)}` }];
+}
+
+for (const c of COLUMNS) {
+  ROUTE_BREADCRUMBS[columnPath(c)] = [{ name: 'Home', item: `${PRODUCTION_ORIGIN}/` }, { name: 'Calgary safety news', item: `${PRODUCTION_ORIGIN}${SAFETY_PATH}` }, { name: c.title, item: `${PRODUCTION_ORIGIN}${columnPath(c)}` }];
 }
 
 ROUTE_BREADCRUMBS['/picks'] = [{ name: 'Home', item: `${PRODUCTION_ORIGIN}/` }, { name: 'Who to call', item: `${PRODUCTION_ORIGIN}/picks` }];

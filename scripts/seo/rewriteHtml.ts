@@ -50,6 +50,7 @@ import { deskFaq, deskIndexable, seoNounInline } from '../../src/lib/pickSeo.js'
 import { SERVICE_GROUPS, type ServiceGroup } from '../../src/data/localServices.js';
 import { SPOTLIGHT_PATH, spotlightBySlug } from '../../src/lib/spotlights.js';
 import { FEATURE_PATH, featureBySlug } from '../../src/lib/features.js';
+import { COLUMN_PATH, columnBySlug } from '../../src/lib/columns.js';
 import { BEST_PATH, bestCategory, bestPath, publishersOf, rankPlaces, sourceOf, sourcesFor } from '../../src/lib/bestOf.js';
 import { SAFETY_CONTACTS, SAFETY_FAQS, SAFETY_PATH, SAFETY_TOPICS } from '../../src/content/safetyTopics.js';
 import { NEWS_FEEDS } from '../../src/content/newsFeeds.js';
@@ -274,6 +275,7 @@ export function buildStaticRouteBody(pathname: string, now = new Date()): string
   if (pathname.startsWith(`${CHECK_PATH}/`)) return communityStaticBody(pathname);
   if (pathname.startsWith(`${SPOTLIGHT_PATH}/`)) return spotlightStaticBody(pathname);
   if (pathname.startsWith(`${FEATURE_PATH}/`)) return featureStaticBody(pathname);
+  if (pathname.startsWith(`${COLUMN_PATH}/`)) return columnStaticBody(pathname);
   if (pathname === AIRDRIE_GUIDE_PATH) {
     const comparisons = AIRDRIE_MAP_COMPARISON.map((row) => `
       <tr>
@@ -490,6 +492,19 @@ function spotlightStaticBody(pathname: string): string {
     <section><h2>What’s next</h2><p>${escapeText(s.future)}</p></section>
     <section><h2>Official links</h2><ul>${links}</ul></section><section><h2>Sources</h2><ul>${sources}</ul></section>
     <p>${staticLink('/events', 'Events in Calgary this week')} · ${staticLink('/date-night', 'Date night ideas')}</p></article></main>`;
+}
+
+/** /advice/:slug, mirroring ColumnPage: byline, the author's text, the try-tonight test, bio and official links. */
+function columnStaticBody(pathname: string): string {
+  const c = columnBySlug(pathname.split('/')[2]);
+  if (!c) return '';
+  const body = c.body.map(b => b.kind === 'h' ? `<h2>${escapeText(b.text)}</h2>` : b.kind === 'photo' ? `<figure><img src="${escapeAttr(b.src)}" alt="${escapeAttr(b.alt)}" loading="lazy"><figcaption>${escapeText(`${b.caption} ${b.credit}`)}</figcaption></figure>` : `<p>${escapeText(b.text)}</p>`).join('');
+  const sources = c.sources.map(s => `<li>${staticLink(s.url, `${s.publisher}: ${s.label}`)}</li>`).join('');
+  return `<main data-prerendered-route="${escapeAttr(pathname)}"><article><p>Ask a pro · Home safety</p><h1>${escapeText(c.title)}</h1><p>${escapeText(c.dek)}</p>
+    <p>By ${escapeText(`${c.author.name}, ${c.author.role}, `)}${staticLink(c.author.url, c.author.business)}</p>${body}
+    <p><strong>Try this tonight:</strong> ${escapeText(c.tryThis)}</p><p>${escapeText(c.bio)} ${staticLink(c.author.url, c.author.url.replace(/^https?:\/\//, ''))}</p>
+    <section><h2>Official pages mentioned</h2><ul>${sources}</ul></section>
+    <p>${staticLink(`/local/${c.profileId.replace(/^biz-/, '')}`, `${c.author.business} on CalgaryWatch`)}${c.safetyTopic ? ` · ${staticLink(`/safety/${c.safetyTopic}`, 'Calgary break-ins: what to do')}` : ''}</p></article></main>`;
 }
 
 /** /feature/:slug, mirroring FeaturePage: lineup, New Year's Eve, offers, visit, disclosure and sources. */
@@ -710,4 +725,67 @@ export function renderNotFoundHtml(shell: string): string {
     .map(([href, label]) => staticLink(href, label)).join(' · ');
   const body = `<main><h1>Page not found.</h1><p>The link may be old or mistyped. Here’s where most people head next.</p><p>${links}</p></main>`;
   return html.replace(/<div id=["']root["']>[\s\S]*?<\/div>/i, `<div id="root">${body}</div>`);
+}
+
+const RETIRED_STYLE = `body{margin:0;background:#faf8f3;color:#06162f;font:16px/1.55 Inter,system-ui,-apple-system,'Segoe UI',sans-serif}main{max-width:40rem;margin:0 auto;padding:3.5rem 1.25rem 4rem}.mark{display:inline-flex;align-items:center;gap:.5rem;font-weight:800;letter-spacing:-.01em;color:#06162f;text-decoration:none}.mark img{width:28px;height:28px}.tag{display:table;margin:2.5rem 0 .75rem;padding:.2rem .6rem;border-radius:999px;background:#06162f;color:#faf8f3;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}h1{font-size:clamp(1.75rem,6vw,2.5rem);line-height:1.1;letter-spacing:-.02em;margin:0 0 .75rem}p{margin:0 0 1rem}.facts{color:#3c4a60}.next{display:grid;gap:.6rem;margin-top:2rem}.next a{display:block;padding:.9rem 1rem;border-radius:14px;background:#fff;border:1px solid #e6e1d6;color:#06162f;font-weight:600;text-decoration:none}.next a:hover{border-color:#06162f}@media (prefers-color-scheme:dark){body{background:#06162f;color:#faf8f3}.mark{color:#faf8f3}.tag{background:#faf8f3;color:#06162f}.facts{color:#b9c3d3}.next a{background:#0c2142;border-color:#1d3459;color:#faf8f3}}`;
+
+function retiredDoc(title: string, description: string, robots: string, head: string, body: string): string {
+  return `<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>${escapeText(title)}</title>
+<meta name="description" content="${escapeAttr(description)}" />
+${robots ? `<meta name="robots" content="${escapeAttr(robots)}" />` : ''}
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+<meta name="theme-color" content="#faf8f3" />
+${head}<style>${RETIRED_STYLE}</style>
+</head>
+<body>
+<main>
+<a class="mark" href="/"><img src="/favicon-96.png" alt="" width="28" height="28" />CalgaryWatch</a>
+${body}
+</main>
+</body>
+</html>
+`;
+}
+
+/**
+ * A listing that moved to a new address (republished under a new ID). An instant meta
+ * refresh is read by Google as a permanent redirect; the canonical points the same way,
+ * and the script covers browsers that block refreshes.
+ */
+export function renderMovedHtml(target: string, title: string, origin: string): string {
+  const href = `${origin}${target}`;
+  return retiredDoc(`${title} | CalgaryWatch`, `${title} has moved to a new page on CalgaryWatch.`, '',
+    `<link rel="canonical" href="${escapeAttr(href)}" />\n<meta http-equiv="refresh" content="0; url=${escapeAttr(target)}" />\n<script>location.replace(${JSON.stringify(target)}+location.search+location.hash)</script>\n`,
+    `<p class="tag">Moved</p><h1>${escapeText(title)}</h1><p>This listing has a new page.</p><div class="next">${staticLink(target, `Open ${title}`)}</div>`);
+}
+
+const retiredDate = calgaryDateTimeFormat('en-CA', { timeZone: 'America/Edmonton', weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+
+/** A listing that ended or is no longer published: say so, and point to what's on now. Never indexed. */
+export function renderRetiredHtml(entry: { kind: 'event' | 'market'; title: string; start?: string; end?: string; venue?: string; address?: string; organizer?: string; organizerPath?: string }, now = new Date()): string {
+  const isEvent = entry.kind === 'event';
+  const ended = isEvent && Date.parse(entry.end ?? entry.start ?? '') <= now.getTime();
+  const when = isEvent && entry.start && Number.isFinite(Date.parse(entry.start)) ? retiredDate.format(new Date(entry.start)) : '';
+  const where = [entry.venue, entry.address && entry.address !== entry.venue ? entry.address : ''].filter(Boolean).join(', ');
+  const status = ended ? 'This event has ended' : isEvent ? 'No longer listed' : 'Not currently listed';
+  const lead = ended
+    ? 'This event is over. Here is what is on in Calgary now.'
+    : isEvent
+      ? 'We could not re-confirm this event with its organizer, so it is no longer listed. Check with the organizer before you go.'
+      : 'We could not re-confirm this market’s dates recently, so it is not listed right now. Check with the organizer before you go.';
+  const facts = [when, where, entry.organizer ? `Hosted by ${entry.organizer}` : ''].filter(Boolean).map(escapeText).join(' · ');
+  const links = [
+    entry.organizerPath ? staticLink(entry.organizerPath, `More from ${entry.organizer ?? 'this organizer'}`) : '',
+    isEvent ? staticLink('/events', 'What’s on in Calgary') : staticLink('/markets', 'Markets on in Calgary'),
+    isEvent ? staticLink('/events/this-weekend', 'Things to do this weekend') : staticLink('/markets/this-weekend', 'Markets this weekend'),
+  ].filter(Boolean).join('');
+  return retiredDoc(`${entry.title} (${status.toLowerCase()}) | CalgaryWatch`, `${status}: ${entry.title}. ${lead}`, 'noindex, follow', '',
+    `<p class="tag">${escapeText(status)}</p><h1>${escapeText(entry.title)}</h1>${facts ? `<p class="facts">${facts}</p>` : ''}<p>${escapeText(lead)}</p><div class="next">${links}</div>`);
 }

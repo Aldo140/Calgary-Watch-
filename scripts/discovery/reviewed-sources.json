@@ -7734,6 +7734,79 @@
           "start": "2027-01-19T19:30:00-06:00",
           "end": "2027-01-23T20:55:00-06:00"
         }
+      },
+      {
+        "id": "playlist-ivan-coyote-2027",
+        "input": {
+          "kind": "event",
+          "title": "Playlist: Ivan Coyote",
+          "summary": "Ivan Coyote's stories about the songs that shaped them, with Clyde Petersen's animations, at the High Performance Rodeo.",
+          "description": "Some songs never leave us. In Playlist, writer and performer Ivan Coyote shares stories of the songs that shaped them, from music drifting out of the kitchen radio to their parents' record collection and the lyrics of an elementary school musical, and the clues they held to a queer future. Longtime collaborator Clyde Petersen's animations bring the stories to life, moving between hilarious and heartbreaking.\n\nCo-presented by One Yellow Rabbit and Wordfest at the High Performance Rodeo, Feb. 2–3, 2027, at 7:30 pm in the Engineered Air Theatre at Werklund Centre. Runs 77 minutes. Tickets $49 adult and $25 student/arts worker through Werklund Centre. Recommended for ages 13+; strong language and references to cannabis use.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/events/playlist-ivan-coyote-2027.webp",
+            "alt": "Illustrated poster of Ivan Coyote lying back with eyes closed, wearing headphones and a PLAYLIST T-shirt, a cassette player beside them",
+            "credit": "Poster by Clyde Petersen",
+            "presentation": "poster"
+          },
+          "organizer": "One Yellow Rabbit",
+          "address": "205 8 Avenue SE, Calgary, AB",
+          "venue": "Engineered Air Theatre, Werklund Centre",
+          "sourceUrl": "https://www.oyr.org/productions/playlist",
+          "tickets": "https://werklundcentre.ca/events/playlist",
+          "categories": [
+            "arts",
+            "theatre"
+          ],
+          "tags": [
+            "festival",
+            "theatre",
+            "storytelling",
+            "music"
+          ],
+          "pricing": "paid",
+          "start": "2027-02-02T19:30:00-06:00",
+          "end": "2027-02-03T20:47:00-06:00"
+        }
+      },
+      {
+        "id": "slugs-creepy-boys-2027",
+        "input": {
+          "kind": "event",
+          "organizer": "One Yellow Rabbit",
+          "venue": "The Studio at Vertigo Theatre",
+          "address": "115 9 Avenue SE, Calgary, AB",
+          "neighbourhood": "Downtown",
+          "pricing": "paid",
+          "categories": [
+            "arts",
+            "theatre",
+            "comedy",
+            "nightlife"
+          ],
+          "tags": [
+            "festival",
+            "theatre",
+            "comedy",
+            "High Performance Rodeo",
+            "18+"
+          ],
+          "sourceUrl": "https://www.oyr.org/productions/slugs",
+          "title": "SLUGS by Creepy Boys (High Performance Rodeo)",
+          "summary": "Creepy Boys (S.E. Grummett and Sam Kruger) try to make a show about absolutely nothing: techno-punk music, clown chaos, trash puppets and live camera magic. 18+.",
+          "description": "SLUGS starts with a simple idea, a show about absolutely nothing, and spirals into something much stranger: an anarchic fever dream of techno-punk music, clown chaos, trash puppets and live camera magic from the award-winning performance and comedy duo Creepy Boys, S.E. Grummett and Sam Kruger. Music by Shirley Gnome, Sam Kruger and S.E. Grummett. One Yellow Rabbit and Verb Theatre co-present it at the 2027 High Performance Rodeo, produced by Creepy Boys.\n\nWednesday, January 27 to Saturday, January 30, 2027, 8 p.m. nightly at The Studio at Vertigo Theatre. About 60 minutes. Tickets are $49 for adults and $25 for students and arts workers, sold through the Werklund Centre.\n\nAges 18+ only: the show is explicit and includes full nudity, scenes of a sexual nature, strong language, audience participation, flashing lights, prop firearms and sudden loud sounds.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/orgs/slugs-creepy-boys-2027.webp",
+            "alt": "S.E. Grummett and Sam Kruger of Creepy Boys in glossy coloured costumes, with plastic streamers falling from their mouth and eye, in front of a green hedge",
+            "credit": "Photo by Bokeh Media, courtesy of Creepy Boys"
+          },
+          "priceRange": [
+            25,
+            49
+          ],
+          "start": "2027-01-27T20:00:00-06:00",
+          "end": "2027-01-30T21:00:00-06:00",
+          "endTimeEstimated": true
+        }
       }
     ]
   },
@@ -8963,6 +9036,178 @@
           "tickets": "https://www.showpass.com/the-caves-nye-early-dinner-show-gala-2/",
           "start": "2026-12-31T22:00:00-06:00",
           "end": "2026-12-31T23:55:00-06:00"
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "calgary-free-reformed-church",
+      "name": "Calgary Free Reformed Church",
+      "approved": true,
+      "hosts": [
+        "sermonaudio.com",
+        "www.sermonaudio.com"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "christmas-day-2026",
+        "input": {
+          "kind": "event",
+          "address": "2419 54 Ave SW, Calgary, AB T3E 1M3",
+          "venue": "Calgary Free Reformed Church",
+          "organizer": "Calgary Free Reformed Church",
+          "pricing": "free",
+          "title": "Calgary Free Reformed Church Christmas Day Service",
+          "summary": "A traditional 10 a.m. Christmas Day service at Calgary Free Reformed Church in southwest Calgary.",
+          "description": "Calgary Free Reformed Church holds its traditional Christmas Day service on Friday, December 25, 2026, at 10 a.m. at 2419 54 Ave SW. Everyone is welcome.",
+          "sourceUrl": "https://sermonaudio.com/solo/calgaryfrc/",
+          "categories": [
+            "community",
+            "holiday",
+            "family"
+          ],
+          "tags": [
+            "christmas day",
+            "church"
+          ],
+          "start": "2026-12-25T10:00:00-06:00",
+          "end": "2026-12-25T11:30:00-06:00"
+        }
+      },
+      {
+        "id": "new-years-eve-2026",
+        "input": {
+          "kind": "event",
+          "address": "2419 54 Ave SW, Calgary, AB T3E 1M3",
+          "venue": "Calgary Free Reformed Church",
+          "organizer": "Calgary Free Reformed Church",
+          "pricing": "free",
+          "title": "Calgary Free Reformed Church New Year's Eve Service",
+          "summary": "A 7 p.m. New Year's Eve service at Calgary Free Reformed Church in southwest Calgary.",
+          "description": "Calgary Free Reformed Church holds a New Year's Eve service on Thursday, December 31, 2026, at 7 p.m. at 2419 54 Ave SW. Everyone is welcome.",
+          "sourceUrl": "https://sermonaudio.com/solo/calgaryfrc/",
+          "categories": [
+            "community",
+            "holiday",
+            "family"
+          ],
+          "tags": [
+            "new years eve",
+            "church"
+          ],
+          "start": "2026-12-31T19:00:00-06:00",
+          "end": "2026-12-31T20:30:00-06:00"
+        }
+      },
+      {
+        "id": "new-years-day-2027",
+        "input": {
+          "kind": "event",
+          "address": "2419 54 Ave SW, Calgary, AB T3E 1M3",
+          "venue": "Calgary Free Reformed Church",
+          "organizer": "Calgary Free Reformed Church",
+          "pricing": "free",
+          "title": "Calgary Free Reformed Church New Year's Day Service",
+          "summary": "A 10 a.m. New Year's Day service at Calgary Free Reformed Church in southwest Calgary.",
+          "description": "Calgary Free Reformed Church holds a New Year's Day service on Friday, January 1, 2027, at 10 a.m. at 2419 54 Ave SW. Everyone is welcome.",
+          "sourceUrl": "https://sermonaudio.com/solo/calgaryfrc/",
+          "categories": [
+            "community",
+            "holiday",
+            "family"
+          ],
+          "tags": [
+            "new years day",
+            "church"
+          ],
+          "start": "2027-01-01T10:00:00-06:00",
+          "end": "2027-01-01T11:30:00-06:00"
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "stride-gallery",
+      "name": "Stride Gallery",
+      "approved": true,
+      "hosts": [
+        "www.stride.ab.ca",
+        "stride.ab.ca"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "shorn-claudia-chagoya-2026",
+        "input": {
+          "kind": "event",
+          "organizer": "Stride Gallery",
+          "venue": "Stride Gallery",
+          "address": "625 11 Avenue SW, Unit 220, Calgary, AB T2R 0E1",
+          "neighbourhood": "Beltline",
+          "pricing": "free",
+          "categories": [
+            "arts",
+            "indoor"
+          ],
+          "tags": [
+            "contemporary art",
+            "Beltline",
+            "free",
+            "artist-run"
+          ],
+          "sourceUrl": "https://www.stride.ab.ca/shorn/",
+          "title": "Shorn — Claudia Chagoya",
+          "summary": "Claudia Chagoya's exhibition on the meaning of cutting hair, with an experimental video and artworks made from human hair, at Stride Gallery.",
+          "description": "Shorn, by Calgary-based Mexican artist Claudia Chagoya, explores the cultural significance of cutting hair, and artistic expression and memorialization as acts of protest. It brings together an experimental video of conversations with community members who gave their hair for the project, and artworks made with that hair, touching on identity, motherhood, heritage, mourning and transformation.\n\nThis is an exhibition date range, not continuous opening hours. Visit during gallery hours: Wednesday to Friday, 11 a.m. to 6 p.m., and Saturday, noon to 5 p.m. Admission is free. Chagoya gives an artist talk on December 12 at 2 p.m.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/orgs/stride-shorn-claudia-chagoya-2026.webp",
+            "alt": "Gold scissors resting between two lengths of cut brown hair",
+            "credit": "Photo by Leia Guo, courtesy of Stride Gallery"
+          },
+          "start": "2026-12-06T00:00:00-06:00",
+          "end": "2026-12-20T00:00:00-06:00",
+          "schedulePrecision": "date",
+          "endTimeEstimated": true
+        }
+      },
+      {
+        "id": "shorn-artist-talk-2026-12-12",
+        "input": {
+          "kind": "event",
+          "organizer": "Stride Gallery",
+          "venue": "Stride Gallery",
+          "address": "625 11 Avenue SW, Unit 220, Calgary, AB T2R 0E1",
+          "neighbourhood": "Beltline",
+          "pricing": "free",
+          "categories": [
+            "arts",
+            "indoor",
+            "talks",
+            "learning"
+          ],
+          "tags": [
+            "artist talk",
+            "contemporary art",
+            "Beltline",
+            "free"
+          ],
+          "sourceUrl": "https://www.stride.ab.ca/shorn-artist-talk-with-claudia-chagoya/",
+          "title": "Shorn Artist Talk with Claudia Chagoya",
+          "summary": "Claudia Chagoya talks about her practice and her exhibition Shorn at Stride Gallery in the Beltline.",
+          "description": "Artist Claudia Chagoya talks about her practice and her current exhibition, Shorn: the concepts, themes and techniques behind the work, the personal stories that shaped it, and where the project goes next. Chagoya is a Mexican interdisciplinary artist from Zacatecas, based in Mohkinstsis (Calgary), whose practice uses textiles, salt, rose petals and human hair.\n\nSaturday, December 12, 2026, 2 to 3 p.m. at Stride Gallery, 220 – 625 11 Avenue SW. Free. Shorn is on show until December 19.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/events/stride-shorn-artist-talk-2026.webp",
+            "alt": "Poster for Claudia Chagoya's Shorn artist talk: hands holding a small knitted jacket made of hair on a stand",
+            "credit": "Stride Gallery",
+            "presentation": "poster"
+          },
+          "start": "2026-12-12T14:00:00-06:00",
+          "end": "2026-12-12T15:00:00-06:00"
         }
       }
     ]

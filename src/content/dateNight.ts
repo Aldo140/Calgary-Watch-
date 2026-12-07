@@ -19,17 +19,6 @@ export interface DatePick {
 
 export const DATE_PICKS: DatePick[] = [
   {
-    sourceId: 'theatre-calgary', recordId: 'little-shop-of-horrors-2026', vibe: 'Dinner and a show',
-    take: 'A musical that is funny and a little gruesome gives you plenty to talk about at intermission, and it doesn’t ask either of you to love musicals.',
-    quote: { text: 'A darkly comic tale about ambition, love, and the price of getting what you wish for.', by: 'Theatre Calgary' },
-    tip: 'Evening shows start at 7:30 and run 2 hours 5 minutes with an intermission, so an early dinner downtown fits.',
-  },
-  {
-    sourceId: 'wordfest', recordId: 'imaginairium-2026-literary-death-match', vibe: 'Laugh together',
-    take: 'For a couple that likes books but not sitting in silence: it’s a competition, it’s on a Friday night, and it’s in the Beltline.',
-    tip: 'It’s part of Wordfest’s Imaginairium week (Oct. 13–18), 41 shows in all, so there’s a backup if it sells out.',
-  },
-  {
     sourceId: 'spruce-meadows', recordId: 'international-christmas-market-2026', vibe: 'Something festive',
     take: 'New this year, Friday evenings from 6 to 9 are 18+ only: the whole Christmas market, minus the strollers.',
     tip: 'Adult tickets are $20 plus GST and general parking is included, so skip the transit planning.',
@@ -38,19 +27,6 @@ export const DATE_PICKS: DatePick[] = [
     sourceId: 'alberta-ballet', recordId: 'nutcracker-calgary-2026', vibe: 'Dress up',
     take: 'An easy excuse to dress up, and the Calgary Philharmonic plays Tchaikovsky live, which you don’t get with most holiday shows.',
     tip: 'Evening shows are at 6 or 7 pm, early enough for a late dinner afterwards.',
-  },
-  {
-    sourceId: 'scotiabank-saddledome', recordId: 'smashing-pumpkins-2026-11-03', vibe: 'Loud night out',
-    take: 'Two sets, and one of the last big concerts in the Saddledome before it closes for good after this season.',
-    tip: 'Doors and show times are on the ticket; the listing says 8 pm.',
-  },
-  {
-    sourceId: 'wordfest', recordId: 'imaginairium-2026-bonnie-garmus', vibe: 'Quiet and bookish',
-    take: 'The closing show of Wordfest week, in Bella Concert Hall at Mount Royal: a sit-down evening for two readers.',
-  },
-  {
-    sourceId: 'wordfest', recordId: 'imaginairium-2026-opening-night', vibe: 'Quiet and bookish',
-    take: 'Two Olympians, Cassie Campbell-Pascall and Clara Hughes, open the festival. A good first date if one of you is the sporty one.',
   },
   {
     sourceId: 'vaycay-brew-co', recordId: 'wednesday-trivia-2026-11-25', vibe: 'Laugh together',

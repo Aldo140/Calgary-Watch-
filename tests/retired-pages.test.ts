@@ -74,5 +74,6 @@ test('a moved listing is an instant redirect with a canonical to the new page', 
   const html = renderMovedHtml('/events/alberta-ballet-in-the-nutcracker-8eb2ae', 'The Nutcracker', 'https://calgarywatch.ca');
   assert.match(html, /<meta http-equiv="refresh" content="0; url=\/events\/alberta-ballet-in-the-nutcracker-8eb2ae"/);
   assert.match(html, /<link rel="canonical" href="https:\/\/calgarywatch.ca\/events\/alberta-ballet-in-the-nutcracker-8eb2ae"/);
+  assert.doesNotMatch(html, /name="robots"/, 'a redirect must not also say noindex');
   assert.match(html, /location.replace\("\/events\/alberta-ballet-in-the-nutcracker-8eb2ae"/);
 });

@@ -707,7 +707,7 @@ function retiredDoc(title: string, description: string, robots: string, head: st
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>${escapeText(title)}</title>
 <meta name="description" content="${escapeAttr(description)}" />
-<meta name="robots" content="${escapeAttr(robots)}" />
+${robots ? `<meta name="robots" content="${escapeAttr(robots)}" />` : ''}
 <link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
@@ -731,7 +731,7 @@ ${body}
  */
 export function renderMovedHtml(target: string, title: string, origin: string): string {
   const href = `${origin}${target}`;
-  return retiredDoc(`${title} | CalgaryWatch`, `${title} has moved to a new page on CalgaryWatch.`, 'noindex, follow',
+  return retiredDoc(`${title} | CalgaryWatch`, `${title} has moved to a new page on CalgaryWatch.`, '',
     `<link rel="canonical" href="${escapeAttr(href)}" />\n<meta http-equiv="refresh" content="0; url=${escapeAttr(target)}" />\n<script>location.replace(${JSON.stringify(target)}+location.search+location.hash)</script>\n`,
     `<p class="tag">Moved</p><h1>${escapeText(title)}</h1><p>This listing has a new page.</p><div class="next">${staticLink(target, `Open ${title}`)}</div>`);
 }

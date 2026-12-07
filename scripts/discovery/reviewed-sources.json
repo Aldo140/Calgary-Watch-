@@ -9251,5 +9251,113 @@
         }
       }
     ]
+  },
+  {
+    "source": {
+      "id": "calgary-miyake-renshu-kai",
+      "name": "Calgary Miyake Renshu Kai",
+      "approved": true,
+      "hosts": [
+        "www.calgarymiyake.com",
+        "calgarymiyake.com"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "calgary-miyake-intro-workshop-2026-12-12",
+        "input": {
+          "kind": "event",
+          "organizer": "Calgary Miyake Renshu Kai",
+          "venue": "Calgary Japanese Community Association",
+          "address": "2236 29 Street SW, Calgary, AB T3E 2K2",
+          "neighbourhood": "Killarney",
+          "pricing": "paid",
+          "categories": [
+            "learning",
+            "music",
+            "indoor",
+            "fitness"
+          ],
+          "tags": [
+            "taiko",
+            "drumming",
+            "workshop",
+            "beginner friendly",
+            "Japanese culture"
+          ],
+          "sourceUrl": "https://www.calgarymiyake.com/register",
+          "title": "Introduction to Miyake Taiko Workshop",
+          "summary": "A three-hour beginner workshop in Miyake-style Japanese taiko drumming, no experience needed.",
+          "description": "Never played taiko? This introductory workshop from Calgary Miyake Renshu Kai teaches the Miyakejima Geinou Doushikai style from the ground up: bachi grip, the low stance, the ura and omote rhythms, drum rotations, movement and choreography. By the end you can play the full rotation from start to finish. It is a full-body workout as much as a music lesson.\n\nSaturday, December 12, 2026, noon to 3 p.m. at the Calgary Japanese Community Association (2236 29 Street SW). $50, register online; spots are limited. Bring water and a towel, and sign the one-time waiver before your first session.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/events/calgary-miyake-intro-workshop-2026.webp",
+            "alt": "Taiko drummer in white mid-strike beside a large drum on stage, with the Calgary Miyake Renshu Kai logo",
+            "credit": "Calgary Miyake Renshu Kai",
+            "presentation": "poster"
+          },
+          "priceRange": [
+            50,
+            50
+          ],
+          "start": "2026-12-12T12:00:00-06:00",
+          "end": "2026-12-12T15:00:00-06:00"
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "yyc-plants-delivery",
+      "name": "YYC Plants & Delivery",
+      "approved": true,
+      "hosts": [
+        "www.yycplantdelivery.com",
+        "yycplantdelivery.com"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "yyc-plants-grinch-tree-workshop-2026-12-13",
+        "input": {
+          "kind": "event",
+          "organizer": "YYC Plants & Delivery",
+          "venue": "Bow River Brewing",
+          "address": "5769 4 Street SE #110, Calgary, AB T2H 1K8",
+          "neighbourhood": "Manchester Industrial",
+          "pricing": "paid",
+          "categories": [
+            "learning",
+            "holiday",
+            "indoor",
+            "arts"
+          ],
+          "tags": [
+            "workshop",
+            "Christmas",
+            "plants",
+            "brewery",
+            "DIY"
+          ],
+          "sourceUrl": "https://www.yycplantdelivery.com/service-page/grinch-tree-workshop-bow-river-brewing-3-30-pm",
+          "title": "Grinch Tree Workshop at Bow River Brewing",
+          "summary": "Build your own Grinch-style holiday tree from winter greens at Bow River Brewing, all supplies included.",
+          "description": "YYC Plants & Delivery hosts a hands-on holiday workshop at Bow River Brewing: shape winter greens into your own crooked, Grinch-inspired tree, then dress it with accents, holiday decor and a signature bauble. Everything is included: the greens, a reusable 4 to 5 inch pot cover, decorations, tools and step-by-step guidance. The finished tree stands about 15 to 20 inches tall. No experience needed.\n\nSunday, December 13, 2026, 3:30 to 5 p.m. at Bow River Brewing (5769 4 Street SE). $68.43, book online. Recommended for ages 18+ unless with an adult; tickets are non-refundable but can be transferred.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/events/yyc-plants-grinch-tree-workshop-2026.webp",
+            "alt": "A crooked Grinch-style tree of winter greens with red baubles and a gold YYC Plant Delivery ornament",
+            "credit": "YYC Plants & Delivery",
+            "presentation": "poster"
+          },
+          "priceRange": [
+            68,
+            69
+          ],
+          "start": "2026-12-13T15:30:00-06:00",
+          "end": "2026-12-13T17:00:00-06:00"
+        }
+      }
+    ]
   }
 ]

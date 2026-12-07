@@ -27123,8 +27123,8 @@
       "title": "Chairman's Steakhouse",
       "name": "Chairman's Steakhouse",
       "website": "https://chairmans.ca/",
-      "summary": "Steakhouse at Westman Village.",
-      "description": "Chairman's Steakhouse at Westman Village is a fine-dining steakhouse from Vintage Group.",
+      "summary": "Fine-dining steakhouse at Westman Village in Mahogany, with a dining room, a walk-in lounge and weekday lunch through January.",
+      "description": "Chairman's Steakhouse is Vintage Group's fine-dining steakhouse at Westman Village in Mahogany, in southeast Calgary. The kitchen centres on premium cuts of beef with sides, entrees, appetizers and desserts, alongside a deep wine list and cocktails. There are two rooms: the dining room takes reservations, while the lounge and its lakeside patio are first come, first served with a more casual menu. For a limited time (November 2 to January 29) Chairman's also opens for weekday lunch, Monday to Friday from 11:30 am to 2 pm; groups of six or fewer book on OpenTable, and larger or corporate lunches go through the restaurant. The dining room and patio keep a polished business-casual dress code. Private events, gift cards and reservations are handled through chairmans.ca or by phone.",
       "categories": [
         "food"
       ],
@@ -27136,7 +27136,7 @@
           "name": "Chairman's Steakhouse",
           "url": "https://chairmans.ca/",
           "kind": "official",
-          "retrievedAt": "2026-11-05T05:30:00Z"
+          "retrievedAt": "2026-12-07T02:30:00Z"
         }
       ],
       "images": [],
@@ -27144,7 +27144,10 @@
         "website": "https://chairmans.ca/"
       },
       "services": [
-        "Dining",
+        "Dining room",
+        "Lounge",
+        "Weekday lunch (Nov to Jan)",
+        "Private events",
         "Gift cards"
       ],
       "claimed": false,
@@ -27152,9 +27155,21 @@
       "editorialSelection": false,
       "status": "published",
       "verification": "source-checked",
-      "updatedAt": "2026-11-05T05:30:00Z",
+      "updatedAt": "2026-12-07T02:30:00Z",
       "email": "events@chairmans.ca",
-      "address": "Calgary, AB"
+      "address": "Westman Village, Mahogany, Calgary, AB",
+      "neighbourhood": "Mahogany",
+      "quadrant": "SE",
+      "phone": "825-710-7157",
+      "hours": {
+        "Monday": "4:30 p.m.–11 p.m.",
+        "Tuesday": "4:30 p.m.–11 p.m.",
+        "Wednesday": "4:30 p.m.–11 p.m.",
+        "Thursday": "4:30 p.m.–midnight",
+        "Friday": "4:30 p.m.–midnight",
+        "Saturday": "4:30 p.m.–midnight",
+        "Sunday": "4:30 p.m.–10 p.m."
+      }
     },
     {
       "id": "biz-velet-bike-ski-cafe",

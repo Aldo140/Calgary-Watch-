@@ -9359,5 +9359,99 @@
         }
       }
     ]
+  },
+  {
+    "source": {
+      "id": "neat-film-lab",
+      "name": "Neat Film Lab",
+      "approved": true,
+      "hosts": [
+        "www.neatfilmlab.com",
+        "neatfilmlab.com"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "neat-film-lab-cyanotype-2026-12-13",
+        "input": {
+          "kind": "event",
+          "organizer": "Neat Film Lab",
+          "venue": "Neat Film Lab",
+          "address": "#103, 535 8 Avenue SE, Calgary, AB T2G 5S9",
+          "neighbourhood": "Downtown East Village",
+          "pricing": "paid",
+          "categories": [
+            "arts",
+            "learning",
+            "holiday",
+            "indoor"
+          ],
+          "tags": [
+            "workshop",
+            "photography",
+            "cyanotype",
+            "holiday cards",
+            "DIY"
+          ],
+          "sourceUrl": "https://www.neatfilmlab.com/events",
+          "title": "Cyanotype Holiday Card Workshop",
+          "summary": "Make six camera-less cyanotype holiday cards in a small two-hour workshop at Neat Film Lab, all materials included.",
+          "description": "Make your own holiday cards the old-fashioned way. Cyanotype is one of the first photographic processes ever invented: no camera, just objects laid on paper coated with iron salts, exposed to UV light and washed in water to leave crisp white shapes on Prussian blue. In this two-hour hands-on workshop at Neat Film Lab you make 6 cyanotype cards. All materials are provided, there is tea and festive cookies, and no experience is needed. Only 4 spots per session; ages 12+.\n\nSunday, December 13, 2026, 10 a.m. to noon at Neat Film Lab, #103, 535 8 Avenue SE (Orange Lofts). $75 + GST; sign up on their site and they invoice you to confirm.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/events/neat-film-lab-cyanotype-cards-2026.webp",
+            "alt": "Hands arranging holiday stencils on a table beside finished blue cyanotype Happy Holidays cards",
+            "credit": "Neat Film Lab",
+            "presentation": "poster"
+          },
+          "priceRange": [
+            75,
+            75
+          ],
+          "start": "2026-12-13T10:00:00-06:00",
+          "end": "2026-12-13T12:00:00-06:00"
+        }
+      },
+      {
+        "id": "neat-film-lab-cyanotype-2026-12-14",
+        "input": {
+          "kind": "event",
+          "organizer": "Neat Film Lab",
+          "venue": "Neat Film Lab",
+          "address": "#103, 535 8 Avenue SE, Calgary, AB T2G 5S9",
+          "neighbourhood": "Downtown East Village",
+          "pricing": "paid",
+          "categories": [
+            "arts",
+            "learning",
+            "holiday",
+            "indoor"
+          ],
+          "tags": [
+            "workshop",
+            "photography",
+            "cyanotype",
+            "holiday cards",
+            "DIY"
+          ],
+          "sourceUrl": "https://www.neatfilmlab.com/events",
+          "title": "Cyanotype Holiday Card Workshop",
+          "summary": "Make six camera-less cyanotype holiday cards in a small two-hour workshop at Neat Film Lab, all materials included.",
+          "description": "Make your own holiday cards the old-fashioned way. Cyanotype is one of the first photographic processes ever invented: no camera, just objects laid on paper coated with iron salts, exposed to UV light and washed in water to leave crisp white shapes on Prussian blue. In this two-hour hands-on workshop at Neat Film Lab you make 6 cyanotype cards. All materials are provided, there is tea and festive cookies, and no experience is needed. Only 4 spots per session; ages 12+.\n\nMonday, December 14, 2026, 7 to 9 p.m. at Neat Film Lab, #103, 535 8 Avenue SE (Orange Lofts). $75 + GST; sign up on their site and they invoice you to confirm.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/events/neat-film-lab-cyanotype-cards-2026.webp",
+            "alt": "Hands arranging holiday stencils on a table beside finished blue cyanotype Happy Holidays cards",
+            "credit": "Neat Film Lab",
+            "presentation": "poster"
+          },
+          "priceRange": [
+            75,
+            75
+          ],
+          "start": "2026-12-14T19:00:00-06:00",
+          "end": "2026-12-14T21:00:00-06:00"
+        }
+      }
+    ]
   }
 ]

@@ -25,3 +25,12 @@ describe('December 7 afternoon replies', () => {
     });
   }
 });
+
+describe('Neat Film Lab cyanotype workshops (yes Dec 7)', () => {
+  it('both sessions normalize with distinct starts', () => {
+    const src = reviewed.find(s => s.source.id === 'neat-film-lab')!;
+    const starts = src.records.map(r => domain.normalizeRecord(r.input, src.source, r.id, new Date().toISOString()).entity.start);
+    assert.deepEqual(starts, ['2026-12-13T10:00:00-06:00', '2026-12-14T19:00:00-06:00']);
+    assert.ok(existsSync(new URL('public/images/events/neat-film-lab-cyanotype-cards-2026.webp', root)));
+  });
+});

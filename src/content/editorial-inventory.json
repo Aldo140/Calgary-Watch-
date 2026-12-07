@@ -28332,7 +28332,8 @@
         "italian",
         "sandwiches",
         "pizza bianca",
-        "downtown"
+        "downtown",
+        "catering"
       ],
       "sources": [
         {
@@ -28353,14 +28354,23 @@
         "Lunch"
       ],
       "claimed": false,
-      "partner": false,
+      "partner": true,
       "editorialSelection": false,
       "status": "published",
       "verification": "source-checked",
-      "updatedAt": "2026-11-11T00:30:00Z",
+      "updatedAt": "2026-12-07T15:10:00Z",
       "email": "contactus@italianoplease.com",
       "address": "200 - 801 6 Ave SW, Calgary, AB",
-      "neighbourhood": "Downtown"
+      "neighbourhood": "Downtown",
+      "featuredNiches": [
+        "catering",
+        "office catering",
+        "lunch catering",
+        "corporate catering"
+      ],
+      "featuredPlan": "trial",
+      "featuredUntil": "2027-02-01T00:00:00-06:00",
+      "sponsorshipDisclosure": "Featured partner placement, free for Italiano Please! through January 2027. It does not affect editorial picks."
     },
     {
       "id": "biz-reliquary-cards",

@@ -28346,19 +28346,21 @@
       "images": [],
       "socials": {
         "website": "https://www.italianoplease.com/",
-        "instagram": "https://www.instagram.com/italianoplease.yyc/"
+        "instagram": "https://www.instagram.com/italianoplease.yyc/",
+        "menu": "https://italianoplease.com/food-menu"
       },
       "services": [
         "Italian sandwiches",
         "Pizza bianca",
-        "Lunch"
+        "Lunch",
+        "Office and event catering"
       ],
       "claimed": false,
       "partner": true,
       "editorialSelection": false,
       "status": "published",
       "verification": "source-checked",
-      "updatedAt": "2026-12-07T15:10:00Z",
+      "updatedAt": "2026-12-08T15:00:00Z",
       "email": "contactus@italianoplease.com",
       "address": "200 - 801 6 Ave SW, Calgary, AB",
       "neighbourhood": "Downtown",

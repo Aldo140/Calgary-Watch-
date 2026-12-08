@@ -7,7 +7,7 @@ import { claimPresentation } from '../../lib/claimPresentation';
 import { ListingArtwork } from '../entity/ListingArtwork';
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, BadgePercent, CalendarDays, Instagram, PhoneCall, Check, Clock, ExternalLink, Globe, Layers, MapPin, Navigation, Phone, Mail, Quote, Search, Share2, Store, Ticket, PenLine } from 'lucide-react';
+import { ArrowUpRight, BadgePercent, CalendarDays, Instagram, PhoneCall, Check, Clock, ExternalLink, Globe, Layers, MapPin, Navigation, Phone, Mail, Quote, Search, Share2, Store, Ticket, PenLine, UtensilsCrossed } from 'lucide-react';
 import type { Business, DiscoveryEntity, Event, MarketOccurrence } from '../../types/discovery';
 import { entityPath } from '../../lib/discovery';
 import { organizerEvents, organizerMarkets, organizationVisitAddress, profilePhoto, publicOrganizationEvents } from '../../lib/organizations';
@@ -118,6 +118,8 @@ export function LocalPlace({ place, all, occurrences }: { place: Business; all: 
   const otherSocials = PROFILE_SOCIALS.flatMap(k => { const url = place.socials[k]; return typeof url === 'string' && /^https:\/\//.test(url) && !(k === 'twitter' && place.socials.x) ? [[k, url] as const] : []; });
   // Companies without a fixed season (Ghost River Theatre) point to their current projects instead.
   const experiences = place.socials.experiences;
+  // Restaurants can point readers at the menu or catering page they want people to land on (Italiano Please!, Dec 8).
+  const menu = place.socials.menu && /^https:\/\//.test(place.socials.menu) ? place.socials.menu : undefined;
   const q = quadrant(place.address);
   const [name, branch] = place.title.split(/\s+[—–]\s+/);
   const links = localLinks(place, all, occurrences, LOCAL_NOTES[place.id], now);
@@ -323,9 +325,10 @@ export function LocalPlace({ place, all, occurrences }: { place: Business; all: 
         ) : null}
 
         <ProfileSpread place={place} name={name} shelf={shelf} number={number} quadrant={q} since={note?.since}
-          links={season || experiences ? <p className="lp-spread-links">
+          links={season || experiences || menu ? <p className="lp-spread-links">
             {season ? <a className="lx-text-link lp-season" href={season} target="_blank" rel="noopener noreferrer"><Ticket size={15} aria-hidden="true" /> Current season and tickets</a> : null}
             {experiences ? <a className="lx-text-link lp-season" href={experiences} target="_blank" rel="noopener noreferrer"><Ticket size={15} aria-hidden="true" /> Current and upcoming experiences</a> : null}
+            {menu ? <a className="lx-text-link lp-season" href={menu} target="_blank" rel="noopener noreferrer"><UtensilsCrossed size={15} aria-hidden="true" /> {place.featuredNiches?.some(n => /catering/.test(n)) ? 'Catering menu' : 'Menu'}</a> : null}
           </p> : null} />
 
         <StoryCard place={place} name={name} shelf={shelf} number={number} next={spot} area={area} url={url} />

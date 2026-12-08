@@ -247,8 +247,9 @@ export function ClaimsPanel({ leads }: { leads: PartnerLead[] | null }) {
             const scopeReview=reviewClaimScope(c,[...entities.values()]);
             const entity=entities.get(c.entityId);
             const organization=entities.get(c.approvedOrganizationId??(entity?.kind==='business'?entity.id:''));
-            // Only a missing listing or an available organization upgrade needs the admin; listing-only for an organizer with no profile is a settled, correct scope (FACE Winter Market, Dec 8).
-            const needsReview=!entity||entity.kind!=='business'&&scopeReview.recommendation==='organization';
+            // Only a lost claim (no listing and no organization) or an available organization upgrade needs the admin.
+            // Listing-only for an organizer with no profile (FACE, MAG) and organization access that outlived an ended listing (Dalhousie, Mercantile) are settled scopes.
+            const needsReview=(!entity&&!organization)||(entity?.kind!=='business'&&scopeReview.recommendation==='organization');
             const websiteProfile=organization??((entity?.kind==='event'||entity?.kind==='market')?entities.get(entity.organizerEntityId??''):entity);
             const officialWebsite=[...(websiteProfile?.kind==='business'?[websiteProfile.website]:[]),...(websiteProfile?.sources??entity?.sources??[]).filter(source=>source.kind==='official').map(source=>source.url)].find(value=>{
               try { const url=new URL(value??'');return ['https:','http:'].includes(url.protocol)&&!/(^|\.)calgarywatch\.ca$/i.test(url.hostname); } catch { return false; }

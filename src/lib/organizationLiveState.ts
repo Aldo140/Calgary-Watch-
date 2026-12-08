@@ -1,5 +1,5 @@
 import { trackSubscription } from './readEfficiency';
-import { useEffect, useSyncExternalStore } from 'react';
+import { startTransition, useEffect, useState } from 'react';
 import { collection, limit, onSnapshot, query, where } from 'firebase/firestore';
 import { db } from '../firebase';
 import { ORGANIZATION_LIVE, type OrganizationProjection } from './organizationWorkspace';
@@ -19,8 +19,19 @@ const snapshot=()=>version;
 /** One bounded public subscription shared by every mounted discovery consumer. */
 export function organizationLiveRows(id: string) { return latestRows.filter(row => row.organizationId === id); }
 
+/**
+ * Live rows re-render whole boards (the /events board on a phone took ~1 s of main
+ * thread in one block). A transition lets React render that in slices that yield to
+ * taps and scrolling; useSyncExternalStore always rendered it in one blocking pass.
+ */
 export function useOrganizationLiveState(generatedAt: string){
-  useSyncExternalStore(subscribe,snapshot,()=>0);
+  const [,setSeen]=useState(snapshot);
+  useEffect(()=>{
+    const sync=()=>startTransition(()=>setSeen(snapshot()));
+    const off=subscribe(sync);
+    sync();
+    return off;
+  },[]);
   useEffect(()=>{
     users++;
     const start=()=>{

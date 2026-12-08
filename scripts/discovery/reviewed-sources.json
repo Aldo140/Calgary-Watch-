@@ -9453,5 +9453,130 @@
         }
       }
     ]
+  },
+  {
+    "source": {
+      "id": "filmharmonique",
+      "name": "Southern Alberta Jubilee Auditorium (FILMharmonique)",
+      "approved": true,
+      "hosts": [
+        "www.jubileeauditorium.com",
+        "jubileeauditorium.com"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "lotr-return-of-the-king-in-concert-2027-09-10-fri-eve",
+        "input": {
+          "kind": "event",
+          "organizer": "Orchestre FILMharmonique",
+          "venue": "Southern Alberta Jubilee Auditorium",
+          "address": "1415 14 Avenue NW, Calgary, AB T2N 1M4",
+          "neighbourhood": "Banff Trail",
+          "pricing": "paid",
+          "categories": [
+            "music",
+            "arts",
+            "indoor"
+          ],
+          "tags": [
+            "concert",
+            "orchestra",
+            "film in concert",
+            "lord of the rings",
+            "choir"
+          ],
+          "sourceUrl": "https://www.jubileeauditorium.com/calgary/lord-rings-return-king-concert",
+          "tickets": "https://www.jubileeauditorium.com/calgary/lord-rings-return-king-concert",
+          "title": "The Lord of the Rings: The Return of the King – In Concert",
+          "summary": "The full film on the big screen with Howard Shore's score played live by 250 musicians: the FILMharmonique Orchestra and two choirs.",
+          "description": "Watch The Return of the King on the big screen while Howard Shore's Oscar-winning score is played live. The FILMharmonique Orchestra is joined by the Chronos Vocal Ensemble and the Cantilon Children's Choir, about 250 musicians onstage.\n\nFriday, September 10, 2027 at 7:30 p.m. at the Southern Alberta Jubilee Auditorium, 1415 14 Avenue NW. The film runs in English with English subtitles; the first act is about 90 minutes, then a 20-minute intermission and a 110-minute second act. Rated G, though the venue notes it is not suitable for young children. Presented by GFN Productions and the FILMharmonique Orchestra; tickets through the Jubilee Auditorium page.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/events/lotr-return-of-the-king-in-concert-2027.webp",
+            "alt": "The Lord of the Rings: Return of the King In Concert poster with Aragorn, Gandalf, Frodo and Sam above an orchestra",
+            "credit": "GFN Productions / Orchestre FILMharmonique",
+            "presentation": "poster"
+          },
+          "start": "2027-09-10T19:30:00-06:00",
+          "end": "2027-09-10T23:10:00-06:00",
+          "endTimeEstimated": true
+        }
+      },
+      {
+        "id": "lotr-return-of-the-king-in-concert-2027-09-11-sat-mat",
+        "input": {
+          "kind": "event",
+          "organizer": "Orchestre FILMharmonique",
+          "venue": "Southern Alberta Jubilee Auditorium",
+          "address": "1415 14 Avenue NW, Calgary, AB T2N 1M4",
+          "neighbourhood": "Banff Trail",
+          "pricing": "paid",
+          "categories": [
+            "music",
+            "arts",
+            "indoor"
+          ],
+          "tags": [
+            "concert",
+            "orchestra",
+            "film in concert",
+            "lord of the rings",
+            "choir"
+          ],
+          "sourceUrl": "https://www.jubileeauditorium.com/calgary/lord-rings-return-king-concert",
+          "tickets": "https://www.jubileeauditorium.com/calgary/lord-rings-return-king-concert",
+          "title": "The Lord of the Rings: The Return of the King – In Concert",
+          "summary": "The full film on the big screen with Howard Shore's score played live by 250 musicians: the FILMharmonique Orchestra and two choirs.",
+          "description": "Watch The Return of the King on the big screen while Howard Shore's Oscar-winning score is played live. The FILMharmonique Orchestra is joined by the Chronos Vocal Ensemble and the Cantilon Children's Choir, about 250 musicians onstage.\n\nSaturday, September 11, 2027 at 1 p.m. at the Southern Alberta Jubilee Auditorium, 1415 14 Avenue NW. The film runs in English with English subtitles; the first act is about 90 minutes, then a 20-minute intermission and a 110-minute second act. Rated G, though the venue notes it is not suitable for young children. Presented by GFN Productions and the FILMharmonique Orchestra; tickets through the Jubilee Auditorium page.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/events/lotr-return-of-the-king-in-concert-2027.webp",
+            "alt": "The Lord of the Rings: Return of the King In Concert poster with Aragorn, Gandalf, Frodo and Sam above an orchestra",
+            "credit": "GFN Productions / Orchestre FILMharmonique",
+            "presentation": "poster"
+          },
+          "start": "2027-09-11T13:00:00-06:00",
+          "end": "2027-09-11T16:40:00-06:00",
+          "endTimeEstimated": true
+        }
+      },
+      {
+        "id": "lotr-return-of-the-king-in-concert-2027-09-11-sat-eve",
+        "input": {
+          "kind": "event",
+          "organizer": "Orchestre FILMharmonique",
+          "venue": "Southern Alberta Jubilee Auditorium",
+          "address": "1415 14 Avenue NW, Calgary, AB T2N 1M4",
+          "neighbourhood": "Banff Trail",
+          "pricing": "paid",
+          "categories": [
+            "music",
+            "arts",
+            "indoor"
+          ],
+          "tags": [
+            "concert",
+            "orchestra",
+            "film in concert",
+            "lord of the rings",
+            "choir"
+          ],
+          "sourceUrl": "https://www.jubileeauditorium.com/calgary/lord-rings-return-king-concert",
+          "tickets": "https://www.jubileeauditorium.com/calgary/lord-rings-return-king-concert",
+          "title": "The Lord of the Rings: The Return of the King – In Concert",
+          "summary": "The full film on the big screen with Howard Shore's score played live by 250 musicians: the FILMharmonique Orchestra and two choirs.",
+          "description": "Watch The Return of the King on the big screen while Howard Shore's Oscar-winning score is played live. The FILMharmonique Orchestra is joined by the Chronos Vocal Ensemble and the Cantilon Children's Choir, about 250 musicians onstage.\n\nSaturday, September 11, 2027 at 7 p.m. at the Southern Alberta Jubilee Auditorium, 1415 14 Avenue NW. The film runs in English with English subtitles; the first act is about 90 minutes, then a 20-minute intermission and a 110-minute second act. Rated G, though the venue notes it is not suitable for young children. Presented by GFN Productions and the FILMharmonique Orchestra; tickets through the Jubilee Auditorium page.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/events/lotr-return-of-the-king-in-concert-2027.webp",
+            "alt": "The Lord of the Rings: Return of the King In Concert poster with Aragorn, Gandalf, Frodo and Sam above an orchestra",
+            "credit": "GFN Productions / Orchestre FILMharmonique",
+            "presentation": "poster"
+          },
+          "start": "2027-09-11T19:00:00-06:00",
+          "end": "2027-09-11T22:40:00-06:00",
+          "endTimeEstimated": true
+        }
+      }
+    ]
   }
 ]

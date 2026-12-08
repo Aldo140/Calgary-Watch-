@@ -28,7 +28,7 @@ import { useCompactPhone } from '@/src/hooks/useCompactPhone';
 import { motion, AnimatePresence } from 'motion/react';
 import { CALGARY_CENTER } from '@/src/constants';
 import { useAuth } from '@/src/components/FirebaseProvider';
-import { db, handleFirestoreError, OperationType } from '@/src/firebase';
+import { db, handleFirestoreError, OperationType, warmGoogleSignIn } from '@/src/firebase';
 import { collection, onSnapshot, query, where, orderBy, limit, getDoc, doc, setDoc, writeBatch } from 'firebase/firestore';
 import { cn } from '@/src/lib/utils';
 import { buildWatchFeed } from '@/src/lib/watch';
@@ -1245,6 +1245,8 @@ export default function MapPage() {
 
   /** Open the report form, optionally pre-pinned to a spot. */
   const openReportForm = useCallback((location: { lat: number; lng: number } | null) => {
+    // The form ends with a one-tap Google sign-in for signed-out reporters.
+    warmGoogleSignIn();
     if (location) {
       setSelectedLocation(location);
       setConfirmedPinLocation(location);

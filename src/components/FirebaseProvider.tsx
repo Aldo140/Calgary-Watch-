@@ -10,7 +10,7 @@ import {
   GoogleAuthProvider, createUserWithEmailAndPassword, signInWithEmailAndPassword,
   sendEmailVerification, sendPasswordResetEmail, updateProfile, reload, signOut
 } from 'firebase/auth';
-import { auth, db, isFirebaseConfigured } from '../firebase';
+import { auth, db, isFirebaseConfigured, warmGoogleSignIn } from '../firebase';
 import { doc, getDoc, onSnapshot, setDoc } from 'firebase/firestore';
 import { isApprovedAdminEmail } from '@/src/constants/admin';
 import { AuthDialog } from './auth/AuthDialog';
@@ -201,6 +201,7 @@ export function FirebaseProvider({ children }: { children: React.ReactNode }) {
     const text = (value: unknown) => typeof value === 'string' && value.trim() ? value : undefined;
     setAuthRequest({ mode: request?.mode, email: text(request?.email), name: text(request?.name), title: text(request?.title), intro: text(request?.intro), verify: request?.verify === true, organizer: request?.signupAs?.as === 'organizer' });
     signupIntent.current = request?.signupAs?.as === 'organizer' ? request.signupAs : null;
+    warmGoogleSignIn();
     setAuthOpen(true);
     await new Promise<void>(resolve => { pendingAuth.current = resolve; });
     pendingAuth.current = null;

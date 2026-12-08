@@ -25,6 +25,7 @@ const KIND: Record<string, string> = { event: 'Event', market: 'Market', busines
 const SHORTCUTS: Suggestion[] = [
   ...DISCOVERY_SECTIONS.map(s => ({ label: s.label, note: 'Section', to: s.path })),
   { label: 'Date night', note: 'Section', to: '/date-night' },
+  { label: 'Getaways from Calgary', note: 'Section', to: '/getaways' },
   { label: 'Live map', note: 'Section', to: '/map' },
   { label: 'Check your community', note: 'Section', to: '/check-your-community' },
   { label: 'Best of Calgary', note: 'Section', to: '/best' },

@@ -170,6 +170,15 @@ export const ROUTE_SEO: Record<string, SeoConfig> = {
     dateModified: '2026-09-28',
     image: DEFAULT_IMAGE,
   },
+  '/getaways': {
+    title: 'Getaways from Calgary: Winter Weekend Trips Within a Day’s Drive | CalgaryWatch',
+    description:
+      'Winter getaways from Calgary, checked with each place: Banff Upper Hot Springs, SnowDays and Ice Magic, Radium hot pools, Royal Tyrrell Museum, Nikka Yuko Winter Light Festival and ski days in Golden, Fernie and Kimberley, with drive times and road tips.',
+    index: true,
+    pageType: 'WebPage',
+    dateModified: '2026-12-08',
+    image: DEFAULT_IMAGE,
+  },
   '/partners': {
     title: 'How CalgaryWatch Works With Local Businesses | CalgaryWatch',
     description:

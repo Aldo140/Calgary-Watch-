@@ -44,6 +44,7 @@ const CoveragePage = lazy(() => import('@/src/pages/CoveragePage'));
 const PrivacyPage  = lazy(() => import('@/src/pages/PrivacyPage'));
 const PartnersPage = lazy(() => import('@/src/pages/PartnersPage'));
 const DateNightPage = lazy(() => import('@/src/pages/DateNightPage'));
+const GetawaysPage = lazy(() => import('@/src/pages/GetawaysPage'));
 const BestOfPage = lazy(() => import('@/src/pages/BestOfPage'));
 const SpotlightPage = lazy(() => import('@/src/pages/SpotlightPage'));
 const FeaturePage = lazy(() => import('@/src/pages/FeaturePage'));
@@ -267,6 +268,7 @@ export default function App() {
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/partners" element={<PartnersPage />} />
           <Route path="/date-night" element={<DateNightPage />} />
+          <Route path="/getaways" element={<GetawaysPage />} />
           <Route path="/best" element={<BestOfPage />} />
           <Route path="/best/:slug" element={<BestOfPage />} />
           {/* CalgaryWatch Picks: how vetting works, and the one-question review a follow-up email links to. */}

@@ -17,6 +17,7 @@ const INTENTS: Array<{ label: string; to: string; live?: boolean }> = [
   { label: 'Community Watch', to: '/community', live: true },
   { label: 'Report something', to: '/map?action=report' },
   { label: 'This weekend', to: '/events/this-weekend' },
+  { label: 'Getaways', to: '/getaways' },
   { label: 'Markets', to: '/markets' },
   { label: 'Neighbourhoods', to: '/neighbourhoods' },
 ];

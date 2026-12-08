@@ -422,6 +422,11 @@ export function buildStaticRouteBody(pathname: string, now = new Date()): string
       copy: 'Date night ideas in Calgary, from the organizers’ own listings: the 18+ Friday evenings at the Spruce Meadows International Christmas Market and Alberta Ballet’s Nutcracker with the Calgary Philharmonic. Plus arts and nights out on this week and free ideas like the Bow River walk, Inglewood and Kensington. Picks are CalgaryWatch’s own and never paid for.',
       links: [['/events', 'Events this week'], ['/events/this-weekend', 'This weekend in Calgary'], ['/neighbourhoods', 'Neighbourhoods'], ['/partners', 'How we pick']],
     },
+    '/getaways': {
+      heading: 'Getaways from Calgary.',
+      copy: 'Winter trips within a day’s drive of Calgary, checked with each place: Canmore Nordic Centre and Yora Nordic Spa Kananaskis, the Banff Upper Hot Springs and SnowDays, Ice Magic at Lake Louise, the Royal Tyrrell Museum in Drumheller, the Nikka Yuko Winter Light Festival in Lethbridge, the Radium hot pools, and ski days at Kicking Horse, Fernie and Kimberley. With rough drive times, park passes and BC winter tire rules. The trips are CalgaryWatch’s own and never paid for.',
+      links: [['/events/this-weekend', 'This weekend in Calgary'], ['/date-night', 'Date night ideas'], ['/guides', 'Calgary guides'], ['/partners', 'How we work with businesses']],
+    },
     '/map': {
       heading: 'Calgary crime map with recent reports near you',
       copy: 'Explore recent community observations and attributed public-source reports across Calgary and nearby communities. Crime, traffic, weather, infrastructure and emergency markers each include a report time and source. Calgary Watch supports local awareness; it is not a police scanner, dispatch feed or officer tracker.',

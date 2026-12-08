@@ -31,8 +31,25 @@ const STALE = runtimeIsStale();
 
 export type CalgaryFormat = Pick<Intl.DateTimeFormat, 'format' | 'formatToParts' | 'resolvedOptions'>;
 
+/**
+ * Building an Intl.DateTimeFormat is slow (it loads locale and zone data), and listing
+ * code calls this once per card, per render: on a phone the /events board spent ~1 s
+ * here. Formatters never change once built, so each distinct locale + options pair is
+ * built once and reused.
+ */
+const formatCache = new Map<string, CalgaryFormat>();
+
 /** Options may name a zone; anything but Calgary passes straight through to Intl. */
 export function calgaryDateTimeFormat(locale?: string | string[], options: Intl.DateTimeFormatOptions = {}): CalgaryFormat {
+  const key = JSON.stringify([locale ?? null, options]);
+  const hit = formatCache.get(key);
+  if (hit) return hit;
+  const made = buildCalgaryFormat(locale, options);
+  if (formatCache.size < 500) formatCache.set(key, made);
+  return made;
+}
+
+function buildCalgaryFormat(locale: string | string[] | undefined, options: Intl.DateTimeFormatOptions): CalgaryFormat {
   const zone = options.timeZone ?? CALGARY_TZ;
   const named = new Intl.DateTimeFormat(locale, { ...options, timeZone: zone });
   if (!STALE || !/^America\/(Edmonton|Calgary)$/.test(zone)) return named;

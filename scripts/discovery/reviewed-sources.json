@@ -9578,5 +9578,298 @@
         }
       }
     ]
+  },
+  {
+    "source": {
+      "id": "sled-island",
+      "name": "Sled Island",
+      "approved": true,
+      "hosts": [
+        "www.sledisland.com",
+        "sledisland.com"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "sled-island-2027",
+        "input": {
+          "kind": "event",
+          "organizer": "Sled Island",
+          "venue": "Venues across Calgary",
+          "address": "Multiple venues, Calgary, AB",
+          "pricing": "paid",
+          "categories": [
+            "music",
+            "arts",
+            "festival"
+          ],
+          "tags": [
+            "sled island",
+            "music festival",
+            "indie",
+            "comedy",
+            "film",
+            "art"
+          ],
+          "sourceUrl": "https://www.sledisland.com/",
+          "title": "Sled Island Music & Arts Festival 2027",
+          "summary": "Sled Island turns 20: five days of independent music, comedy, film and art in venues all over Calgary, June 16 to 20, 2027.",
+          "description": "Sled Island is Calgary's annual multi-venue independent music and arts festival, and 2027 is its 20th year. Expect five days of shows across the city's clubs, halls and galleries, with music, comedy, film and art, plus all-ages events.\n\nJune 16 to 20, 2027 at venues across Calgary. The lineup, passes and venue list are announced on sledisland.com.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/events/sled-island-2027.webp",
+            "alt": "Crowd at a Sled Island show in Calgary",
+            "credit": "Anna Grebeshchuk / Sled Island"
+          },
+          "start": "2027-06-16T00:00:00-06:00",
+          "end": "2027-06-21T00:00:00-06:00",
+          "schedulePrecision": "date"
+        }
+      },
+      {
+        "id": "sled-island-rock-lotto-2026",
+        "input": {
+          "kind": "event",
+          "organizer": "Sled Island",
+          "venue": "Festival Hall",
+          "address": "1215 10 Avenue SE, Calgary, AB",
+          "neighbourhood": "Inglewood",
+          "pricing": "paid",
+          "categories": [
+            "music",
+            "indoor"
+          ],
+          "tags": [
+            "concert",
+            "live music",
+            "sled island",
+            "rock lotto",
+            "accessible arts"
+          ],
+          "sourceUrl": "https://www.sledisland.com/slog/2026/11/17/sled-island-rock-lotto-2026",
+          "tickets": "https://www.showpass.com/rocklotto2026/",
+          "title": "Sled Island Rock Lotto 2026",
+          "summary": "25 Calgary musicians drawn into one-off bands write and perform brand-new songs in under 10 hours, one night only at Festival Hall.",
+          "description": "Sled Island's Rock Lotto drops 25 musicians from different scenes into one-off bands that get less than 10 hours to write and then perform new material. This year Sled Island partners with the National accessArts Centre, so artists of all abilities take part, alongside members of local bands like Stucco, Witch Victim, Tea Fannie, Hip Hip Thursday and many more.\n\nSaturday, December 12, 2026 at 6:30 p.m. at Festival Hall, 1215 10 Avenue SE. Tickets are $15 in advance and $20 at the door; if price is a barrier, Sled Island asks you to email them.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/events/sled-island-rock-lotto-2026.webp",
+            "alt": "Sled Island Rock Lotto 2026 illustrated poster",
+            "credit": "Sled Island (illustrations by Paul Brain, design by Becca Lowe)",
+            "presentation": "poster"
+          },
+          "priceRange": [
+            15,
+            20
+          ],
+          "start": "2026-12-12T18:30:00-06:00",
+          "end": "2026-12-12T20:30:00-06:00"
+        }
+      },
+      {
+        "id": "bob-sled-2027-01-20",
+        "input": {
+          "kind": "event",
+          "organizer": "Sled Island",
+          "venue": "The Palomino Smokehouse and Social Club",
+          "address": "109 7 Avenue SW, Calgary, AB",
+          "neighbourhood": "Downtown",
+          "pricing": "paid",
+          "categories": [
+            "music",
+            "nightlife",
+            "indoor"
+          ],
+          "tags": [
+            "concert",
+            "live music",
+            "bob-sled",
+            "sled island",
+            "winter festival"
+          ],
+          "sourceUrl": "https://www.sledisland.com/slog/2026/11/9/bob-sled-2027",
+          "tickets": "https://www.showpass.com/bob-sled-2027-presents-empanadas-ilegales-witch-victim-the-ashley-hundred/",
+          "title": "Bob-Sled 2027: Empanadas Ilegales, Witch Victim, The Ashley Hundred",
+          "summary": "Bob-Sled 2027 at the Palomino: Wednesday, January 20, 2027 at 6 p.m.: Empanadas Ilegales, Witch Victim, The Ashley Hundred and The '88 Guest Selectors.",
+          "description": "Bob-Sled is Sled Island's winter music fest, presented with Eighty-Eight Brewing and the Palomino Smokehouse: four straight days of shows at the Palomino. A festival wristband for every show is $88; individual shows are $30 (the Saturday afternoon show is $20).\n\nWednesday, January 20, 2027 at 6 p.m.: Empanadas Ilegales, Witch Victim, The Ashley Hundred and The '88 Guest Selectors at the Palomino Smokehouse, 109 7 Avenue SW. Tickets on Showpass; wristbands cover all four days.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/events/bob-sled-2027.webp",
+            "alt": "Bob-Sled 2027 poster artwork for the winter music fest at the Palomino",
+            "credit": "Sled Island (artwork by Abby Fong)",
+            "presentation": "poster"
+          },
+          "priceRange": [
+            30,
+            30
+          ],
+          "start": "2027-01-20T18:00:00-06:00",
+          "end": "2027-01-21T01:00:00-06:00",
+          "endTimeEstimated": true
+        }
+      },
+      {
+        "id": "bob-sled-2027-01-21",
+        "input": {
+          "kind": "event",
+          "organizer": "Sled Island",
+          "venue": "The Palomino Smokehouse and Social Club",
+          "address": "109 7 Avenue SW, Calgary, AB",
+          "neighbourhood": "Downtown",
+          "pricing": "paid",
+          "categories": [
+            "music",
+            "nightlife",
+            "indoor"
+          ],
+          "tags": [
+            "concert",
+            "live music",
+            "bob-sled",
+            "sled island",
+            "winter festival"
+          ],
+          "sourceUrl": "https://www.sledisland.com/slog/2026/11/9/bob-sled-2027",
+          "tickets": "https://www.showpass.com/bob-sled-2027-presents-habibi-mark-sultan-dj-set-big-evil-rat-parisian-orgy/",
+          "title": "Bob-Sled 2027: Habibi, Mark Sultan (DJ set), Big Evil Rat, Parisian Orgy",
+          "summary": "Bob-Sled 2027 at the Palomino: Thursday, January 21, 2027 at 6 p.m.: Habibi, Mark Sultan (DJ set), Big Evil Rat and Parisian Orgy.",
+          "description": "Bob-Sled is Sled Island's winter music fest, presented with Eighty-Eight Brewing and the Palomino Smokehouse: four straight days of shows at the Palomino. A festival wristband for every show is $88; individual shows are $30 (the Saturday afternoon show is $20).\n\nThursday, January 21, 2027 at 6 p.m.: Habibi, Mark Sultan (DJ set), Big Evil Rat and Parisian Orgy at the Palomino Smokehouse, 109 7 Avenue SW. Tickets on Showpass; wristbands cover all four days.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/events/bob-sled-2027.webp",
+            "alt": "Bob-Sled 2027 poster artwork for the winter music fest at the Palomino",
+            "credit": "Sled Island (artwork by Abby Fong)",
+            "presentation": "poster"
+          },
+          "priceRange": [
+            30,
+            30
+          ],
+          "start": "2027-01-21T18:00:00-06:00",
+          "end": "2027-01-22T01:00:00-06:00",
+          "endTimeEstimated": true
+        }
+      },
+      {
+        "id": "bob-sled-2027-01-22",
+        "input": {
+          "kind": "event",
+          "organizer": "Sled Island",
+          "venue": "The Palomino Smokehouse and Social Club",
+          "address": "109 7 Avenue SW, Calgary, AB",
+          "neighbourhood": "Downtown",
+          "pricing": "paid",
+          "categories": [
+            "music",
+            "nightlife",
+            "indoor"
+          ],
+          "tags": [
+            "concert",
+            "live music",
+            "bob-sled",
+            "sled island",
+            "winter festival"
+          ],
+          "sourceUrl": "https://www.sledisland.com/slog/2026/11/9/bob-sled-2027",
+          "tickets": "https://www.showpass.com/bob-sled-2027-presents-slash-need-the-mall-mox-jet-wish-whip-and-dj-boneshaker/",
+          "title": "Bob-Sled 2027: Slash Need, The Mall, Mox Jet, Wish Whip",
+          "summary": "Bob-Sled 2027 at the Palomino: Friday, January 22, 2027 at 7 p.m.: Slash Need, The Mall, Mox Jet, Wish Whip and DJ Boneshaker.",
+          "description": "Bob-Sled is Sled Island's winter music fest, presented with Eighty-Eight Brewing and the Palomino Smokehouse: four straight days of shows at the Palomino. A festival wristband for every show is $88; individual shows are $30 (the Saturday afternoon show is $20).\n\nFriday, January 22, 2027 at 7 p.m.: Slash Need, The Mall, Mox Jet, Wish Whip and DJ Boneshaker at the Palomino Smokehouse, 109 7 Avenue SW. Tickets on Showpass; wristbands cover all four days.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/events/bob-sled-2027.webp",
+            "alt": "Bob-Sled 2027 poster artwork for the winter music fest at the Palomino",
+            "credit": "Sled Island (artwork by Abby Fong)",
+            "presentation": "poster"
+          },
+          "priceRange": [
+            30,
+            30
+          ],
+          "start": "2027-01-22T19:00:00-06:00",
+          "end": "2027-01-23T01:00:00-06:00",
+          "endTimeEstimated": true
+        }
+      },
+      {
+        "id": "bob-sled-2027-01-23-afternoon",
+        "input": {
+          "kind": "event",
+          "organizer": "Sled Island",
+          "venue": "The Palomino Smokehouse and Social Club",
+          "address": "109 7 Avenue SW, Calgary, AB",
+          "neighbourhood": "Downtown",
+          "pricing": "paid",
+          "categories": [
+            "music",
+            "nightlife",
+            "indoor"
+          ],
+          "tags": [
+            "concert",
+            "live music",
+            "bob-sled",
+            "sled island",
+            "winter festival"
+          ],
+          "sourceUrl": "https://www.sledisland.com/slog/2026/11/9/bob-sled-2027",
+          "tickets": "https://www.showpass.com/bob-sled-2027-presents-piss-chalice-nadja-the-nausea-stult/",
+          "title": "Bob-Sled 2027: Nadja, PissChalice, The Nausea, Stult (afternoon)",
+          "summary": "Bob-Sled 2027 at the Palomino: Saturday, January 23, 2027 at noon: Nadja, PissChalice, The Nausea and Stult.",
+          "description": "Bob-Sled is Sled Island's winter music fest, presented with Eighty-Eight Brewing and the Palomino Smokehouse: four straight days of shows at the Palomino. A festival wristband for every show is $88; individual shows are $30 (the Saturday afternoon show is $20).\n\nSaturday, January 23, 2027 at noon: Nadja, PissChalice, The Nausea and Stult at the Palomino Smokehouse, 109 7 Avenue SW. Tickets on Showpass; wristbands cover all four days.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/events/bob-sled-2027.webp",
+            "alt": "Bob-Sled 2027 poster artwork for the winter music fest at the Palomino",
+            "credit": "Sled Island (artwork by Abby Fong)",
+            "presentation": "poster"
+          },
+          "priceRange": [
+            20,
+            20
+          ],
+          "start": "2027-01-23T12:00:00-06:00",
+          "end": "2027-01-23T17:00:00-06:00",
+          "endTimeEstimated": true
+        }
+      },
+      {
+        "id": "bob-sled-2027-01-23-evening",
+        "input": {
+          "kind": "event",
+          "organizer": "Sled Island",
+          "venue": "The Palomino Smokehouse and Social Club",
+          "address": "109 7 Avenue SW, Calgary, AB",
+          "neighbourhood": "Downtown",
+          "pricing": "paid",
+          "categories": [
+            "music",
+            "nightlife",
+            "indoor"
+          ],
+          "tags": [
+            "concert",
+            "live music",
+            "bob-sled",
+            "sled island",
+            "winter festival"
+          ],
+          "sourceUrl": "https://www.sledisland.com/slog/2026/11/9/bob-sled-2027",
+          "tickets": "https://www.showpass.com/bob-sled-2027-faze-muscle-seconds-yaba/",
+          "title": "Bob-Sled 2027: FAZE, Muscle, Seconds, YABA",
+          "summary": "Bob-Sled 2027 at the Palomino: Saturday, January 23, 2027 at 8 p.m.: FAZE, Muscle, Seconds and YABA.",
+          "description": "Bob-Sled is Sled Island's winter music fest, presented with Eighty-Eight Brewing and the Palomino Smokehouse: four straight days of shows at the Palomino. A festival wristband for every show is $88; individual shows are $30 (the Saturday afternoon show is $20).\n\nSaturday, January 23, 2027 at 8 p.m.: FAZE, Muscle, Seconds and YABA at the Palomino Smokehouse, 109 7 Avenue SW. Tickets on Showpass; wristbands cover all four days.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/events/bob-sled-2027.webp",
+            "alt": "Bob-Sled 2027 poster artwork for the winter music fest at the Palomino",
+            "credit": "Sled Island (artwork by Abby Fong)",
+            "presentation": "poster"
+          },
+          "priceRange": [
+            30,
+            30
+          ],
+          "start": "2027-01-23T20:00:00-06:00",
+          "end": "2027-01-24T01:00:00-06:00",
+          "endTimeEstimated": true
+        }
+      }
+    ]
   }
 ]

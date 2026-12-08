@@ -22,3 +22,14 @@ describe('December 8 replies', () => {
     assert.ok(existsSync(new URL('public/images/events/lotr-return-of-the-king-in-concert-2027.webp', root)));
   });
 });
+
+describe('Sled Island (free listing yes, Dec 8)', () => {
+  it('lists the 2027 festival, Rock Lotto and all five Bob-Sled shows', () => {
+    const src = reviewed.find(s => s.source.id === 'sled-island')!;
+    const out = src.records.map(r => domain.normalizeRecord(r.input, src.source, r.id, new Date().toISOString()).entity);
+    assert.equal(out.length, 7);
+    assert.equal(out[0].start, '2027-06-16T00:00:00-06:00');
+    assert.equal(out[1].start, '2026-12-12T18:30:00-06:00');
+    for (const f of ['sled-island-2027', 'sled-island-rock-lotto-2026', 'bob-sled-2027']) assert.ok(existsSync(new URL(`public/images/events/${f}.webp`, root)));
+  });
+});

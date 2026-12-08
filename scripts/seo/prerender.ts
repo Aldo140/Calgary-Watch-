@@ -31,6 +31,7 @@ import { buildSitemap } from '../../src/lib/discoverySeo.js';
 import { outputPathForRoute, renderMovedHtml, renderNotFoundHtml, renderRetiredHtml, renderRouteHtml } from './rewriteHtml.js';
 import inventory from '../../src/generated/discovery-index.json';
 import type { DiscoveryEntity } from '../../src/types/discovery';
+import { loadRoutePreloads, withRoutePreloads } from './routePreloads.js';
 import { entryFor, mergeLedger, parseLedger, RETIRED_LEDGER_PATH, successorPath, type RetiredEntry } from '../../src/lib/retiredPages.js';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -48,13 +49,15 @@ async function run(): Promise<void> {
   }
 
   let written = 0;
+  const preloadsFor = loadRoutePreloads(REPO_ROOT, DIST);
   // Claim invitations need a route even when the public listing is awaiting its owner.
   const claimRoutes = discoveryRepository.claimable()
     .filter(entity => ['event', 'market', 'business'].includes(entity.kind))
     .map(entity => `/claim/${encodeURIComponent(entity.id)}`);
 
   for (const route of new Set([...PRERENDER_OUTPUT_ROUTES, '/submit', ...discoveryRepository.list().map(entityPath), ...claimRoutes])) {
-    const html = renderRouteHtml(shell, route, PRODUCTION_ORIGIN);
+    const rendered = renderRouteHtml(shell, route, PRODUCTION_ORIGIN);
+    const html = preloadsFor ? withRoutePreloads(rendered, preloadsFor(route)) : rendered;
     const outPath = join(DIST, outputPathForRoute(route));
 
     await mkdir(dirname(outPath), { recursive: true });

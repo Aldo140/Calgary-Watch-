@@ -54,12 +54,16 @@
 }
 .cw-home2 .h-btn:hover { background: var(--h-brand); transform: translateY(-1px); }
 
+/* The ring is a scaled pseudo-element (transform + opacity run on the compositor);
+   an animated box-shadow repainted on the main thread every frame. */
 .cw-home2 .h-pulse {
-  width: 8px; height: 8px; border-radius: 50%; background: var(--h-live-red); flex: none;
-  box-shadow: 0 0 0 0 rgba(255, 90, 78, .6);
-  animation: h-pulse 2s infinite;
+  position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--h-live-red); flex: none;
 }
-@keyframes h-pulse { 70% { box-shadow: 0 0 0 8px rgba(255, 90, 78, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 90, 78, 0); } }
+.cw-home2 .h-pulse::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(255, 90, 78, .6);
+  pointer-events: none; animation: cw-ring 2s infinite;
+}
+@keyframes cw-ring { 0% { transform: scale(1); opacity: 1; } 70% { transform: scale(3); opacity: 0; } 100% { transform: scale(1); opacity: 0; } }
 
 /* ── Hero: live sky ──────────────────────────────────────────────────── */
 .cw-home2 .h-hero {
@@ -187,7 +191,7 @@
 .cw-home2 .h-ripples { animation: h-ripple 9s ease-in-out infinite alternate; }
 @keyframes h-ripple { to { transform: translateX(28px); } }
 
-.cw-home2 .h-sky-stars circle { animation: h-twinkle 4s ease-in-out infinite; }
+.cw-home2 .h-sky-stars > g { animation: h-twinkle 4s ease-in-out infinite; }
 @keyframes h-twinkle { 50% { opacity: .35; } }
 .cw-home2 .h-cloud { animation: h-drift var(--drift, 90s) ease-in-out infinite alternate; }
   .cw-home2 .h-mist { animation: h-mist 38s ease-in-out infinite alternate; }
@@ -338,9 +342,10 @@
 .cw-home2 .h-hero[data-tone='light'] .h-intents a.h-intent-live { background: var(--h-navy, #06162f); color: #fff; border: 1px solid rgba(255, 255, 255, .28); }
 .cw-home2 .h-intents a.h-intent-live:hover,
 .cw-home2 .h-hero[data-tone='light'] .h-intents a.h-intent-live:hover { background: #0d2447; }
-.cw-home2 .h-intent-dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--h-live-red, #ff5a4e); box-shadow: 0 0 0 0 rgba(255, 90, 78, .6); animation: h-intent-pulse 2s infinite; }
-@keyframes h-intent-pulse { 70% { box-shadow: 0 0 0 7px rgba(255, 90, 78, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 90, 78, 0); } }
-@media (prefers-reduced-motion: reduce) { .cw-home2 .h-intent-dot { animation: none; } }
+.cw-home2 .h-intent-dot { position: relative; width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--h-live-red, #ff5a4e); }
+.cw-home2 .h-intent-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(255, 90, 78, .6); pointer-events: none; animation: cw-ring-sm 2s infinite; }
+@keyframes cw-ring-sm { 0% { transform: scale(1); opacity: 1; } 70% { transform: scale(2.75); opacity: 0; } 100% { transform: scale(1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cw-home2 .h-intent-dot::after { animation: none; display: none; } }
 .cw-home2 .h-digest-list { display: grid; gap: 10px; margin: 18px 0 8px; }
 .cw-home2 .h-digest-list li { display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: baseline; font: 400 16px/1.5 Inter, sans-serif; }
 .cw-home2 .h-digest-list b { justify-self: start; padding: 4px 9px; border-radius: 999px; background: var(--h-navy); color: #fff; font: 600 11px/1.2 var(--h-mono); letter-spacing: .08em; text-transform: uppercase; }

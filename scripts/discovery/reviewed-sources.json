@@ -9885,6 +9885,34 @@
     },
     "records": [
       {
+        "id": "winter-festival-2026",
+        "input": {
+          "kind": "event",
+          "address": "6351 Ranchview Drive NW, Calgary, AB",
+          "venue": "St. James Anglican Church",
+          "organizer": "St. James Anglican Church",
+          "pricing": "free",
+          "title": "St. James Winter Festival",
+          "summary": "A free winter evening at St. James Anglican Church with live nativity animals, carols at the campfire, hot chocolate and kids' crafts.",
+          "description": "St. James Anglican Church holds its annual Winter Festival on Friday, December 18, 2026, from 5:30 to 7:30 p.m. at 6351 Ranchview Drive NW. Butterfield Acres brings live nativity animals from 6 to 7 p.m., the sanctuary has a Stations of Advent display, and there's hot chocolate, carols at the campfire, children's crafts and youth games. Admission is free; donations of cash or non-perishable food for the St. Edmund's Food Bank are welcome.",
+          "sourceUrl": "https://www.stjamescalgary.com/events/st-james-winter-festival--443/2026-12-18",
+          "categories": [
+            "community",
+            "holiday",
+            "family"
+          ],
+          "tags": [
+            "winter festival",
+            "live nativity",
+            "carols",
+            "kids",
+            "free"
+          ],
+          "start": "2026-12-18T17:30:00-06:00",
+          "end": "2026-12-18T19:30:00-06:00"
+        }
+      },
+      {
         "id": "lessons-and-carols-2026",
         "input": {
           "kind": "event",
@@ -9960,7 +9988,7 @@
             "church"
           ],
           "start": "2026-12-24T18:30:00-06:00",
-          "end": "2026-12-24T19:45:00-06:00"
+          "end": "2026-12-24T20:00:00-06:00"
         }
       },
       {
@@ -9986,7 +10014,7 @@
             "church"
           ],
           "start": "2026-12-24T21:00:00-06:00",
-          "end": "2026-12-24T22:15:00-06:00"
+          "end": "2026-12-24T22:30:00-06:00"
         }
       },
       {
@@ -10011,7 +10039,7 @@
             "church"
           ],
           "start": "2026-12-25T10:00:00-06:00",
-          "end": "2026-12-25T11:00:00-06:00"
+          "end": "2026-12-25T11:15:00-06:00"
         }
       }
     ]

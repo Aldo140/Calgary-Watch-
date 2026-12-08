@@ -1,5 +1,5 @@
 import { initializeApp, type FirebaseApp } from 'firebase/app';
-import { getAuth, type Auth } from 'firebase/auth';
+import { browserPopupRedirectResolver, getAuth, type Auth } from 'firebase/auth';
 import { getFirestore, type Firestore } from 'firebase/firestore';
 import { getStorage, type FirebaseStorage } from 'firebase/storage';
 import { resolveFirebaseAuthDomain } from './lib/firebaseAuthDomain';
@@ -42,12 +42,35 @@ const runtimeFirebaseConfig = {
   measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID || undefined,
 };
 
+/*
+ * On phones and Safari, Firebase Auth loads Google's sign-in iframe and scripts
+ * (~130 KB plus an iframe) on every page view, so a later Google popup opens fast.
+ * Almost no visit signs in, so that cost moved to the moment someone might:
+ * warmGoogleSignIn() runs when the sign-in dialog or the report form's Google button
+ * shows. (It stays an optimisation: a cold popup still works, and a blocked popup
+ * already falls back to the redirect flow in FirebaseProvider.)
+ */
+try {
+  Object.defineProperty((browserPopupRedirectResolver as unknown as { prototype: object }).prototype, '_shouldInitProactively', { configurable: true, get: () => false });
+} catch { /* Firebase internals changed; Auth simply keeps its own behaviour. */ }
+
 let app: FirebaseApp | undefined;
 if (isFirebaseConfigured) {
   app = initializeApp(runtimeFirebaseConfig);
 }
 
 export const auth: Auth | null = app ? getAuth(app) : null;
+
+let warmed = false;
+/** Loads the Google sign-in iframe ahead of a likely Google sign-in (see above). Safe to call often. */
+export function warmGoogleSignIn(): void {
+  if (warmed || !auth || auth.currentUser) return;
+  warmed = true;
+  try {
+    const resolver = (auth as unknown as { _popupRedirectResolver?: { _initialize?: (a: Auth) => Promise<unknown> } })._popupRedirectResolver;
+    void resolver?._initialize?.(auth)?.catch(() => { warmed = false; });
+  } catch { warmed = false; }
+}
 const firestoreDatabaseId = import.meta.env.VITE_FIRESTORE_DATABASE_ID;
 export const db: Firestore | null = app
   ? firestoreDatabaseId

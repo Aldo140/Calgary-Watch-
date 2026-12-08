@@ -55,13 +55,18 @@ export default defineConfig(() => {
       hmr: process.env.DISABLE_HMR !== 'true',
     },
     build: {
+      // dist/.vite/manifest.json: scripts/seo/prerender.ts reads it to preload each page's
+      // chunks from its HTML. Dot-folders are never uploaded (firebase.json ignore).
+      manifest: true,
       chunkSizeWarningLimit: 700,
       rollupOptions: {
         output: {
           // Keep the catalogue module separate from pure discovery helpers.
           manualChunks(id) {
             if (id.endsWith('/src/generated/discovery-index.json')) return 'discovery-inventory';
-            if (/\/node_modules\/(react|react-dom|react-router|react-router-dom|scheduler)\//.test(id)) return 'vendor-react';
+            // clsx is tiny and used everywhere (cn()); left unassigned, Rollup folded it into
+            // vendor-recharts, so every page downloaded the charts library to get it.
+            if (/\/node_modules\/(react|react-dom|react-router|react-router-dom|scheduler|clsx)\//.test(id)) return 'vendor-react';
             if (/\/node_modules\/(firebase|@firebase)\//.test(id)) return 'vendor-firebase';
             if (id.includes('/node_modules/leaflet/')) return 'vendor-leaflet';
             if (id.includes('/node_modules/recharts/')) return 'vendor-recharts';

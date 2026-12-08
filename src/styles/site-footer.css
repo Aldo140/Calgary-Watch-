@@ -56,7 +56,10 @@
   background: linear-gradient(var(--yellow), var(--yellow)) 0 100% / 0 2px no-repeat; transition: background-size .25s, color .15s;
 }
 .cw-site .cf-col a:hover { color: #fff; background-size: 100% 2px; }
-.cf-pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--red); animation: cw-nav-pulse 2s infinite; }
+.cf-pulse { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+.cf-pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(255, 90, 78, .55); pointer-events: none; animation: cf-ring 2s infinite; }
+@keyframes cf-ring { 0% { transform: scale(1); opacity: 1; } 70%, 100% { transform: scale(3); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cf-pulse::after { animation: none; display: none; } }
 
 .cf-help {
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 40px; padding: 14px 16px; border: 1.5px dashed rgba(255, 255, 255, .3); border-radius: 18px;

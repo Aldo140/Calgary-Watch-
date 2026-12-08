@@ -47,6 +47,20 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+/** Set just before a Google redirect sign-in, so the page it returns to knows to finish it. */
+const REDIRECT_FLAG = 'cw-auth-redirect';
+function markPendingRedirect() { try { sessionStorage.setItem(REDIRECT_FLAG, String(Date.now())); } catch { /* storage blocked */ } }
+function clearPendingRedirect() { try { sessionStorage.removeItem(REDIRECT_FLAG); } catch { /* storage blocked */ } }
+function pendingRedirect(): boolean {
+  try {
+    const at = Number(sessionStorage.getItem(REDIRECT_FLAG));
+    return at > 0 && Date.now() - at < 30 * 60 * 1000;
+  } catch {
+    // Can't tell, so finish any redirect the old way.
+    return true;
+  }
+}
+
 /**
  * Mirror the signed-in user into the `users` collection.
  *
@@ -136,9 +150,14 @@ export function FirebaseProvider({ children }: { children: React.ReactNode }) {
     });
 
     // Explicitly resolve redirect results so redirect flow finalizes cleanly.
-    void getRedirectResult(auth).catch((error) => {
-      console.error('Redirect sign-in result error:', error);
-    });
+    // Only after this tab actually started a redirect sign-in: calling it on every
+    // visit loaded Google's sign-in iframe and scripts (~130 KB) on every page.
+    if (pendingRedirect()) {
+      clearPendingRedirect();
+      void getRedirectResult(auth).catch((error) => {
+        console.error('Redirect sign-in result error:', error);
+      });
+    }
 
     let stopRole:(()=>void)|undefined;
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
@@ -211,6 +230,7 @@ export function FirebaseProvider({ children }: { children: React.ReactNode }) {
 
       if (shouldFallbackToRedirect) {
         try {
+          markPendingRedirect();
           await signInWithRedirect(auth, provider);
           return;
         } catch (redirectError) {

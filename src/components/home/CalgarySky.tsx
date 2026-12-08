@@ -105,6 +105,7 @@ export const CalgarySky = memo(function CalgarySky({ palette: p, sun, phase, clo
   const layers = [-1800, -900, 0].filter(o => o + 900 > top);
   const wet = precip === 'rain' || precip === 'drizzle' || precip === 'storm';
   const lit = night > 0.2;
+  const starOpacity = Math.max(0, night - 0.25) * (1 - cloudCover / 140);
 
   return (
     <svg className="h-sky" viewBox={`0 ${top} ${W} ${900 - top}`} preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false" data-now={now}>
@@ -137,9 +138,17 @@ export const CalgarySky = memo(function CalgarySky({ palette: p, sun, phase, clo
 
       <rect x="0" y={top} width={W} height={skyH} fill="url(#hs-sky)" />
 
-      <g className="h-sky-stars" opacity={Math.max(0, night - 0.25) * (1 - cloudCover / 140)}>
-        {stars.map((s, i) => <circle key={i} cx={s.x} cy={s.y} r={s.s} fill="#fff" style={{ animationDelay: `${s.d}s` }} />)}
-      </g>
+      {/* Stars twinkle in four cohorts rather than 110 separate animations (each one
+          repainted the whole sky every frame), and aren't drawn at all by day. */}
+      {starOpacity > 0 ? (
+        <g className="h-sky-stars" opacity={starOpacity}>
+          {[0, 1, 2, 3].map(k => (
+            <g key={k} style={{ animationDelay: `${-k}s` }}>
+              {stars.map((s, i) => (i % 4 === k ? <circle key={i} cx={s.x} cy={s.y} r={s.s} fill="#fff" /> : null))}
+            </g>
+          ))}
+        </g>
+      ) : null}
 
       {sunVisible ? (
         <g opacity={sunThrough}>

@@ -5,7 +5,7 @@
 
 import { useAuth } from './components/FirebaseProvider';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { Suspense, useEffect, useRef, type ReactNode } from 'react';
+import { Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
 import { db } from '@/src/firebase';
 import { collection, addDoc } from 'firebase/firestore';
 import './styles/page-loader.css';
@@ -13,6 +13,7 @@ import { ErrorBoundary } from '@/src/components/ErrorBoundary';
 import { installChunkRecovery, lazyWithRecovery as lazy, restoreRecoveredScroll } from '@/src/lib/chunkRecovery';
 import { isUpdateReady, startVersionWatch } from '@/src/lib/appVersion';
 import { logProductEvent } from '@/src/lib/productEvents';
+import { installAmbientMotion } from '@/src/lib/ambientMotion';
 import { SearchClickTracker } from '@/src/components/site/SearchClickTracker';
 
 installChunkRecovery();
@@ -182,6 +183,7 @@ function PageLoader() {
 function SplashDone() {
   useEffect(() => {
     (window as Window & { __cwSplashDone?: () => void }).__cwSplashDone?.();
+    installAmbientMotion();
     restoreRecoveredScroll();
     try {
       const raw = sessionStorage.getItem('cw-chunk-reload');
@@ -217,8 +219,23 @@ function RouteBoundary({ children }: { children: ReactNode }) {
 function DeferredSiteTools() {
   const { user } = useAuth();
   const { pathname } = useLocation();
+  // The prerendered HTML already carries the first page's tags, and SeoManager pulls in
+  // the whole listing catalogue (~210 KB). So it waits for the page to load and go
+  // idle, or for the first in-app navigation, whichever comes first. The homepage
+  // needs it only once someone navigates away.
   const needsSeo = useRef(false);
-  if (pathname !== "/") needsSeo.current = true;
+  const firstPath = useRef(pathname);
+  const [idle, setIdle] = useState(false);
+  useEffect(() => {
+    if (firstPath.current === '/') return;
+    let cancelled = false;
+    const go = () => { if (!cancelled) setIdle(true); };
+    const whenIdle = () => (typeof window.requestIdleCallback === 'function' ? window.requestIdleCallback(go, { timeout: 2000 }) : window.setTimeout(go, 500));
+    if (document.readyState === 'complete') whenIdle();
+    else window.addEventListener('load', whenIdle, { once: true });
+    return () => { cancelled = true; window.removeEventListener('load', whenIdle); };
+  }, []);
+  if (pathname !== firstPath.current || (idle && pathname !== '/')) needsSeo.current = true;
   return (
     <>
       <Suspense fallback={null}>{needsSeo.current && <SeoManager />}</Suspense>

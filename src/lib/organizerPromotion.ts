@@ -43,7 +43,7 @@ export function reviewClaimScope(claim: PromotionClaim, entities: readonly Disco
   if (listing?.kind === 'business') return { recommendation: 'organization', organizationId: listing.id, organizationTitle: listing.title, evidence: ['The claimed listing is the organization profile itself.'] };
   if (!listing || (listing.kind !== 'event' && listing.kind !== 'market')) return { recommendation: 'listing-only', evidence: ['No published event or market is available to connect to an organization.'] };
   const organization = listingOrganization(listing, entities);
-  if (!organization) return { recommendation: 'listing-only', evidence: ['No exact organizer link is published. Keep access to this listing until the official relationship is documented.'] };
+  if (!organization) return { recommendation: 'listing-only', evidence: [`No exact organizer link is published${listing.organizer ? ` for ${listing.organizer}` : ''}, so this approval covers this listing and its organizer workspace. That is the right scope for a one-off organizer; nothing to do unless they publish an organization profile.`] };
   const official = listing.sources.find(source => source.kind === 'official');
   let officialHost = '';
   try { officialHost = official ? new URL(official.url).hostname.replace(/^www\./, '') : ''; } catch { /* invalid sources cannot become evidence */ }

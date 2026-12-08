@@ -206,7 +206,17 @@ export const GETAWAY_TRIPS: GetawayTrip[] = [
 export const GETAWAY_FEATURED: GetawayFeatured[] = [];
 
 /** Free listings for out-of-town businesses that said yes. Facts from their own site. */
-export const GETAWAY_LISTINGS: GetawayListing[] = [];
+export const GETAWAY_LISTINGS: GetawayListing[] = [
+  {
+    name: 'Burrito Grill',
+    town: 'Kimberley, BC',
+    kind: 'Eat & drink',
+    line: 'Award-winning, Mexican-inspired food made fresh daily, with tortilla chips cooked every day. Dine-in, take-out and delivery, with gluten-free and vegan options.',
+    url: 'https://www.burritogrill.ca/',
+    added: '2026-12-08',
+    trip: 'kimberley',
+  },
+];
 
 export const GETAWAY_MOODS: GetawayMood[] = ['Ski days', 'Hot springs', 'Festivals', 'Lights', 'Museums', 'Spa', 'Family'];
 

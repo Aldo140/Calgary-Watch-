@@ -1,0 +1,36 @@
+name: Queue partner posts
+
+# Run by hand: puts approved, ready-made Featured partner graphics on the
+# Instagram publish queue (ops-hourly publishes them at their time).
+on:
+  workflow_dispatch:
+    inputs:
+      spec:
+        description: Spec file under scripts/ops/partner-posts/
+        required: true
+      apply:
+        description: Write to the queue (otherwise check only)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  queue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx tsx scripts/ops/queue-partner-posts.ts "scripts/ops/partner-posts/$SPEC" ${APPLY:+--apply}
+        env:
+          SPEC: ${{ inputs.spec }}
+          APPLY: ${{ inputs.apply && '1' || '' }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIRESTORE_DATABASE_ID: ${{ secrets.VITE_FIRESTORE_DATABASE_ID }}

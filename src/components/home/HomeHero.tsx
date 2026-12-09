@@ -10,6 +10,7 @@ import { isWeekend, summarize } from '../../lib/homeClaims';
 import { CalgarySky, type SkyVariant } from './CalgarySky';
 import { SkyGlyph } from './WeekPlanner';
 import { calgaryDateTimeFormat } from '../../lib/calgaryTz';
+import { giftGuideState } from '../../lib/giftGuide';
 
 const INTENTS: Array<{ label: string; to: string; live?: boolean }> = [
   { label: 'Tonight', to: '/events/today?time=tonight' },
@@ -21,6 +22,9 @@ const INTENTS: Array<{ label: string; to: string; live?: boolean }> = [
   { label: 'Markets', to: '/markets' },
   { label: 'Neighbourhoods', to: '/neighbourhoods' },
 ];
+
+/** Gift guide chip, only while the guide is live (Dec 12 to Christmas Eve). */
+const GIFT_INTENT = { label: 'Gift guide', to: '/gift-guide' };
 
 /** Up to three places Calgary searched for most lately, by their own names (searchTrends.ts). */
 const POPULAR = TRENDING.slice(0, 3);
@@ -150,7 +154,7 @@ export function HomeHero({ days, weather, onPickDay }: { days: AgendaDay[]; weat
         </p>
         <GlobalSearch />
         <nav className="h-intents" aria-label="Jump to">
-          {INTENTS.map(i => <Link key={i.label} to={i.to} className={i.live ? 'h-intent-live' : undefined}>{i.live ? <span className="h-intent-dot" aria-hidden="true" /> : null}{i.label}</Link>)}
+          {(giftGuideState() === 'live' ? [GIFT_INTENT, ...INTENTS] : INTENTS).map((i: { label: string; to: string; live?: boolean }) => <Link key={i.label} to={i.to} className={i.live ? 'h-intent-live' : undefined}>{i.live ? <span className="h-intent-dot" aria-hidden="true" /> : null}{i.label}</Link>)}
         </nav>
         {POPULAR.length ? (
           <p className="h-popular">

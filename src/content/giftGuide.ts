@@ -1,0 +1,108 @@
+/**
+ * /gift-guide: CalgaryWatch's Last-Minute Gift Guide, December 2026.
+ *
+ * One gift per local business, each one picked and priced by the business
+ * itself (by email to aldo@calgarywatch.ca). Free to be in. A $49 Editor's
+ * Pick moves a gift to the top with a bigger photo and is always labelled.
+ *
+ * Copy rules: facts and prices only from the business's own email or website,
+ * never a made-up review or a visit nobody made. A pick without a price stays
+ * hidden (`ready: false`) until the business confirms it.
+ *
+ * The guide publishes Saturday Dec 12 at 6 am Calgary time. Before that the
+ * page shows a short "coming Saturday" note; ?preview=1 shows the full guide
+ * so partners can check their spot.
+ */
+
+export const GIFT_GUIDE_PATH = '/gift-guide';
+/** Calgary is UTC-6 year-round. */
+export const GIFT_GUIDE_PUBLISH = '2026-12-12T06:00:00-06:00';
+/** After Christmas Eve the guide says it's over and drops off the homepage. */
+export const GIFT_GUIDE_ENDS = '2026-12-25T00:00:00-06:00';
+
+export type GiftKind = 'Food & treats' | 'Drinks' | 'Experiences' | 'Style';
+
+export interface GiftPick {
+  id: string;
+  shop: string;
+  gift: string;
+  /** As the business wrote it, e.g. "$39.99" or "From $40". */
+  price?: string;
+  kind: GiftKind;
+  /** One or two lines, from the business's own words or site. */
+  line: string;
+  /** Where to buy or book. */
+  url: string;
+  where: string;
+  image?: { src: string; alt: string };
+  /** Extra options the business named. */
+  also?: string[];
+  /** Reader discount code, once the business sends it. */
+  code?: { code: string; detail: string };
+  /** Paid $49 Editor's Pick (or agreed trade). Shown first, labelled. */
+  editorsPick?: boolean;
+  /** False until the business has confirmed the gift and price. */
+  ready: boolean;
+  /** When they said yes (ISO date), for our records. */
+  added: string;
+}
+
+export const GIFT_KINDS: GiftKind[] = ['Food & treats', 'Drinks', 'Experiences', 'Style'];
+
+export const GIFT_PICKS: GiftPick[] = [
+  {
+    id: 'righteous-gelato',
+    shop: 'Righteous Gelato',
+    gift: 'Tour & Tasting or Gelato Academy',
+    price: 'From $40',
+    kind: 'Experiences',
+    line: 'Go behind the scenes at Righteous HQ and taste the lineup, or make your own custom flavour from scratch, built in pairs, at the Gelato Academy.',
+    url: 'https://righteousgelato.com/pages/gelato-experiences',
+    where: 'Righteous Gelato HQ, Calgary',
+    // Free spot confirmed Dec 7. Trade (Editor's Pick for a 15% reader code +
+    // Gelato Academy giveaway + IG share) waits on Tulla's approval: then set
+    // editorsPick: true and add code + photo.
+    ready: true,
+    added: '2026-12-07',
+  },
+  {
+    id: 'goodbake',
+    shop: 'Goodbake',
+    gift: 'Assorted Party Pack (20 minis)',
+    price: '$39.99',
+    kind: 'Food & treats',
+    line: 'Twenty individually packed Crunchy Brownie Minis in four flavours, made for gifting and sharing.',
+    url: 'https://www.goodbake.co/products/assorted-crunchy-brownie-party-pack',
+    where: 'Order online at goodbake.co',
+    image: { src: '/images/gift-guide/goodbake.webp', alt: 'Goodbake Assorted Party Pack of crunchy brownie minis' },
+    ready: true,
+    added: '2026-12-09',
+  },
+  {
+    id: 'crowfoot-wine-spirits',
+    shop: 'Crowfoot Wine & Spirits',
+    gift: 'Bridgeland Distillery Whisky Gift Pack (4 x 100 ml)',
+    price: '$68.89 + GST & deposit',
+    kind: 'Drinks',
+    line: 'Four Calgary-made whiskies from Bridgeland Distillery in one gift box: Alberta Wheat, Innisfail, Single Blend and Taber Corn.',
+    url: 'https://crowfootliquor.com',
+    where: 'Crowfoot Signature store, 7414 Crowfoot Road NW',
+    image: { src: '/images/gift-guide/crowfoot-bridgeland.webp', alt: 'Bridgeland Distillery whisky and cocktail gift box sets' },
+    also: ['Bridgeland Cocktail Gift Pack (4 x 100 ml), $57.99 + GST & deposit', 'Barrel Board Smoker Kit, $106.49', 'Custom gift baskets, any amount'],
+    ready: true,
+    added: '2026-12-09',
+  },
+  {
+    id: 'butts-and-co',
+    shop: 'Butts & Co.',
+    gift: 'Daneson Single Malt toothpicks',
+    kind: 'Style',
+    line: 'Toothpicks barrel-aged in Islay single malt for a smoky, peaty flavour with notes of caramel. A stocking stuffer, sold single, as a variety pack or a hostess gift.',
+    url: 'https://calvinbuttsbespoke.com',
+    where: 'Butts & Co., 709 11 Avenue SW',
+    image: { src: '/images/gift-guide/butts-daneson.webp', alt: 'Daneson Single Malt toothpicks in glass tubes with the box' },
+    // Price asked Dec 9; shows once Calvin confirms it.
+    ready: false,
+    added: '2026-12-08',
+  },
+];

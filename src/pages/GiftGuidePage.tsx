@@ -41,7 +41,7 @@ function PickCard({ pick }: { pick: GiftPick }) {
       <div className="gg-pick-body">
         <p className="gg-pick-top">
           <span className="gg-kind">{pick.kind}</span>
-          {pick.editorsPick ? <span className="gg-ed">Editor’s Pick · paid</span> : null}
+          {pick.editorsPick ? <span className="gg-ed">Editor’s Pick · partner</span> : null}
         </p>
         <h3>{pick.gift}</h3>
         <p className="gg-shop">{pick.shop}</p>
@@ -58,7 +58,7 @@ function PickCard({ pick }: { pick: GiftPick }) {
 
 /**
  * /gift-guide: the Last-Minute Gift Guide. One gift per local business,
- * picked and priced by the business; Editor's Picks are paid and labelled.
+ * picked and priced by the business; Editor's Picks are partner placements and labelled.
  */
 export default function GiftGuidePage() {
   const [params] = useSearchParams();
@@ -77,7 +77,7 @@ export default function GiftGuidePage() {
             <div>
               <p className="gg-kicker">{state === 'over' ? 'Gift guide · Christmas 2026 (over)' : 'Last-Minute Gift Guide · December 2026'}</p>
               <h1 id="gg-title">Gifts from <mark>Calgary</mark> shops.</h1>
-              <p className="gg-lead">One gift from each local business, picked and priced by the people who make or sell it. Nothing chain or big-box. Being in the guide is free; Editor’s Picks are paid and say so.</p>
+              <p className="gg-lead">One gift from each local business, picked and priced by the people who make or sell it. Nothing chain or big-box. Being in the guide is free; Editor’s Picks are partner placements and say so.</p>
               {state === 'upcoming' ? <p className="gg-soon">{preview ? 'Preview: this guide goes live Saturday, December 12.' : 'The guide goes live Saturday, December 12. Check back then.'}</p> : null}
               {state === 'over' ? <p className="gg-soon">Christmas has come and gone. The shops are still here all year.</p> : null}
             </div>

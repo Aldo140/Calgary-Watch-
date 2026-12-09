@@ -179,6 +179,15 @@ export const ROUTE_SEO: Record<string, SeoConfig> = {
     dateModified: '2026-12-08',
     image: DEFAULT_IMAGE,
   },
+  '/gift-guide': {
+    title: 'Last-Minute Gift Guide: Gifts From Calgary Shops | CalgaryWatch',
+    description:
+      'Last-minute Christmas gifts from independent Calgary businesses, one per shop, picked and priced by the people who make or sell them: treats, local whisky, experiences and more. Editor’s Picks are labelled as paid.',
+    index: true,
+    pageType: 'WebPage',
+    dateModified: '2026-12-09',
+    image: DEFAULT_IMAGE,
+  },
   '/partners': {
     title: 'How CalgaryWatch Works With Local Businesses | CalgaryWatch',
     description:

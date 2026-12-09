@@ -427,6 +427,11 @@ export function buildStaticRouteBody(pathname: string, now = new Date()): string
       copy: 'Winter trips within a day’s drive of Calgary, checked with each place: Canmore Nordic Centre and Yora Nordic Spa Kananaskis, the Banff Upper Hot Springs and SnowDays, Ice Magic at Lake Louise, the Royal Tyrrell Museum in Drumheller, the Nikka Yuko Winter Light Festival in Lethbridge, the Radium hot pools, and ski days at Kicking Horse, Fernie and Kimberley. With rough drive times, park passes and BC winter tire rules. The trips are CalgaryWatch’s own and never paid for.',
       links: [['/events/this-weekend', 'This weekend in Calgary'], ['/date-night', 'Date night ideas'], ['/guides', 'Calgary guides'], ['/partners', 'How we work with businesses']],
     },
+    '/gift-guide': {
+      heading: 'Last-Minute Gift Guide: gifts from Calgary shops.',
+      copy: 'One gift from each independent Calgary business, picked and priced by the business: Goodbake brownie party packs, Bridgeland Distillery whisky gift packs at Crowfoot Wine & Spirits, Righteous Gelato tours and Gelato Academy, and more. Free to be in; Editor’s Picks are labelled as paid.',
+      links: [['/date-night', 'Date night ideas'], ['/getaways', 'Getaways from Calgary'], ['/partners', 'How we work with businesses']],
+    },
     '/map': {
       heading: 'Calgary crime map with recent reports near you',
       copy: 'Explore recent community observations and attributed public-source reports across Calgary and nearby communities. Crime, traffic, weather, infrastructure and emergency markers each include a report time and source. Calgary Watch supports local awareness; it is not a police scanner, dispatch feed or officer tracker.',

@@ -258,6 +258,7 @@ export function followupEmail(s: Pick<WebinarSignup, 'name' | 'email' | 'busines
     `If you want us to keep an eye on it after that, monthly care is $99 a month: we check it weekly, adjust, and send you a short plain-English note. Cancel any time.`,
     `Attendees who book before January 15 get the setup for $299. Just reply "ads" and tell me a good time to talk${s.business ? ` about ${esc(s.business)}` : ''}.`,
     `Aldo Ortiz<br>Arctos Launchpad`,
+    `P.S. If the ads are the easy part and it's the posts, newsletter and website updates that keep slipping, our Online Assistant plan handles those for you from $199 a month (you approve everything, month to month). Just reply "assistant".`,
   ], undefined, sendAt);
 }
 

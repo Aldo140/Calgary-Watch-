@@ -45,6 +45,7 @@ test('emails are scheduled at the right moments and never promise results', () =
     assert.match(m.html, /calgarywatch\.ca\/ads-webinar/);
   }
   assert.match(followupEmail(s).text, /Ads Launch/);
+  assert.match(followupEmail(s).text, /Online Assistant plan/);
   assert.match(followupEmail({ ...s, budget: '$300 to $1,000 a month' }).text, /Tune-up/);
 });
 

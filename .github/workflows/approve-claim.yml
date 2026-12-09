@@ -1,0 +1,40 @@
+name: Approve listing claim
+
+# Run by hand when /admin isn't signed in: approves one pending claim (same
+# transaction as the admin button). The claimant email must match the claim.
+on:
+  workflow_dispatch:
+    inputs:
+      entity_id:
+        description: Listing id, e.g. biz-comedy-cave
+        required: true
+      email:
+        description: Claimant's account or work email
+        required: true
+      apply:
+        description: Write the approval (otherwise report only)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  approve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx tsx scripts/claims/approve-claim.ts "$ENTITY_ID" "$EMAIL" ${APPLY:+--apply}
+        env:
+          ENTITY_ID: ${{ inputs.entity_id }}
+          EMAIL: ${{ inputs.email }}
+          APPLY: ${{ inputs.apply && '1' || '' }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIRESTORE_DATABASE_ID: ${{ secrets.VITE_FIRESTORE_DATABASE_ID }}

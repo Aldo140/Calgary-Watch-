@@ -51,6 +51,7 @@
     "discovery:preview": "tsx scripts/discovery/preview.ts",
     "claims:invite": "tsx scripts/claims/invite-links.ts",
     "spotlight:report": "tsx scripts/ops/spotlight-report.ts",
+    "feature:report": "tsx scripts/ops/feature-report.ts",
     "picks:followups": "tsx scripts/picks/send-followups.ts"
   },
   "dependencies": {

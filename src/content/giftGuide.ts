@@ -68,6 +68,23 @@ export const GIFT_PICKS: GiftPick[] = [
     added: '2026-12-07',
   },
   {
+    id: 'comedy-cave',
+    shop: 'The Comedy Cave',
+    gift: 'Laugh Your Pass Off membership',
+    price: '$45',
+    kind: 'Experiences',
+    line: 'One pass for the rest of 2026 and all of 2027 at Calgary’s comedy club: a new headliner every week, six nights a week. Digital gift cards in any amount too.',
+    url: 'https://comedycave.com/laugh-pass/?utm_source=calgarywatch&utm_medium=referral&utm_campaign=gift-guide',
+    where: 'The Comedy Cave, 1020 8 Avenue SW',
+    image: { src: '/images/features/comedy-cave/local-showcase.webp', alt: 'Comedians on stage at The Comedy Cave Local Showcase' },
+    also: ['Dinner & Show for two, $39.99', 'Digital gift cards, any amount'],
+    // Paid CalgaryWatch Featured partner (holiday push, Dec 2026). Gift and
+    // prices from comedycave.com, as in their approved /feature/comedy-cave.
+    editorsPick: true,
+    ready: true,
+    added: '2026-12-09',
+  },
+  {
     id: 'goodbake',
     shop: 'Goodbake',
     gift: 'Assorted Party Pack (20 minis)',

@@ -12,11 +12,12 @@ describe('gift guide', () => {
   });
 
   it('only shows confirmed picks with a price, Editor’s Picks first', () => {
+    const base = { ...GIFT_PICKS.find(p => !p.editorsPick && p.ready)!, editorsPick: false };
     const picks = livePicks([
-      { ...GIFT_PICKS[1], id: 'a', shop: 'B shop' },
-      { ...GIFT_PICKS[1], id: 'b', shop: 'A shop', ready: false },
-      { ...GIFT_PICKS[1], id: 'c', shop: 'Z shop', editorsPick: true },
-      { ...GIFT_PICKS[1], id: 'd', shop: 'C shop', price: undefined },
+      { ...base, id: 'a', shop: 'B shop' },
+      { ...base, id: 'b', shop: 'A shop', ready: false },
+      { ...base, id: 'c', shop: 'Z shop', editorsPick: true },
+      { ...base, id: 'd', shop: 'C shop', price: undefined },
     ]);
     assert.deepEqual(picks.map(p => p.id), ['c', 'a']);
   });

@@ -21,6 +21,7 @@ export function MemberVisitCard({ visit, name }: { visit: MemberVisit; name: str
         <div className="mv-notes">
           <p className="mv-label">From our member</p>
           {visit.impressions.map(p => <p key={p}>{p}</p>)}
+          {visit.impressionsBy ? <p className="mv-by">— {visit.impressionsBy}, CalgaryWatch member</p> : null}
         </div>
       ) : null}
       <div className="mv-rec">

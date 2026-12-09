@@ -26,6 +26,8 @@ export interface MemberVisit {
   next?: { label: string; url: string };
   /** The member's own impressions, added only after they share them. */
   impressions: string[];
+  /** How the member who went signs their impressions, e.g. a first name. */
+  impressionsBy?: string;
   sources: { label: string; url: string }[];
 }
 
@@ -66,6 +68,27 @@ export const MEMBER_VISITS: Record<string, MemberVisit> = {
       { label: 'CUFF.Docs, official festival information', url: 'https://www.calgaryundergroundfilm.org/cuffdocs/' },
       { label: 'Ladies and Gentlemen, Brian Mulroney, NFB press kit', url: 'https://mediaspace.nfb.ca/epk/ladies-and-gentlemen-brian-mulroney/' },
       { label: 'Huge documentary film festival returns to Calgary this fall, Daily Hive', url: 'https://dailyhive.com/calgary/cuff-docs-documentary-film-festival-calgary-2026' },
+    ],
+  },
+  'biz-verb-theatre': {
+    event: 'The Brightest Most Shiniest Star You Ever Did See',
+    on: '2026-12-05',
+    venue: 'Theatre 1308, 1308 Edmonton Trail NE',
+    attended: true,
+    partnerLabel: 'In partnership with Verb Theatre',
+    about: [
+      'When Salem Lutheran Church’s 1997 Christmas Pageant is cancelled, Gloria steps up anyway with old hymns and church stories, with a splash of sass.',
+      'A campy, musical holiday comedy by Conrad Belau, directed by Christian Goutsis, starring Meg Farhall as Gloria with Dan Perrott as Gabriel Shepherd.',
+      'It is the first play in the Gloria in excelsis Trio Trilogy, first developed in Verb Theatre’s 24/25 Queer & Trans Playwrights Unit.',
+    ],
+    recommendation: 'The run ends Saturday, December 12, so this week is your chance. Thursday, December 10 is ASL interpreted. Theatre 1308 has a step-free entrance and an elevator, and there is parking in the back lot, reached from the alley.',
+    next: { label: 'Tickets, runs to Dec 12', url: 'https://www.verbtheatre.com/the-brightest-star' },
+    impressions: [
+      'Verb Theatre brought a wonderful, timeless nostalgia to life with a performance that was as hearty as it was memorable. Reviving classic hymns through expressive, witty storytelling, Meg Farhall swept the audience with laughter and longing, in a fashionable retelling of old stories we return to year after year.',
+    ],
+    impressionsBy: 'Fioni',
+    sources: [
+      { label: 'Verb Theatre, The Brightest Most Shiniest Star You Ever Did See', url: 'https://www.verbtheatre.com/the-brightest-star' },
     ],
   },
 };

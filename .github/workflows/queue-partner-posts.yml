@@ -1,7 +1,7 @@
 name: Queue partner posts
 
-# Run by hand: puts approved, ready-made Featured partner graphics on the
-# Instagram publish queue (ops-hourly publishes them at their time).
+# Run by hand: puts approved, ready-made posts (Featured partner graphics,
+# our own carousels and Reels) on the Instagram publish queue (ops-hourly publishes them at their time).
 on:
   workflow_dispatch:
     inputs:

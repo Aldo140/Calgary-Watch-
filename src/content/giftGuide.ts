@@ -57,11 +57,13 @@ export const GIFT_PICKS: GiftPick[] = [
     price: 'From $40',
     kind: 'Experiences',
     line: 'Go behind the scenes at Righteous HQ and taste the lineup, or make your own custom flavour from scratch, built in pairs, at the Gelato Academy.',
-    url: 'https://righteousgelato.com/pages/gelato-experiences',
+    url: 'https://www.righteousgelato.com/collections/calgary-curbside',
     where: 'Righteous Gelato HQ, Calgary',
-    // Free spot confirmed Dec 7. Trade (Editor's Pick for a 15% reader code +
-    // Gelato Academy giveaway + IG share) waits on Tulla's approval: then set
-    // editorsPick: true and add code + photo.
+    image: { src: '/images/gift-guide/righteous-gelato.webp', alt: 'Making custom gelato at a Righteous Gelato Gelato Academy session' },
+    code: { code: 'CW26', detail: '15% off for CalgaryWatch readers' },
+    // Trade approved by Tulla Dec 9: Editor's Pick placement for the 15% reader
+    // code + Gelato Academy giveaway + IG share.
+    editorsPick: true,
     ready: true,
     added: '2026-12-07',
   },

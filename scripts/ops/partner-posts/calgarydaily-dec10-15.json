@@ -1,0 +1,142 @@
+[
+  {
+    "id": "cd-2026-12-10-rate-hike",
+    "brand": "calgarydaily",
+    "scheduledFor": "2026-12-10T12:00:00-06:00",
+    "relevantUntil": "2026-12-13T00:00:00-06:00",
+    "image": "https://calgarywatch.ca/images/social/calgarydaily/dec10-15/n1-1.jpg",
+    "link": "https://www.bankofcanada.ca",
+    "headline": "The Bank of Canada raised rates to 2.75%",
+    "altText": "Three slides: Calgary skyline with 2.75%; what changed on Wednesday; the Bank of Canada case and economists concerns.",
+    "caption": "The Bank of Canada raised its key rate to 2.75% on Wednesday, its second hike in a row.\n\nIf you have a variable-rate mortgage or a line of credit, payments can go up almost right away. The bank says inflation (3.1% in October, driven largely by gas prices) is too high, and called 2.75% \"neutral.\" Some economists questioned the timing, with households stretched and U.S. tariffs weighing on growth.\n\nSwipe for both sides. Renewing or buying in 2027? How are you planning for it?\n\nSources: Bank of Canada statement, Global News.\n\n#yyc #calgary #calgarydaily #interestrates",
+    "sponsored": false,
+    "template": "news",
+    "images": [
+      "https://calgarywatch.ca/images/social/calgarydaily/dec10-15/n1-1.jpg",
+      "https://calgarywatch.ca/images/social/calgarydaily/dec10-15/n1-2.jpg",
+      "https://calgarywatch.ca/images/social/calgarydaily/dec10-15/n1-3.jpg"
+    ],
+    "facts": "Global News Dec 9 2026 (globalnews.ca/news/12185487) and the Bank of Canada statement: rate to 2.75%, second straight hike, inflation 3.1% in October."
+  },
+  {
+    "id": "cd-2026-12-10-reel-bison",
+    "brand": "calgarydaily",
+    "scheduledFor": "2026-12-10T21:30:00-06:00",
+    "relevantUntil": "2027-01-31T00:00:00-06:00",
+    "image": "https://calgarywatch.ca/images/social/calgarydaily/dec10-15/r1-cover.jpg",
+    "link": "https://www.nps.gov/yell/learn/photosmultimedia/vl_bisonroads.htm",
+    "headline": "Yellowstone rush hour",
+    "altText": "Video of bison walking along a snowy road in Yellowstone National Park.",
+    "caption": "Yellowstone's version of rush hour. Still better than Deerfoot at 5 pm?\n\nBison on a winter road in Yellowstone National Park.\n🎥 U.S. National Park Service (public domain)\n\n#yyc #calgary #calgarydaily #wildlife #bison",
+    "sponsored": false,
+    "template": "slide",
+    "video": "https://calgarywatch.ca/images/social/calgarydaily/dec10-15/r1.mp4",
+    "facts": "Video: U.S. National Park Service, Yellowstone National Park video library (public domain), nps.gov/yell/learn/photosmultimedia/videolibrary.htm"
+  },
+  {
+    "id": "cd-2026-12-11-getaways",
+    "brand": "calgarydaily",
+    "scheduledFor": "2026-12-11T16:00:00-06:00",
+    "relevantUntil": "2027-01-31T00:00:00-06:00",
+    "image": "https://calgarywatch.ca/images/social/calgarydaily/dec10-15/g-1.jpg",
+    "link": "https://calgarywatch.ca/getaways?utm_source=instagram&utm_medium=social&utm_campaign=calgarydaily",
+    "headline": "Four winter trips within two hours",
+    "altText": "Five slides: frozen Lake Louise cover, then Canmore, Banff, Drumheller and Lake Louise with drive times and winter hours.",
+    "caption": "Four winter day trips, all within two hours of Calgary.\n\nCanmore for groomed Nordic trails, Banff for the Upper Hot Springs (open till 10 pm), Drumheller for the Royal Tyrrell, and Lake Louise when SnowDays brings the ice carving in February.\n\nSave this for the holidays. Which one are you doing first?\n\nAll four, with hours and links: calgarywatch.ca/getaways (link in bio)\n\nPhotos via Wikimedia Commons: Rschroeder1985, Gord Schindell, Tj Holowaychuk, Crisco 1492, K2HWY.\n\n#yyc #calgary #calgarydaily #albertadaytrips",
+    "sponsored": false,
+    "template": "slide",
+    "images": [
+      "https://calgarywatch.ca/images/social/calgarydaily/dec10-15/g-1.jpg",
+      "https://calgarywatch.ca/images/social/calgarydaily/dec10-15/g-2.jpg",
+      "https://calgarywatch.ca/images/social/calgarydaily/dec10-15/g-3.jpg",
+      "https://calgarywatch.ca/images/social/calgarydaily/dec10-15/g-4.jpg",
+      "https://calgarywatch.ca/images/social/calgarydaily/dec10-15/g-5.jpg"
+    ],
+    "facts": "src/content/getaways.ts (checked Dec 8 against Parks Canada, Alberta Parks, Royal Tyrrell, Banff Lake Louise Tourism). Photos Wikimedia Commons CC."
+  },
+  {
+    "id": "cd-2026-12-12-gift-guide",
+    "brand": "calgarydaily",
+    "scheduledFor": "2026-12-12T10:00:00-06:00",
+    "relevantUntil": "2026-12-25T00:00:00-06:00",
+    "image": "https://calgarywatch.ca/images/social/calgarydaily/dec10-15/gg-1.jpg",
+    "link": "https://calgarywatch.ca/gift-guide?utm_source=instagram&utm_medium=social&utm_campaign=calgarydaily",
+    "headline": "Gifts from Calgary shops, picked and priced",
+    "altText": "Five slides: a photo collage cover, then Righteous Gelato, The Comedy Cave, Goodbake and Crowfoot Wine & Spirits gifts with prices.",
+    "caption": "Out of gift ideas? Four from Calgary businesses, each one picked and priced by the shop itself.\n\nRighteous Gelato tour or Gelato Academy, from $40 (code CW26 for 15% off)\nThe Comedy Cave Laugh Pass, $45\nGoodbake brownie party pack, $39.99\nCrowfoot Wine & Spirits Bridgeland whisky pack, $68.89\n\nRighteous Gelato and The Comedy Cave are paid Editor's Picks, labelled as partners in the guide.\n\nWho's the hardest person on your list to shop for?\n\nFull guide: calgarywatch.ca/gift-guide (link in bio)\n\n#yyc #calgary #calgarydaily #shoplocalyyc",
+    "sponsored": false,
+    "template": "slide",
+    "images": [
+      "https://calgarywatch.ca/images/social/calgarydaily/dec10-15/gg-1.jpg",
+      "https://calgarywatch.ca/images/social/calgarydaily/dec10-15/gg-2.jpg",
+      "https://calgarywatch.ca/images/social/calgarydaily/dec10-15/gg-3.jpg",
+      "https://calgarywatch.ca/images/social/calgarydaily/dec10-15/gg-4.jpg",
+      "https://calgarywatch.ca/images/social/calgarydaily/dec10-15/gg-5.jpg"
+    ],
+    "facts": "src/content/giftGuide.ts (prices from each business). Righteous Gelato and Comedy Cave labelled Editors Pick partner."
+  },
+  {
+    "id": "cd-2026-12-12-reel-black-bear",
+    "brand": "calgarydaily",
+    "scheduledFor": "2026-12-12T21:30:00-06:00",
+    "relevantUntil": "2027-01-31T00:00:00-06:00",
+    "image": "https://calgarywatch.ca/images/social/calgarydaily/dec10-15/r2-cover.jpg",
+    "link": "https://www.nps.gov/yell/learn/photosmultimedia/vl_blackbears.htm",
+    "headline": "A black bear to tide you over",
+    "altText": "Video of a black bear grazing in a green meadow in Yellowstone National Park.",
+    "caption": "Alberta's black bears are denned up for winter. Here's one to tide you over until spring.\n\nBlack bear grazing in Yellowstone National Park.\n🎥 U.S. National Park Service (public domain)\n\nWhat's the closest you've been to a bear?\n\n#yyc #calgary #calgarydaily #bears #wildlife",
+    "sponsored": false,
+    "template": "slide",
+    "video": "https://calgarywatch.ca/images/social/calgarydaily/dec10-15/r2.mp4",
+    "facts": "Video: U.S. National Park Service, Yellowstone National Park video library (public domain), nps.gov/yell/learn/photosmultimedia/videolibrary.htm"
+  },
+  {
+    "id": "cd-2026-12-13-reel-grizzly",
+    "brand": "calgarydaily",
+    "scheduledFor": "2026-12-13T21:30:00-06:00",
+    "relevantUntil": "2027-01-31T00:00:00-06:00",
+    "image": "https://calgarywatch.ca/images/social/calgarydaily/dec10-15/r3-cover.jpg",
+    "link": "https://www.nps.gov/yell/learn/photosmultimedia/vl_00451mts.htm",
+    "headline": "Grizzly vs. fresh snow",
+    "altText": "Video of a grizzly bear pushing through deep snow among pine trees in Yellowstone National Park.",
+    "caption": "Grizzly vs. fresh snow. Sound on.\n\nA grizzly pushing through deep snow in Yellowstone National Park.\n🎥 U.S. National Park Service (public domain)\n\nKeep your bear spray handy come spring.\n\n#yyc #calgary #calgarydaily #grizzly #wildlife",
+    "sponsored": false,
+    "template": "slide",
+    "video": "https://calgarywatch.ca/images/social/calgarydaily/dec10-15/r3.mp4",
+    "facts": "Video: U.S. National Park Service, Yellowstone National Park video library (public domain), nps.gov/yell/learn/photosmultimedia/videolibrary.htm"
+  },
+  {
+    "id": "cd-2026-12-14-lake-louise-caps",
+    "brand": "calgarydaily",
+    "scheduledFor": "2026-12-14T16:00:00-06:00",
+    "relevantUntil": "2026-12-20T00:00:00-06:00",
+    "image": "https://calgarywatch.ca/images/social/calgarydaily/dec10-15/n2-1.jpg",
+    "link": "https://www.cbc.ca/news/canada/calgary/lake-louise-moraine-lake-parks-canada-limits-visitors-9.7451162",
+    "headline": "Lake Louise is getting a daily limit",
+    "altText": "Three slides: Lake Louise in November; the plan for 2027 and 2029; visitor numbers over Moraine Lake with the question.",
+    "caption": "Lake Louise and Moraine Lake are getting daily visitor limits, starting in 2029.\n\nParks Canada's new plan: shuttle and tour companies need a summer licence from 2027, Moraine Lake gets capped at 6,000 visitors a day, and bookable parking at the upper Lake Louise lot is being considered. Parks Canada says total visits stay near 2024-25 levels; arrivals just get spread out over the day.\n\nWould you book a parking spot to see Lake Louise?\n\nSource: CBC News, Parks Canada visitor management plan (Dec 7).\n\n#yyc #calgary #calgarydaily #banff #lakelouise",
+    "sponsored": false,
+    "template": "news",
+    "images": [
+      "https://calgarywatch.ca/images/social/calgarydaily/dec10-15/n2-1.jpg",
+      "https://calgarywatch.ca/images/social/calgarydaily/dec10-15/n2-2.jpg",
+      "https://calgarywatch.ca/images/social/calgarydaily/dec10-15/n2-3.jpg"
+    ],
+    "facts": "CBC News Dec 7 2026, Parks Canada visitor management plan: 2027 licences, 2029 daily limit, Moraine 6,000/day, 11,000/day at Lake Louise in summer, 1,100 an hour peak."
+  },
+  {
+    "id": "cd-2026-12-15-reel-elk",
+    "brand": "calgarydaily",
+    "scheduledFor": "2026-12-15T21:30:00-06:00",
+    "relevantUntil": "2027-01-31T00:00:00-06:00",
+    "image": "https://calgarywatch.ca/images/social/calgarydaily/dec10-15/r4-cover.jpg",
+    "link": "https://www.nps.gov/yell/learn/photosmultimedia/vl_elkbugling.htm",
+    "headline": "You know this sound",
+    "altText": "Video of a bull elk with large antlers bugling in sagebrush in Yellowstone National Park.",
+    "caption": "If you've driven through Banff in the fall, you know this sound.\n\nA bull elk bugling in Yellowstone National Park.\n🎥 U.S. National Park Service (public domain)\n\nWhere's the wildest place you've had to wait for elk to cross?\n\n#yyc #calgary #calgarydaily #elk #wildlife",
+    "sponsored": false,
+    "template": "slide",
+    "video": "https://calgarywatch.ca/images/social/calgarydaily/dec10-15/r4.mp4",
+    "facts": "Video: U.S. National Park Service, Yellowstone National Park video library (public domain), nps.gov/yell/learn/photosmultimedia/videolibrary.htm"
+  }
+]

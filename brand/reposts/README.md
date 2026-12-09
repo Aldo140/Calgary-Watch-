@@ -14,6 +14,16 @@ creator said yes. Credit alone is not permission.
    in `scripts/ops/jobs/drafts.ts`).
 5. Approve it in /admin like any other post.
 
+## Public-domain footage (no permission needed)
+
+Video made by U.S. federal agencies (National Park Service, USGS, U.S. Fish &
+Wildlife Service) is public domain when the page says so, e.g. the Yellowstone
+video library (nps.gov/yell/learn/photosmultimedia/videolibrary.htm). Credit it
+anyway ("🎥 U.S. National Park Service (public domain)") and keep any watermark.
+Parks Canada and Canadian government video is Crown copyright, not public domain.
+First batch: public/images/social/calgarydaily/dec10-15/r1-r4, queued with
+scripts/ops/partner-posts/calgarydaily-dec10-15.json.
+
 If a creator later asks us to take it down, delete the post in Instagram and
 add `"withdrawn": true` to the draft.
 

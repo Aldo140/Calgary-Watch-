@@ -115,13 +115,14 @@ export const GIFT_PICKS: GiftPick[] = [
     id: 'butts-and-co',
     shop: 'Butts & Co.',
     gift: 'Daneson Single Malt toothpicks',
+    price: '$15 single · $58 variety pack',
     kind: 'Style',
     line: 'Toothpicks barrel-aged in Islay single malt for a smoky, peaty flavour with notes of caramel. A stocking stuffer, sold single, as a variety pack or a hostess gift.',
     url: 'https://calvinbuttsbespoke.com',
-    where: 'Butts & Co., 709 11 Avenue SW',
+    where: 'In store only at Butts & Co., 709 11 Avenue SW',
     image: { src: '/images/gift-guide/butts-daneson.webp', alt: 'Daneson Single Malt toothpicks in glass tubes with the box' },
-    // Price asked Dec 9; shows once Calvin confirms it.
-    ready: false,
+    // Prices confirmed by Calvin Dec 9 (in store only).
+    ready: true,
     added: '2026-12-08',
   },
 ];

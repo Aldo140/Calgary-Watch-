@@ -35576,6 +35576,59 @@
       "awaitingClaim": true
     },
     {
+      "id": "biz-smileworks-dental",
+      "kind": "business",
+      "slug": "smileworks-dental",
+      "name": "Smileworks Dental",
+      "title": "Smileworks Dental",
+      "summary": "A family and cosmetic dental clinic in SW Calgary (Kingsland).",
+      "description": "Smileworks Dental is a family and cosmetic dental clinic on 71 Avenue SW in Kingsland, near Chinook. They list general and children's dentistry, emergencies, implants, Invisalign and whitening, and they accept CDCP and NIHB. They are open Tuesday to Saturday. Hours and services can change, so confirm the details and book through their official website.",
+      "categories": [
+        "services"
+      ],
+      "tags": [
+        "dentist",
+        "dental care",
+        "family dentist",
+        "cosmetic dentistry",
+        "cdcp dentist",
+        "kingsland"
+      ],
+      "address": "Suite 101, 506 71 Avenue SW, Calgary, AB T2V 4V4",
+      "website": "https://www.smileworkscalgary.com/",
+      "sources": [
+        {
+          "name": "Smileworks Dental official website",
+          "url": "https://www.smileworkscalgary.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-08T21:40:00-06:00"
+        }
+      ],
+      "images": [],
+      "socials": {
+        "website": "https://www.smileworkscalgary.com/",
+        "instagram": "https://www.instagram.com/smileworks_1/",
+        "facebook": "https://www.facebook.com/smileworkscalgary/"
+      },
+      "services": [
+        "Dentist",
+        "Family dentistry",
+        "Cosmetic dentistry",
+        "Invisalign",
+        "Dental emergencies"
+      ],
+      "email": "team@smileworkscalgary.com",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-08T21:40:00-06:00",
+      "updatedAt": "2026-12-08T21:40:00-06:00",
+      "phone": "+1 403-255-7833",
+      "awaitingClaim": true
+    },
+    {
       "id": "biz-glamorgan-bakery",
       "kind": "business",
       "slug": "glamorgan-bakery",

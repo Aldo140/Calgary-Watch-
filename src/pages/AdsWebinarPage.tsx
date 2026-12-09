@@ -10,6 +10,7 @@ import {
   AD_CHANNELS, ADS_WEBINAR_SIGNUPS, BUDGETS, INDUSTRIES, WEBINAR,
   buildSignup, googleCalendarUrl, icsFile, isEmail, signupProblem,
 } from '@/src/lib/adsWebinar';
+import { loadMetaPixel, trackPixel } from '@/src/lib/metaPixel';
 import './adsWebinar.css';
 
 const FONTS = 'https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap';
@@ -126,6 +127,7 @@ function SignupCard() {
     try {
       await addDoc(collection(db, ADS_WEBINAR_SIGNUPS), buildSignup({ ...f, via }));
       setStep(3);
+      trackPixel('Lead', { content_name: 'ads-webinar-dec18' });
       top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch {
       setErr('That did not go through. Check your connection and try again, or email aldo@calgarywatch.ca.');
@@ -173,7 +175,7 @@ function SignupCard() {
             <button type="button" className="aw-back" onClick={() => { setErr(''); setStep(1); }}>← Back</button>
             <button className="aw-btn" type="submit" disabled={busy}>{busy ? 'Saving…' : 'Save my seat'}</button>
           </div>
-          <p className="aw-fine">We use these answers to run the session and send your reminders. We never sell or share them. Webinar emails come from aldo@calgarywatch.ca.</p>
+          <p className="aw-fine">We use these answers to run the session and send your reminders. We never sell or share them. Webinar emails come from aldo@calgarywatch.ca. This page uses the Meta Pixel to count sign-ups from our ads (off if your browser sends Do Not Track).</p>
         </form>
       )}
       {step === 3 && (
@@ -207,6 +209,7 @@ export default function AdsWebinarPage() {
   const countdown = useCountdown(Date.parse(WEBINAR.start));
   const [sticky, setSticky] = useState(false);
   useReveal();
+  useEffect(() => { loadMetaPixel(); }, []);
   useEffect(() => {
     if (!document.querySelector('link[data-aw-fonts]')) {
       const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = FONTS; l.dataset.awFonts = '1'; document.head.appendChild(l);

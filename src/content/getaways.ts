@@ -216,6 +216,14 @@ export const GETAWAY_LISTINGS: GetawayListing[] = [
     added: '2026-12-08',
     trip: 'kimberley',
   },
+  {
+    name: 'Kootenai Brown Historical Park',
+    town: 'Pincher Creek, AB',
+    kind: 'Museum',
+    line: 'Six acres of Pincher Creek history: 38 restored heritage buildings full of period artifacts, a First Nations exhibit and the Garden Cafe. Open weekdays 10 am to 5 pm; in winter it may close in snow, ice or strong wind, so check before you drive.',
+    url: 'https://www.kootenaibrown.ca/',
+    added: '2026-12-10',
+  },
 ];
 
 export const GETAWAY_MOODS: GetawayMood[] = ['Ski days', 'Hot springs', 'Festivals', 'Lights', 'Museums', 'Spa', 'Family'];

@@ -20,6 +20,7 @@ import type { AdminPulse } from '@/src/hooks/useAdminPulse';
 import type { CatalogueStats } from '@/src/lib/adminPulse';
 import { weekOverWeek } from '@/src/lib/adminPulse';
 import { readFeed, summarizeFeeds } from '@/src/lib/feedHealth';
+import { CountUp, ScrubChart, WeekRings, weekHeadline, weekPair } from './OverviewPulse';
 
 const nf = new Intl.NumberFormat('en-CA');
 const fmt = (n?: number | null) => (n === undefined || n === null ? '—' : nf.format(n));
@@ -40,42 +41,13 @@ export interface OverviewProps {
   children?: ReactNode;
   /** The to-do list ("Needs you"), right under the hero on a phone. */
   needs?: ReactNode;
+  /** Open inbox queues and how many of them have been seen. */
+  queues?: { open: number; seen: number };
 }
 
 function greeting(now: number) {
   const hour = Number(calgaryDateTimeFormat('en-CA', { hour: 'numeric', hourCycle: 'h23', timeZone: 'America/Edmonton' }).format(now));
   return hour < 5 ? 'Up late' : hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
-}
-
-/** Area sparkline. Draws nothing until the series is known. */
-function Trend({ data, id, tone = 'var(--ao-accent)' }: { data?: number[]; id: string; tone?: string }) {
-  if (!data?.length) return <span className="ao-trend ao-trend-empty" aria-hidden />;
-  const max = Math.max(...data, 1);
-  const pts = data.map((v, i) => [(i / Math.max(data.length - 1, 1)) * 100, 30 - (v / max) * 27] as const);
-  const line = pts.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(' ');
-  return (
-    <svg className="ao-trend" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden>
-      <defs>
-        <linearGradient id={id} x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0%" stopColor={tone} stopOpacity="0.45" />
-          <stop offset="100%" stopColor={tone} stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <polygon points={`0,32 ${line} 100,32`} fill={`url(#${id})`} />
-      <polyline points={line} fill="none" stroke={tone} strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-/** Daily bars: honest for small counts, where a line would exaggerate one sign-up. */
-function Bars({ data, label }: { data?: number[]; label: string }) {
-  if (!data?.length) return <span className="ao-trend ao-trend-empty" aria-hidden />;
-  const max = Math.max(...data, 1);
-  return (
-    <ol className="ao-bars" aria-label={`${label}: ${data.join(', ')}`}>
-      {data.map((v, i) => <li key={i}><i className={v ? undefined : 'is-zero'} style={{ height: `${Math.max(8, (v / max) * 100)}%` }} /></li>)}
-    </ol>
-  );
 }
 
 /** Thin bar under a hero stat: its share of all members. */
@@ -90,7 +62,7 @@ function Delta({ value }: { value: number | null }) {
 }
 
 export function AdminOverview({
-  name, members, pulse, pageViewsTotal, residentReports, reportsToday, apiHealths, catalogue, now = Date.now(), onOpen, children, needs,
+  name, members, pulse, pageViewsTotal, residentReports, reportsToday, apiHealths, catalogue, now = Date.now(), onOpen, children, needs, queues = { open: 0, seen: 0 },
 }: OverviewProps) {
   const first = name?.trim().split(/\s+/)[0];
   const date = calgaryDateTimeFormat('en-CA', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'America/Edmonton' }).format(now);
@@ -98,6 +70,16 @@ export function AdminOverview({
   const problems = apiHealths.map((api) => ({ api, reading: readFeed(api, now) })).filter((f) => f.reading.actionable);
   const late = apiHealths.filter((api) => readFeed(api, now).verdict === 'late');
   const healthTone = feeds.urgent ? 'is-critical' : feeds.problems ? 'is-attention' : 'is-ok';
+  const views = weekPair(pulse.viewsByDay);
+  const joins = weekPair(pulse.signupsByDay);
+  const seenQueues = queues.seen;
+  const vs = (p: ReturnType<typeof weekPair>) => {
+    if (!p) return '—';
+    if (!p.before) return p.now ? `${fmt(p.now)} · new` : '0';
+    const d = Math.round(((p.now - p.before) / p.before) * 100);
+    return `${d >= 0 ? '+' : '−'}${Math.abs(d)}%`;
+  };
+  const toNeeds = () => document.getElementById('ny-title')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
   return (
     <div className="ao">
@@ -107,16 +89,20 @@ export function AdminOverview({
         <div className="ao-hero-inner">
           <p className="ao-eyebrow"><span className="ao-live-dot" aria-hidden /> {date}</p>
           <h2 id="ao-hero-title" className="ao-hero-title">{greeting(now)}{first ? `, ${first}` : ''}.</h2>
+          <p className="ao-hero-headline">{weekHeadline(views, joins, pulse.newMembersWeek)}</p>
+          <WeekRings
+            rings={[
+              { id: 'views', label: 'Page views vs last week', value: views?.before ? views.now / views.before : views?.now ? 1 : 0, color: '#55c7d7', caption: vs(views), onClick: () => onOpen('visitors') },
+              { id: 'joins', label: 'New members vs last week', value: joins?.before ? joins.now / joins.before : joins?.now ? 1 : 0, color: '#ffdf4f', caption: vs(joins), onClick: () => onOpen('members', 'activity') },
+              { id: 'inbox', label: 'Inbox seen', value: queues.open ? seenQueues / queues.open : 1, color: '#ff7a8a', caption: queues.open ? `${seenQueues} of ${queues.open}` : 'All clear', onClick: toNeeds },
+            ]}
+          />
           <div className="ao-hero-figure">
-            <span className="ao-hero-number">{fmt(members)}</span>
+            <span className="ao-hero-number"><CountUp value={members} /></span>
             <span className="ao-hero-label">
               Calgarians signed up
               {pulse.newMembersWeek !== undefined ? <b className="ao-hero-new">+{fmt(pulse.newMembersWeek)} this week</b> : null}
             </span>
-          </div>
-          <div className="ao-hero-trend">
-            <Bars data={pulse.signupsByDay} label="New members per day, last 14 days" />
-            <span>New members · last 14 days</span>
           </div>
           <ul className="ao-hero-stats">
             <li>
@@ -148,16 +134,16 @@ export function AdminOverview({
       </section>
 
       <section className="ao-kpis" aria-label="Reach">
-        <button type="button" className="ao-kpi ao-kpi-wide" onClick={() => onOpen('visitors')}>
-          <span className="ao-kpi-head"><Eye size={15} aria-hidden /> Page views · 7 days</span>
-          <span className="ao-kpi-number">{fmt(pulse.viewsWeek)}</span>
+        <div className="ao-kpi ao-kpi-wide" role="group" aria-label="Page views, 7 days">
+          <button type="button" className="ao-kpi-head ao-kpi-headlink" onClick={() => onOpen('visitors')}><Eye size={15} aria-hidden /> Page views · 7 days <ArrowRight size={13} aria-hidden /></button>
+          <span className="ao-kpi-number"><CountUp value={pulse.viewsWeek} /></span>
           <Delta value={pulse.viewsByDay ? weekOverWeek(pulse.viewsByDay) : null} />
-          <Trend data={pulse.viewsByDay} id="ao-views" />
+          <ScrubChart data={pulse.viewsByDay} now={now} label="Views" />
           <span className="ao-kpi-foot">{fmt(pageViewsTotal)} all time</span>
-        </button>
+        </div>
         <button type="button" className="ao-kpi" onClick={() => onOpen('demand')}>
           <span className="ao-kpi-head"><Search size={15} aria-hidden /> Searches · 7 days</span>
-          <span className="ao-kpi-number">{fmt(pulse.searchesWeek)}</span>
+          <span className="ao-kpi-number"><CountUp value={pulse.searchesWeek} /></span>
           <span className="ao-kpi-foot">What people looked for</span>
         </button>
         <button type="button" className="ao-kpi" onClick={() => onOpen('reports')}>

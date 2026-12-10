@@ -1860,3 +1860,119 @@
   .ao-kpi-wide .ao-kpi-number { font-size: 38px; }
   .ao-kpi-number { font-size: 30px; }
 }
+
+/* ══ Admin v4 (Dec 9): the pulse. Week rings, a sentence, a chart you can scrub ══ */
+.ao-hero { background: radial-gradient(120% 80% at 100% 0%, #1d5d8f 0%, transparent 55%), linear-gradient(165deg, #07111c 0%, #0c2136 52%, #123c60 100%); }
+.ao-hero::before {
+  content: "";
+  position: absolute;
+  inset: -40% -20% auto;
+  height: 120%;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 30% at 30% 40%, rgba(85, 199, 215, 0.28), transparent 70%),
+    radial-gradient(35% 25% at 70% 30%, rgba(124, 92, 255, 0.22), transparent 70%),
+    radial-gradient(30% 22% at 55% 55%, rgba(255, 223, 79, 0.12), transparent 70%);
+  filter: blur(8px);
+  animation: ao-aurora 18s ease-in-out infinite alternate;
+}
+@keyframes ao-aurora {
+  from { transform: translate3d(-6%, 0, 0) rotate(-3deg); }
+  to { transform: translate3d(6%, 4%, 0) rotate(3deg); }
+}
+.ao-hero-headline {
+  margin: 6px 0 0;
+  max-width: 30ch;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #cfe3f5;
+}
+
+/* Rings */
+.pr { display: grid; grid-template-columns: 124px minmax(0, 1fr); align-items: center; gap: 16px; margin-top: 16px; }
+.pr-svg { width: 124px; height: 124px; overflow: visible; }
+.pr-track { fill: none; stroke: color-mix(in srgb, var(--ring) 18%, transparent); }
+.pr-arc {
+  fill: none;
+  stroke: var(--ring);
+  stroke-linecap: round;
+  stroke-dashoffset: var(--off);
+  animation: pr-draw 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.is-full .pr-arc { filter: drop-shadow(0 0 5px var(--ring)); }
+@keyframes pr-draw { from { stroke-dashoffset: var(--len); } }
+.pr-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; min-width: 0; }
+.pr-legend button {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: center;
+  width: 100%;
+  padding: 5px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: #eaf4ff;
+  cursor: pointer;
+}
+.pr-legend i { width: 10px; height: 10px; border-radius: 50%; background: var(--ring); box-shadow: 0 0 10px var(--ring); }
+.pr-legend span { font-size: 11.5px; color: #9fc0dc; line-height: 1.2; }
+.pr-legend strong {
+  grid-column: 2;
+  font: 800 20px/1.05 'Bricolage Grotesque', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  color: var(--ring);
+  font-variant-numeric: tabular-nums;
+}
+.ao-hero .ao-hero-figure { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.09); }
+
+/* Scrub chart */
+.ao-kpi-headlink { border: 0; background: none; padding: 0; cursor: pointer; text-align: left; }
+.ao-kpi-headlink > svg:last-child { margin-left: auto; color: var(--v3-signal); }
+.sc { position: relative; margin: 6px 0 2px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.sc-read { display: flex; align-items: baseline; gap: 8px; min-height: 22px; }
+.sc-read strong { font: 800 17px/1 'Bricolage Grotesque', system-ui, sans-serif; color: var(--v3-ink); font-variant-numeric: tabular-nums; }
+.sc-read span { font-size: 12px; color: var(--v3-muted); }
+.sc-plot { position: relative; height: 96px; margin-top: 6px; }
+.sc-svg { display: block; width: 100%; height: 100%; cursor: crosshair; overflow: visible; }
+.sc-line { fill: none; stroke: #2f80e4; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.sc-mid { stroke: #dfe7ef; stroke-width: 0.4; stroke-dasharray: 1.5 1.5; }
+.sc-cursor { stroke: rgba(15, 28, 42, 0.22); stroke-width: 1; }
+.sc-dot {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  margin: -6.5px 0 0 -6.5px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #2f80e4;
+  box-shadow: 0 0 0 6px rgba(47, 128, 228, 0.16);
+  pointer-events: none;
+  transition: left 0.08s linear, top 0.08s linear;
+}
+.sc-axis { display: flex; justify-content: space-between; margin-top: 4px; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: #8a9bab; }
+.sc-axis span:last-child { color: #2f80e4; font-weight: 700; }
+.sc-open { display: none; }
+.sc-empty { height: 96px; background: repeating-linear-gradient(90deg, #e3e9ef 0 6px, transparent 6px 12px) center / 100% 1px no-repeat; }
+
+/* Cards rise in as the page loads. */
+@media (prefers-reduced-motion: no-preference) {
+  .ao > .ao-col > *, .ao > section, .ao > nav { animation: ao-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .ao-needs { animation-delay: 0.06s !important; }
+  .ao-kpis { animation-delay: 0.12s !important; }
+  .ao-health { animation-delay: 0.18s !important; }
+  .ao-catalogue { animation-delay: 0.24s !important; }
+}
+@keyframes ao-rise { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) {
+  .ao-hero::before, .pr-arc { animation: none; }
+}
+@media (min-width: 1100px) {
+  .pr { grid-template-columns: 150px minmax(0, 1fr); }
+  .pr-svg { width: 150px; height: 150px; }
+  .ao-hero-headline { font-size: 17px; }
+}
+.ao-kpi .sc { align-self: stretch; width: 100%; }
+.ao-kpi-head.ao-kpi-headlink { width: 100%; }
+.ao-kpi-head.ao-kpi-headlink > svg:last-child { width: 16px; height: 16px; padding: 0; background: none; }
+@media (min-width: 640px) { .ao-kpis { align-items: start; } }

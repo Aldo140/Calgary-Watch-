@@ -39,8 +39,8 @@ import { useAdminData } from '@/src/hooks/useAdminData';
 import { AdminShell, type NavItem } from '@/src/components/admin/AdminShell';
 import { AttentionQueue } from '@/src/components/admin/AttentionQueue';
 import { NeedsYou } from '@/src/components/admin/NeedsYou';
-import { AdminInboxProvider, useAdminArrivals, useInboxController, useSeenState } from '@/src/hooks/useAdminInbox';
-import { badgeFor, buildInbox, landingView, type InboxEntry, type InboxInput } from '@/src/lib/adminInbox';
+import { AdminInboxProvider, useAdminArrivals, useAdminInbox, useInboxController, useSeenState } from '@/src/hooks/useAdminInbox';
+import { badgeFor, buildInbox, landingView, unreadOf, type InboxEntry, type InboxInput } from '@/src/lib/adminInbox';
 import {WeeklyEmailPlanner} from '../components/admin/WeeklyEmailPlanner';
 import {
   AdminButton, Chip, EmptyState, Field, Figure, Panel, RecordList, SkeletonRows,
@@ -262,6 +262,8 @@ function DeskSection({ d, work, preview, onOpen, entries, onOpenEntry }: { d: D;
   // and illustrative traffic, so the page can be reviewed without Firebase.
   const demo = preview && new URLSearchParams(window.location.search).get('preview') === 'demo' ? previewDemo() : null;
   const apiHealths = demo?.apiHealths ?? d.apiHealths;
+  const { seen } = useAdminInbox();
+  const queues = { open: entries.length, seen: entries.filter(e => unreadOf(e, seen) === 0).length };
   return (
     <>
       <AdminOverview
@@ -274,6 +276,7 @@ function DeskSection({ d, work, preview, onOpen, entries, onOpenEntry }: { d: D;
         apiHealths={apiHealths}
         catalogue={catalogue}
         onOpen={onOpen}
+        queues={queues}
         needs={<NeedsYou entries={entries} onOpen={onOpenEntry} loading={!demo && (work.loading || d.loadingData)} />}
       >
         <div className="ao-queue" id="admin-attention">

@@ -38685,6 +38685,64 @@
       "awaitingClaim": true
     },
     {
+      "id": "biz-guns-n-hoses-roofing",
+      "kind": "business",
+      "slug": "guns-n-hoses-roofing",
+      "name": "Guns N Hoses Roofing, Exteriors & Insulation",
+      "title": "Guns N Hoses Roofing, Exteriors & Insulation",
+      "summary": "A family-owned roofing, exteriors and attic insulation company serving Calgary and Okotoks since 2006.",
+      "description": "Guns N Hoses is a family-owned roofing, exteriors and insulation company that has served Calgary, Okotoks and nearby towns since 2006. They list roof replacements and repairs, new construction roofing, siding, gutters and eavestroughs, LeafGuard, skylights and attic insulation, and they offer free video estimates and financing. Services and pricing can change, so confirm the details and book through their official website.",
+      "categories": [
+        "services"
+      ],
+      "tags": [
+        "roofing",
+        "roof repair",
+        "roof replacement",
+        "roofers",
+        "siding",
+        "eavestroughs",
+        "attic insulation",
+        "skylights",
+        "hail damage",
+        "okotoks"
+      ],
+      "address": "Okotoks, AB",
+      "website": "https://gnhroofing.ca/",
+      "sources": [
+        {
+          "name": "Guns N Hoses official website",
+          "url": "https://gnhroofing.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-09T21:20:00-06:00"
+        }
+      ],
+      "images": [],
+      "socials": {
+        "website": "https://gnhroofing.ca/",
+        "instagram": "https://www.instagram.com/gunsnhosesroofing/",
+        "facebook": "https://www.facebook.com/gnhroofing"
+      },
+      "services": [
+        "Roof replacement",
+        "Roof repair",
+        "Siding",
+        "Gutters & eavestroughs",
+        "Attic insulation",
+        "Skylights"
+      ],
+      "email": "info@gnhroofing.ca",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-09T21:20:00-06:00",
+      "updatedAt": "2026-12-09T21:20:00-06:00",
+      "phone": "+1 403-796-7663",
+      "awaitingClaim": true
+    },
+    {
       "id": "biz-calgary-granite-and-marble",
       "kind": "business",
       "slug": "calgary-granite-and-marble",

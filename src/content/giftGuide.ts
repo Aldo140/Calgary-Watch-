@@ -125,4 +125,18 @@ export const GIFT_PICKS: GiftPick[] = [
     ready: true,
     added: '2026-12-08',
   },
+  {
+    id: 'bon-a-pet-treat',
+    shop: 'Bon A-Pet-Treat! Pet Store & Bakery',
+    gift: 'Christmas cookies and variety packs for dogs',
+    price: 'Cookies from $2.85',
+    kind: 'Food & treats',
+    line: 'Hand-decorated holiday cookies for dogs (reindeer, gingerbread pups, candy canes) from a Calgary pet bakery. Grab a few singles for stockings or a variety pack.',
+    url: 'https://www.petbakery.ca',
+    where: 'Bowness, Britannia and both Calgary Farmers\' Markets, or online at petbakery.ca',
+    image: { src: '/images/gift-guide/bon-a-pet-treat.webp', alt: 'Decorated Christmas dog cookies shaped like reindeer, bears, gingerbread and candy canes' },
+    // Gift + price from their marketing team by email Dec 9 (photo theirs).
+    ready: true,
+    added: '2026-12-09',
+  },
 ];

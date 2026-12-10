@@ -10043,5 +10043,55 @@
         }
       }
     ]
+  },
+  {
+    "source": {
+      "id": "calgary-dance-stampede",
+      "name": "Calgary Dance Stampede",
+      "approved": true,
+      "hosts": [
+        "www.calgarydancestampede.com",
+        "calgarydancestampede.com"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "calgary-dance-stampede-2027",
+        "input": {
+          "kind": "event",
+          "organizer": "Calgary Dance Stampede",
+          "venue": "Hyatt Regency Calgary",
+          "address": "700 Centre Street SE, Calgary, AB",
+          "neighbourhood": "Downtown",
+          "pricing": "paid",
+          "categories": [
+            "dance",
+            "festival",
+            "indoor"
+          ],
+          "tags": [
+            "country dance",
+            "line dance",
+            "west coast swing",
+            "two step",
+            "dance competition",
+            "beginner lessons"
+          ],
+          "sourceUrl": "https://www.calgarydancestampede.com/",
+          "title": "Calgary Dance Stampede 2027",
+          "summary": "Canada's largest and longest-running country, swing and line dance event: four days of competitions, workshops and social dancing downtown, April 29 to May 2, 2027, with free beginner lessons on the Friday.",
+          "description": "The Calgary Dance Stampede brings dancers from around the world to compete and learn in Country, Line Dance, West Coast Swing and Country Swing, with workshops from professional instructors for every level.\n\nThe weekend opens with kick-off dance parties on Thursday, April 29, then Free Beginner Friday dance lessons on April 30, the Campfire Ball dinner and professional showcase on Saturday, May 1, and the Neville Cup and curling after party on Sunday, May 2. Everything except the Thursday kick-off is at the Hyatt Regency Calgary, 700 Centre Street SE. Registration and schedules are on calgarydancestampede.com.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/events/calgary-dance-stampede-2027.webp",
+            "alt": "Dancers in costume posing on the ballroom floor under the Calgary Dance Stampede banner",
+            "credit": "Calgary Dance Stampede"
+          },
+          "start": "2027-04-29T00:00:00-06:00",
+          "end": "2027-05-03T00:00:00-06:00",
+          "schedulePrecision": "date"
+        }
+      }
+    ]
   }
 ]

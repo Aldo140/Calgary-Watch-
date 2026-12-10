@@ -154,4 +154,18 @@ export const GIFT_PICKS: GiftPick[] = [
     ready: true,
     added: '2026-12-10',
   },
+  {
+    id: 'humane-thrift',
+    shop: 'Humane The Thrift Store',
+    gift: 'Vintage 90s Marilyn Monroe gift bags',
+    price: '$16 to $18',
+    kind: 'Style',
+    line: 'Authentic 90s Marilyn Monroe gift bags, a fun one-of-a-kind way to wrap a present (or the present itself for a collector). Found at a curated Kensington thrift store with quality clothing, accessories and homegoods.',
+    url: 'https://www.humanethrift.ca/',
+    where: 'In store at 1431 Kensington Road NW',
+    image: { src: '/images/gift-guide/humane-thrift.webp', alt: 'Three vintage Marilyn Monroe gift bags on the counter at Humane The Thrift Store' },
+    // Minal sent the gift, price and photo Dec 10; address from the Kensington BIA directory.
+    ready: true,
+    added: '2026-12-10',
+  },
 ];

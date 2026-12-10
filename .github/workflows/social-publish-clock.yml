@@ -1,0 +1,52 @@
+name: Social publish clock
+
+# Queued Instagram posts (Calgary Daily, partner posts) publish when Operations
+# hourly runs, but in December 2026 GitHub fired its four-an-hour schedule only
+# about twice a day (Dec 10: nothing between 08:20 and 18:45 UTC), so a 12 pm
+# post went out late and a paid partner post could too. The HQ agent clock that
+# used to start it has been disabled since Dec 2.
+#
+# This run stays awake for just under six hours and starts Operations hourly
+# shortly after each post slot: at :02 and :32 from 8 am to midnight Calgary time
+# (14:00 to 06:00 UTC), and at :02 overnight. Each Operations run publishes only
+# what is due, and its concurrency group stops two runs from overlapping. Then it
+# starts the next clock. The schedule only restarts the chain if it ever breaks.
+# Public repository: runner minutes are free.
+on:
+  schedule:
+    - cron: '41 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: social-publish-clock
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Keep time
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          end=$((SECONDS + 5 * 3600 + 45 * 60))
+          last=""
+          while [ "$SECONDS" -lt "$end" ]; do
+            h=$((10#$(date -u +%H)))
+            m=$((10#$(date -u +%M)))
+            slot=""
+            if [ "$m" -ge 2 ] && [ "$m" -lt 32 ]; then slot="$(date -u +%Y%m%d%H)-a"; fi
+            if [ "$m" -ge 32 ] && { [ "$h" -ge 14 ] || [ "$h" -lt 6 ]; }; then slot="$(date -u +%Y%m%d%H)-b"; fi
+            if [ -n "$slot" ] && [ "$slot" != "$last" ]; then
+              gh workflow run ops-hourly.yml && echo "$(date -u +%H:%M) started Operations hourly" || echo "::warning::couldn't start Operations hourly"
+              last=$slot
+            fi
+            sleep 60
+          done
+          gh workflow run social-publish-clock.yml || echo "::warning::couldn't start the next clock"

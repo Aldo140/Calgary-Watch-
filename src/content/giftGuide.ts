@@ -62,7 +62,7 @@ export const GIFT_PICKS: GiftPick[] = [
     image: { src: '/images/gift-guide/righteous-gelato.webp', alt: 'Making custom gelato at a Righteous Gelato Gelato Academy session' },
     code: { code: 'CW26', detail: '15% off for CalgaryWatch readers' },
     // Trade approved by Tulla Dec 9: Editor's Pick placement for the 15% reader
-    // code + Gelato Academy giveaway + IG share.
+    // code + giveaway of two pints (corrected by Tulla Dec 10) + IG share.
     editorsPick: true,
     ready: true,
     added: '2026-12-07',
@@ -138,5 +138,20 @@ export const GIFT_PICKS: GiftPick[] = [
     // Gift + price from their marketing team by email Dec 9 (photo theirs).
     ready: true,
     added: '2026-12-09',
+  },
+  {
+    id: 'bowness-soapworks',
+    shop: 'Bowness Soapworks',
+    gift: 'Soap Club subscription (3 bars)',
+    price: '$45 every 3 months',
+    kind: 'Style',
+    line: 'Three handmade, adventure-inspired soaps delivered every three months, plus member-only perks and $25 off their soap-making workshops. No commitment, and you can skip a shipment.',
+    url: 'https://bownesssoapworks.com/products/3-bars',
+    where: 'Order online at bownesssoapworks.com',
+    image: { src: '/images/gift-guide/bowness-soapworks.webp', alt: 'Three Bowness Soapworks handmade soap bars beside their kraft shipping box' },
+    also: ['6-bar Soap Club, $76.50 (free delivery)', '9-bar Soap Club, $108 (free delivery)'],
+    // Melba asked for the 3 Bar Soap Club Subscription, Dec 10; details + photo from their site.
+    ready: true,
+    added: '2026-12-10',
   },
 ];

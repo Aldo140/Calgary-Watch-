@@ -10093,5 +10093,87 @@
         }
       }
     ]
+  },
+  {
+    "source": {
+      "id": "paint-ur-art-out",
+      "name": "Paint Ur Art Out",
+      "approved": true,
+      "hosts": [
+        "www.painturartout.com",
+        "painturartout.com"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "light-landscape-2026-12-21",
+        "input": {
+          "kind": "event",
+          "organizer": "Paint Ur Art Out",
+          "venue": "Canopy Art and Wellness Studio",
+          "address": "1723 9 Street SW, Calgary, AB",
+          "neighbourhood": "Lower Mount Royal",
+          "pricing": "paid",
+          "categories": [
+            "arts",
+            "learning",
+            "indoor"
+          ],
+          "tags": [
+            "painting class",
+            "landscape painting",
+            "art class",
+            "adults",
+            "all materials included"
+          ],
+          "sourceUrl": "https://www.painturartout.com/book-at-canopy",
+          "title": "Light and Landscape: Intermediate Painting Class with Paint Ur Art Out",
+          "summary": "A three-hour evening painting class at Canopy Studio on capturing light in mountain landscapes, with colour, value, blending and highlights. All materials included, $78.75.",
+          "description": "Paint Ur Art Out runs this intermediate landscape class at Canopy Art and Wellness Studio, 1723 9 Street SW. You get detailed instruction on colour choice and value, and practise blending and highlights to capture light in a mountain landscape. All materials are provided, so just bring yourself.\n\nThe class runs 6 to 9 pm and costs $78.75. Book a seat on painturartout.com (Book at Canopy). Paint Ur Art Out also teaches beginner classes, kids' programs and art camps, with 4.8 stars from 75+ Calgary Google reviews.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/events/paint-ur-art-out-light-landscape.webp",
+            "alt": "Painting of a sunlit orange mountain face under a pink and lavender sky, with evergreens in the foreground",
+            "credit": "Paint Ur Art Out"
+          },
+          "start": "2026-12-21T18:00:00-06:00",
+          "end": "2026-12-21T21:00:00-06:00"
+        }
+      },
+      {
+        "id": "light-landscape-2027-01-23",
+        "input": {
+          "kind": "event",
+          "organizer": "Paint Ur Art Out",
+          "venue": "Canopy Art and Wellness Studio",
+          "address": "1723 9 Street SW, Calgary, AB",
+          "neighbourhood": "Lower Mount Royal",
+          "pricing": "paid",
+          "categories": [
+            "arts",
+            "learning",
+            "indoor"
+          ],
+          "tags": [
+            "painting class",
+            "landscape painting",
+            "art class",
+            "adults",
+            "all materials included"
+          ],
+          "sourceUrl": "https://www.painturartout.com/book-at-canopy",
+          "title": "Light and Landscape: Intermediate Painting Class with Paint Ur Art Out",
+          "summary": "A three-hour evening painting class at Canopy Studio on capturing light in mountain landscapes, with colour, value, blending and highlights. All materials included, $78.75.",
+          "description": "Paint Ur Art Out runs this intermediate landscape class at Canopy Art and Wellness Studio, 1723 9 Street SW. You get detailed instruction on colour choice and value, and practise blending and highlights to capture light in a mountain landscape. All materials are provided, so just bring yourself.\n\nThe class runs 6 to 9 pm and costs $78.75. Book a seat on painturartout.com (Book at Canopy). Paint Ur Art Out also teaches beginner classes, kids' programs and art camps, with 4.8 stars from 75+ Calgary Google reviews.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/events/paint-ur-art-out-light-landscape.webp",
+            "alt": "Painting of a sunlit orange mountain face under a pink and lavender sky, with evergreens in the foreground",
+            "credit": "Paint Ur Art Out"
+          },
+          "start": "2027-01-23T18:00:00-06:00",
+          "end": "2027-01-23T21:00:00-06:00"
+        }
+      }
+    ]
   }
 ]

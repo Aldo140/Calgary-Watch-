@@ -155,7 +155,7 @@ function PostalCard({ postal, town }: { postal: PostalGuess; town?: Town }) {
         <p className="cw-answer-eyebrow"><Mailbox size={15} aria-hidden="true" /> Postal code</p>
         <h2>{postal.code}<span>{town ? town.name : area.quadrant ?? (hoods[0]?.community.quadrant === 'Centre' ? 'Centre' : hoods[0]?.community.quadrant) ?? 'Calgary'}</span></h2>
         <p className="cw-answer-lead">
-          {town ? <>{area.fsa} is <b>{town.name}</b>, {town.where}. It’s its own town, so CalgaryWatch’s Calgary reports don’t cover it.</>
+          {town ? <>{area.fsa} is <b>{town.name}</b>, {town.where}. It’s a short drive from Calgary. Our live safety map sticks to Calgary city limits, but we list {town.name} events, shops and places that Calgarians head out for.</>
             : <>{area.fsa} codes are around <b>{where}</b>{area.note ? <>, plus {area.note}</> : null}. A postal area is bigger than one community, so check the ones below. <a href={POSTAL_SOURCE} target="_blank" rel="noopener noreferrer">Source ↗</a></>}
         </p>
         <div className="cw-answer-actions">
@@ -178,9 +178,9 @@ function TownCard({ town }: { town: Town }) {
     <section className="cw-answer cw-answer-place">
       <div className="cw-answer-head">
         <p className="cw-answer-eyebrow"><Signpost size={15} aria-hidden="true" /> Next door</p>
-        <h2>{town.name}<span>Not Calgary</span></h2>
+        <h2>{town.name}<span>Near Calgary</span></h2>
         <p className="cw-answer-lead">
-          {town.name} is its own town, {town.where}. CalgaryWatch’s live map and reports cover Calgary city limits, so {town.name} news won’t show here{near.length ? <>. The closest of Calgary is <b>{near.map(n => n.community.name).join(' and ')}</b></> : null}. Any {town.name} events and listings we have are below.
+          {town.name} is {town.where}, a short drive from Calgary and a regular day out for Calgarians. Our live safety map and reports stick to Calgary city limits{near.length ? <> (the closest Calgary communities are <b>{near.map(n => n.community.name).join(' and ')}</b>)</> : null}, but the {town.name} events, shops and places we list are below, so you can plan your trip.
         </p>
         <div className="cw-answer-actions">
           {town.page ? <Link className="cw-answer-primary" to={town.page.to}>{town.page.label} <ArrowUpRight size={16} aria-hidden="true" /></Link> : null}

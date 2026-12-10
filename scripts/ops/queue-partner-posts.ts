@@ -11,6 +11,8 @@
  * Optional per spec: "images" (2 to 10 JPEG slides, a carousel; "image" is the
  * first one), "video" (an MP4 Reel; "image" is its cover), "template".
  * Reports only without --apply; an id that already exists is left alone.
+ * "replaces": id of an earlier queued post this one corrects; with --apply that
+ * post is withdrawn (status rejected) if it has not been published yet.
  */
 import { readFile } from 'node:fs/promises';
 import { COLLECTIONS, opsDb } from './lib/firebase';
@@ -19,7 +21,7 @@ import { checkDraft } from './lib/posts';
 import { DAILY_DESIGN_VERSION } from './lib/renderDaily';
 import type { BrandId, OpsPost } from '../../src/types/ops';
 
-interface Spec { id: string; brand: BrandId; scheduledFor: string; relevantUntil: string; image: string; link: string; headline: string; altText: string; caption: string; sponsored?: boolean; images?: string[]; video?: string; template?: OpsPost['template']; facts?: string }
+interface Spec { id: string; brand: BrandId; scheduledFor: string; relevantUntil: string; image: string; link: string; headline: string; altText: string; caption: string; sponsored?: boolean; images?: string[]; video?: string; template?: OpsPost['template']; facts?: string; replaces?: string }
 
 const live = async (url: string, type: RegExp, id: string) => {
   const head = await fetch(url, { method: 'HEAD' });
@@ -52,6 +54,16 @@ async function main() {
       relevantUntil: Date.parse(s.relevantUntil), suggestedFor: when, scheduledFor: when,
       draftedBy: 'claude', createdAt: now, updatedAt: now, reviewedByEmail: 'aldo (chat approval)', reviewedAt: now,
     };
+    if (s.replaces) {
+      const old = db.collection(COLLECTIONS.posts).doc(s.replaces);
+      const snap = await old.get();
+      const status = snap.exists ? String(snap.get('status')) : 'missing';
+      if (status === 'published') throw new Error(`${s.id}: ${s.replaces} is already published; fix it on Instagram instead`);
+      if (status === 'approved' || status === 'drafted') {
+        if (apply) { await old.update({ status: 'rejected', note: `Replaced by ${s.id}.`, updatedAt: now }); console.log(`${s.replaces}: withdrawn (replaced by ${s.id})`); }
+        else console.log(`${s.replaces}: would be withdrawn (status ${status})`);
+      } else console.log(`${s.replaces}: status ${status}, nothing to withdraw`);
+    }
     const ref = db.collection(COLLECTIONS.posts).doc(s.id);
     if ((await ref.get()).exists) { console.log(`${s.id}: already queued, left alone`); continue; }
     if (!apply) { console.log(`${s.id}: OK, would queue for ${new Date(when).toISOString()}`); continue; }

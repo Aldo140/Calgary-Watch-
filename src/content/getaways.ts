@@ -224,6 +224,14 @@ export const GETAWAY_LISTINGS: GetawayListing[] = [
     url: 'https://www.kootenaibrown.ca/',
     added: '2026-12-10',
   },
+  {
+    name: 'The Pass Beer Co.',
+    town: 'Blairmore, AB (Crowsnest Pass)',
+    kind: 'Eat & drink',
+    line: 'Your last stop for Alberta craft beer before crossing into BC: small-batch beer and wood-fired pizza in a bright taproom, or on the patio and beer garden with Rocky Mountain views. Family-friendly, and dogs are welcome on the patio.',
+    url: 'https://passbeer.ca/',
+    added: '2026-12-11',
+  },
 ];
 
 export const GETAWAY_MOODS: GetawayMood[] = ['Ski days', 'Hot springs', 'Festivals', 'Lights', 'Museums', 'Spa', 'Family'];

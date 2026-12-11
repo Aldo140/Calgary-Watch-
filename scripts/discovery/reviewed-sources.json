@@ -646,7 +646,10 @@
           "tags": [
             "theatre",
             "mystery",
-            "date night"
+            "date night",
+            "8rojo",
+            "physical theatre",
+            "horror"
           ],
           "categories": [
             "arts",
@@ -655,9 +658,9 @@
           ],
           "organizer": "Vertigo Theatre",
           "pricing": "paid",
-          "title": "Vertigo Theatre: Last Candle",
-          "summary": "A special presentation in The Studio at Vertigo Theatre.",
-          "description": "Special presentation in The Studio. Runs Feb. 26 to March 7, 2027. Vertigo Theatre’s 2026–27 season is its 50th. Tickets and exact showtimes on Vertigo’s season page.",
+          "title": "Last Candle (8ROJO at Vertigo Theatre)",
+          "summary": "8ROJO's non-verbal visual horror piece based on the Grimm tale Godfather Death, in The Studio at Vertigo Theatre.",
+          "description": "Last Candle is a non-verbal visual performance by 8ROJO, Vertigo Theatre's resident company, based on the Brothers Grimm tale Godfather Death. A renowned physician saves Death from a winter storm and is granted the power to save the mortally ill, on one condition: never defy Death's orders. When he must save someone he loves, he decides to face her anyway.\n\nRuns Feb. 26 to March 7, 2027 in The Studio at Vertigo Theatre, part of Vertigo's 50th season. Tickets and exact showtimes on Vertigo's season page.",
           "address": "161, 115 9 Ave SE, Calgary, AB",
           "venue": "The Studio, Vertigo Theatre",
           "neighbourhood": "Downtown",
@@ -10673,6 +10676,181 @@
           "sourceUrl": "https://pupsandyoga.com/products/pupsandyoga-calgary",
           "start": "2027-01-31T10:00:00-06:00",
           "end": "2027-01-31T15:30:00-06:00"
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "yoga-sukha-yyc",
+      "name": "Yoga Sukha YYC",
+      "approved": true,
+      "hosts": [
+        "yogasukhayyc.ca"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "return-within-2027-01-04",
+        "input": {
+          "kind": "event",
+          "title": "The Return Within: Yin Yoga & Sound in a Salt Cave (week 1 of 6)",
+          "summary": "Week 1 of Yoga Sukha's six-week Yin yoga and sound healing series in the Himalayan Salt Cave at Joy & Vitality. Limited to 8; register for all six.",
+          "description": "The Return Within is a six-week Yin yoga and sound healing journey led by Lynne Crarer of Yoga Sukha YYC, held in the Himalayan Salt Cave at Joy & Vitality. Each 75-minute session blends Yin yoga, meditation, breathwork and sound from crystal and Tibetan bowls, gong and rain drum. No experience is needed.\n\nThe series runs Mondays, 10:30 to 11:45 am, January 4 to February 8, 2027. It is limited to 8 people and costs $265 for all six weeks, paid at registration. This listing covers week 1.",
+          "organizer": "Yoga Sukha YYC",
+          "venue": "Joy & Vitality Himalayan Salt Cave",
+          "address": "Calgary, AB",
+          "categories": [
+            "wellness",
+            "learning"
+          ],
+          "tags": [
+            "yin yoga",
+            "sound healing",
+            "salt cave",
+            "new year"
+          ],
+          "pricing": "paid",
+          "tickets": "https://yogasukhayyc.ca/registered-programs",
+          "sourceUrl": "https://yogasukhayyc.ca/registered-programs",
+          "start": "2027-01-04T10:30:00-06:00",
+          "end": "2027-01-04T11:45:00-06:00"
+        }
+      },
+      {
+        "id": "return-within-2027-01-11",
+        "input": {
+          "kind": "event",
+          "title": "The Return Within: Yin Yoga & Sound in a Salt Cave (week 2 of 6)",
+          "summary": "Week 2 of Yoga Sukha's six-week Yin yoga and sound healing series in the Himalayan Salt Cave at Joy & Vitality. Limited to 8; register for all six.",
+          "description": "The Return Within is a six-week Yin yoga and sound healing journey led by Lynne Crarer of Yoga Sukha YYC, held in the Himalayan Salt Cave at Joy & Vitality. Each 75-minute session blends Yin yoga, meditation, breathwork and sound from crystal and Tibetan bowls, gong and rain drum. No experience is needed.\n\nThe series runs Mondays, 10:30 to 11:45 am, January 4 to February 8, 2027. It is limited to 8 people and costs $265 for all six weeks, paid at registration. This listing covers week 2.",
+          "organizer": "Yoga Sukha YYC",
+          "venue": "Joy & Vitality Himalayan Salt Cave",
+          "address": "Calgary, AB",
+          "categories": [
+            "wellness",
+            "learning"
+          ],
+          "tags": [
+            "yin yoga",
+            "sound healing",
+            "salt cave",
+            "new year"
+          ],
+          "pricing": "paid",
+          "tickets": "https://yogasukhayyc.ca/registered-programs",
+          "sourceUrl": "https://yogasukhayyc.ca/registered-programs",
+          "start": "2027-01-11T10:30:00-06:00",
+          "end": "2027-01-11T11:45:00-06:00"
+        }
+      },
+      {
+        "id": "return-within-2027-01-18",
+        "input": {
+          "kind": "event",
+          "title": "The Return Within: Yin Yoga & Sound in a Salt Cave (week 3 of 6)",
+          "summary": "Week 3 of Yoga Sukha's six-week Yin yoga and sound healing series in the Himalayan Salt Cave at Joy & Vitality. Limited to 8; register for all six.",
+          "description": "The Return Within is a six-week Yin yoga and sound healing journey led by Lynne Crarer of Yoga Sukha YYC, held in the Himalayan Salt Cave at Joy & Vitality. Each 75-minute session blends Yin yoga, meditation, breathwork and sound from crystal and Tibetan bowls, gong and rain drum. No experience is needed.\n\nThe series runs Mondays, 10:30 to 11:45 am, January 4 to February 8, 2027. It is limited to 8 people and costs $265 for all six weeks, paid at registration. This listing covers week 3.",
+          "organizer": "Yoga Sukha YYC",
+          "venue": "Joy & Vitality Himalayan Salt Cave",
+          "address": "Calgary, AB",
+          "categories": [
+            "wellness",
+            "learning"
+          ],
+          "tags": [
+            "yin yoga",
+            "sound healing",
+            "salt cave",
+            "new year"
+          ],
+          "pricing": "paid",
+          "tickets": "https://yogasukhayyc.ca/registered-programs",
+          "sourceUrl": "https://yogasukhayyc.ca/registered-programs",
+          "start": "2027-01-18T10:30:00-06:00",
+          "end": "2027-01-18T11:45:00-06:00"
+        }
+      },
+      {
+        "id": "return-within-2027-01-25",
+        "input": {
+          "kind": "event",
+          "title": "The Return Within: Yin Yoga & Sound in a Salt Cave (week 4 of 6)",
+          "summary": "Week 4 of Yoga Sukha's six-week Yin yoga and sound healing series in the Himalayan Salt Cave at Joy & Vitality. Limited to 8; register for all six.",
+          "description": "The Return Within is a six-week Yin yoga and sound healing journey led by Lynne Crarer of Yoga Sukha YYC, held in the Himalayan Salt Cave at Joy & Vitality. Each 75-minute session blends Yin yoga, meditation, breathwork and sound from crystal and Tibetan bowls, gong and rain drum. No experience is needed.\n\nThe series runs Mondays, 10:30 to 11:45 am, January 4 to February 8, 2027. It is limited to 8 people and costs $265 for all six weeks, paid at registration. This listing covers week 4.",
+          "organizer": "Yoga Sukha YYC",
+          "venue": "Joy & Vitality Himalayan Salt Cave",
+          "address": "Calgary, AB",
+          "categories": [
+            "wellness",
+            "learning"
+          ],
+          "tags": [
+            "yin yoga",
+            "sound healing",
+            "salt cave",
+            "new year"
+          ],
+          "pricing": "paid",
+          "tickets": "https://yogasukhayyc.ca/registered-programs",
+          "sourceUrl": "https://yogasukhayyc.ca/registered-programs",
+          "start": "2027-01-25T10:30:00-06:00",
+          "end": "2027-01-25T11:45:00-06:00"
+        }
+      },
+      {
+        "id": "return-within-2027-02-01",
+        "input": {
+          "kind": "event",
+          "title": "The Return Within: Yin Yoga & Sound in a Salt Cave (week 5 of 6)",
+          "summary": "Week 5 of Yoga Sukha's six-week Yin yoga and sound healing series in the Himalayan Salt Cave at Joy & Vitality. Limited to 8; register for all six.",
+          "description": "The Return Within is a six-week Yin yoga and sound healing journey led by Lynne Crarer of Yoga Sukha YYC, held in the Himalayan Salt Cave at Joy & Vitality. Each 75-minute session blends Yin yoga, meditation, breathwork and sound from crystal and Tibetan bowls, gong and rain drum. No experience is needed.\n\nThe series runs Mondays, 10:30 to 11:45 am, January 4 to February 8, 2027. It is limited to 8 people and costs $265 for all six weeks, paid at registration. This listing covers week 5.",
+          "organizer": "Yoga Sukha YYC",
+          "venue": "Joy & Vitality Himalayan Salt Cave",
+          "address": "Calgary, AB",
+          "categories": [
+            "wellness",
+            "learning"
+          ],
+          "tags": [
+            "yin yoga",
+            "sound healing",
+            "salt cave",
+            "new year"
+          ],
+          "pricing": "paid",
+          "tickets": "https://yogasukhayyc.ca/registered-programs",
+          "sourceUrl": "https://yogasukhayyc.ca/registered-programs",
+          "start": "2027-02-01T10:30:00-06:00",
+          "end": "2027-02-01T11:45:00-06:00"
+        }
+      },
+      {
+        "id": "return-within-2027-02-08",
+        "input": {
+          "kind": "event",
+          "title": "The Return Within: Yin Yoga & Sound in a Salt Cave (week 6 of 6)",
+          "summary": "Week 6 of Yoga Sukha's six-week Yin yoga and sound healing series in the Himalayan Salt Cave at Joy & Vitality. Limited to 8; register for all six.",
+          "description": "The Return Within is a six-week Yin yoga and sound healing journey led by Lynne Crarer of Yoga Sukha YYC, held in the Himalayan Salt Cave at Joy & Vitality. Each 75-minute session blends Yin yoga, meditation, breathwork and sound from crystal and Tibetan bowls, gong and rain drum. No experience is needed.\n\nThe series runs Mondays, 10:30 to 11:45 am, January 4 to February 8, 2027. It is limited to 8 people and costs $265 for all six weeks, paid at registration. This listing covers week 6.",
+          "organizer": "Yoga Sukha YYC",
+          "venue": "Joy & Vitality Himalayan Salt Cave",
+          "address": "Calgary, AB",
+          "categories": [
+            "wellness",
+            "learning"
+          ],
+          "tags": [
+            "yin yoga",
+            "sound healing",
+            "salt cave",
+            "new year"
+          ],
+          "pricing": "paid",
+          "tickets": "https://yogasukhayyc.ca/registered-programs",
+          "sourceUrl": "https://yogasukhayyc.ca/registered-programs",
+          "start": "2027-02-08T10:30:00-06:00",
+          "end": "2027-02-08T11:45:00-06:00"
         }
       }
     ]

@@ -20,7 +20,7 @@ export const GIFT_GUIDE_PUBLISH = '2026-12-12T06:00:00-06:00';
 /** After Christmas Eve the guide says it's over and drops off the homepage. */
 export const GIFT_GUIDE_ENDS = '2026-12-25T00:00:00-06:00';
 
-export type GiftKind = 'Food & treats' | 'Drinks' | 'Experiences' | 'Style';
+export type GiftKind = 'Food & treats' | 'Drinks' | 'Experiences' | 'Style' | 'Toys & hobbies';
 
 export interface GiftPick {
   id: string;
@@ -47,7 +47,7 @@ export interface GiftPick {
   added: string;
 }
 
-export const GIFT_KINDS: GiftKind[] = ['Food & treats', 'Drinks', 'Experiences', 'Style'];
+export const GIFT_KINDS: GiftKind[] = ['Food & treats', 'Drinks', 'Experiences', 'Style', 'Toys & hobbies'];
 
 export const GIFT_PICKS: GiftPick[] = [
   {
@@ -207,6 +207,20 @@ export const GIFT_PICKS: GiftPick[] = [
     where: 'Order online: free pickup in Shawnessy, local delivery Fridays and Saturdays',
     image: { src: '/images/gift-guide/kimis-buckets-of-cheer.webp', alt: "Three Kimi's Bakehouse buckets of brownie bites topped with Oreo, Biscoff and swirl, between two nutcrackers" },
     // Kimberly said yes Dec 11; price, flavours and pickup from the product page.
+    ready: true,
+    added: '2026-12-11',
+  },
+  {
+    id: 'monster-hobbies',
+    shop: 'Monster Hobbies',
+    gift: 'AMT 1957 Ford C-600 "Holiday Hauler" Coca-Cola model truck kit (1/25 scale)',
+    price: '$112',
+    kind: 'Toys & hobbies',
+    line: 'A Coca-Cola delivery truck with Santa on the side, as a 1/25 scale model kit to build over the holidays. For the model builder, or anyone who still remembers the Christmas trucks. Mention CalgaryWatch for 10% off until Dec 31.',
+    url: 'https://www.monster-hobbies.ca/',
+    where: 'Monster Hobbies, High River (Bay #1, 127 3rd Ave SW) or online with code "Calgary Watch" for 10% off until Dec 31',
+    image: { src: '/images/gift-guide/monster-hobbies-holiday-hauler.webp', alt: 'AMT Holiday Hauler model kit box art: a red Coca-Cola Ford C-600 delivery truck with Santa on the side, in snow' },
+    // Trevor picked it Dec 11 and gave the price and the 10% CalgaryWatch code himself.
     ready: true,
     added: '2026-12-11',
   },

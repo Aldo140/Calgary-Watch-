@@ -10896,5 +10896,1060 @@
         }
       }
     ]
+  },
+  {
+    "source": {
+      "id": "javelin-entertainment",
+      "name": "Javelin Entertainment",
+      "approved": true,
+      "hosts": [
+        "javelinentertainment.ca",
+        "www.javelinentertainment.ca"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "buffalo-bobs-trivia-2026-12-15",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "food"
+          ],
+          "tags": [
+            "trivia",
+            "pub trivia",
+            "games night",
+            "weekly"
+          ],
+          "pricing": "unknown",
+          "title": "Trivia Tuesdays at Buffalo Bob's",
+          "summary": "Weekly pub trivia hosted by Javelin Entertainment at Buffalo Bob's in Glenbrook, Tuesdays 7 to 9 pm.",
+          "description": "Javelin Entertainment hosts trivia every Tuesday from 7 to 9 pm at Buffalo Bob's Canadian Pub in Glenbrook. Grab a team, a high-energy host keeps it moving. Buffalo Bob's happy hour runs daily 3 to 6 pm.\n\nCheck Javelin's or the pub's Facebook page for holiday changes before you go.",
+          "venue": "Buffalo Bob's Canadian Pub",
+          "address": "126, 3715 51 Street SW, Calgary, AB",
+          "neighbourhood": "Glenbrook",
+          "start": "2026-12-15T19:00:00-06:00",
+          "end": "2026-12-15T21:00:00-06:00"
+        }
+      },
+      {
+        "id": "buffalo-bobs-trivia-2026-12-22",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "food"
+          ],
+          "tags": [
+            "trivia",
+            "pub trivia",
+            "games night",
+            "weekly"
+          ],
+          "pricing": "unknown",
+          "title": "Christmas Trivia at Buffalo Bob's",
+          "summary": "Javelin Entertainment's special Christmas Trivia night at Buffalo Bob's Canadian Pub in Glenbrook, 7 to 9 pm.",
+          "description": "Javelin Entertainment hosts trivia every Tuesday from 7 to 9 pm at Buffalo Bob's Canadian Pub in Glenbrook. Grab a team, a high-energy host keeps it moving. Buffalo Bob's happy hour runs daily 3 to 6 pm.\n\nCheck Javelin's or the pub's Facebook page for holiday changes before you go.",
+          "venue": "Buffalo Bob's Canadian Pub",
+          "address": "126, 3715 51 Street SW, Calgary, AB",
+          "neighbourhood": "Glenbrook",
+          "start": "2026-12-22T19:00:00-06:00",
+          "end": "2026-12-22T21:00:00-06:00"
+        }
+      },
+      {
+        "id": "buffalo-bobs-trivia-2027-01-05",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "food"
+          ],
+          "tags": [
+            "trivia",
+            "pub trivia",
+            "games night",
+            "weekly"
+          ],
+          "pricing": "unknown",
+          "title": "Trivia Tuesdays at Buffalo Bob's",
+          "summary": "Weekly pub trivia hosted by Javelin Entertainment at Buffalo Bob's in Glenbrook, Tuesdays 7 to 9 pm.",
+          "description": "Javelin Entertainment hosts trivia every Tuesday from 7 to 9 pm at Buffalo Bob's Canadian Pub in Glenbrook. Grab a team, a high-energy host keeps it moving. Buffalo Bob's happy hour runs daily 3 to 6 pm.\n\nCheck Javelin's or the pub's Facebook page for holiday changes before you go.",
+          "venue": "Buffalo Bob's Canadian Pub",
+          "address": "126, 3715 51 Street SW, Calgary, AB",
+          "neighbourhood": "Glenbrook",
+          "start": "2027-01-05T19:00:00-06:00",
+          "end": "2027-01-05T21:00:00-06:00"
+        }
+      },
+      {
+        "id": "buffalo-bobs-trivia-2027-01-12",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "food"
+          ],
+          "tags": [
+            "trivia",
+            "pub trivia",
+            "games night",
+            "weekly"
+          ],
+          "pricing": "unknown",
+          "title": "Trivia Tuesdays at Buffalo Bob's",
+          "summary": "Weekly pub trivia hosted by Javelin Entertainment at Buffalo Bob's in Glenbrook, Tuesdays 7 to 9 pm.",
+          "description": "Javelin Entertainment hosts trivia every Tuesday from 7 to 9 pm at Buffalo Bob's Canadian Pub in Glenbrook. Grab a team, a high-energy host keeps it moving. Buffalo Bob's happy hour runs daily 3 to 6 pm.\n\nCheck Javelin's or the pub's Facebook page for holiday changes before you go.",
+          "venue": "Buffalo Bob's Canadian Pub",
+          "address": "126, 3715 51 Street SW, Calgary, AB",
+          "neighbourhood": "Glenbrook",
+          "start": "2027-01-12T19:00:00-06:00",
+          "end": "2027-01-12T21:00:00-06:00"
+        }
+      },
+      {
+        "id": "buffalo-bobs-trivia-2027-01-19",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "food"
+          ],
+          "tags": [
+            "trivia",
+            "pub trivia",
+            "games night",
+            "weekly"
+          ],
+          "pricing": "unknown",
+          "title": "Trivia Tuesdays at Buffalo Bob's",
+          "summary": "Weekly pub trivia hosted by Javelin Entertainment at Buffalo Bob's in Glenbrook, Tuesdays 7 to 9 pm.",
+          "description": "Javelin Entertainment hosts trivia every Tuesday from 7 to 9 pm at Buffalo Bob's Canadian Pub in Glenbrook. Grab a team, a high-energy host keeps it moving. Buffalo Bob's happy hour runs daily 3 to 6 pm.\n\nCheck Javelin's or the pub's Facebook page for holiday changes before you go.",
+          "venue": "Buffalo Bob's Canadian Pub",
+          "address": "126, 3715 51 Street SW, Calgary, AB",
+          "neighbourhood": "Glenbrook",
+          "start": "2027-01-19T19:00:00-06:00",
+          "end": "2027-01-19T21:00:00-06:00"
+        }
+      },
+      {
+        "id": "buffalo-bobs-trivia-2027-01-26",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "food"
+          ],
+          "tags": [
+            "trivia",
+            "pub trivia",
+            "games night",
+            "weekly"
+          ],
+          "pricing": "unknown",
+          "title": "Trivia Tuesdays at Buffalo Bob's",
+          "summary": "Weekly pub trivia hosted by Javelin Entertainment at Buffalo Bob's in Glenbrook, Tuesdays 7 to 9 pm.",
+          "description": "Javelin Entertainment hosts trivia every Tuesday from 7 to 9 pm at Buffalo Bob's Canadian Pub in Glenbrook. Grab a team, a high-energy host keeps it moving. Buffalo Bob's happy hour runs daily 3 to 6 pm.\n\nCheck Javelin's or the pub's Facebook page for holiday changes before you go.",
+          "venue": "Buffalo Bob's Canadian Pub",
+          "address": "126, 3715 51 Street SW, Calgary, AB",
+          "neighbourhood": "Glenbrook",
+          "start": "2027-01-26T19:00:00-06:00",
+          "end": "2027-01-26T21:00:00-06:00"
+        }
+      },
+      {
+        "id": "buffalo-bobs-trivia-2027-02-02",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "food"
+          ],
+          "tags": [
+            "trivia",
+            "pub trivia",
+            "games night",
+            "weekly"
+          ],
+          "pricing": "unknown",
+          "title": "Trivia Tuesdays at Buffalo Bob's",
+          "summary": "Weekly pub trivia hosted by Javelin Entertainment at Buffalo Bob's in Glenbrook, Tuesdays 7 to 9 pm.",
+          "description": "Javelin Entertainment hosts trivia every Tuesday from 7 to 9 pm at Buffalo Bob's Canadian Pub in Glenbrook. Grab a team, a high-energy host keeps it moving. Buffalo Bob's happy hour runs daily 3 to 6 pm.\n\nCheck Javelin's or the pub's Facebook page for holiday changes before you go.",
+          "venue": "Buffalo Bob's Canadian Pub",
+          "address": "126, 3715 51 Street SW, Calgary, AB",
+          "neighbourhood": "Glenbrook",
+          "start": "2027-02-02T19:00:00-06:00",
+          "end": "2027-02-02T21:00:00-06:00"
+        }
+      },
+      {
+        "id": "buffalo-bobs-trivia-2027-02-09",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "food"
+          ],
+          "tags": [
+            "trivia",
+            "pub trivia",
+            "games night",
+            "weekly"
+          ],
+          "pricing": "unknown",
+          "title": "Trivia Tuesdays at Buffalo Bob's",
+          "summary": "Weekly pub trivia hosted by Javelin Entertainment at Buffalo Bob's in Glenbrook, Tuesdays 7 to 9 pm.",
+          "description": "Javelin Entertainment hosts trivia every Tuesday from 7 to 9 pm at Buffalo Bob's Canadian Pub in Glenbrook. Grab a team, a high-energy host keeps it moving. Buffalo Bob's happy hour runs daily 3 to 6 pm.\n\nCheck Javelin's or the pub's Facebook page for holiday changes before you go.",
+          "venue": "Buffalo Bob's Canadian Pub",
+          "address": "126, 3715 51 Street SW, Calgary, AB",
+          "neighbourhood": "Glenbrook",
+          "start": "2027-02-09T19:00:00-06:00",
+          "end": "2027-02-09T21:00:00-06:00"
+        }
+      },
+      {
+        "id": "buffalo-bobs-trivia-2027-02-16",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "food"
+          ],
+          "tags": [
+            "trivia",
+            "pub trivia",
+            "games night",
+            "weekly"
+          ],
+          "pricing": "unknown",
+          "title": "Trivia Tuesdays at Buffalo Bob's",
+          "summary": "Weekly pub trivia hosted by Javelin Entertainment at Buffalo Bob's in Glenbrook, Tuesdays 7 to 9 pm.",
+          "description": "Javelin Entertainment hosts trivia every Tuesday from 7 to 9 pm at Buffalo Bob's Canadian Pub in Glenbrook. Grab a team, a high-energy host keeps it moving. Buffalo Bob's happy hour runs daily 3 to 6 pm.\n\nCheck Javelin's or the pub's Facebook page for holiday changes before you go.",
+          "venue": "Buffalo Bob's Canadian Pub",
+          "address": "126, 3715 51 Street SW, Calgary, AB",
+          "neighbourhood": "Glenbrook",
+          "start": "2027-02-16T19:00:00-06:00",
+          "end": "2027-02-16T21:00:00-06:00"
+        }
+      },
+      {
+        "id": "buffalo-bobs-trivia-2027-02-23",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "food"
+          ],
+          "tags": [
+            "trivia",
+            "pub trivia",
+            "games night",
+            "weekly"
+          ],
+          "pricing": "unknown",
+          "title": "Trivia Tuesdays at Buffalo Bob's",
+          "summary": "Weekly pub trivia hosted by Javelin Entertainment at Buffalo Bob's in Glenbrook, Tuesdays 7 to 9 pm.",
+          "description": "Javelin Entertainment hosts trivia every Tuesday from 7 to 9 pm at Buffalo Bob's Canadian Pub in Glenbrook. Grab a team, a high-energy host keeps it moving. Buffalo Bob's happy hour runs daily 3 to 6 pm.\n\nCheck Javelin's or the pub's Facebook page for holiday changes before you go.",
+          "venue": "Buffalo Bob's Canadian Pub",
+          "address": "126, 3715 51 Street SW, Calgary, AB",
+          "neighbourhood": "Glenbrook",
+          "start": "2027-02-23T19:00:00-06:00",
+          "end": "2027-02-23T21:00:00-06:00"
+        }
+      },
+      {
+        "id": "windsor-rose-trivia-2026-12-16",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "food"
+          ],
+          "tags": [
+            "trivia",
+            "pub trivia",
+            "games night",
+            "weekly",
+            "family friendly"
+          ],
+          "pricing": "unknown",
+          "title": "Trivia Wednesdays at Windsor Rose Pub",
+          "summary": "Weekly pub trivia hosted by Javelin Entertainment at the Windsor Rose in Walden, Wednesdays 7 to 9 pm.",
+          "description": "Javelin Entertainment hosts trivia every Wednesday from 7 to 9 pm at Windsor Rose Pub, a family-friendly community pub in Walden.\n\nCheck Javelin's or the pub's Facebook page for holiday changes before you go.",
+          "venue": "Windsor Rose Pub",
+          "address": "151 Walden Gate SE, Calgary, AB",
+          "neighbourhood": "Walden",
+          "start": "2026-12-16T19:00:00-06:00",
+          "end": "2026-12-16T21:00:00-06:00"
+        }
+      },
+      {
+        "id": "windsor-rose-trivia-2027-01-06",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "food"
+          ],
+          "tags": [
+            "trivia",
+            "pub trivia",
+            "games night",
+            "weekly",
+            "family friendly"
+          ],
+          "pricing": "unknown",
+          "title": "Trivia Wednesdays at Windsor Rose Pub",
+          "summary": "Weekly pub trivia hosted by Javelin Entertainment at the Windsor Rose in Walden, Wednesdays 7 to 9 pm.",
+          "description": "Javelin Entertainment hosts trivia every Wednesday from 7 to 9 pm at Windsor Rose Pub, a family-friendly community pub in Walden.\n\nCheck Javelin's or the pub's Facebook page for holiday changes before you go.",
+          "venue": "Windsor Rose Pub",
+          "address": "151 Walden Gate SE, Calgary, AB",
+          "neighbourhood": "Walden",
+          "start": "2027-01-06T19:00:00-06:00",
+          "end": "2027-01-06T21:00:00-06:00"
+        }
+      },
+      {
+        "id": "windsor-rose-trivia-2027-01-13",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "food"
+          ],
+          "tags": [
+            "trivia",
+            "pub trivia",
+            "games night",
+            "weekly",
+            "family friendly"
+          ],
+          "pricing": "unknown",
+          "title": "Trivia Wednesdays at Windsor Rose Pub",
+          "summary": "Weekly pub trivia hosted by Javelin Entertainment at the Windsor Rose in Walden, Wednesdays 7 to 9 pm.",
+          "description": "Javelin Entertainment hosts trivia every Wednesday from 7 to 9 pm at Windsor Rose Pub, a family-friendly community pub in Walden.\n\nCheck Javelin's or the pub's Facebook page for holiday changes before you go.",
+          "venue": "Windsor Rose Pub",
+          "address": "151 Walden Gate SE, Calgary, AB",
+          "neighbourhood": "Walden",
+          "start": "2027-01-13T19:00:00-06:00",
+          "end": "2027-01-13T21:00:00-06:00"
+        }
+      },
+      {
+        "id": "windsor-rose-trivia-2027-01-20",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "food"
+          ],
+          "tags": [
+            "trivia",
+            "pub trivia",
+            "games night",
+            "weekly",
+            "family friendly"
+          ],
+          "pricing": "unknown",
+          "title": "Trivia Wednesdays at Windsor Rose Pub",
+          "summary": "Weekly pub trivia hosted by Javelin Entertainment at the Windsor Rose in Walden, Wednesdays 7 to 9 pm.",
+          "description": "Javelin Entertainment hosts trivia every Wednesday from 7 to 9 pm at Windsor Rose Pub, a family-friendly community pub in Walden.\n\nCheck Javelin's or the pub's Facebook page for holiday changes before you go.",
+          "venue": "Windsor Rose Pub",
+          "address": "151 Walden Gate SE, Calgary, AB",
+          "neighbourhood": "Walden",
+          "start": "2027-01-20T19:00:00-06:00",
+          "end": "2027-01-20T21:00:00-06:00"
+        }
+      },
+      {
+        "id": "windsor-rose-trivia-2027-01-27",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "food"
+          ],
+          "tags": [
+            "trivia",
+            "pub trivia",
+            "games night",
+            "weekly",
+            "family friendly"
+          ],
+          "pricing": "unknown",
+          "title": "Trivia Wednesdays at Windsor Rose Pub",
+          "summary": "Weekly pub trivia hosted by Javelin Entertainment at the Windsor Rose in Walden, Wednesdays 7 to 9 pm.",
+          "description": "Javelin Entertainment hosts trivia every Wednesday from 7 to 9 pm at Windsor Rose Pub, a family-friendly community pub in Walden.\n\nCheck Javelin's or the pub's Facebook page for holiday changes before you go.",
+          "venue": "Windsor Rose Pub",
+          "address": "151 Walden Gate SE, Calgary, AB",
+          "neighbourhood": "Walden",
+          "start": "2027-01-27T19:00:00-06:00",
+          "end": "2027-01-27T21:00:00-06:00"
+        }
+      },
+      {
+        "id": "windsor-rose-trivia-2027-02-03",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "food"
+          ],
+          "tags": [
+            "trivia",
+            "pub trivia",
+            "games night",
+            "weekly",
+            "family friendly"
+          ],
+          "pricing": "unknown",
+          "title": "Trivia Wednesdays at Windsor Rose Pub",
+          "summary": "Weekly pub trivia hosted by Javelin Entertainment at the Windsor Rose in Walden, Wednesdays 7 to 9 pm.",
+          "description": "Javelin Entertainment hosts trivia every Wednesday from 7 to 9 pm at Windsor Rose Pub, a family-friendly community pub in Walden.\n\nCheck Javelin's or the pub's Facebook page for holiday changes before you go.",
+          "venue": "Windsor Rose Pub",
+          "address": "151 Walden Gate SE, Calgary, AB",
+          "neighbourhood": "Walden",
+          "start": "2027-02-03T19:00:00-06:00",
+          "end": "2027-02-03T21:00:00-06:00"
+        }
+      },
+      {
+        "id": "windsor-rose-trivia-2027-02-10",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "food"
+          ],
+          "tags": [
+            "trivia",
+            "pub trivia",
+            "games night",
+            "weekly",
+            "family friendly"
+          ],
+          "pricing": "unknown",
+          "title": "Trivia Wednesdays at Windsor Rose Pub",
+          "summary": "Weekly pub trivia hosted by Javelin Entertainment at the Windsor Rose in Walden, Wednesdays 7 to 9 pm.",
+          "description": "Javelin Entertainment hosts trivia every Wednesday from 7 to 9 pm at Windsor Rose Pub, a family-friendly community pub in Walden.\n\nCheck Javelin's or the pub's Facebook page for holiday changes before you go.",
+          "venue": "Windsor Rose Pub",
+          "address": "151 Walden Gate SE, Calgary, AB",
+          "neighbourhood": "Walden",
+          "start": "2027-02-10T19:00:00-06:00",
+          "end": "2027-02-10T21:00:00-06:00"
+        }
+      },
+      {
+        "id": "windsor-rose-trivia-2027-02-17",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "food"
+          ],
+          "tags": [
+            "trivia",
+            "pub trivia",
+            "games night",
+            "weekly",
+            "family friendly"
+          ],
+          "pricing": "unknown",
+          "title": "Trivia Wednesdays at Windsor Rose Pub",
+          "summary": "Weekly pub trivia hosted by Javelin Entertainment at the Windsor Rose in Walden, Wednesdays 7 to 9 pm.",
+          "description": "Javelin Entertainment hosts trivia every Wednesday from 7 to 9 pm at Windsor Rose Pub, a family-friendly community pub in Walden.\n\nCheck Javelin's or the pub's Facebook page for holiday changes before you go.",
+          "venue": "Windsor Rose Pub",
+          "address": "151 Walden Gate SE, Calgary, AB",
+          "neighbourhood": "Walden",
+          "start": "2027-02-17T19:00:00-06:00",
+          "end": "2027-02-17T21:00:00-06:00"
+        }
+      },
+      {
+        "id": "windsor-rose-trivia-2027-02-24",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "food"
+          ],
+          "tags": [
+            "trivia",
+            "pub trivia",
+            "games night",
+            "weekly",
+            "family friendly"
+          ],
+          "pricing": "unknown",
+          "title": "Trivia Wednesdays at Windsor Rose Pub",
+          "summary": "Weekly pub trivia hosted by Javelin Entertainment at the Windsor Rose in Walden, Wednesdays 7 to 9 pm.",
+          "description": "Javelin Entertainment hosts trivia every Wednesday from 7 to 9 pm at Windsor Rose Pub, a family-friendly community pub in Walden.\n\nCheck Javelin's or the pub's Facebook page for holiday changes before you go.",
+          "venue": "Windsor Rose Pub",
+          "address": "151 Walden Gate SE, Calgary, AB",
+          "neighbourhood": "Walden",
+          "start": "2027-02-24T19:00:00-06:00",
+          "end": "2027-02-24T21:00:00-06:00"
+        }
+      },
+      {
+        "id": "southland-yard-trivia-2026-12-17",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "food"
+          ],
+          "tags": [
+            "trivia",
+            "pub trivia",
+            "games night",
+            "weekly"
+          ],
+          "pricing": "unknown",
+          "title": "Christmas Theme Trivia at Southland Yard",
+          "summary": "Javelin Entertainment's Christmas theme night of trivia at Southland Yard, 7 to 9 pm.",
+          "description": "Javelin Entertainment hosts trivia every Thursday from 7 to 9 pm at Southland Yard, a bar with food, games and a pool table. Happy hour runs daily 2 to 6 pm.\n\nCheck Javelin's or the bar's Facebook page for holiday changes before you go.",
+          "venue": "Southland Yard",
+          "address": "135 Southland Drive SE, Calgary, AB",
+          "neighbourhood": "Southwood",
+          "start": "2026-12-17T19:00:00-06:00",
+          "end": "2026-12-17T21:00:00-06:00"
+        }
+      },
+      {
+        "id": "southland-yard-trivia-2027-01-07",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "food"
+          ],
+          "tags": [
+            "trivia",
+            "pub trivia",
+            "games night",
+            "weekly"
+          ],
+          "pricing": "unknown",
+          "title": "Trivia Thursdays at Southland Yard",
+          "summary": "Weekly trivia hosted by Javelin Entertainment at Southland Yard, Thursdays 7 to 9 pm.",
+          "description": "Javelin Entertainment hosts trivia every Thursday from 7 to 9 pm at Southland Yard, a bar with food, games and a pool table. Happy hour runs daily 2 to 6 pm.\n\nCheck Javelin's or the bar's Facebook page for holiday changes before you go.",
+          "venue": "Southland Yard",
+          "address": "135 Southland Drive SE, Calgary, AB",
+          "neighbourhood": "Southwood",
+          "start": "2027-01-07T19:00:00-06:00",
+          "end": "2027-01-07T21:00:00-06:00"
+        }
+      },
+      {
+        "id": "southland-yard-trivia-2027-01-14",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "food"
+          ],
+          "tags": [
+            "trivia",
+            "pub trivia",
+            "games night",
+            "weekly"
+          ],
+          "pricing": "unknown",
+          "title": "Trivia Thursdays at Southland Yard",
+          "summary": "Weekly trivia hosted by Javelin Entertainment at Southland Yard, Thursdays 7 to 9 pm.",
+          "description": "Javelin Entertainment hosts trivia every Thursday from 7 to 9 pm at Southland Yard, a bar with food, games and a pool table. Happy hour runs daily 2 to 6 pm.\n\nCheck Javelin's or the bar's Facebook page for holiday changes before you go.",
+          "venue": "Southland Yard",
+          "address": "135 Southland Drive SE, Calgary, AB",
+          "neighbourhood": "Southwood",
+          "start": "2027-01-14T19:00:00-06:00",
+          "end": "2027-01-14T21:00:00-06:00"
+        }
+      },
+      {
+        "id": "southland-yard-trivia-2027-01-21",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "food"
+          ],
+          "tags": [
+            "trivia",
+            "pub trivia",
+            "games night",
+            "weekly"
+          ],
+          "pricing": "unknown",
+          "title": "Trivia Thursdays at Southland Yard",
+          "summary": "Weekly trivia hosted by Javelin Entertainment at Southland Yard, Thursdays 7 to 9 pm.",
+          "description": "Javelin Entertainment hosts trivia every Thursday from 7 to 9 pm at Southland Yard, a bar with food, games and a pool table. Happy hour runs daily 2 to 6 pm.\n\nCheck Javelin's or the bar's Facebook page for holiday changes before you go.",
+          "venue": "Southland Yard",
+          "address": "135 Southland Drive SE, Calgary, AB",
+          "neighbourhood": "Southwood",
+          "start": "2027-01-21T19:00:00-06:00",
+          "end": "2027-01-21T21:00:00-06:00"
+        }
+      },
+      {
+        "id": "southland-yard-trivia-2027-01-28",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "food"
+          ],
+          "tags": [
+            "trivia",
+            "pub trivia",
+            "games night",
+            "weekly"
+          ],
+          "pricing": "unknown",
+          "title": "Trivia Thursdays at Southland Yard",
+          "summary": "Weekly trivia hosted by Javelin Entertainment at Southland Yard, Thursdays 7 to 9 pm.",
+          "description": "Javelin Entertainment hosts trivia every Thursday from 7 to 9 pm at Southland Yard, a bar with food, games and a pool table. Happy hour runs daily 2 to 6 pm.\n\nCheck Javelin's or the bar's Facebook page for holiday changes before you go.",
+          "venue": "Southland Yard",
+          "address": "135 Southland Drive SE, Calgary, AB",
+          "neighbourhood": "Southwood",
+          "start": "2027-01-28T19:00:00-06:00",
+          "end": "2027-01-28T21:00:00-06:00"
+        }
+      },
+      {
+        "id": "southland-yard-trivia-2027-02-04",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "food"
+          ],
+          "tags": [
+            "trivia",
+            "pub trivia",
+            "games night",
+            "weekly"
+          ],
+          "pricing": "unknown",
+          "title": "Trivia Thursdays at Southland Yard",
+          "summary": "Weekly trivia hosted by Javelin Entertainment at Southland Yard, Thursdays 7 to 9 pm.",
+          "description": "Javelin Entertainment hosts trivia every Thursday from 7 to 9 pm at Southland Yard, a bar with food, games and a pool table. Happy hour runs daily 2 to 6 pm.\n\nCheck Javelin's or the bar's Facebook page for holiday changes before you go.",
+          "venue": "Southland Yard",
+          "address": "135 Southland Drive SE, Calgary, AB",
+          "neighbourhood": "Southwood",
+          "start": "2027-02-04T19:00:00-06:00",
+          "end": "2027-02-04T21:00:00-06:00"
+        }
+      },
+      {
+        "id": "southland-yard-trivia-2027-02-11",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "food"
+          ],
+          "tags": [
+            "trivia",
+            "pub trivia",
+            "games night",
+            "weekly"
+          ],
+          "pricing": "unknown",
+          "title": "Trivia Thursdays at Southland Yard",
+          "summary": "Weekly trivia hosted by Javelin Entertainment at Southland Yard, Thursdays 7 to 9 pm.",
+          "description": "Javelin Entertainment hosts trivia every Thursday from 7 to 9 pm at Southland Yard, a bar with food, games and a pool table. Happy hour runs daily 2 to 6 pm.\n\nCheck Javelin's or the bar's Facebook page for holiday changes before you go.",
+          "venue": "Southland Yard",
+          "address": "135 Southland Drive SE, Calgary, AB",
+          "neighbourhood": "Southwood",
+          "start": "2027-02-11T19:00:00-06:00",
+          "end": "2027-02-11T21:00:00-06:00"
+        }
+      },
+      {
+        "id": "southland-yard-trivia-2027-02-18",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "food"
+          ],
+          "tags": [
+            "trivia",
+            "pub trivia",
+            "games night",
+            "weekly"
+          ],
+          "pricing": "unknown",
+          "title": "Trivia Thursdays at Southland Yard",
+          "summary": "Weekly trivia hosted by Javelin Entertainment at Southland Yard, Thursdays 7 to 9 pm.",
+          "description": "Javelin Entertainment hosts trivia every Thursday from 7 to 9 pm at Southland Yard, a bar with food, games and a pool table. Happy hour runs daily 2 to 6 pm.\n\nCheck Javelin's or the bar's Facebook page for holiday changes before you go.",
+          "venue": "Southland Yard",
+          "address": "135 Southland Drive SE, Calgary, AB",
+          "neighbourhood": "Southwood",
+          "start": "2027-02-18T19:00:00-06:00",
+          "end": "2027-02-18T21:00:00-06:00"
+        }
+      },
+      {
+        "id": "southland-yard-trivia-2027-02-25",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "food"
+          ],
+          "tags": [
+            "trivia",
+            "pub trivia",
+            "games night",
+            "weekly"
+          ],
+          "pricing": "unknown",
+          "title": "Trivia Thursdays at Southland Yard",
+          "summary": "Weekly trivia hosted by Javelin Entertainment at Southland Yard, Thursdays 7 to 9 pm.",
+          "description": "Javelin Entertainment hosts trivia every Thursday from 7 to 9 pm at Southland Yard, a bar with food, games and a pool table. Happy hour runs daily 2 to 6 pm.\n\nCheck Javelin's or the bar's Facebook page for holiday changes before you go.",
+          "venue": "Southland Yard",
+          "address": "135 Southland Drive SE, Calgary, AB",
+          "neighbourhood": "Southwood",
+          "start": "2027-02-25T19:00:00-06:00",
+          "end": "2027-02-25T21:00:00-06:00"
+        }
+      },
+      {
+        "id": "dogwood-karaoke-2026-12-18",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "music"
+          ],
+          "tags": [
+            "karaoke",
+            "weekly",
+            "pub night"
+          ],
+          "pricing": "unknown",
+          "title": "Friday Karaoke at The Dogwood Bar",
+          "summary": "Weekly karaoke hosted by Javelin Entertainment at The Dogwood Bar, Fridays 7 to 11 pm.",
+          "description": "Javelin Entertainment hosts karaoke every Friday from 7 to 11 pm at The Dogwood Bar in northeast Calgary, with pro sound and a host who keeps the rotation moving. Browse the song catalogue on Javelin's website before you go.\n\nCheck Javelin's or the bar's Facebook page for holiday changes before you go.",
+          "venue": "The Dogwood Bar",
+          "address": "#107, 456 36 Street NE, Calgary, AB",
+          "neighbourhood": "Marlborough",
+          "start": "2026-12-18T19:00:00-06:00",
+          "end": "2026-12-18T23:00:00-06:00"
+        }
+      },
+      {
+        "id": "dogwood-karaoke-2027-01-08",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "music"
+          ],
+          "tags": [
+            "karaoke",
+            "weekly",
+            "pub night"
+          ],
+          "pricing": "unknown",
+          "title": "Friday Karaoke at The Dogwood Bar",
+          "summary": "Weekly karaoke hosted by Javelin Entertainment at The Dogwood Bar, Fridays 7 to 11 pm.",
+          "description": "Javelin Entertainment hosts karaoke every Friday from 7 to 11 pm at The Dogwood Bar in northeast Calgary, with pro sound and a host who keeps the rotation moving. Browse the song catalogue on Javelin's website before you go.\n\nCheck Javelin's or the bar's Facebook page for holiday changes before you go.",
+          "venue": "The Dogwood Bar",
+          "address": "#107, 456 36 Street NE, Calgary, AB",
+          "neighbourhood": "Marlborough",
+          "start": "2027-01-08T19:00:00-06:00",
+          "end": "2027-01-08T23:00:00-06:00"
+        }
+      },
+      {
+        "id": "dogwood-karaoke-2027-01-15",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "music"
+          ],
+          "tags": [
+            "karaoke",
+            "weekly",
+            "pub night"
+          ],
+          "pricing": "unknown",
+          "title": "Friday Karaoke at The Dogwood Bar",
+          "summary": "Weekly karaoke hosted by Javelin Entertainment at The Dogwood Bar, Fridays 7 to 11 pm.",
+          "description": "Javelin Entertainment hosts karaoke every Friday from 7 to 11 pm at The Dogwood Bar in northeast Calgary, with pro sound and a host who keeps the rotation moving. Browse the song catalogue on Javelin's website before you go.\n\nCheck Javelin's or the bar's Facebook page for holiday changes before you go.",
+          "venue": "The Dogwood Bar",
+          "address": "#107, 456 36 Street NE, Calgary, AB",
+          "neighbourhood": "Marlborough",
+          "start": "2027-01-15T19:00:00-06:00",
+          "end": "2027-01-15T23:00:00-06:00"
+        }
+      },
+      {
+        "id": "dogwood-karaoke-2027-01-22",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "music"
+          ],
+          "tags": [
+            "karaoke",
+            "weekly",
+            "pub night"
+          ],
+          "pricing": "unknown",
+          "title": "Friday Karaoke at The Dogwood Bar",
+          "summary": "Weekly karaoke hosted by Javelin Entertainment at The Dogwood Bar, Fridays 7 to 11 pm.",
+          "description": "Javelin Entertainment hosts karaoke every Friday from 7 to 11 pm at The Dogwood Bar in northeast Calgary, with pro sound and a host who keeps the rotation moving. Browse the song catalogue on Javelin's website before you go.\n\nCheck Javelin's or the bar's Facebook page for holiday changes before you go.",
+          "venue": "The Dogwood Bar",
+          "address": "#107, 456 36 Street NE, Calgary, AB",
+          "neighbourhood": "Marlborough",
+          "start": "2027-01-22T19:00:00-06:00",
+          "end": "2027-01-22T23:00:00-06:00"
+        }
+      },
+      {
+        "id": "dogwood-karaoke-2027-01-29",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "music"
+          ],
+          "tags": [
+            "karaoke",
+            "weekly",
+            "pub night"
+          ],
+          "pricing": "unknown",
+          "title": "Friday Karaoke at The Dogwood Bar",
+          "summary": "Weekly karaoke hosted by Javelin Entertainment at The Dogwood Bar, Fridays 7 to 11 pm.",
+          "description": "Javelin Entertainment hosts karaoke every Friday from 7 to 11 pm at The Dogwood Bar in northeast Calgary, with pro sound and a host who keeps the rotation moving. Browse the song catalogue on Javelin's website before you go.\n\nCheck Javelin's or the bar's Facebook page for holiday changes before you go.",
+          "venue": "The Dogwood Bar",
+          "address": "#107, 456 36 Street NE, Calgary, AB",
+          "neighbourhood": "Marlborough",
+          "start": "2027-01-29T19:00:00-06:00",
+          "end": "2027-01-29T23:00:00-06:00"
+        }
+      },
+      {
+        "id": "dogwood-karaoke-2027-02-05",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "music"
+          ],
+          "tags": [
+            "karaoke",
+            "weekly",
+            "pub night"
+          ],
+          "pricing": "unknown",
+          "title": "Friday Karaoke at The Dogwood Bar",
+          "summary": "Weekly karaoke hosted by Javelin Entertainment at The Dogwood Bar, Fridays 7 to 11 pm.",
+          "description": "Javelin Entertainment hosts karaoke every Friday from 7 to 11 pm at The Dogwood Bar in northeast Calgary, with pro sound and a host who keeps the rotation moving. Browse the song catalogue on Javelin's website before you go.\n\nCheck Javelin's or the bar's Facebook page for holiday changes before you go.",
+          "venue": "The Dogwood Bar",
+          "address": "#107, 456 36 Street NE, Calgary, AB",
+          "neighbourhood": "Marlborough",
+          "start": "2027-02-05T19:00:00-06:00",
+          "end": "2027-02-05T23:00:00-06:00"
+        }
+      },
+      {
+        "id": "dogwood-karaoke-2027-02-12",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "music"
+          ],
+          "tags": [
+            "karaoke",
+            "weekly",
+            "pub night"
+          ],
+          "pricing": "unknown",
+          "title": "Friday Karaoke at The Dogwood Bar",
+          "summary": "Weekly karaoke hosted by Javelin Entertainment at The Dogwood Bar, Fridays 7 to 11 pm.",
+          "description": "Javelin Entertainment hosts karaoke every Friday from 7 to 11 pm at The Dogwood Bar in northeast Calgary, with pro sound and a host who keeps the rotation moving. Browse the song catalogue on Javelin's website before you go.\n\nCheck Javelin's or the bar's Facebook page for holiday changes before you go.",
+          "venue": "The Dogwood Bar",
+          "address": "#107, 456 36 Street NE, Calgary, AB",
+          "neighbourhood": "Marlborough",
+          "start": "2027-02-12T19:00:00-06:00",
+          "end": "2027-02-12T23:00:00-06:00"
+        }
+      },
+      {
+        "id": "dogwood-karaoke-2027-02-19",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "music"
+          ],
+          "tags": [
+            "karaoke",
+            "weekly",
+            "pub night"
+          ],
+          "pricing": "unknown",
+          "title": "Friday Karaoke at The Dogwood Bar",
+          "summary": "Weekly karaoke hosted by Javelin Entertainment at The Dogwood Bar, Fridays 7 to 11 pm.",
+          "description": "Javelin Entertainment hosts karaoke every Friday from 7 to 11 pm at The Dogwood Bar in northeast Calgary, with pro sound and a host who keeps the rotation moving. Browse the song catalogue on Javelin's website before you go.\n\nCheck Javelin's or the bar's Facebook page for holiday changes before you go.",
+          "venue": "The Dogwood Bar",
+          "address": "#107, 456 36 Street NE, Calgary, AB",
+          "neighbourhood": "Marlborough",
+          "start": "2027-02-19T19:00:00-06:00",
+          "end": "2027-02-19T23:00:00-06:00"
+        }
+      },
+      {
+        "id": "dogwood-karaoke-2027-02-26",
+        "input": {
+          "kind": "event",
+          "organizer": "Javelin Entertainment",
+          "sourceUrl": "https://www.javelinentertainment.ca/",
+          "categories": [
+            "nightlife",
+            "music"
+          ],
+          "tags": [
+            "karaoke",
+            "weekly",
+            "pub night"
+          ],
+          "pricing": "unknown",
+          "title": "Friday Karaoke at The Dogwood Bar",
+          "summary": "Weekly karaoke hosted by Javelin Entertainment at The Dogwood Bar, Fridays 7 to 11 pm.",
+          "description": "Javelin Entertainment hosts karaoke every Friday from 7 to 11 pm at The Dogwood Bar in northeast Calgary, with pro sound and a host who keeps the rotation moving. Browse the song catalogue on Javelin's website before you go.\n\nCheck Javelin's or the bar's Facebook page for holiday changes before you go.",
+          "venue": "The Dogwood Bar",
+          "address": "#107, 456 36 Street NE, Calgary, AB",
+          "neighbourhood": "Marlborough",
+          "start": "2027-02-26T19:00:00-06:00",
+          "end": "2027-02-26T23:00:00-06:00"
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "exposure-photo-festival",
+      "name": "Exposure Photography Festival",
+      "approved": true,
+      "hosts": [
+        "exposurephotofestival.com",
+        "www.exposurephotofestival.com"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "exposure-2027-open-call-north-west-showcase",
+        "input": {
+          "kind": "event",
+          "organizer": "Exposure Photography Festival",
+          "sourceUrl": "https://www.exposurephotofestival.com/international-open-call-2027",
+          "categories": [
+            "arts"
+          ],
+          "tags": [
+            "photography",
+            "exhibition",
+            "art gallery",
+            "free",
+            "festival"
+          ],
+          "pricing": "free",
+          "title": "Exposure 2027: International Open Call & North West Showcase at TRUCK",
+          "summary": "Exposure Photography Festival's 2027 International Open Call exhibition, juried by SFMOMA's Shana Lopes, alongside the North West Showcase at TRUCK Contemporary Art, Feb 4 to 28. Free.",
+          "description": "Exposure Photography Festival's International Open Call brings work from photographers and visual artists around the world who incorporate, celebrate or challenge the photographic medium. This year's juror is Shana Lopes, PhD, Assistant Curator of Photography at SFMOMA. The exhibition runs alongside the North West Showcase at TRUCK Contemporary Art, a non-profit artist-run centre and gallery open since 1983, and selected images also appear on digital billboards around Calgary.\n\nAdmission is free during regular gallery hours. Exposure is finalizing gallery hours, so check exposurephotofestival.com before you go.",
+          "venue": "TRUCK Contemporary Art",
+          "address": "2009 10 Ave SW, Calgary, AB",
+          "neighbourhood": "Sunalta",
+          "start": "2027-02-04T12:00:00-06:00",
+          "end": "2027-02-28T17:00:00-06:00",
+          "schedulePrecision": "date"
+        }
+      }
+    ]
   }
 ]

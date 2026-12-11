@@ -41785,7 +41785,7 @@
       "status": "published",
       "verification": "source-checked",
       "verifiedAt": "2026-12-11T12:50:00-06:00",
-      "updatedAt": "2026-12-11T16:15:00-06:00",
+      "updatedAt": "2026-12-11T17:30:00-06:00",
       "id": "biz-yyc-crossfit",
       "slug": "yyc-crossfit",
       "name": "YYC CrossFit",
@@ -41825,7 +41825,7 @@
         "Drop-ins ($25)"
       ],
       "email": "info@yyccrossfit.com",
-      "phone": "+1 403-466-7045"
+      "phone": "+1 403-589-1320"
     },
     {
       "kind": "business",
@@ -42040,6 +42040,61 @@
       ],
       "featuredUntil": "2027-02-01T00:00:00-06:00",
       "featuredPlan": "paid"
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-11T17:30:00-06:00",
+      "updatedAt": "2026-12-11T17:30:00-06:00",
+      "id": "biz-the-old-way-jiu-jitsu",
+      "slug": "the-old-way-jiu-jitsu",
+      "name": "The Old Way Jiu-Jitsu",
+      "title": "The Old Way Jiu-Jitsu",
+      "summary": "Brazilian jiu-jitsu on Elbow Drive SW in Southwood: Gi, No Gi and kids classes for every level, with a free trial to start.",
+      "description": "The Old Way Jiu-Jitsu is a Brazilian jiu-jitsu academy at 10233 Elbow Drive SW, run by owner and head instructor Revoy, a black belt who started in MMA in 2007 and has focused on jiu-jitsu since 2018. The schedule covers Gi and No Gi classes, kids classes, private lessons and competition prep, with assistant coaches Justin and Landon and a women's class on the way. Beginners are welcome, and you can start with a free trial class.",
+      "categories": [
+        "wellness",
+        "recreation"
+      ],
+      "tags": [
+        "jiu-jitsu",
+        "bjj",
+        "martial arts",
+        "kids",
+        "beginner friendly",
+        "free trial",
+        "new year"
+      ],
+      "address": "Unit 150, 10233 Elbow Drive SW, Calgary, AB T2W 1E8",
+      "neighbourhood": "Southwood",
+      "website": "https://www.theoldwayjiujitsu.com/",
+      "sources": [
+        {
+          "name": "The Old Way Jiu-Jitsu",
+          "url": "https://www.theoldwayjiujitsu.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-11T17:30:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://www.theoldwayjiujitsu.com/",
+        "instagram": "https://www.instagram.com/theoldwayjiujitsu/"
+      },
+      "services": [
+        "Free trial class",
+        "Gi classes",
+        "No Gi classes",
+        "Kids classes",
+        "Private lessons",
+        "Competition prep"
+      ],
+      "email": "theoldwayjiujitsu@gmail.com",
+      "phone": "+1 403-969-4260"
     }
   ]
 }

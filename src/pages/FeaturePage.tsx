@@ -6,6 +6,7 @@ import { discoveryRepository } from '../data/discovery';
 import { entityPath } from '../lib/discovery';
 import { featureBySlug, trackFeatureLink, upcomingShows } from '../lib/features';
 import NotFoundPage from './NotFoundPage';
+import PubFeature from '../components/feature/PubFeature';
 import '../styles/feature-cave.css';
 
 /** Little bulbs around a marquee sign. Purely decorative. */
@@ -35,6 +36,7 @@ export default function FeaturePage() {
   const f = featureBySlug(slug);
   const profile = useMemo(() => (f ? discoveryRepository.list().find(e => e.id === f.entityId) : undefined), [f]);
   if (!f) return <NotFoundPage />;
+  if (f.pub) return <PubFeature f={f} pub={f.pub} profile={profile} />;
 
   const out = (id: string) => () => trackFeatureLink(f, id);
   const shows = upcomingShows(f);
@@ -50,7 +52,7 @@ export default function FeaturePage() {
           <span className="cc-stage" aria-hidden="true" />
           <Mic />
           <div className="cw-wrap cc-hero-in">
-            <p className="cc-label"><span>{f.label}</span><span>Holiday 2026</span></p>
+            <p className="cc-label"><span>{f.label}</span><span>{f.season ?? 'Holiday 2026'}</span></p>
             <div className="cc-sign">
               <Bulbs n={22} />
               <img src={f.brand.logo} alt={f.brand.logoAlt} width={900} height={375} />
@@ -111,19 +113,20 @@ export default function FeaturePage() {
           </section>
         ) : null}
 
+        {f.nye ? (
         <section className="cc-nye" aria-labelledby="nye-h">
           <span className="cc-confetti" aria-hidden="true" />
           <div className="cw-wrap cc-nye-in">
             <figure className="cc-nye-photo">
-              <img src={f.nye.image} alt={`Comedian ${f.nye.headliner}`} width={640} height={800} loading="lazy" />
-              <figcaption>Headliner<b>{f.nye.headliner}</b></figcaption>
+              <img src={f.nye!.image} alt={`Comedian ${f.nye!.headliner}`} width={640} height={800} loading="lazy" />
+              <figcaption>Headliner<b>{f.nye!.headliner}</b></figcaption>
             </figure>
             <div>
               <p className="cc-eyebrow">December 31</p>
-              <h2 id="nye-h">{f.nye.title}</h2>
-              <p className="cc-nye-line">{f.nye.headlinerLine}</p>
+              <h2 id="nye-h">{f.nye!.title}</h2>
+              <p className="cc-nye-line">{f.nye!.headlinerLine}</p>
               <ul className="cc-nye-opts">
-                {f.nye.options.map(o => (
+                {f.nye!.options.map(o => (
                   <li key={o.name}>
                     <a href={o.url} target="_blank" rel="noopener noreferrer" onClick={out(`nye-${o.time.slice(-4).trim()}`)}>
                       <span className="cc-nye-time">{o.time}</span>
@@ -134,10 +137,11 @@ export default function FeaturePage() {
                   </li>
                 ))}
               </ul>
-              {f.nye.after ? <p className="cc-nye-after"><b>{f.nye.after.title}.</b> {f.nye.after.detail}</p> : null}
+              {f.nye!.after ? <p className="cc-nye-after"><b>{f.nye!.after.title}.</b> {f.nye!.after.detail}</p> : null}
             </div>
           </div>
         </section>
+        ) : null}
 
         <section className="cc-gifts" aria-labelledby="gifts-h">
           <div className="cw-wrap">

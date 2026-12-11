@@ -22,10 +22,10 @@ export function FeatureCard({ feature: f, at }: { feature: Feature; at: Exclude<
         <span className="fcard-beam" aria-hidden="true" />
         <img className="fcard-logo" src={f.brand.badge} alt="" width={96} height={96} loading="lazy" />
         <span className="fcard-copy">
-          <span className="fcard-label">{f.label} · Holiday 2026</span>
+          <span className="fcard-label">{f.label} · {f.season ?? 'Holiday 2026'}</span>
           <span className="fcard-title" id={`fcard-${at}`}>{f.title}</span>
-          <span className="fcard-line">{next ? `${next.when}: ${next.act}` : f.nye.title}</span>
-          <span className="fcard-cta">See the holiday lineup <ArrowRight size={16} aria-hidden="true" /></span>
+          <span className="fcard-line">{next ? `${next.when}: ${next.act}` : f.card?.line ?? f.nye?.title ?? f.dek}</span>
+          <span className="fcard-cta">{f.card?.cta ?? 'See the holiday lineup'} <ArrowRight size={16} aria-hidden="true" /></span>
         </span>
       </Link>
     </aside>

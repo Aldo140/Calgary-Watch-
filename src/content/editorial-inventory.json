@@ -41944,6 +41944,59 @@
         "Parents and kids training together"
       ],
       "email": "benhewitt2012@gmail.com"
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-11T14:40:00-06:00",
+      "updatedAt": "2026-12-11T14:40:00-06:00",
+      "id": "biz-calgary-pub-restaurant",
+      "slug": "calgary-pub-restaurant",
+      "name": "Calgary Pub & Restaurant",
+      "title": "Calgary Pub & Restaurant",
+      "summary": "Family-friendly neighbourhood pub in Dover with a deal every day of the week, pub favourites and all-ages karaoke on Saturdays, 6 to 10 pm.",
+      "description": "Calgary Pub & Restaurant is a casual, family-friendly pub in Dover, southeast Calgary, open every day from 1 pm to 1 am. The menu runs from wings, 14-inch pizzas, pasta, burgers, nachos and poutine to new dishes like paneer chilli cheese, stir-fried noodles, fried rice and a butter chicken platter. There's a deal every day: $5 off burgers Monday, $5 off pasta Tuesday, 50% off wings Wednesday, $3.75 tacos Thursday, $11.99 fish and chips Friday, $14.99 pizza Saturday and $7.99 poutine or Caesar salad Sunday. Saturday is karaoke night from 6 to 10 pm, with friends, family and kids all welcome. Dine in, take out or order online.",
+      "categories": [
+        "food",
+        "nightlife"
+      ],
+      "tags": [
+        "pub",
+        "restaurant",
+        "wings",
+        "pizza",
+        "karaoke",
+        "daily deals",
+        "family friendly",
+        "sports bar"
+      ],
+      "address": "4501 26 Ave SE, Calgary, AB T2B 2K4",
+      "neighbourhood": "Dover",
+      "website": "https://www.calgarypubrestaurant.ca/",
+      "sources": [
+        {
+          "name": "Calgary Pub & Restaurant",
+          "url": "https://www.calgarypubrestaurant.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-11T14:40:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://www.calgarypubrestaurant.ca/"
+      },
+      "services": [
+        "Daily deals",
+        "Saturday karaoke 6 to 10 pm (all ages)",
+        "Dine-in, takeout and online ordering",
+        "Private gatherings"
+      ],
+      "email": "calgarypubb@gmail.com",
+      "phone": "587-439-7770"
     }
   ]
 }

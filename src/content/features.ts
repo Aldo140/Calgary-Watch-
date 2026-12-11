@@ -28,6 +28,19 @@ export interface FeatureShow {
   tag?: string;
 }
 
+export interface PubFeature {
+  hero: { image: string; alt: string; title: string; titleAccent: string };
+  facts: { big: string; small: string }[];
+  /** Every day of the week, as the pub prints it. */
+  deals: { day: string; deal: string }[];
+  night: { eyebrow: string; title: string; titleAccent: string; detail: string; when: string; image: string; alt: string };
+  menu: { title: string; detail: string }[];
+  menuNote: string;
+  /** The pub's own food photos. */
+  gallery?: { src: string; alt: string; caption: string }[];
+  order: { label: string; url: string };
+}
+
 export interface FeatureOffer { title: string; price: string; detail: string; url: string; cta: string }
 
 export interface Feature {
@@ -49,7 +62,13 @@ export interface Feature {
   brand: { logo: string; logoAlt: string; badge: string };
   hero: { kicker: string; quote: string; quoteBy: string };
   shows: FeatureShow[];
-  nye: { title: string; headliner: string; headlinerLine: string; image: string; options: { name: string; time: string; price: string; detail: string; url: string }[]; after?: { title: string; detail: string; url: string } };
+  nye?: { title: string; headliner: string; headlinerLine: string; image: string; options: { name: string; time: string; price: string; detail: string; url: string }[]; after?: { title: string; detail: string; url: string } };
+  /** Season tag on the label and card, e.g. "Holiday 2026", "January 2027". */
+  season?: string;
+  /** Card copy when there are no shows: the line and the call to action. */
+  card?: { line: string; cta: string };
+  /** A neighbourhood pub/restaurant feature (weekly deals, nights, menu) instead of a show lineup. */
+  pub?: PubFeature;
   offers: FeatureOffer[];
   visit: { address: string; area: string; phone: string; mapQuery: string; hours: string };
   links: { id: string; label: string; url: string }[];
@@ -124,4 +143,85 @@ export const COMEDY_CAVE: Feature = {
   ],
 };
 
-export const FEATURES: Feature[] = [COMEDY_CAVE];
+const PUB_ORDER = 'https://orders.iorders.online/calagry-pub-restaurant-calgary-5643';
+
+/** Calgary Pub & Restaurant, January 2027 push (paid, approved by the pub before it runs). */
+export const CALGARY_PUB: Feature = {
+  slug: 'calgary-pub',
+  entityId: 'biz-calgary-pub-restaurant',
+  name: 'Calgary Pub & Restaurant',
+  title: 'A deal every day at Calgary Pub & Restaurant',
+  dek: 'A family-friendly neighbourhood pub in Dover with a deal on every day of the week, new dishes on the menu and karaoke every Saturday night, all ages welcome.',
+  published: '2026-12-11',
+  updated: '2026-12-11',
+  seo: {
+    title: 'Calgary Pub & Restaurant Daily Deals & Saturday Karaoke, Dover SE Calgary | CalgaryWatch',
+    description: 'Daily deals at Calgary Pub & Restaurant in Dover, SE Calgary: $5 off burgers Monday, 50% off wings Wednesday, $3.75 tacos Thursday, $14.99 pizza Saturday, plus all-ages karaoke Saturdays 6 to 10 pm.',
+  },
+  label: 'Featured partner',
+  season: 'January 2027',
+  card: { line: 'Wings 50% off Wednesdays · Karaoke Saturdays', cta: 'See the week’s deals' },
+  disclosure: 'Calgary Pub & Restaurant is a CalgaryWatch Featured partner, and this feature is a paid placement. Deals, menu items, hours and photos come from the pub itself and its website; deals can change, so check with the pub before you go.',
+  promo: { from: '2027-01-01T00:00:00-06:00', until: '2027-02-01T00:00:00-06:00' },
+  relatedSourceIds: [],
+  brand: { logo: '/images/features/calgary-pub/logo.webp', logoAlt: 'Calgary Pub & Restaurant logo', badge: '/images/features/calgary-pub/logo.webp' },
+  hero: { kicker: 'Neighbourhood pub · 4501 26 Ave SE, Dover', quote: 'All friends and family are welcome.', quoteBy: 'Calgary Pub & Restaurant' },
+  shows: [],
+  pub: {
+    hero: { image: '/images/features/calgary-pub/room-flag.webp', alt: 'Inside Calgary Pub & Restaurant: a giant Canadian flag, game on the TVs, a Flames banner and the pool table', title: 'Your local in Dover,', titleAccent: 'a deal every day.' },
+    facts: [
+      { big: '7', small: 'daily deals' },
+      { big: '1 pm', small: 'to 1 am, every day' },
+      { big: 'Sat', small: 'karaoke, all ages' },
+    ],
+    deals: [
+      { day: 'Monday', deal: 'Burgers $5 off' },
+      { day: 'Tuesday', deal: 'Pasta $5 off' },
+      { day: 'Wednesday', deal: 'Wings 50% off' },
+      { day: 'Thursday', deal: 'Tacos $3.75 each' },
+      { day: 'Friday', deal: 'Fish & chips $11.99' },
+      { day: 'Saturday', deal: 'Any pizza $14.99' },
+      { day: 'Sunday', deal: 'Regular poutine or Caesar salad $7.99' },
+    ],
+    night: {
+      eyebrow: 'Every Saturday',
+      title: 'Karaoke night,',
+      titleAccent: 'bring the whole family.',
+      detail: 'Saturday is karaoke from 6 to 10 pm, and everyone is welcome: friends, family and kids too. Pair it with Saturday’s $14.99 pizza and pick your song.',
+      when: 'Saturdays · 6 to 10 pm · all ages',
+      image: '/images/features/calgary-pub/room-pool.webp',
+      alt: 'The games room at Calgary Pub & Restaurant with a pool table, darts and the Flames on TV',
+    },
+    menu: [
+      { title: 'Paneer chilli cheese', detail: 'Chilli cheese made with paneer.' },
+      { title: 'Stir-fried noodles', detail: 'With chicken or shrimp.' },
+      { title: 'Fried rice', detail: 'With chicken, shrimp or egg.' },
+      { title: 'Butter chicken platter', detail: 'New on the menu.' },
+    ],
+    menuNote: 'Alongside the pub favourites: wings, 14" pizzas, pasta, burgers, nachos and poutine. Dine in, take out, or order online for delivery.',
+    gallery: [
+      { src: '/images/features/calgary-pub/burger.webp', alt: 'A loaded burger with fries at Calgary Pub & Restaurant', caption: 'Monday: burgers $5 off' },
+      { src: '/images/features/calgary-pub/burger-stack.webp', alt: 'A stacked burger with cheese and fries at Calgary Pub & Restaurant', caption: 'Pub burgers, served with fries' },
+      { src: '/images/features/calgary-pub/fish-and-chips.webp', alt: 'Fish and chips with salad and lime at Calgary Pub & Restaurant', caption: 'Friday: fish & chips $11.99' },
+    ],
+    order: { label: 'Order online', url: PUB_ORDER },
+  },
+  offers: [],
+  visit: {
+    address: '4501 26 Ave SE, Calgary',
+    area: 'Dover, southeast Calgary',
+    phone: '587-439-7770',
+    mapQuery: 'Calgary Pub & Restaurant, 4501 26 Ave SE, Calgary, AB T2B 2K4',
+    hours: 'Open every day, 1 pm to 1 am.',
+  },
+  links: [
+    { id: 'tickets', label: 'Order online', url: PUB_ORDER },
+    { id: 'website', label: 'calgarypubrestaurant.ca', url: 'https://www.calgarypubrestaurant.ca/' },
+  ],
+  sources: [
+    { id: 'pub', label: 'Daily deals, new menu items and karaoke night (sent to CalgaryWatch, Dec 11 2026)', url: 'https://www.calgarypubrestaurant.ca/', publisher: 'Calgary Pub & Restaurant' },
+    { id: 'site', label: 'Hours, address and menu', url: 'https://www.calgarypubrestaurant.ca/', publisher: 'calgarypubrestaurant.ca' },
+  ],
+};
+
+export const FEATURES: Feature[] = [COMEDY_CAVE, CALGARY_PUB];

@@ -41428,6 +41428,59 @@
         "Seasonal blends"
       ],
       "email": "info@hammerandchip.com"
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-11T09:30:00-06:00",
+      "updatedAt": "2026-12-11T09:30:00-06:00",
+      "id": "biz-trisha-flanagan-jewelry",
+      "slug": "trisha-flanagan-jewelry",
+      "name": "Trisha Flanagan Jewelry",
+      "title": "Trisha Flanagan Jewelry",
+      "summary": "Handmade sterling silver Morse code jewelry from Trisha Flanagan's Calgary studio, including the I LOVE YOU collection and custom messages.",
+      "description": "Trisha Flanagan has worked with sterling silver for over 20 years and handcrafts her jewelry in her Calgary studio. Her signature is Morse code: each dot and dash is solid 925 sterling silver, soldered into place, spelling a word or message in a bracelet, necklace, ring or earrings. The I LOVE YOU collection and custom Morse code pieces make easy Valentine's gifts. Shop online with Calgary local pickup, or find her at local markets.",
+      "categories": [
+        "shopping",
+        "arts"
+      ],
+      "tags": [
+        "jewellery",
+        "handmade",
+        "local artist",
+        "morse code",
+        "custom jewelry",
+        "gifts",
+        "valentine's day",
+        "online shop"
+      ],
+      "address": "Calgary, AB (online shop, Calgary studio)",
+      "website": "https://www.trishaflanagan.com/",
+      "sources": [
+        {
+          "name": "Trisha Flanagan Jewelry",
+          "url": "https://www.trishaflanagan.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-11T09:30:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://www.trishaflanagan.com/",
+        "instagram": "https://www.instagram.com/trishaflanagan/",
+        "facebook": "https://www.facebook.com/TrishaFlanaganJewelry"
+      },
+      "services": [
+        "I LOVE YOU Morse code bracelet and necklace ($150)",
+        "Custom Morse code jewelry",
+        "Online shop with Calgary local pickup",
+        "Market pop-ups"
+      ],
+      "email": "contact@trishaflanagan.com"
     }
   ]
 }

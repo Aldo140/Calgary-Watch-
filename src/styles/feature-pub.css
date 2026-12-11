@@ -115,3 +115,10 @@
 .cp-more { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin-top: .8rem; }
 @media (max-width: 640px) { .cp-visit-in { grid-template-columns: 1fr; } .cp-badge { width: 140px; } }
 @media (prefers-reduced-motion: reduce) { .cp-hero-img, .cp-badge { animation: none; } }
+
+.cp-gallery { list-style: none; padding: 0; margin: 0 0 1.6rem; display: grid; gap: 1rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cp-gallery li { position: relative; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 24px rgba(20,17,16,.18); }
+.cp-gallery img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; display: block; transition: transform .4s ease; }
+.cp-gallery li:hover img { transform: scale(1.04); }
+.cp-gallery span { position: absolute; left: .7rem; bottom: .7rem; padding: .35rem .7rem; border-radius: 999px; background: rgba(20,17,16,.82); color: var(--cp-cream); font: 700 .85rem/1.2 Inter, system-ui, sans-serif; }
+@media (max-width: 640px) { .cp-gallery { grid-template-columns: 1fr 1fr; } .cp-gallery li:last-child { grid-column: 1 / -1; } .cp-gallery li:last-child img { aspect-ratio: 16 / 10; } }

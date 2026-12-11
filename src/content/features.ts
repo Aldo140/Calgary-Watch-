@@ -36,6 +36,8 @@ export interface PubFeature {
   night: { eyebrow: string; title: string; titleAccent: string; detail: string; when: string; image: string; alt: string };
   menu: { title: string; detail: string }[];
   menuNote: string;
+  /** The pub's own food photos. */
+  gallery?: { src: string; alt: string; caption: string }[];
   order: { label: string; url: string };
 }
 
@@ -197,6 +199,11 @@ export const CALGARY_PUB: Feature = {
       { title: 'Butter chicken platter', detail: 'New on the menu.' },
     ],
     menuNote: 'Alongside the pub favourites: wings, 14" pizzas, pasta, burgers, nachos and poutine. Dine in, take out, or order online for delivery.',
+    gallery: [
+      { src: '/images/features/calgary-pub/burger.webp', alt: 'A loaded burger with fries at Calgary Pub & Restaurant', caption: 'Monday: burgers $5 off' },
+      { src: '/images/features/calgary-pub/burger-stack.webp', alt: 'A stacked burger with cheese and fries at Calgary Pub & Restaurant', caption: 'Pub burgers, served with fries' },
+      { src: '/images/features/calgary-pub/fish-and-chips.webp', alt: 'Fish and chips with salad and lime at Calgary Pub & Restaurant', caption: 'Friday: fish & chips $11.99' },
+    ],
     order: { label: 'Order online', url: PUB_ORDER },
   },
   offers: [],

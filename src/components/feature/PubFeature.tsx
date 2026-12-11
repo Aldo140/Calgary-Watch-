@@ -84,6 +84,11 @@ export default function PubFeature({ f, pub, profile }: { f: Feature; pub: PubDa
                 <li key={m.title}><span className="cp-num">{String(i + 1).padStart(2, '0')}</span><h3>{m.title}</h3><p>{m.detail}</p></li>
               ))}
             </ul>
+            {pub.gallery?.length ? (
+              <ul className="cp-gallery">
+                {pub.gallery.map(g => <li key={g.src}><img src={g.src} alt={g.alt} width={640} height={800} loading="lazy" /><span>{g.caption}</span></li>)}
+              </ul>
+            ) : null}
             <p className="cp-menu-note">{pub.menuNote}</p>
             <a className="cp-btn is-hot" href={pub.order.url} target="_blank" rel="noopener noreferrer" onClick={out('menu-order')}>{pub.order.label} <ArrowUpRight size={18} aria-hidden="true" /></a>
           </div>

@@ -41949,7 +41949,7 @@
       "kind": "business",
       "images": [],
       "claimed": false,
-      "partner": false,
+      "partner": true,
       "editorialSelection": false,
       "status": "published",
       "verification": "source-checked",
@@ -41996,7 +41996,16 @@
         "Private gatherings"
       ],
       "email": "calgarypubb@gmail.com",
-      "phone": "587-439-7770"
+      "phone": "587-439-7770",
+      "featuredNiches": [
+        "pub",
+        "pubs",
+        "wings",
+        "karaoke",
+        "sports bar"
+      ],
+      "featuredUntil": "2027-02-01T00:00:00-06:00",
+      "featuredPlan": "paid"
     }
   ]
 }

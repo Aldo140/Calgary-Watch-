@@ -41693,6 +41693,206 @@
         "Gift cards"
       ],
       "email": "info@lowens.ca"
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-11T12:50:00-06:00",
+      "updatedAt": "2026-12-11T12:50:00-06:00",
+      "id": "biz-yoga-sukha-yyc",
+      "slug": "yoga-sukha-yyc",
+      "name": "Yoga Sukha YYC",
+      "title": "Yoga Sukha YYC",
+      "summary": "Lynne Crarer's yoga studio: weekly classes, sound baths, and small Yin and sound programs in a Himalayan salt cave.",
+      "description": "Yoga Sukha YYC, led by Lynne Crarer, runs weekly yoga classes, foundations, sound baths, private sessions and corporate wellness. Its registered program The Return Within is a six-week Yin yoga and sound healing series held in the Himalayan Salt Cave at Joy & Vitality, capped at eight people, with crystal and Tibetan bowls, gong and rain drum. No yoga experience is needed.",
+      "categories": [
+        "wellness"
+      ],
+      "tags": [
+        "yoga",
+        "yin yoga",
+        "sound bath",
+        "sound healing",
+        "salt cave",
+        "meditation",
+        "new year"
+      ],
+      "address": "Calgary, AB (classes at Joy & Vitality Himalayan Salt Cave)",
+      "website": "https://yogasukhayyc.ca/",
+      "sources": [
+        {
+          "name": "Yoga Sukha YYC",
+          "url": "https://yogasukhayyc.ca/registered-programs",
+          "kind": "official",
+          "retrievedAt": "2026-12-11T12:50:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://yogasukhayyc.ca/"
+      },
+      "services": [
+        "Weekly yoga classes",
+        "Sound baths",
+        "The Return Within: 6-week Yin + sound series ($265)",
+        "Private sessions",
+        "Gift certificates"
+      ],
+      "email": "yogasukhayyc@gmail.com"
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-11T12:50:00-06:00",
+      "updatedAt": "2026-12-11T12:50:00-06:00",
+      "id": "biz-yyc-crossfit",
+      "slug": "yyc-crossfit",
+      "name": "YYC CrossFit",
+      "title": "YYC CrossFit",
+      "summary": "CrossFit and Olympic lifting since 2014, now at LFG Labs in NE Calgary: every class scaled for every level, with a 4-week unlimited intro for $110.",
+      "description": "Owner and head coach Jake Hergenhein has run YYC CrossFit since 2014, and the gym now trains out of LFG Labs at 333 28 Street NE. About 26 coached classes a week run morning to night, each scaled for every level, plus Olympic lifting on Wednesdays and Sundays. No experience is needed and drop-ins are welcome. New members can start with a 4-week unlimited intro for $110.",
+      "categories": [
+        "wellness",
+        "recreation"
+      ],
+      "tags": [
+        "crossfit",
+        "gym",
+        "olympic lifting",
+        "fitness",
+        "beginner friendly",
+        "new year"
+      ],
+      "address": "333 28 St NE, Calgary, AB (inside LFG Labs)",
+      "website": "https://yyccrossfit.com/",
+      "sources": [
+        {
+          "name": "YYC CrossFit",
+          "url": "https://yyccrossfit.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-11T12:50:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://yyccrossfit.com/"
+      },
+      "services": [
+        "4-week unlimited intro ($110)",
+        "CrossFit classes",
+        "Olympic lifting",
+        "Drop-ins ($25)"
+      ],
+      "email": "info@yyccrossfit.com"
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-11T12:50:00-06:00",
+      "updatedAt": "2026-12-11T12:50:00-06:00",
+      "id": "biz-elevate-yyc",
+      "slug": "elevate-yyc",
+      "name": "Elevate YYC",
+      "title": "Elevate YYC",
+      "summary": "Functional fitness, HYROX and interval training in NE Calgary for all ages and abilities, with a first month of unlimited classes for $89.",
+      "description": "Owner Amanda Towstego's gym in NE Calgary offers community group classes, HYROX training, interval training, women's fitness, youth classes and Legends classes, for all ages and abilities. New members can try a month of unlimited classes for $89, no strings attached.",
+      "categories": [
+        "wellness",
+        "recreation"
+      ],
+      "tags": [
+        "gym",
+        "functional fitness",
+        "hyrox",
+        "group classes",
+        "youth fitness",
+        "new year"
+      ],
+      "address": "#1-640 42 Ave NE, Calgary, AB T2E 7J9",
+      "website": "https://www.elevateyyc.ca/",
+      "sources": [
+        {
+          "name": "Elevate YYC",
+          "url": "https://www.elevateyyc.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-11T12:50:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://www.elevateyyc.ca/"
+      },
+      "services": [
+        "1 month unlimited intro ($89)",
+        "Group classes",
+        "HYROX",
+        "Legends classes",
+        "Youth classes"
+      ],
+      "email": "info@elevateyyc.ca"
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-11T12:50:00-06:00",
+      "updatedAt": "2026-12-11T12:50:00-06:00",
+      "id": "biz-mike-miles-muay-thai",
+      "slug": "mike-miles-muay-thai",
+      "name": "Mike Miles Muay Thai & Kickboxing",
+      "title": "Mike Miles Muay Thai & Kickboxing",
+      "summary": "Muay Thai and kickboxing gym in Manchester: every new member starts with five beginner lessons, no gear needed for those first five.",
+      "description": "Mike Miles Muay Thai & Kickboxing teaches everyone from first-timers to fighters who compete around the world. New members take five beginner Muay Thai lessons that break down punching, kicking, knees and elbows before joining other classes, and no gear is needed for lessons one to five. After that there are mixed technique-and-fitness classes, intermediate classes with sparring, and an invite-only fighters class.",
+      "categories": [
+        "wellness",
+        "recreation"
+      ],
+      "tags": [
+        "muay thai",
+        "kickboxing",
+        "martial arts",
+        "beginner friendly",
+        "fitness",
+        "new year"
+      ],
+      "address": "6041 6 St SE, Calgary, AB T2H 1L8",
+      "neighbourhood": "Manchester",
+      "website": "https://mikemiles.com/",
+      "sources": [
+        {
+          "name": "Mike Miles Muay Thai",
+          "url": "https://mikemiles.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-11T12:50:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://mikemiles.com/"
+      },
+      "services": [
+        "5 beginner Muay Thai lessons (no gear needed)",
+        "Mixed Muay Thai",
+        "Intermediate + sparring",
+        "Fighters team"
+      ],
+      "email": "mike@mikemiles.com",
+      "phone": "403-244-8424"
     }
   ]
 }

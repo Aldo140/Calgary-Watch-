@@ -11,7 +11,11 @@ import '../../styles/claim.css';
 export function VerifyEmailNotice({ action }: { action: string }) {
   const { user, sendVerificationEmail, refreshCurrentUser, isAuthActionLoading } = useAuth();
   const [message, setMessage] = useState('');
+  const [resent, setResent] = useState(false);
   if (!user || user.emailVerified) return null;
+  // Some providers (Yahoo, Hotmail) hold or drop the automatic email. A
+  // reply from the same address lets us confirm it by hand, so nobody is stuck.
+  const help = `mailto:aldo@calgarywatch.ca?subject=${encodeURIComponent('Please verify my CalgaryWatch email')}&body=${encodeURIComponent(`Hi, the verification email didn't reach me. My account email is ${user.email}. I was trying to ${action}.`)}`;
   return (
     <section className="cl-verify" aria-labelledby="cl-verify-title">
       <Mail size={22} aria-hidden="true" />
@@ -29,8 +33,10 @@ export function VerifyEmailNotice({ action }: { action: string }) {
             setMessage('');
             try { await sendVerificationEmail(); setMessage('Verification email sent. Check your inbox and junk folder.'); }
             catch { setMessage('We couldn’t resend that email yet. Wait a minute and try again.'); }
+            finally { setResent(true); }
           }}>Resend email</button>
         </div>
+        <p className="cl-verify-help">{resent ? 'Still nothing after a few minutes? ' : 'No email? '}Some mail providers block it. <a href={help}>Email us from {user.email}</a> and we’ll verify you by hand, usually within a few hours.</p>
       </div>
     </section>
   );

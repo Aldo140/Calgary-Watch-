@@ -196,4 +196,18 @@ export const GIFT_PICKS: GiftPick[] = [
     ready: true,
     added: '2026-12-10',
   },
+  {
+    id: 'kimis-bakehouse',
+    shop: "Kimi's Bakehouse",
+    gift: 'Buckets of Cheer, fudgy brownie bites',
+    price: '$15',
+    kind: 'Food & treats',
+    line: 'Fudgy brownie bites you share straight from the bucket, in Cookies & Christmas Cream, Biscoff or s\'mores. An easy grab for a host, a teacher or the office.',
+    url: 'https://www.kimisbakehouse.ca/shop/p/buckets-of-cheer-fudgy-brownie-buckets',
+    where: 'Order online: free pickup in Shawnessy, local delivery Fridays and Saturdays',
+    image: { src: '/images/gift-guide/kimis-buckets-of-cheer.webp', alt: "Three Kimi's Bakehouse buckets of brownie bites topped with Oreo, Biscoff and swirl, between two nutcrackers" },
+    // Kimberly said yes Dec 11; price, flavours and pickup from the product page.
+    ready: true,
+    added: '2026-12-11',
+  },
 ];

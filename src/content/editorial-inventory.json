@@ -41428,6 +41428,112 @@
         "Seasonal blends"
       ],
       "email": "info@hammerandchip.com"
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-11T09:30:00-06:00",
+      "updatedAt": "2026-12-11T09:30:00-06:00",
+      "id": "biz-trisha-flanagan-jewelry",
+      "slug": "trisha-flanagan-jewelry",
+      "name": "Trisha Flanagan Jewelry",
+      "title": "Trisha Flanagan Jewelry",
+      "summary": "Handmade sterling silver Morse code jewelry from Trisha Flanagan's Calgary studio, including the I LOVE YOU collection and custom messages.",
+      "description": "Trisha Flanagan has worked with sterling silver for over 20 years and handcrafts her jewelry in her Calgary studio. Her signature is Morse code: each dot and dash is solid 925 sterling silver, soldered into place, spelling a word or message in a bracelet, necklace, ring or earrings. The I LOVE YOU collection and custom Morse code pieces make easy Valentine's gifts. Shop online with Calgary local pickup, or find her at local markets.",
+      "categories": [
+        "shopping",
+        "arts"
+      ],
+      "tags": [
+        "jewellery",
+        "handmade",
+        "local artist",
+        "morse code",
+        "custom jewelry",
+        "gifts",
+        "valentine's day",
+        "online shop"
+      ],
+      "address": "Calgary, AB (online shop, Calgary studio)",
+      "website": "https://www.trishaflanagan.com/",
+      "sources": [
+        {
+          "name": "Trisha Flanagan Jewelry",
+          "url": "https://www.trishaflanagan.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-11T09:30:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://www.trishaflanagan.com/",
+        "instagram": "https://www.instagram.com/trishaflanagan/",
+        "facebook": "https://www.facebook.com/TrishaFlanaganJewelry"
+      },
+      "services": [
+        "I LOVE YOU Morse code bracelet and necklace ($150)",
+        "Custom Morse code jewelry",
+        "Online shop with Calgary local pickup",
+        "Market pop-ups"
+      ],
+      "email": "contact@trishaflanagan.com"
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-11T09:40:00-06:00",
+      "updatedAt": "2026-12-11T09:40:00-06:00",
+      "id": "biz-kimis-bakehouse",
+      "slug": "kimis-bakehouse",
+      "name": "Kimi's Bakehouse",
+      "title": "Kimi's Bakehouse",
+      "summary": "Calgary's oatmeal-based cookie brand, with brownie buckets and cookie packs to order online for pickup in Shawnessy, local delivery or Canada-wide shipping.",
+      "description": "Kimi's Bakehouse bills itself as Calgary's first oatmeal-based cookie brand. Owner and baker Kimberly Castro sells cookies, cookie four-packs and fudgy brownie bites in buckets through the online shop. Orders get free pickup in Shawnessy, local delivery on Fridays and Saturdays, or shipping across Canada every Wednesday.",
+      "categories": [
+        "food"
+      ],
+      "tags": [
+        "bakery",
+        "cookies",
+        "brownies",
+        "oatmeal cookies",
+        "gifts",
+        "online shop",
+        "shawnessy",
+        "delivery"
+      ],
+      "address": "Calgary, AB (online shop, pickup in Shawnessy)",
+      "neighbourhood": "Shawnessy",
+      "website": "https://www.kimisbakehouse.ca/",
+      "sources": [
+        {
+          "name": "Kimi's Bakehouse",
+          "url": "https://www.kimisbakehouse.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-11T09:40:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://www.kimisbakehouse.ca/",
+        "instagram": "https://www.instagram.com/kimisbakehouse.ca/"
+      },
+      "services": [
+        "Oatmeal-based cookies",
+        "Buckets of Cheer brownie bites ($15)",
+        "Free pickup in Shawnessy",
+        "Local delivery Fri and Sat",
+        "Canada-wide shipping"
+      ],
+      "email": "hello@kimisbakehouse.ca"
     }
   ]
 }

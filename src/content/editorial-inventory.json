@@ -41334,6 +41334,100 @@
         "Online shop",
         "Weekly game nights"
       ]
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-11T00:10:00-06:00",
+      "updatedAt": "2026-12-11T00:10:00-06:00",
+      "id": "biz-be-brave",
+      "slug": "be-brave",
+      "name": "Be Brave",
+      "title": "Be Brave",
+      "summary": "An Inglewood concept store representing 50+ Ukrainian designer brands, from home fragrance to gifts.",
+      "description": "Be Brave is a concept store on 9 Avenue SE in Inglewood and the official Canadian representative of more than 50 Ukrainian designer brands. Look for pieces like their home fragrances in handmade concrete jars brought from Ukraine, made to be refilled and kept. Shop in store or online.",
+      "categories": [
+        "shopping"
+      ],
+      "tags": [
+        "concept store",
+        "ukrainian designers",
+        "home fragrance",
+        "gifts",
+        "inglewood"
+      ],
+      "address": "1018 9 Ave SE, Calgary, AB",
+      "neighbourhood": "Inglewood",
+      "website": "https://bebraveukrainian.ca/",
+      "sources": [
+        {
+          "name": "Be Brave",
+          "url": "https://bebraveukrainian.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-11T00:10:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://bebraveukrainian.ca/"
+      },
+      "services": [
+        "Ukrainian designer brands",
+        "Home fragrance",
+        "Gifts",
+        "Online shop"
+      ],
+      "email": "bbukrainian@gmail.com"
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-11T00:10:00-06:00",
+      "updatedAt": "2026-12-11T00:10:00-06:00",
+      "id": "biz-hammer-and-chip-coffee",
+      "slug": "hammer-and-chip-coffee",
+      "name": "Hammer & Chip Coffee",
+      "title": "Hammer & Chip Coffee",
+      "summary": "Coffee roasted to order by Hammer & Chip Roasting Co., with fast, free local delivery.",
+      "description": "Hammer & Chip Roasting Co. roasts coffee to order and delivers it locally for free. Their seasonal releases include the Starlight Blend, a limited-edition light roast from Yirgacheffe, Ethiopia with notes of vanilla, honey, peach and flowers. Order online.",
+      "categories": [
+        "food",
+        "shopping"
+      ],
+      "tags": [
+        "coffee",
+        "coffee roaster",
+        "local delivery",
+        "gifts"
+      ],
+      "address": "Calgary, AB (online, local delivery)",
+      "website": "https://hammerandchip.com/",
+      "sources": [
+        {
+          "name": "Hammer & Chip Coffee",
+          "url": "https://hammerandchip.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-11T00:10:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://hammerandchip.com/"
+      },
+      "services": [
+        "Coffee roasted to order",
+        "Free local delivery",
+        "Seasonal blends"
+      ],
+      "email": "info@hammerandchip.com"
     }
   ]
 }

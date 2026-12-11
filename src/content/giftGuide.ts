@@ -224,4 +224,18 @@ export const GIFT_PICKS: GiftPick[] = [
     ready: true,
     added: '2026-12-11',
   },
+  {
+    id: 'juniper-creek',
+    shop: 'Juniper Creek',
+    gift: '"The Basics" soap set: a cold-pressed bar, a linen wash cloth and a bamboo soap stand',
+    price: '$29',
+    kind: 'Style',
+    line: 'Small-batch, cold-pressed soap made in the shop, tied up with a linen wash cloth and a compressed bamboo stand that makes the bar last. Everything you need to switch to bar soap, or a nice upgrade if you already have. Mention CalgaryWatch for 15% off.',
+    url: 'https://www.junipercreek.studio/',
+    where: 'Juniper Creek, Rodeo Plaza, 601 1st Street SW, High River (mention CalgaryWatch for 15% off)',
+    image: { src: '/images/gift-guide/juniper-creek-the-basics.webp', alt: 'Juniper Creek Naturals Citrus Hill soap bar tied with twine to a linen wash cloth on a dark soap stand' },
+    // Kim picked it Dec 11 and gave the price and the 15% CalgaryWatch offer herself.
+    ready: true,
+    added: '2026-12-11',
+  },
 ];

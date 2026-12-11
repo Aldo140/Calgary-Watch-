@@ -41234,14 +41234,30 @@
     },
     {
       "kind": "business",
-      "images": [],
+      "images": [
+        {
+          "src": "/images/orgs/juniper-creek-citrus-hill-soap.webp",
+          "alt": "Juniper Creek Naturals Citrus Hill cold-pressed soap tied with twine on a linen wash cloth",
+          "credit": "Juniper Creek"
+        },
+        {
+          "src": "/images/orgs/juniper-creek-moss-wood-soap.webp",
+          "alt": "Moss Wood bar soap with a linen cloth under the Juniper Creek Naturals sign",
+          "credit": "Juniper Creek"
+        },
+        {
+          "src": "/images/orgs/juniper-creek-soap-shelf.webp",
+          "alt": "A shelf of Juniper Creek Naturals soap sets, Sunrise in front",
+          "credit": "Juniper Creek"
+        }
+      ],
       "claimed": false,
       "partner": false,
       "editorialSelection": false,
       "status": "published",
       "verification": "source-checked",
       "verifiedAt": "2026-12-10T23:45:00-06:00",
-      "updatedAt": "2026-12-10T23:45:00-06:00",
+      "updatedAt": "2026-12-11T16:15:00-06:00",
       "id": "biz-juniper-creek",
       "slug": "juniper-creek",
       "name": "Juniper Creek",
@@ -41769,13 +41785,13 @@
       "status": "published",
       "verification": "source-checked",
       "verifiedAt": "2026-12-11T12:50:00-06:00",
-      "updatedAt": "2026-12-11T12:50:00-06:00",
+      "updatedAt": "2026-12-11T16:15:00-06:00",
       "id": "biz-yyc-crossfit",
       "slug": "yyc-crossfit",
       "name": "YYC CrossFit",
       "title": "YYC CrossFit",
       "summary": "CrossFit and Olympic lifting since 2014, now at LFG Labs in NE Calgary: every class scaled for every level, with a 4-week unlimited intro for $110.",
-      "description": "Owner and head coach Jake Hergenhein has run YYC CrossFit since 2014, and the gym now trains out of LFG Labs at 333 28 Street NE. About 26 coached classes a week run morning to night, each scaled for every level, plus Olympic lifting on Wednesdays and Sundays. No experience is needed and drop-ins are welcome. New members can start with a 4-week unlimited intro for $110.",
+      "description": "YYC CrossFit has run since 2014 and is now under new ownership, with Daniel Rodrigo as owner and head coach. The gym trains out of LFG Labs at 333 28 Street NE. About 26 coached classes a week run morning to night, each scaled for every level, plus Olympic lifting on Wednesdays and Sundays. No experience is needed and drop-ins are welcome. New members can start with a 4-week unlimited intro for $110.",
       "categories": [
         "wellness",
         "recreation"
@@ -41799,7 +41815,8 @@
         }
       ],
       "socials": {
-        "website": "https://yyccrossfit.com/"
+        "website": "https://yyccrossfit.com/",
+        "instagram": "https://www.instagram.com/crossfit_yyc/"
       },
       "services": [
         "4-week unlimited intro ($110)",
@@ -41807,7 +41824,8 @@
         "Olympic lifting",
         "Drop-ins ($25)"
       ],
-      "email": "info@yyccrossfit.com"
+      "email": "info@yyccrossfit.com",
+      "phone": "+1 403-466-7045"
     },
     {
       "kind": "business",

@@ -11951,5 +11951,149 @@
         }
       }
     ]
+  },
+  {
+    "source": {
+      "id": "jazz-nebula",
+      "name": "Jazz Nebula",
+      "approved": true,
+      "hosts": [
+        "jazznebula.com",
+        "www.eventbrite.ca"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "jazz-nebula-herbie-hancock-2027-03-13",
+        "input": {
+          "kind": "event",
+          "organizer": "Jazz Nebula",
+          "sourceUrl": "https://www.eventbrite.ca/e/a-tribute-to-herbie-hancock-tickets-1997106834302",
+          "categories": [
+            "music"
+          ],
+          "tags": [
+            "jazz",
+            "concert",
+            "afternoon",
+            "Scarboro"
+          ],
+          "pricing": "paid",
+          "title": "A Tribute to Herbie Hancock at Scarboro United Church",
+          "summary": "Jazz Nebula's Quintet plays the music of Herbie Hancock, from the Miles Davis Quintet years to Headhunters, with John Reid on saxophone and flute, Johnny Summers on trumpet and Jon Day on piano.",
+          "description": "Jazz Nebula's Quintet plays the music of Herbie Hancock, from the Miles Davis Quintet years to Headhunters, with John Reid on saxophone and flute, Johnny Summers on trumpet and Jon Day on piano. A 2 pm afternoon concert from Jazz Nebula, Calgary's jazz concert society. Tickets on Eventbrite; a $175 season pass covers every show.",
+          "venue": "Scarboro United Church",
+          "address": "134 Scarboro Ave SW, Calgary, AB",
+          "neighbourhood": "Scarboro",
+          "start": "2027-03-13T14:00:00-06:00",
+          "end": "2027-03-13T16:00:00-06:00"
+        }
+      },
+      {
+        "id": "jazz-nebula-duke-ellington-2027-04-24",
+        "input": {
+          "kind": "event",
+          "organizer": "Jazz Nebula",
+          "sourceUrl": "https://www.eventbrite.ca/e/a-tribute-to-duke-ellington-tickets-1997427145361",
+          "categories": [
+            "music"
+          ],
+          "tags": [
+            "jazz",
+            "concert",
+            "afternoon",
+            "Scarboro"
+          ],
+          "pricing": "paid",
+          "title": "A Tribute to Duke Ellington at Scarboro United Church",
+          "summary": "Duke Ellington classics like Satin Doll, In a Mellow Tone and Lush Life, played by Jazz Nebula's Quartet with Kim Szabo on piano and vocals and John Reid on saxophone, flute and clarinet.",
+          "description": "Duke Ellington classics like Satin Doll, In a Mellow Tone and Lush Life, played by Jazz Nebula's Quartet with Kim Szabo on piano and vocals and John Reid on saxophone, flute and clarinet. A 2 pm afternoon concert from Jazz Nebula, Calgary's jazz concert society. Tickets on Eventbrite; a $175 season pass covers every show.",
+          "venue": "Scarboro United Church",
+          "address": "134 Scarboro Ave SW, Calgary, AB",
+          "neighbourhood": "Scarboro",
+          "start": "2027-04-24T14:00:00-06:00",
+          "end": "2027-04-24T16:00:00-06:00"
+        }
+      },
+      {
+        "id": "jazz-nebula-dexter-gordon-2027-06-05",
+        "input": {
+          "kind": "event",
+          "organizer": "Jazz Nebula",
+          "sourceUrl": "https://www.eventbrite.ca/e/a-tribute-to-dexter-gordon-tickets-1997933218038",
+          "categories": [
+            "music"
+          ],
+          "tags": [
+            "jazz",
+            "concert",
+            "afternoon",
+            "Scarboro"
+          ],
+          "pricing": "paid",
+          "title": "A Tribute to Dexter Gordon at Scarboro United Church",
+          "summary": "Bebop tenor saxophone great Dexter Gordon played Calgary in 1974, and bassist John Gray was on that stage.",
+          "description": "Bebop tenor saxophone great Dexter Gordon played Calgary in 1974, and bassist John Gray was on that stage. He joins Jazz Nebula's Quintet (John Reid, Johnny Summers, Jon Day) for this tribute. A 2 pm afternoon concert from Jazz Nebula, Calgary's jazz concert society. Tickets on Eventbrite; a $175 season pass covers every show.",
+          "venue": "Scarboro United Church",
+          "address": "134 Scarboro Ave SW, Calgary, AB",
+          "neighbourhood": "Scarboro",
+          "start": "2027-06-05T14:00:00-06:00",
+          "end": "2027-06-05T16:00:00-06:00"
+        }
+      },
+      {
+        "id": "jazz-nebula-brazilian-classics-2027-07-17",
+        "input": {
+          "kind": "event",
+          "organizer": "Jazz Nebula",
+          "sourceUrl": "https://www.eventbrite.ca/e/virtuosic-brazilian-classics-tickets-1998022666581",
+          "categories": [
+            "music"
+          ],
+          "tags": [
+            "jazz",
+            "concert",
+            "afternoon",
+            "Scarboro"
+          ],
+          "pricing": "paid",
+          "title": "Virtuosic Brazilian Classics at Scarboro United Church",
+          "summary": "Choro, bossa nova, samba, frevo and more from Brazil/Canada Connection: Sao Paulo-born pianist Denis Nassar and John Reid on saxophone and flute, plus original compositions.",
+          "description": "Choro, bossa nova, samba, frevo and more from Brazil/Canada Connection: Sao Paulo-born pianist Denis Nassar and John Reid on saxophone and flute, plus original compositions. A 2 pm afternoon concert from Jazz Nebula, Calgary's jazz concert society. Tickets on Eventbrite; a $175 season pass covers every show.",
+          "venue": "Scarboro United Church",
+          "address": "134 Scarboro Ave SW, Calgary, AB",
+          "neighbourhood": "Scarboro",
+          "start": "2027-07-17T14:00:00-06:00",
+          "end": "2027-07-17T16:00:00-06:00"
+        }
+      },
+      {
+        "id": "jazz-nebula-sinatra-tunes-2027-08-28",
+        "input": {
+          "kind": "event",
+          "organizer": "Jazz Nebula",
+          "sourceUrl": "https://www.eventbrite.ca/e/sinatra-tunes-mostly-instrumental-tickets-1998118078962",
+          "categories": [
+            "music"
+          ],
+          "tags": [
+            "jazz",
+            "concert",
+            "afternoon",
+            "Scarboro"
+          ],
+          "pricing": "paid",
+          "title": "Sinatra Tunes (Mostly Instrumental) at Scarboro United Church",
+          "summary": "The standards Frank Sinatra made his own, from Fly Me to the Moon to My Way, played by Jazz Nebula's Quintet with Johnny Summers on trumpet and vocals.",
+          "description": "The standards Frank Sinatra made his own, from Fly Me to the Moon to My Way, played by Jazz Nebula's Quintet with Johnny Summers on trumpet and vocals. A 2 pm afternoon concert from Jazz Nebula, Calgary's jazz concert society. Tickets on Eventbrite; a $175 season pass covers every show.",
+          "venue": "Scarboro United Church",
+          "address": "134 Scarboro Ave SW, Calgary, AB",
+          "neighbourhood": "Scarboro",
+          "start": "2027-08-28T14:00:00-06:00",
+          "end": "2027-08-28T16:00:00-06:00"
+        }
+      }
+    ]
   }
 ]

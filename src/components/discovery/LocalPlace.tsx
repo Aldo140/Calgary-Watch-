@@ -10,7 +10,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, BadgePercent, CalendarDays, Instagram, PhoneCall, Check, Clock, ExternalLink, Globe, Layers, MapPin, Navigation, Phone, Mail, Quote, Search, Share2, Store, Ticket, PenLine, UtensilsCrossed } from 'lucide-react';
 import type { Business, DiscoveryEntity, Event, MarketOccurrence } from '../../types/discovery';
 import { entityPath } from '../../lib/discovery';
-import { organizerEvents, organizerMarkets, organizationVisitAddress, profilePhoto, publicOrganizationEvents } from '../../lib/organizations';
+import { organizerEvents, organizerMarkets, organizationVisitAddress, profileGallery, profilePhoto, publicOrganizationEvents, listingImageSrc } from '../../lib/organizations';
 import { localLinks } from '../../lib/localLinks';
 import { communityFor, directionsUrl } from '../../lib/marketDays';
 import { calgaryDateTimeFormat } from '../../lib/calgaryTz';
@@ -111,6 +111,7 @@ export function LocalPlace({ place, all, occurrences }: { place: Business; all: 
   const spotlight = spotlightForProfile(place.id);
   const feature = featureForEntity(place);
   const column = columnForProfile(place.id);
+  const gallery = 'images' in place ? profileGallery(place) : [];
   const site = place.website || place.sources.find(s => s.kind === 'official')?.url;
   const season = place.socials.season;
   const instagram = place.socials.instagram && /^https:\/\//.test(place.socials.instagram) ? place.socials.instagram : undefined;
@@ -259,6 +260,23 @@ export function LocalPlace({ place, all, occurrences }: { place: Business; all: 
         {column ? <div className="lp-fact lp-fact-offer lp-column"><small><PenLine size={14} aria-hidden="true" />Ask a pro: written by {column.author.name}</small><span><Link to={columnPath(column)}><b>{column.title}</b></Link> {column.dek}</span></div> : null}
         {spot ? <NextUp date={spot} now={now} count={ahead.count} onNow={spot === ahead.onNow} /> : null}
         {spot ? <PlanIt date={spot} place={place} /> : null}
+
+        {gallery.length ? (
+          <section className="lp-photos" aria-labelledby="lp-photos">
+            <header className="lx-head"><div>
+              <p className="lx-eyebrow">From {name}</p>
+              <h2 id="lp-photos">Inside <mark>{name}.</mark></h2>
+            </div></header>
+            <div className="lp-photo-strip">
+              {gallery.map(img => (
+                <figure key={img.src}>
+                  <img src={listingImageSrc(img)} alt={img.alt} loading="lazy" decoding="async" width="800" height="600" />
+                  {img.credit ? <figcaption>Photo: {img.credit}</figcaption> : null}
+                </figure>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         {place.image?.presentation === 'poster' ? (
           <section className="lp-season-art" aria-labelledby="lp-season-art">

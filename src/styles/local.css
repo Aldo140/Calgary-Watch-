@@ -814,3 +814,10 @@
 }
 .cw-loc .lx-book-more:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--cyan); }
 .cw-loc .lx-book-more:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--cyan); }
+
+/* Owner-sent photos under the cover */
+.lp-photos { margin-top: clamp(40px, 6vw, 72px); }
+.lp-photo-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 18px; }
+.lp-photo-strip figure { margin: 0; }
+.lp-photo-strip img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; background: var(--night-2, #1b2433); }
+.lp-photo-strip figcaption { margin-top: 6px; color: #6b7686; font: 500 12px/1.4 Inter, sans-serif; }

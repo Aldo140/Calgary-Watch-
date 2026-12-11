@@ -45,9 +45,15 @@ export function ownImage(image: EntityImage | undefined): EntityImage | undefine
 }
 
 /** A profile's own photo (from its website or sent by the organization), for its cover. Posters get their own section. */
-export function profilePhoto(place: { image?: EntityImage }): EntityImage | undefined {
-  const image = ownImage(place.image);
+export function profilePhoto(place: { image?: EntityImage; images?: readonly EntityImage[] }): EntityImage | undefined {
+  const image = ownImage(place.image ?? place.images?.find(i => ownImage(i)));
   return image?.presentation === 'poster' ? undefined : image;
+}
+
+/** The rest of a profile's own photos (sent by the business), shown as a strip under the cover. */
+export function profileGallery(place: { image?: EntityImage; images?: readonly EntityImage[] }): EntityImage[] {
+  const cover = profilePhoto(place)?.src;
+  return (place.images ?? []).filter(i => ownImage(i) && i.presentation !== 'poster' && i.src !== cover);
 }
 
 /** The listing's own artwork wins. Its organizer profile's credited image is the fallback when it has none. */

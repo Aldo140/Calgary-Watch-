@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowUpRight, Clock, MapPin, Mic2, Phone, UtensilsCrossed } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Car, Clock, MapPin, Mic2, Moon, Phone, Smile, Target, Trophy, Truck, UtensilsCrossed, Circle } from 'lucide-react';
 import { SiteLayout } from '../site/SiteLayout';
 import { entityPath } from '../../lib/discovery';
 import { trackFeatureLink } from '../../lib/features';
 import type { Feature, PubFeature as PubData } from '../../content/features';
 import type { DiscoveryEntity } from '../../types/discovery';
 import '../../styles/feature-pub.css';
+
+const PERK_ICONS = [Car, Target, Circle, Trophy, Moon, Smile];
 
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
@@ -63,17 +65,49 @@ export default function PubFeature({ f, pub, profile }: { f: Feature; pub: PubDa
 
         <section className="cp-night" aria-labelledby="night-h">
           <div className="cw-wrap cp-night-in">
-            <figure className="cp-night-photo">
-              <img src={pub.night.image} alt={pub.night.alt} width={720} height={900} loading="lazy" />
-            </figure>
+            <div className="cp-night-photos">
+              <figure className="cp-night-photo">
+                <img src={pub.night.image} alt={pub.night.alt} width={960} height={1200} loading="lazy" />
+                {pub.night.image2 ? null : <figcaption>pick your song</figcaption>}
+              </figure>
+              {pub.night.image2 ? (
+                <figure className="cp-night-photo is-second">
+                  <img src={pub.night.image2.src} alt={pub.night.image2.alt} width={1200} height={900} loading="lazy" />
+                  <figcaption>{pub.night.image2.caption}</figcaption>
+                </figure>
+              ) : null}
+            </div>
             <div>
               <p className="cp-eyebrow"><Mic2 size={16} aria-hidden="true" /> {pub.night.eyebrow}</p>
               <h2 id="night-h">{pub.night.title} <span>{pub.night.titleAccent}</span></h2>
               <p>{pub.night.detail}</p>
               <p className="cp-stamp">{pub.night.when}</p>
+              {pub.night.dates?.length ? (
+                <div className="cp-dates">
+                  <ul aria-label="Karaoke dates">
+                    {pub.night.dates.map(d => <li key={d}>{d}</li>)}
+                  </ul>
+                  {pub.night.datesNote ? <p>{pub.night.datesNote}</p> : null}
+                </div>
+              ) : null}
             </div>
           </div>
         </section>
+
+        {pub.perks?.length ? (
+          <section className="cp-perks" aria-labelledby="perks-h">
+            <div className="cw-wrap">
+              <p className="cp-eyebrow">Good to know</p>
+              <h2 id="perks-h">More than <span>a pub night.</span></h2>
+              <ul className="cp-perk-grid">
+                {pub.perks.map((p, i) => {
+                  const Icon = PERK_ICONS[i % PERK_ICONS.length];
+                  return <li key={p.title}><Icon size={26} aria-hidden="true" /><h3>{p.title}</h3><p>{p.detail}</p></li>;
+                })}
+              </ul>
+            </div>
+          </section>
+        ) : null}
 
         <section className="cp-menu" aria-labelledby="menu-h">
           <div className="cw-wrap">
@@ -90,6 +124,12 @@ export default function PubFeature({ f, pub, profile }: { f: Feature; pub: PubDa
               </ul>
             ) : null}
             <p className="cp-menu-note">{pub.menuNote}</p>
+            {pub.delivery?.length ? (
+              <div className="cp-delivery">
+                <p className="cp-eyebrow"><Truck size={16} aria-hidden="true" /> Delivers near you</p>
+                <ul aria-label="Neighbourhoods the pub delivers to">{pub.delivery.map(n => <li key={n}>{n}</li>)}</ul>
+              </div>
+            ) : null}
             <a className="cp-btn is-hot" href={pub.order.url} target="_blank" rel="noopener noreferrer" onClick={out('menu-order')}>{pub.order.label} <ArrowUpRight size={18} aria-hidden="true" /></a>
           </div>
         </section>
@@ -120,6 +160,11 @@ export default function PubFeature({ f, pub, profile }: { f: Feature; pub: PubDa
             </nav>
           </div>
         </section>
+        <nav className="cp-dock" aria-label={`Quick actions for ${f.name}`}>
+          <a href={pub.order.url} target="_blank" rel="noopener noreferrer" onClick={out('dock-order')}><UtensilsCrossed size={18} aria-hidden="true" /> Order</a>
+          <a href={`tel:${f.visit.phone.replace(/\D/g, '')}`} onClick={out('dock-phone')}><Phone size={18} aria-hidden="true" /> Call</a>
+          <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f.visit.mapQuery)}`} target="_blank" rel="noopener noreferrer" onClick={out('dock-directions')}><MapPin size={18} aria-hidden="true" /> Directions</a>
+        </nav>
       </article>
     </SiteLayout>
   );

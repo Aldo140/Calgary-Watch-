@@ -12095,5 +12095,222 @@
         }
       }
     ]
+  },
+  {
+    "source": {
+      "id": "calgary-pub",
+      "name": "Calgary Pub & Restaurant",
+      "approved": true,
+      "hosts": [
+        "calgarypubrestaurant.ca",
+        "www.calgarypubrestaurant.ca"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "calgary-pub-karaoke-2026-12-12",
+        "input": {
+          "kind": "event",
+          "title": "Saturday Karaoke at Calgary Pub & Restaurant",
+          "summary": "All-ages karaoke night at a neighbourhood pub in Dover, SE Calgary, Saturdays 6 to 10 pm, with any pizza $14.99.",
+          "description": "Calgary Pub & Restaurant in Dover hosts karaoke every Saturday from 6 to 10 pm, and this one is Saturday, December 12. Friends and family are welcome, kids included. Saturday's deal is any pizza for $14.99, and the pub has free parking, free darts and a pool table.\n\nThe pub is open every day from 1 pm to 1 am. Check the pub's Facebook page for holiday changes before you go.",
+          "venue": "Calgary Pub & Restaurant",
+          "address": "4501 26 Avenue SE, Calgary, AB",
+          "neighbourhood": "Dover",
+          "organizer": "Calgary Pub & Restaurant",
+          "categories": [
+            "nightlife",
+            "music",
+            "family",
+            "food"
+          ],
+          "tags": [
+            "karaoke",
+            "weekly",
+            "pub night",
+            "all ages"
+          ],
+          "pricing": "unknown",
+          "sourceUrl": "https://www.calgarypubrestaurant.ca/",
+          "start": "2026-12-12T18:00:00-06:00",
+          "end": "2026-12-12T22:00:00-06:00"
+        }
+      },
+      {
+        "id": "calgary-pub-karaoke-2026-12-19",
+        "input": {
+          "kind": "event",
+          "title": "Saturday Karaoke at Calgary Pub & Restaurant",
+          "summary": "All-ages karaoke night at a neighbourhood pub in Dover, SE Calgary, Saturdays 6 to 10 pm, with any pizza $14.99.",
+          "description": "Calgary Pub & Restaurant in Dover hosts karaoke every Saturday from 6 to 10 pm, and this one is Saturday, December 19. Friends and family are welcome, kids included. Saturday's deal is any pizza for $14.99, and the pub has free parking, free darts and a pool table.\n\nThe pub is open every day from 1 pm to 1 am. Check the pub's Facebook page for holiday changes before you go.",
+          "venue": "Calgary Pub & Restaurant",
+          "address": "4501 26 Avenue SE, Calgary, AB",
+          "neighbourhood": "Dover",
+          "organizer": "Calgary Pub & Restaurant",
+          "categories": [
+            "nightlife",
+            "music",
+            "family",
+            "food"
+          ],
+          "tags": [
+            "karaoke",
+            "weekly",
+            "pub night",
+            "all ages"
+          ],
+          "pricing": "unknown",
+          "sourceUrl": "https://www.calgarypubrestaurant.ca/",
+          "start": "2026-12-19T18:00:00-06:00",
+          "end": "2026-12-19T22:00:00-06:00"
+        }
+      },
+      {
+        "id": "calgary-pub-karaoke-2027-01-02",
+        "input": {
+          "kind": "event",
+          "title": "Saturday Karaoke at Calgary Pub & Restaurant",
+          "summary": "All-ages karaoke night at a neighbourhood pub in Dover, SE Calgary, Saturdays 6 to 10 pm, with any pizza $14.99.",
+          "description": "Calgary Pub & Restaurant in Dover hosts karaoke every Saturday from 6 to 10 pm, and this one is Saturday, January 2. Friends and family are welcome, kids included. Saturday's deal is any pizza for $14.99, and the pub has free parking, free darts and a pool table.\n\nThe pub is open every day from 1 pm to 1 am. Check the pub's Facebook page for holiday changes before you go.",
+          "venue": "Calgary Pub & Restaurant",
+          "address": "4501 26 Avenue SE, Calgary, AB",
+          "neighbourhood": "Dover",
+          "organizer": "Calgary Pub & Restaurant",
+          "categories": [
+            "nightlife",
+            "music",
+            "family",
+            "food"
+          ],
+          "tags": [
+            "karaoke",
+            "weekly",
+            "pub night",
+            "all ages"
+          ],
+          "pricing": "unknown",
+          "sourceUrl": "https://www.calgarypubrestaurant.ca/",
+          "start": "2027-01-02T18:00:00-06:00",
+          "end": "2027-01-02T22:00:00-06:00"
+        }
+      },
+      {
+        "id": "calgary-pub-karaoke-2027-01-09",
+        "input": {
+          "kind": "event",
+          "title": "Saturday Karaoke at Calgary Pub & Restaurant",
+          "summary": "All-ages karaoke night at a neighbourhood pub in Dover, SE Calgary, Saturdays 6 to 10 pm, with any pizza $14.99.",
+          "description": "Calgary Pub & Restaurant in Dover hosts karaoke every Saturday from 6 to 10 pm, and this one is Saturday, January 9. Friends and family are welcome, kids included. Saturday's deal is any pizza for $14.99, and the pub has free parking, free darts and a pool table.\n\nThe pub is open every day from 1 pm to 1 am. Check the pub's Facebook page for holiday changes before you go.",
+          "venue": "Calgary Pub & Restaurant",
+          "address": "4501 26 Avenue SE, Calgary, AB",
+          "neighbourhood": "Dover",
+          "organizer": "Calgary Pub & Restaurant",
+          "categories": [
+            "nightlife",
+            "music",
+            "family",
+            "food"
+          ],
+          "tags": [
+            "karaoke",
+            "weekly",
+            "pub night",
+            "all ages"
+          ],
+          "pricing": "unknown",
+          "sourceUrl": "https://www.calgarypubrestaurant.ca/",
+          "start": "2027-01-09T18:00:00-06:00",
+          "end": "2027-01-09T22:00:00-06:00"
+        }
+      },
+      {
+        "id": "calgary-pub-karaoke-2027-01-16",
+        "input": {
+          "kind": "event",
+          "title": "Saturday Karaoke at Calgary Pub & Restaurant",
+          "summary": "All-ages karaoke night at a neighbourhood pub in Dover, SE Calgary, Saturdays 6 to 10 pm, with any pizza $14.99.",
+          "description": "Calgary Pub & Restaurant in Dover hosts karaoke every Saturday from 6 to 10 pm, and this one is Saturday, January 16. Friends and family are welcome, kids included. Saturday's deal is any pizza for $14.99, and the pub has free parking, free darts and a pool table.\n\nThe pub is open every day from 1 pm to 1 am. Check the pub's Facebook page for holiday changes before you go.",
+          "venue": "Calgary Pub & Restaurant",
+          "address": "4501 26 Avenue SE, Calgary, AB",
+          "neighbourhood": "Dover",
+          "organizer": "Calgary Pub & Restaurant",
+          "categories": [
+            "nightlife",
+            "music",
+            "family",
+            "food"
+          ],
+          "tags": [
+            "karaoke",
+            "weekly",
+            "pub night",
+            "all ages"
+          ],
+          "pricing": "unknown",
+          "sourceUrl": "https://www.calgarypubrestaurant.ca/",
+          "start": "2027-01-16T18:00:00-06:00",
+          "end": "2027-01-16T22:00:00-06:00"
+        }
+      },
+      {
+        "id": "calgary-pub-karaoke-2027-01-23",
+        "input": {
+          "kind": "event",
+          "title": "Saturday Karaoke at Calgary Pub & Restaurant",
+          "summary": "All-ages karaoke night at a neighbourhood pub in Dover, SE Calgary, Saturdays 6 to 10 pm, with any pizza $14.99.",
+          "description": "Calgary Pub & Restaurant in Dover hosts karaoke every Saturday from 6 to 10 pm, and this one is Saturday, January 23. Friends and family are welcome, kids included. Saturday's deal is any pizza for $14.99, and the pub has free parking, free darts and a pool table.\n\nThe pub is open every day from 1 pm to 1 am. Check the pub's Facebook page for holiday changes before you go.",
+          "venue": "Calgary Pub & Restaurant",
+          "address": "4501 26 Avenue SE, Calgary, AB",
+          "neighbourhood": "Dover",
+          "organizer": "Calgary Pub & Restaurant",
+          "categories": [
+            "nightlife",
+            "music",
+            "family",
+            "food"
+          ],
+          "tags": [
+            "karaoke",
+            "weekly",
+            "pub night",
+            "all ages"
+          ],
+          "pricing": "unknown",
+          "sourceUrl": "https://www.calgarypubrestaurant.ca/",
+          "start": "2027-01-23T18:00:00-06:00",
+          "end": "2027-01-23T22:00:00-06:00"
+        }
+      },
+      {
+        "id": "calgary-pub-karaoke-2027-01-30",
+        "input": {
+          "kind": "event",
+          "title": "Saturday Karaoke at Calgary Pub & Restaurant",
+          "summary": "All-ages karaoke night at a neighbourhood pub in Dover, SE Calgary, Saturdays 6 to 10 pm, with any pizza $14.99.",
+          "description": "Calgary Pub & Restaurant in Dover hosts karaoke every Saturday from 6 to 10 pm, and this one is Saturday, January 30. Friends and family are welcome, kids included. Saturday's deal is any pizza for $14.99, and the pub has free parking, free darts and a pool table.\n\nThe pub is open every day from 1 pm to 1 am. Check the pub's Facebook page for holiday changes before you go.",
+          "venue": "Calgary Pub & Restaurant",
+          "address": "4501 26 Avenue SE, Calgary, AB",
+          "neighbourhood": "Dover",
+          "organizer": "Calgary Pub & Restaurant",
+          "categories": [
+            "nightlife",
+            "music",
+            "family",
+            "food"
+          ],
+          "tags": [
+            "karaoke",
+            "weekly",
+            "pub night",
+            "all ages"
+          ],
+          "pricing": "unknown",
+          "sourceUrl": "https://www.calgarypubrestaurant.ca/",
+          "start": "2027-01-30T18:00:00-06:00",
+          "end": "2027-01-30T22:00:00-06:00"
+        }
+      }
+    ]
   }
 ]

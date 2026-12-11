@@ -10854,5 +10854,47 @@
         }
       }
     ]
+  },
+  {
+    "source": {
+      "id": "little-brown-jug-brass",
+      "name": "Little Brown Jug Brass",
+      "approved": true,
+      "hosts": [
+        "lbjbrass.com",
+        "www.lbjbrass.com"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "holiday-spirits-2026-12-17",
+        "input": {
+          "kind": "event",
+          "organizer": "Little Brown Jug Brass",
+          "sourceUrl": "https://lbjbrass.com/",
+          "categories": [
+            "music",
+            "holiday",
+            "nightlife"
+          ],
+          "tags": [
+            "brass band",
+            "live music",
+            "christmas",
+            "holiday show"
+          ],
+          "pricing": "paid",
+          "title": "Holiday Spirits! Little Brown Jug Brass at Ironwood",
+          "summary": "Little Brown Jug Brass brings its Holiday Spirits Christmas album to Ironwood Stage & Grill for a night of big brass and holiday favourites, 7:30 pm.",
+          "description": "Last year, Little Brown Jug Brass released Holiday Spirits, an album of Christmas music featuring “Christmas in New Orleans” and “My North Star Home.” This December the band brings that holiday spirit to Ironwood Stage & Grill for a live celebration: big brass, holiday favourites, playful interactions and the warmth that makes an LBJB show feel like a party.\n\nCall Ironwood at (403) 269-5581 or email reservations@ironwoodstage.ca to reserve a table.",
+          "venue": "Ironwood Stage & Grill",
+          "address": "1229 9 Ave SE, Calgary, AB",
+          "neighbourhood": "Inglewood",
+          "start": "2026-12-17T19:30:00-06:00",
+          "end": "2026-12-17T23:00:00-06:00"
+        }
+      }
+    ]
   }
 ]

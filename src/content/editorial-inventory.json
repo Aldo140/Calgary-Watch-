@@ -41534,6 +41534,165 @@
         "Canada-wide shipping"
       ],
       "email": "hello@kimisbakehouse.ca"
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-11T10:40:00-06:00",
+      "updatedAt": "2026-12-11T10:40:00-06:00",
+      "id": "biz-pups-and-yoga-calgary",
+      "slug": "pups-and-yoga-calgary",
+      "name": "Pups&Yoga Calgary",
+      "title": "Pups&Yoga Calgary",
+      "summary": "Puppy yoga in the Beltline: 30 minutes of beginner yoga, then yoga with puppies and cuddle time, weekend classes at $49.",
+      "description": "Pups&Yoga runs puppy yoga classes at its Calgary studio on 16 Avenue SW. Each hour-long session starts with 30 minutes of guided, beginner-friendly yoga, then 15 minutes of yoga alongside the puppies and 15 minutes of play and cuddle time. The breed is announced before each weekend. Classes run Saturdays and Sundays, usually at 10 am, 11:30 am, 1 pm and 2:30 pm, for ages 13 and up (8 and up with an adult). Gift cards and class passes are sold online.",
+      "categories": [
+        "wellness",
+        "recreation",
+        "family"
+      ],
+      "tags": [
+        "puppy yoga",
+        "yoga",
+        "puppies",
+        "beginner",
+        "gift cards",
+        "date idea",
+        "beltline"
+      ],
+      "address": "812 16 Ave SW, Unit B, Calgary, AB T2R 0S9",
+      "neighbourhood": "Beltline",
+      "website": "https://pupsandyoga.com/products/pupsandyoga-calgary",
+      "sources": [
+        {
+          "name": "Pups&Yoga Calgary",
+          "url": "https://pupsandyoga.com/products/pupsandyoga-calgary",
+          "kind": "official",
+          "retrievedAt": "2026-12-11T10:40:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://pupsandyoga.com/",
+        "instagram": "https://instagram.com/pupsandyoga"
+      },
+      "services": [
+        "Puppy yoga classes ($49)",
+        "Weekend classes",
+        "Class passes",
+        "Gift cards",
+        "Private events"
+      ],
+      "email": "info@pupsandyoga.com"
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-11T10:40:00-06:00",
+      "updatedAt": "2026-12-11T10:40:00-06:00",
+      "id": "biz-wholesale-candle-co",
+      "slug": "wholesale-candle-co",
+      "name": "Wholesale Candle Co.",
+      "title": "Wholesale Candle Co.",
+      "summary": "Calgary-made soy candles with permanent laser engraving on the jar and lid: custom candles for brands, events and gifting.",
+      "description": "Founder Riley Carlson pours candles in Calgary and laser engraves logos, names or designs straight onto the glass jar, the bamboo lid or both, so nothing peels or fades. Wholesale Candle Co. makes custom candles for businesses, events and gifting, in amber, matte black and matte white vessels, with refills and an automatic restock program for shops. Engraved QR codes can point to a website, booking page or promotion.",
+      "categories": [
+        "shopping",
+        "gifts"
+      ],
+      "tags": [
+        "candles",
+        "custom candles",
+        "laser engraving",
+        "corporate gifts",
+        "wedding favours",
+        "gifts",
+        "valentines",
+        "wholesale"
+      ],
+      "address": "Calgary, AB (online shop)",
+      "website": "https://www.wholesalecandles.ca/",
+      "sources": [
+        {
+          "name": "Wholesale Candle Co.",
+          "url": "https://www.wholesalecandles.ca/pages/about-us",
+          "kind": "official",
+          "retrievedAt": "2026-12-11T10:40:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://www.wholesalecandles.ca/"
+      },
+      "services": [
+        "Laser-engraved custom candles",
+        "Candles for events and gifting",
+        "Wholesale for shops",
+        "Refills",
+        "Automatic restock program"
+      ],
+      "email": "hello@wholesalecandles.ca",
+      "phone": "403-462-0423"
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-11T10:40:00-06:00",
+      "updatedAt": "2026-12-11T10:40:00-06:00",
+      "id": "biz-lowens-skincare",
+      "slug": "lowens-skincare",
+      "name": "Lowen's Skincare",
+      "title": "Lowen's Skincare",
+      "summary": "Pharmacist-formulated natural skincare made by a Calgary family: balms, gentle vegan cleansers, scrubs, lip balms and face creams.",
+      "description": "Lowen's is a family-owned Calgary skincare company whose products are formulated by a pharmacist. The range covers all-purpose balms, moisturizers, gentle vegan cleansers, exfoliating scrubs, lip balms, face creams and hair care, with lines for sensitive skin, moms and babies, and men. Several products are EWG Verified. Shop online with shipping, or find Lowen's at local retailers.",
+      "categories": [
+        "shopping",
+        "wellness"
+      ],
+      "tags": [
+        "skincare",
+        "natural skincare",
+        "sensitive skin",
+        "vegan",
+        "family owned",
+        "gifts",
+        "made in calgary"
+      ],
+      "address": "Calgary, AB (online shop and local retailers)",
+      "website": "https://www.lowens.ca/",
+      "sources": [
+        {
+          "name": "Lowen's Skincare",
+          "url": "https://www.lowens.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-11T10:40:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://www.lowens.ca/",
+        "instagram": "https://instagram.com/lowensskincare"
+      },
+      "services": [
+        "Pharmacist-formulated skincare",
+        "Sensitive skin line",
+        "Moms and babies",
+        "Men's skincare",
+        "Gift cards"
+      ],
+      "email": "info@lowens.ca"
     }
   ]
 }

@@ -10228,5 +10228,453 @@
         }
       }
     ]
+  },
+  {
+    "source": {
+      "id": "pups-and-yoga-calgary",
+      "name": "Pups&Yoga Calgary",
+      "approved": true,
+      "hosts": [
+        "pupsandyoga.com"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "pups-and-yoga-calgary-2026-12-12",
+        "input": {
+          "kind": "event",
+          "title": "Puppy Yoga with Frenchies (Pups&Yoga Calgary)",
+          "summary": "Beginner yoga followed by yoga and cuddle time with puppies (Frenchies) at the Pups&Yoga studio on 16 Ave SW. Classes at 10 am, 11:30 am, 1 pm and 2:30 pm.",
+          "description": "Each hour-long Pups&Yoga class starts with 30 minutes of guided, beginner-friendly yoga, then 15 minutes of yoga with the puppies and 15 minutes of play and cuddle time. Class times are 10 am, 11:30 am, 1 pm and 2:30 pm; some sell out, so check availability when booking. Tickets are $49 and non-refundable, with free date changes up to 48 hours before. Ages 13 and up (8 and up with an adult). Breed for this date: Frenchies, as announced by the studio (subject to change).",
+          "organizer": "Pups&Yoga",
+          "venue": "Pups&Yoga Calgary",
+          "address": "812 16 Ave SW, Unit B, Calgary, AB T2R 0S9",
+          "neighbourhood": "Beltline",
+          "categories": [
+            "family",
+            "wellness",
+            "recreation"
+          ],
+          "tags": [
+            "puppy yoga",
+            "yoga",
+            "puppies",
+            "date idea"
+          ],
+          "pricing": "paid",
+          "tickets": "https://pupsandyoga.com/products/pupsandyoga-calgary",
+          "sourceUrl": "https://pupsandyoga.com/products/pupsandyoga-calgary",
+          "start": "2026-12-12T10:00:00-06:00",
+          "end": "2026-12-12T15:30:00-06:00"
+        }
+      },
+      {
+        "id": "pups-and-yoga-calgary-2026-12-13",
+        "input": {
+          "kind": "event",
+          "title": "Puppy Yoga with Frenchies (Pups&Yoga Calgary)",
+          "summary": "Beginner yoga followed by yoga and cuddle time with puppies (Frenchies) at the Pups&Yoga studio on 16 Ave SW. Classes at 10 am, 11:30 am, 1 pm and 2:30 pm.",
+          "description": "Each hour-long Pups&Yoga class starts with 30 minutes of guided, beginner-friendly yoga, then 15 minutes of yoga with the puppies and 15 minutes of play and cuddle time. Class times are 10 am, 11:30 am, 1 pm and 2:30 pm; some sell out, so check availability when booking. Tickets are $49 and non-refundable, with free date changes up to 48 hours before. Ages 13 and up (8 and up with an adult). Breed for this date: Frenchies, as announced by the studio (subject to change).",
+          "organizer": "Pups&Yoga",
+          "venue": "Pups&Yoga Calgary",
+          "address": "812 16 Ave SW, Unit B, Calgary, AB T2R 0S9",
+          "neighbourhood": "Beltline",
+          "categories": [
+            "family",
+            "wellness",
+            "recreation"
+          ],
+          "tags": [
+            "puppy yoga",
+            "yoga",
+            "puppies",
+            "date idea"
+          ],
+          "pricing": "paid",
+          "tickets": "https://pupsandyoga.com/products/pupsandyoga-calgary",
+          "sourceUrl": "https://pupsandyoga.com/products/pupsandyoga-calgary",
+          "start": "2026-12-13T10:00:00-06:00",
+          "end": "2026-12-13T15:30:00-06:00"
+        }
+      },
+      {
+        "id": "pups-and-yoga-calgary-2026-12-19",
+        "input": {
+          "kind": "event",
+          "title": "Puppy Yoga with Frenchies (Pups&Yoga Calgary)",
+          "summary": "Beginner yoga followed by yoga and cuddle time with puppies (Frenchies) at the Pups&Yoga studio on 16 Ave SW. Classes at 10 am, 11:30 am, 1 pm and 2:30 pm.",
+          "description": "Each hour-long Pups&Yoga class starts with 30 minutes of guided, beginner-friendly yoga, then 15 minutes of yoga with the puppies and 15 minutes of play and cuddle time. Class times are 10 am, 11:30 am, 1 pm and 2:30 pm; some sell out, so check availability when booking. Tickets are $49 and non-refundable, with free date changes up to 48 hours before. Ages 13 and up (8 and up with an adult). Breed for this date: Frenchies, as announced by the studio (subject to change).",
+          "organizer": "Pups&Yoga",
+          "venue": "Pups&Yoga Calgary",
+          "address": "812 16 Ave SW, Unit B, Calgary, AB T2R 0S9",
+          "neighbourhood": "Beltline",
+          "categories": [
+            "family",
+            "wellness",
+            "recreation"
+          ],
+          "tags": [
+            "puppy yoga",
+            "yoga",
+            "puppies",
+            "date idea"
+          ],
+          "pricing": "paid",
+          "tickets": "https://pupsandyoga.com/products/pupsandyoga-calgary",
+          "sourceUrl": "https://pupsandyoga.com/products/pupsandyoga-calgary",
+          "start": "2026-12-19T10:00:00-06:00",
+          "end": "2026-12-19T15:30:00-06:00"
+        }
+      },
+      {
+        "id": "pups-and-yoga-calgary-2026-12-20",
+        "input": {
+          "kind": "event",
+          "title": "Puppy Yoga with Frenchies (Pups&Yoga Calgary)",
+          "summary": "Beginner yoga followed by yoga and cuddle time with puppies (Frenchies) at the Pups&Yoga studio on 16 Ave SW. Classes at 10 am, 11:30 am, 1 pm and 2:30 pm.",
+          "description": "Each hour-long Pups&Yoga class starts with 30 minutes of guided, beginner-friendly yoga, then 15 minutes of yoga with the puppies and 15 minutes of play and cuddle time. Class times are 10 am, 11:30 am, 1 pm and 2:30 pm; some sell out, so check availability when booking. Tickets are $49 and non-refundable, with free date changes up to 48 hours before. Ages 13 and up (8 and up with an adult). Breed for this date: Frenchies, as announced by the studio (subject to change).",
+          "organizer": "Pups&Yoga",
+          "venue": "Pups&Yoga Calgary",
+          "address": "812 16 Ave SW, Unit B, Calgary, AB T2R 0S9",
+          "neighbourhood": "Beltline",
+          "categories": [
+            "family",
+            "wellness",
+            "recreation"
+          ],
+          "tags": [
+            "puppy yoga",
+            "yoga",
+            "puppies",
+            "date idea"
+          ],
+          "pricing": "paid",
+          "tickets": "https://pupsandyoga.com/products/pupsandyoga-calgary",
+          "sourceUrl": "https://pupsandyoga.com/products/pupsandyoga-calgary",
+          "start": "2026-12-20T10:00:00-06:00",
+          "end": "2026-12-20T15:30:00-06:00"
+        }
+      },
+      {
+        "id": "pups-and-yoga-calgary-2026-12-26",
+        "input": {
+          "kind": "event",
+          "title": "Puppy Yoga with Golden Retrievers (Pups&Yoga Calgary)",
+          "summary": "Beginner yoga followed by yoga and cuddle time with puppies (Golden Retrievers) at the Pups&Yoga studio on 16 Ave SW. Classes at 10 am, 11:30 am, 1 pm and 2:30 pm.",
+          "description": "Each hour-long Pups&Yoga class starts with 30 minutes of guided, beginner-friendly yoga, then 15 minutes of yoga with the puppies and 15 minutes of play and cuddle time. Class times are 10 am, 11:30 am, 1 pm and 2:30 pm; some sell out, so check availability when booking. Tickets are $49 and non-refundable, with free date changes up to 48 hours before. Ages 13 and up (8 and up with an adult). Breed for this date: Golden Retrievers, as announced by the studio (subject to change).",
+          "organizer": "Pups&Yoga",
+          "venue": "Pups&Yoga Calgary",
+          "address": "812 16 Ave SW, Unit B, Calgary, AB T2R 0S9",
+          "neighbourhood": "Beltline",
+          "categories": [
+            "family",
+            "wellness",
+            "recreation"
+          ],
+          "tags": [
+            "puppy yoga",
+            "yoga",
+            "puppies",
+            "date idea"
+          ],
+          "pricing": "paid",
+          "tickets": "https://pupsandyoga.com/products/pupsandyoga-calgary",
+          "sourceUrl": "https://pupsandyoga.com/products/pupsandyoga-calgary",
+          "start": "2026-12-26T10:00:00-06:00",
+          "end": "2026-12-26T15:30:00-06:00"
+        }
+      },
+      {
+        "id": "pups-and-yoga-calgary-2027-01-02",
+        "input": {
+          "kind": "event",
+          "title": "Puppy Yoga (Pups&Yoga Calgary)",
+          "summary": "Beginner yoga followed by yoga and cuddle time with puppies at the Pups&Yoga studio on 16 Ave SW. Classes at 10 am, 11:30 am, 1 pm and 2:30 pm.",
+          "description": "Each hour-long Pups&Yoga class starts with 30 minutes of guided, beginner-friendly yoga, then 15 minutes of yoga with the puppies and 15 minutes of play and cuddle time. Class times are 10 am, 11:30 am, 1 pm and 2:30 pm; some sell out, so check availability when booking. Tickets are $49 and non-refundable, with free date changes up to 48 hours before. Ages 13 and up (8 and up with an adult).",
+          "organizer": "Pups&Yoga",
+          "venue": "Pups&Yoga Calgary",
+          "address": "812 16 Ave SW, Unit B, Calgary, AB T2R 0S9",
+          "neighbourhood": "Beltline",
+          "categories": [
+            "family",
+            "wellness",
+            "recreation"
+          ],
+          "tags": [
+            "puppy yoga",
+            "yoga",
+            "puppies",
+            "date idea"
+          ],
+          "pricing": "paid",
+          "tickets": "https://pupsandyoga.com/products/pupsandyoga-calgary",
+          "sourceUrl": "https://pupsandyoga.com/products/pupsandyoga-calgary",
+          "start": "2027-01-02T10:00:00-06:00",
+          "end": "2027-01-02T15:30:00-06:00"
+        }
+      },
+      {
+        "id": "pups-and-yoga-calgary-2027-01-03",
+        "input": {
+          "kind": "event",
+          "title": "Puppy Yoga (Pups&Yoga Calgary)",
+          "summary": "Beginner yoga followed by yoga and cuddle time with puppies at the Pups&Yoga studio on 16 Ave SW. Classes at 10 am, 11:30 am, 1 pm and 2:30 pm.",
+          "description": "Each hour-long Pups&Yoga class starts with 30 minutes of guided, beginner-friendly yoga, then 15 minutes of yoga with the puppies and 15 minutes of play and cuddle time. Class times are 10 am, 11:30 am, 1 pm and 2:30 pm; some sell out, so check availability when booking. Tickets are $49 and non-refundable, with free date changes up to 48 hours before. Ages 13 and up (8 and up with an adult).",
+          "organizer": "Pups&Yoga",
+          "venue": "Pups&Yoga Calgary",
+          "address": "812 16 Ave SW, Unit B, Calgary, AB T2R 0S9",
+          "neighbourhood": "Beltline",
+          "categories": [
+            "family",
+            "wellness",
+            "recreation"
+          ],
+          "tags": [
+            "puppy yoga",
+            "yoga",
+            "puppies",
+            "date idea"
+          ],
+          "pricing": "paid",
+          "tickets": "https://pupsandyoga.com/products/pupsandyoga-calgary",
+          "sourceUrl": "https://pupsandyoga.com/products/pupsandyoga-calgary",
+          "start": "2027-01-03T10:00:00-06:00",
+          "end": "2027-01-03T15:30:00-06:00"
+        }
+      },
+      {
+        "id": "pups-and-yoga-calgary-2027-01-09",
+        "input": {
+          "kind": "event",
+          "title": "Puppy Yoga with Bulldogs (Pups&Yoga Calgary)",
+          "summary": "Beginner yoga followed by yoga and cuddle time with puppies (Bulldogs) at the Pups&Yoga studio on 16 Ave SW. Classes at 10 am, 11:30 am, 1 pm and 2:30 pm.",
+          "description": "Each hour-long Pups&Yoga class starts with 30 minutes of guided, beginner-friendly yoga, then 15 minutes of yoga with the puppies and 15 minutes of play and cuddle time. Class times are 10 am, 11:30 am, 1 pm and 2:30 pm; some sell out, so check availability when booking. Tickets are $49 and non-refundable, with free date changes up to 48 hours before. Ages 13 and up (8 and up with an adult). Breed for this date: Bulldogs, as announced by the studio (subject to change).",
+          "organizer": "Pups&Yoga",
+          "venue": "Pups&Yoga Calgary",
+          "address": "812 16 Ave SW, Unit B, Calgary, AB T2R 0S9",
+          "neighbourhood": "Beltline",
+          "categories": [
+            "family",
+            "wellness",
+            "recreation"
+          ],
+          "tags": [
+            "puppy yoga",
+            "yoga",
+            "puppies",
+            "date idea"
+          ],
+          "pricing": "paid",
+          "tickets": "https://pupsandyoga.com/products/pupsandyoga-calgary",
+          "sourceUrl": "https://pupsandyoga.com/products/pupsandyoga-calgary",
+          "start": "2027-01-09T10:00:00-06:00",
+          "end": "2027-01-09T15:30:00-06:00"
+        }
+      },
+      {
+        "id": "pups-and-yoga-calgary-2027-01-10",
+        "input": {
+          "kind": "event",
+          "title": "Puppy Yoga with Bulldogs (Pups&Yoga Calgary)",
+          "summary": "Beginner yoga followed by yoga and cuddle time with puppies (Bulldogs) at the Pups&Yoga studio on 16 Ave SW. Classes at 10 am, 11:30 am, 1 pm and 2:30 pm.",
+          "description": "Each hour-long Pups&Yoga class starts with 30 minutes of guided, beginner-friendly yoga, then 15 minutes of yoga with the puppies and 15 minutes of play and cuddle time. Class times are 10 am, 11:30 am, 1 pm and 2:30 pm; some sell out, so check availability when booking. Tickets are $49 and non-refundable, with free date changes up to 48 hours before. Ages 13 and up (8 and up with an adult). Breed for this date: Bulldogs, as announced by the studio (subject to change).",
+          "organizer": "Pups&Yoga",
+          "venue": "Pups&Yoga Calgary",
+          "address": "812 16 Ave SW, Unit B, Calgary, AB T2R 0S9",
+          "neighbourhood": "Beltline",
+          "categories": [
+            "family",
+            "wellness",
+            "recreation"
+          ],
+          "tags": [
+            "puppy yoga",
+            "yoga",
+            "puppies",
+            "date idea"
+          ],
+          "pricing": "paid",
+          "tickets": "https://pupsandyoga.com/products/pupsandyoga-calgary",
+          "sourceUrl": "https://pupsandyoga.com/products/pupsandyoga-calgary",
+          "start": "2027-01-10T10:00:00-06:00",
+          "end": "2027-01-10T15:30:00-06:00"
+        }
+      },
+      {
+        "id": "pups-and-yoga-calgary-2027-01-16",
+        "input": {
+          "kind": "event",
+          "title": "Puppy Yoga with Bulldogs (Pups&Yoga Calgary)",
+          "summary": "Beginner yoga followed by yoga and cuddle time with puppies (Bulldogs) at the Pups&Yoga studio on 16 Ave SW. Classes at 10 am, 11:30 am, 1 pm and 2:30 pm.",
+          "description": "Each hour-long Pups&Yoga class starts with 30 minutes of guided, beginner-friendly yoga, then 15 minutes of yoga with the puppies and 15 minutes of play and cuddle time. Class times are 10 am, 11:30 am, 1 pm and 2:30 pm; some sell out, so check availability when booking. Tickets are $49 and non-refundable, with free date changes up to 48 hours before. Ages 13 and up (8 and up with an adult). Breed for this date: Bulldogs, as announced by the studio (subject to change).",
+          "organizer": "Pups&Yoga",
+          "venue": "Pups&Yoga Calgary",
+          "address": "812 16 Ave SW, Unit B, Calgary, AB T2R 0S9",
+          "neighbourhood": "Beltline",
+          "categories": [
+            "family",
+            "wellness",
+            "recreation"
+          ],
+          "tags": [
+            "puppy yoga",
+            "yoga",
+            "puppies",
+            "date idea"
+          ],
+          "pricing": "paid",
+          "tickets": "https://pupsandyoga.com/products/pupsandyoga-calgary",
+          "sourceUrl": "https://pupsandyoga.com/products/pupsandyoga-calgary",
+          "start": "2027-01-16T10:00:00-06:00",
+          "end": "2027-01-16T15:30:00-06:00"
+        }
+      },
+      {
+        "id": "pups-and-yoga-calgary-2027-01-17",
+        "input": {
+          "kind": "event",
+          "title": "Puppy Yoga with Bulldogs (Pups&Yoga Calgary)",
+          "summary": "Beginner yoga followed by yoga and cuddle time with puppies (Bulldogs) at the Pups&Yoga studio on 16 Ave SW. Classes at 10 am, 11:30 am, 1 pm and 2:30 pm.",
+          "description": "Each hour-long Pups&Yoga class starts with 30 minutes of guided, beginner-friendly yoga, then 15 minutes of yoga with the puppies and 15 minutes of play and cuddle time. Class times are 10 am, 11:30 am, 1 pm and 2:30 pm; some sell out, so check availability when booking. Tickets are $49 and non-refundable, with free date changes up to 48 hours before. Ages 13 and up (8 and up with an adult). Breed for this date: Bulldogs, as announced by the studio (subject to change).",
+          "organizer": "Pups&Yoga",
+          "venue": "Pups&Yoga Calgary",
+          "address": "812 16 Ave SW, Unit B, Calgary, AB T2R 0S9",
+          "neighbourhood": "Beltline",
+          "categories": [
+            "family",
+            "wellness",
+            "recreation"
+          ],
+          "tags": [
+            "puppy yoga",
+            "yoga",
+            "puppies",
+            "date idea"
+          ],
+          "pricing": "paid",
+          "tickets": "https://pupsandyoga.com/products/pupsandyoga-calgary",
+          "sourceUrl": "https://pupsandyoga.com/products/pupsandyoga-calgary",
+          "start": "2027-01-17T10:00:00-06:00",
+          "end": "2027-01-17T15:30:00-06:00"
+        }
+      },
+      {
+        "id": "pups-and-yoga-calgary-2027-01-23",
+        "input": {
+          "kind": "event",
+          "title": "Puppy Yoga with Bulldogs (Pups&Yoga Calgary)",
+          "summary": "Beginner yoga followed by yoga and cuddle time with puppies (Bulldogs) at the Pups&Yoga studio on 16 Ave SW. Classes at 10 am, 11:30 am, 1 pm and 2:30 pm.",
+          "description": "Each hour-long Pups&Yoga class starts with 30 minutes of guided, beginner-friendly yoga, then 15 minutes of yoga with the puppies and 15 minutes of play and cuddle time. Class times are 10 am, 11:30 am, 1 pm and 2:30 pm; some sell out, so check availability when booking. Tickets are $49 and non-refundable, with free date changes up to 48 hours before. Ages 13 and up (8 and up with an adult). Breed for this date: Bulldogs, as announced by the studio (subject to change).",
+          "organizer": "Pups&Yoga",
+          "venue": "Pups&Yoga Calgary",
+          "address": "812 16 Ave SW, Unit B, Calgary, AB T2R 0S9",
+          "neighbourhood": "Beltline",
+          "categories": [
+            "family",
+            "wellness",
+            "recreation"
+          ],
+          "tags": [
+            "puppy yoga",
+            "yoga",
+            "puppies",
+            "date idea"
+          ],
+          "pricing": "paid",
+          "tickets": "https://pupsandyoga.com/products/pupsandyoga-calgary",
+          "sourceUrl": "https://pupsandyoga.com/products/pupsandyoga-calgary",
+          "start": "2027-01-23T10:00:00-06:00",
+          "end": "2027-01-23T15:30:00-06:00"
+        }
+      },
+      {
+        "id": "pups-and-yoga-calgary-2027-01-24",
+        "input": {
+          "kind": "event",
+          "title": "Puppy Yoga with Bulldogs (Pups&Yoga Calgary)",
+          "summary": "Beginner yoga followed by yoga and cuddle time with puppies (Bulldogs) at the Pups&Yoga studio on 16 Ave SW. Classes at 10 am, 11:30 am, 1 pm and 2:30 pm.",
+          "description": "Each hour-long Pups&Yoga class starts with 30 minutes of guided, beginner-friendly yoga, then 15 minutes of yoga with the puppies and 15 minutes of play and cuddle time. Class times are 10 am, 11:30 am, 1 pm and 2:30 pm; some sell out, so check availability when booking. Tickets are $49 and non-refundable, with free date changes up to 48 hours before. Ages 13 and up (8 and up with an adult). Breed for this date: Bulldogs, as announced by the studio (subject to change).",
+          "organizer": "Pups&Yoga",
+          "venue": "Pups&Yoga Calgary",
+          "address": "812 16 Ave SW, Unit B, Calgary, AB T2R 0S9",
+          "neighbourhood": "Beltline",
+          "categories": [
+            "family",
+            "wellness",
+            "recreation"
+          ],
+          "tags": [
+            "puppy yoga",
+            "yoga",
+            "puppies",
+            "date idea"
+          ],
+          "pricing": "paid",
+          "tickets": "https://pupsandyoga.com/products/pupsandyoga-calgary",
+          "sourceUrl": "https://pupsandyoga.com/products/pupsandyoga-calgary",
+          "start": "2027-01-24T10:00:00-06:00",
+          "end": "2027-01-24T15:30:00-06:00"
+        }
+      },
+      {
+        "id": "pups-and-yoga-calgary-2027-01-30",
+        "input": {
+          "kind": "event",
+          "title": "Puppy Yoga (Pups&Yoga Calgary)",
+          "summary": "Beginner yoga followed by yoga and cuddle time with puppies at the Pups&Yoga studio on 16 Ave SW. Classes at 10 am, 11:30 am, 1 pm and 2:30 pm.",
+          "description": "Each hour-long Pups&Yoga class starts with 30 minutes of guided, beginner-friendly yoga, then 15 minutes of yoga with the puppies and 15 minutes of play and cuddle time. Class times are 10 am, 11:30 am, 1 pm and 2:30 pm; some sell out, so check availability when booking. Tickets are $49 and non-refundable, with free date changes up to 48 hours before. Ages 13 and up (8 and up with an adult).",
+          "organizer": "Pups&Yoga",
+          "venue": "Pups&Yoga Calgary",
+          "address": "812 16 Ave SW, Unit B, Calgary, AB T2R 0S9",
+          "neighbourhood": "Beltline",
+          "categories": [
+            "family",
+            "wellness",
+            "recreation"
+          ],
+          "tags": [
+            "puppy yoga",
+            "yoga",
+            "puppies",
+            "date idea"
+          ],
+          "pricing": "paid",
+          "tickets": "https://pupsandyoga.com/products/pupsandyoga-calgary",
+          "sourceUrl": "https://pupsandyoga.com/products/pupsandyoga-calgary",
+          "start": "2027-01-30T10:00:00-06:00",
+          "end": "2027-01-30T15:30:00-06:00"
+        }
+      },
+      {
+        "id": "pups-and-yoga-calgary-2027-01-31",
+        "input": {
+          "kind": "event",
+          "title": "Puppy Yoga (Pups&Yoga Calgary)",
+          "summary": "Beginner yoga followed by yoga and cuddle time with puppies at the Pups&Yoga studio on 16 Ave SW. Classes at 10 am, 11:30 am, 1 pm and 2:30 pm.",
+          "description": "Each hour-long Pups&Yoga class starts with 30 minutes of guided, beginner-friendly yoga, then 15 minutes of yoga with the puppies and 15 minutes of play and cuddle time. Class times are 10 am, 11:30 am, 1 pm and 2:30 pm; some sell out, so check availability when booking. Tickets are $49 and non-refundable, with free date changes up to 48 hours before. Ages 13 and up (8 and up with an adult).",
+          "organizer": "Pups&Yoga",
+          "venue": "Pups&Yoga Calgary",
+          "address": "812 16 Ave SW, Unit B, Calgary, AB T2R 0S9",
+          "neighbourhood": "Beltline",
+          "categories": [
+            "family",
+            "wellness",
+            "recreation"
+          ],
+          "tags": [
+            "puppy yoga",
+            "yoga",
+            "puppies",
+            "date idea"
+          ],
+          "pricing": "paid",
+          "tickets": "https://pupsandyoga.com/products/pupsandyoga-calgary",
+          "sourceUrl": "https://pupsandyoga.com/products/pupsandyoga-calgary",
+          "start": "2027-01-31T10:00:00-06:00",
+          "end": "2027-01-31T15:30:00-06:00"
+        }
+      }
+    ]
   }
 ]

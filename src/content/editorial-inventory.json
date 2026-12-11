@@ -41893,6 +41893,57 @@
       ],
       "email": "mike@mikemiles.com",
       "phone": "403-244-8424"
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-11T14:05:00-06:00",
+      "updatedAt": "2026-12-11T14:05:00-06:00",
+      "id": "biz-calgary-chito-ryu",
+      "slug": "calgary-chito-ryu",
+      "name": "Calgary Chito Ryu Karate",
+      "title": "Calgary Chito Ryu Karate",
+      "summary": "Traditional karate club in Capitol Hill since 1980 where parents and kids can train together. Three-week free trial; kids classes restart Jan 6, 6:30 to 7:30 pm.",
+      "description": "Calgary Chito Ryu Karate has taught Calgarians since 1980 out of the Capitol Hill Community Association. Chito-Ryu is one of the oldest karate styles in Canada, with a focus on good manners, self-discipline, fitness and self-defence. No experience, special athletic ability or flexibility is needed, all ages are welcome, and parents and kids can train together. New students can try it free for three weeks. Kids classes start back up on January 6, 2027, from 6:30 to 7:30 pm.",
+      "categories": [
+        "recreation",
+        "family"
+      ],
+      "tags": [
+        "karate",
+        "martial arts",
+        "kids",
+        "family",
+        "beginner friendly",
+        "free trial",
+        "new year"
+      ],
+      "address": "1531 21 Ave NW, Calgary, AB",
+      "neighbourhood": "Capitol Hill",
+      "website": "https://www.calgarychitoryu.com/",
+      "sources": [
+        {
+          "name": "Calgary Chito Ryu Karate",
+          "url": "https://www.calgarychitoryu.com/contact",
+          "kind": "official",
+          "retrievedAt": "2026-12-11T14:05:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://www.calgarychitoryu.com/"
+      },
+      "services": [
+        "Three-week free trial",
+        "Youth classes",
+        "Adult classes",
+        "Parents and kids training together"
+      ],
+      "email": "benhewitt2012@gmail.com"
     }
   ]
 }

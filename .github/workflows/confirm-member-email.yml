@@ -1,0 +1,36 @@
+name: Confirm member email
+
+# Run by hand when someone has proven they own a mailbox (they wrote to us from
+# it) but our verification email never arrived. Report-only unless apply.
+on:
+  workflow_dispatch:
+    inputs:
+      email:
+        description: Account email
+        required: true
+      apply:
+        description: Mark the email verified (otherwise report only)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  confirm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx tsx scripts/claims/confirm-member-email.ts "$EMAIL" ${APPLY:+--apply}
+        env:
+          EMAIL: ${{ inputs.email }}
+          APPLY: ${{ inputs.apply && '1' || '' }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIRESTORE_DATABASE_ID: ${{ secrets.VITE_FIRESTORE_DATABASE_ID }}

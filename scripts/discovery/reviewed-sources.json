@@ -4465,6 +4465,61 @@
           "sourceUrl": "https://www.eventbrite.ca/e/stand-up-comedy-workshop-6-classes-wednesdays-october-28-2026-calgary-tickets-2001281111678",
           "ticketSaleStatus": "on-sale"
         }
+      },
+      {
+        "id": "christmas-show-2026-12-18",
+        "input": {
+          "kind": "event",
+          "organizer": "FunnyFest Calgary Comedy Festival",
+          "sourceUrl": "https://funnyfest.com/",
+          "categories": [
+            "arts",
+            "comedy",
+            "nightlife"
+          ],
+          "tags": [
+            "stand-up comedy",
+            "christmas",
+            "holiday show"
+          ],
+          "pricing": "paid",
+          "title": "26th Annual FunnyFest Comedy Christmas Show (Canadian Brewhouse Township)",
+          "summary": "FunnyFest's Christmas stand-up show at The Canadian Brewhouse in Township Shopping Centre, 8 pm (doors 7 pm).",
+          "description": "The 26th annual FunnyFest Comedy Christmas Show, produced by the FunnyFest Comedy Society, comes to The Canadian Brewhouse at Township Shopping Centre (210 Avenue and Macleod Trail SE). Doors open at 7 pm and the show starts at 8 pm.\n\nTickets and line-up details are on FunnyFest.com. A second Christmas show runs the next night at The Canadian Brewhouse University District.",
+          "venue": "The Canadian Brewhouse (Township Shopping Centre)",
+          "address": "80 Longview Common SE, Calgary, AB",
+          "start": "2026-12-18T20:00:00-06:00",
+          "end": "2026-12-18T22:00:00-06:00",
+          "endTimeEstimated": true
+        }
+      },
+      {
+        "id": "christmas-show-2026-12-19",
+        "input": {
+          "kind": "event",
+          "organizer": "FunnyFest Calgary Comedy Festival",
+          "sourceUrl": "https://funnyfest.com/",
+          "categories": [
+            "arts",
+            "comedy",
+            "nightlife"
+          ],
+          "tags": [
+            "stand-up comedy",
+            "christmas",
+            "holiday show"
+          ],
+          "pricing": "paid",
+          "title": "26th Annual FunnyFest Comedy Christmas Show (Canadian Brewhouse University District)",
+          "summary": "FunnyFest's Christmas stand-up show at The Canadian Brewhouse in University District, 6 pm (doors 5 pm).",
+          "description": "The 26th annual FunnyFest Comedy Christmas Show, produced by the FunnyFest Comedy Society, comes to The Canadian Brewhouse in University District. Doors open at 5 pm and the show starts at 6 pm.\n\nTickets and line-up details are on FunnyFest.com. The show also runs the night before at The Canadian Brewhouse in Township Shopping Centre.",
+          "venue": "The Canadian Brewhouse (University District)",
+          "address": "3953 University Avenue NW, Calgary, AB",
+          "neighbourhood": "University District",
+          "start": "2026-12-19T18:00:00-06:00",
+          "end": "2026-12-19T20:00:00-06:00",
+          "endTimeEstimated": true
+        }
       }
     ]
   },

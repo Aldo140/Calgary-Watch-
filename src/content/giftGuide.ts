@@ -168,4 +168,32 @@ export const GIFT_PICKS: GiftPick[] = [
     ready: true,
     added: '2026-12-10',
   },
+  {
+    id: 'hammer-and-chip',
+    shop: 'Hammer & Chip Coffee',
+    gift: 'Starlight Blend, holiday light roast (340 g)',
+    price: '$20.95',
+    kind: 'Drinks',
+    line: 'A limited-edition coffee from Yirgacheffe, Ethiopia: a silky, sweet and floral welcome to the holiday season, with hints of vanilla, honey, sweet peach and delicate flowers, from small family farms.',
+    url: 'https://hammerandchip.com/',
+    where: 'Order online, roasted to order with fast, free local delivery',
+    image: { src: '/images/gift-guide/hammer-and-chip-starlight.webp', alt: 'A bag of Hammer & Chip Starlight Blend light roast coffee, 340 grams' },
+    // David sent the gift, price, copy and photo Dec 10 (asked us to use them as is).
+    ready: true,
+    added: '2026-12-10',
+  },
+  {
+    id: 'be-brave',
+    shop: 'Be Brave',
+    gift: 'Home fragrance in a handmade concrete jar, Neroli + Lemon',
+    price: '$50',
+    kind: 'Style',
+    line: 'A warm, delicious-smelling home fragrance in a handmade concrete jar brought from Ukraine. The jar is made to be kept: buy a refill when it runs out, so the gift lives on long after the holidays.',
+    url: 'https://bebraveukrainian.ca/products/home-fragrance-neroli-lemon',
+    where: 'Be Brave concept store, 1018 9 Ave SE (Inglewood), or online',
+    image: { src: '/images/gift-guide/be-brave-neroli-lemon.webp', alt: 'Neroli + Lemon home fragrance with a concrete cap, reeds and its box beside a lemon' },
+    // Yana sent the gift, price, link and photo Dec 10. Be Brave represents 50+ Ukrainian designer brands.
+    ready: true,
+    added: '2026-12-10',
+  },
 ];

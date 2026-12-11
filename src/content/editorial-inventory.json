@@ -41069,6 +41069,271 @@
           "retrievedAt": "2026-12-06T19:45:00Z"
         }
       ]
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-10T23:45:00-06:00",
+      "updatedAt": "2026-12-10T23:45:00-06:00",
+      "id": "biz-humane-the-thrift-store",
+      "slug": "humane-the-thrift-store",
+      "name": "Humane The Thrift Store",
+      "title": "Humane The Thrift Store",
+      "summary": "A curated Kensington thrift store with affordable clothing, accessories and home goods.",
+      "description": "Humane The Thrift Store is a curated thrift shop on Kensington Road built on the idea that fashion should be affordable, accessible and kind to the planet. Expect quality second-hand clothing, accessories and home goods, plus one-off finds like their vintage 90s Marilyn Monroe gift bags. Stock changes all the time, so drop in or follow their Instagram for new arrivals.",
+      "categories": [
+        "shopping"
+      ],
+      "tags": [
+        "thrift store",
+        "second hand",
+        "vintage",
+        "clothing",
+        "home goods",
+        "gifts",
+        "kensington"
+      ],
+      "address": "1431 Kensington Road NW, Calgary, AB",
+      "neighbourhood": "Kensington",
+      "website": "https://www.humanethrift.ca/",
+      "sources": [
+        {
+          "name": "Humane The Thrift Store",
+          "url": "https://www.humanethrift.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-10T23:45:00-06:00"
+        },
+        {
+          "name": "Kensington BIA business directory",
+          "url": "https://www.kensingtonyyc.com/business/humane-the-thrift-store",
+          "kind": "official",
+          "retrievedAt": "2026-12-10T23:45:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://www.humanethrift.ca/",
+        "instagram": "https://www.instagram.com/humanethrift.yyc"
+      },
+      "services": [
+        "Thrifted clothing",
+        "Accessories",
+        "Home goods",
+        "Vintage finds"
+      ],
+      "email": "humanethethriftstore@gmail.com"
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-10T23:45:00-06:00",
+      "updatedAt": "2026-12-10T23:45:00-06:00",
+      "id": "biz-melissa-pedersen-jewellery",
+      "slug": "melissa-pedersen-jewellery",
+      "name": "Melissa Pedersen Jewellery",
+      "title": "Melissa Pedersen Jewellery",
+      "summary": "Handmade sterling silver and gold jewellery by Calgary artist Melissa Pedersen, inspired by her garden and wildflowers.",
+      "description": "Melissa Pedersen is a Calgary jewellery artist who makes one-of-a-kind sterling silver and gold pieces at her own studio workbench. Her work is inspired by her garden, local wildflowers and the shift from winter to spring, with sprouts, seeds, raindrops and buds as symbols of hope and growth. Her studio is private, so shop online and check her events page for markets and pop-ups.",
+      "categories": [
+        "shopping",
+        "arts"
+      ],
+      "tags": [
+        "jewellery",
+        "handmade",
+        "local artist",
+        "earrings",
+        "gifts",
+        "valentine's day",
+        "online shop"
+      ],
+      "address": "Calgary, AB (online shop, private studio)",
+      "website": "https://www.melissapedersen.com/",
+      "sources": [
+        {
+          "name": "Melissa Pedersen Jewellery",
+          "url": "https://www.melissapedersen.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-10T23:45:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://www.melissapedersen.com/",
+        "instagram": "https://www.instagram.com/melissapedersen/",
+        "facebook": "https://www.facebook.com/MelissaPedersenJewelleryArtist/"
+      },
+      "services": [
+        "One-of-a-kind earrings",
+        "Pendants",
+        "Rings",
+        "Online shop"
+      ],
+      "email": "info@melissapedersen.com"
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-10T23:45:00-06:00",
+      "updatedAt": "2026-12-10T23:45:00-06:00",
+      "id": "biz-lucky-ace-pizza",
+      "slug": "lucky-ace-pizza",
+      "name": "Lucky Ace Pizza",
+      "title": "Lucky Ace Pizza",
+      "summary": "A family-owned neighbourhood pizza shop in Copperfield (and Cochrane) with daily specials and online pickup ordering.",
+      "description": "Lucky Ace Pizza is a family-owned neighbourhood pizza shop with daily specials. The Calgary shop is at Copperpond Passage SE in Copperfield, and a second location is open in Cochrane. Order online for pickup or call ahead, and check their specials page before you go.",
+      "categories": [
+        "food"
+      ],
+      "tags": [
+        "pizza",
+        "takeout",
+        "pickup",
+        "daily specials",
+        "family-owned",
+        "copperfield",
+        "cochrane"
+      ],
+      "address": "20 Copperpond Passage SE #145, Calgary, AB",
+      "neighbourhood": "Copperfield",
+      "phone": "+1 587-943-8255",
+      "website": "https://luckyacepizza.ca/",
+      "sources": [
+        {
+          "name": "Lucky Ace Pizza",
+          "url": "https://luckyacepizza.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-10T23:45:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://luckyacepizza.ca/",
+        "instagram": "https://www.instagram.com/luckyacepizza/",
+        "facebook": "https://www.facebook.com/luckyacepizza"
+      },
+      "services": [
+        "Pizza",
+        "Daily specials",
+        "Online pickup ordering",
+        "Cochrane location (130 Quarry St W #24)"
+      ],
+      "email": "luckyacepizza@gmail.com"
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-10T23:45:00-06:00",
+      "updatedAt": "2026-12-10T23:45:00-06:00",
+      "id": "biz-juniper-creek",
+      "slug": "juniper-creek",
+      "name": "Juniper Creek",
+      "title": "Juniper Creek (High River)",
+      "summary": "An Indigenous woman-owned High River shop with handmade soap, beautiful yarn and curated home goods, a short drive from Calgary.",
+      "description": "Juniper Creek began with a bar of handmade soap made in a kitchen and has grown into a High River shop filled with yarn, handmade soap, home goods and everyday treasures. Some products are made in the shop, others are picked because they are worth discovering. It is an Indigenous woman-owned business in Rodeo Plaza, an easy day trip from Calgary for knitters and gift hunters.",
+      "categories": [
+        "shopping",
+        "day-trip"
+      ],
+      "tags": [
+        "soap",
+        "yarn",
+        "knitting",
+        "handmade",
+        "gifts",
+        "indigenous-owned",
+        "high river"
+      ],
+      "address": "Rodeo Plaza, 601 1st Street SW, High River, AB",
+      "phone": "+1 403-422-0021",
+      "website": "https://www.junipercreek.studio/",
+      "sources": [
+        {
+          "name": "Juniper Creek",
+          "url": "https://www.junipercreek.studio/",
+          "kind": "official",
+          "retrievedAt": "2026-12-10T23:45:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://www.junipercreek.studio/",
+        "instagram": "https://www.instagram.com/junipercreekshop/",
+        "facebook": "https://www.facebook.com/junipercreek"
+      },
+      "services": [
+        "Handmade soap",
+        "Yarn",
+        "Home goods",
+        "Gifts"
+      ],
+      "email": "junipercreek33@gmail.com"
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-10T23:45:00-06:00",
+      "updatedAt": "2026-12-10T23:45:00-06:00",
+      "id": "biz-monster-hobbies",
+      "slug": "monster-hobbies",
+      "name": "Monster Hobbies",
+      "title": "Monster Hobbies (High River)",
+      "summary": "A High River hobby shop for model kits, games and comics, with weekly game nights and an annual Build A Monster contest.",
+      "description": "Monster Hobbies started as a booth at the Heritage Flea Market in 2004 and is now a hobby shop in downtown High River, a short drive from Calgary. They stock model kits, games and comics, ship online, run weekly game nights from 7 to 9 pm, and host the yearly Build A Monster model contest. The shop is open Tuesday to Saturday, 9 am to 6 pm.",
+      "categories": [
+        "shopping",
+        "recreation",
+        "day-trip"
+      ],
+      "tags": [
+        "hobby shop",
+        "model kits",
+        "games",
+        "comics",
+        "game night",
+        "high river"
+      ],
+      "address": "Bay #1, 127 3rd Ave SW, High River, AB",
+      "website": "https://www.monster-hobbies.ca/",
+      "sources": [
+        {
+          "name": "Monster Hobbies",
+          "url": "https://www.monster-hobbies.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-10T23:45:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://www.monster-hobbies.ca/"
+      },
+      "services": [
+        "Model kits",
+        "Games",
+        "Comics",
+        "Online shop",
+        "Weekly game nights"
+      ]
     }
   ]
 }

@@ -122,3 +122,39 @@
 .cp-gallery li:hover img { transform: scale(1.04); }
 .cp-gallery span { position: absolute; left: .7rem; bottom: .7rem; padding: .35rem .7rem; border-radius: 999px; background: rgba(20,17,16,.82); color: var(--cp-cream); font: 700 .85rem/1.2 Inter, system-ui, sans-serif; }
 @media (max-width: 640px) { .cp-gallery { grid-template-columns: 1fr 1fr; } .cp-gallery li:last-child { grid-column: 1 / -1; } .cp-gallery li:last-child img { aspect-ratio: 16 / 10; } }
+
+/* ── v2 (Dec 11): two real karaoke photos, January dates, perks, delivery, phone dock ── */
+.cp-night-photos { position: relative; display: grid; justify-items: center; padding-bottom: 2rem; }
+.cp-night-photo figcaption { font: 400 1.35rem/1 var(--cp-hand); color: var(--cp-ink); text-align: center; padding-top: .55rem; }
+.cp-night-photo { padding-bottom: .7rem; }
+.cp-night-photo.is-second { position: absolute; right: -1rem; bottom: -1rem; width: 58%; max-width: 280px; transform: rotate(4deg); padding: .5rem .5rem .4rem; }
+.cp-night-photo.is-second figcaption { font-size: 1.05rem; padding-top: .35rem; }
+.cp-dates { margin-top: 1.4rem; }
+.cp-dates ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.cp-dates li { padding: .55rem .85rem; border-radius: 10px; background: rgba(20,17,16,.35); border: 1px solid rgba(244,184,58,.45); font: 700 .95rem/1 Inter, system-ui, sans-serif; color: #fff; }
+.cp-dates p { margin: .7rem 0 0; font-size: .95rem; opacity: .85; }
+@media (max-width: 760px) { .cp-night-photo.is-second { right: 0; width: 52%; } }
+
+.cp-perks { padding: clamp(3rem, 8vw, 5.5rem) 0; background: var(--cp-ink); }
+.cp-perk-grid { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cp-perk-grid li { padding: 1.25rem; border-radius: 14px; background: linear-gradient(160deg, #241a17, #191413); border: 1px solid rgba(244,184,58,.18); }
+.cp-perk-grid svg { color: var(--cp-gold); }
+.cp-perk-grid h3 { font: 400 1.35rem/1.1 var(--cp-display); color: #fff; margin: .7rem 0 .35rem; }
+.cp-perk-grid p { margin: 0; opacity: .8; line-height: 1.45; }
+@media (max-width: 760px) { .cp-perk-grid { grid-template-columns: 1fr 1fr; } .cp-perk-grid li { padding: 1rem; } .cp-perk-grid h3 { font-size: 1.1rem; } }
+
+.cp-delivery { margin: 1.4rem 0 1.6rem; }
+.cp-delivery ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.cp-delivery li { padding: .4rem .7rem; border-radius: 999px; background: #fff; border: 1px solid rgba(20,17,16,.12); font-size: .88rem; font-weight: 600; }
+
+.cp-dock { display: none; }
+@media (max-width: 760px) {
+  .cp { padding-bottom: 76px; }
+  .cp-dock {
+    display: grid; grid-template-columns: repeat(3, 1fr); position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 40;
+    background: rgba(20,17,16,.94); border: 1px solid rgba(244,184,58,.4); border-radius: 18px; box-shadow: 0 14px 34px rgba(0,0,0,.45);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transform: translateZ(0);
+  }
+  .cp-dock a { display: flex; align-items: center; justify-content: center; gap: .35rem; min-height: 54px; font-weight: 800; text-decoration: none; color: var(--cp-cream); }
+  .cp-dock a:first-child { color: var(--cp-gold); }
+}

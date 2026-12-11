@@ -33,7 +33,11 @@ export interface PubFeature {
   facts: { big: string; small: string }[];
   /** Every day of the week, as the pub prints it. */
   deals: { day: string; deal: string }[];
-  night: { eyebrow: string; title: string; titleAccent: string; detail: string; when: string; image: string; alt: string };
+  night: { eyebrow: string; title: string; titleAccent: string; detail: string; when: string; image: string; alt: string; image2?: { src: string; alt: string; caption: string }; dates?: string[]; datesNote?: string };
+  /** Small, checkable reasons to pick this pub (parking, games, late hours), from the pub's own posts. */
+  perks?: { title: string; detail: string }[];
+  /** Neighbourhoods the pub delivers to, as its website lists them. */
+  delivery?: string[];
   menu: { title: string; detail: string }[];
   menuNote: string;
   /** The pub's own food photos. */
@@ -163,7 +167,7 @@ export const CALGARY_PUB: Feature = {
   card: { line: 'Wings 50% off Wednesdays · Karaoke Saturdays', cta: 'See the week’s deals' },
   disclosure: 'Calgary Pub & Restaurant is a CalgaryWatch Featured partner, and this feature is a paid placement. Deals, menu items, hours and photos come from the pub itself and its website; deals can change, so check with the pub before you go.',
   promo: { from: '2027-01-01T00:00:00-06:00', until: '2027-02-01T00:00:00-06:00' },
-  relatedSourceIds: [],
+  relatedSourceIds: ['calgary-pub'],
   brand: { logo: '/images/features/calgary-pub/logo.webp', logoAlt: 'Calgary Pub & Restaurant logo', badge: '/images/features/calgary-pub/logo.webp' },
   hero: { kicker: 'Neighbourhood pub · 4501 26 Ave SE, Dover', quote: 'All friends and family are welcome.', quoteBy: 'Calgary Pub & Restaurant' },
   shows: [],
@@ -185,20 +189,32 @@ export const CALGARY_PUB: Feature = {
     ],
     night: {
       eyebrow: 'Every Saturday',
-      title: 'Karaoke night,',
-      titleAccent: 'bring the whole family.',
-      detail: 'Saturday is karaoke from 6 to 10 pm, and everyone is welcome: friends, family and kids too. Pair it with Saturday’s $14.99 pizza and pick your song.',
+      title: 'Saturday is',
+      titleAccent: 'karaoke night.',
+      detail: 'The pub’s signature night: lyrics up on the big screen, the mic going round the room, and everyone welcome, friends, family and kids too. Order Saturday’s $14.99 pizza for the table and pick your song.',
       when: 'Saturdays · 6 to 10 pm · all ages',
-      image: '/images/features/calgary-pub/room-pool.webp',
-      alt: 'The games room at Calgary Pub & Restaurant with a pool table, darts and the Flames on TV',
+      image: '/images/features/calgary-pub/karaoke-night.webp',
+      alt: 'Karaoke night at Calgary Pub & Restaurant: a singer with the mic, lyrics on the TV screen and tables around the room',
+      image2: { src: '/images/features/calgary-pub/karaoke-room.webp', alt: 'A Saturday karaoke night at Calgary Pub & Restaurant, seen from the pool table', caption: 'A real Saturday at the pub' },
+      dates: ['Sat Jan 2', 'Sat Jan 9', 'Sat Jan 16', 'Sat Jan 23', 'Sat Jan 30'],
+      datesNote: 'Every Saturday in January, 6 to 10 pm.',
     },
+    perks: [
+      { title: 'Free parking', detail: 'Plenty of free spots right at the pub.' },
+      { title: 'Free darts', detail: 'Grab the darts and play, on the house.' },
+      { title: 'Pool table', detail: 'In the games room under the Flames banner.' },
+      { title: 'Game on the TVs', detail: 'Catch the Flames with wings and a cold one.' },
+      { title: 'Open late', detail: 'Every day from 1 pm to 1 am.' },
+      { title: 'Kids welcome', detail: 'Family-friendly, karaoke included.' },
+    ],
+    delivery: ['Dover', 'Forest Lawn', 'Albert Park / Radisson Heights', 'Southview', 'Penbrooke Meadows', 'Erin Woods', 'Forest Heights', 'Ogden', 'Lynnwood', 'Millican Estates', 'Inglewood', 'Ramsay', 'Abbeydale', 'Applewood Park', 'Marlborough', 'Red Carpet', 'Belvedere', 'Copperfield', 'Bridgeland'],
     menu: [
       { title: 'Paneer chilli cheese', detail: 'Chilli cheese made with paneer.' },
       { title: 'Stir-fried noodles', detail: 'With chicken or shrimp.' },
       { title: 'Fried rice', detail: 'With chicken, shrimp or egg.' },
       { title: 'Butter chicken platter', detail: 'New on the menu.' },
     ],
-    menuNote: 'Alongside the pub favourites: wings, 14" pizzas, pasta, burgers, nachos and poutine. Dine in, take out, or order online for delivery.',
+    menuNote: 'Alongside the pub favourites: wings (half price every Wednesday), 14" pizzas, chicken parmesan, carbonara, burgers, nachos and poutine. Dine in, take out, or order online for delivery.',
     gallery: [
       { src: '/images/features/calgary-pub/burger.webp', alt: 'A loaded burger with fries at Calgary Pub & Restaurant', caption: 'Monday: burgers $5 off' },
       { src: '/images/features/calgary-pub/burger-stack.webp', alt: 'A stacked burger with cheese and fries at Calgary Pub & Restaurant', caption: 'Pub burgers, served with fries' },
@@ -220,7 +236,8 @@ export const CALGARY_PUB: Feature = {
   ],
   sources: [
     { id: 'pub', label: 'Daily deals, new menu items and karaoke night (sent to CalgaryWatch, Dec 11 2026)', url: 'https://www.calgarypubrestaurant.ca/', publisher: 'Calgary Pub & Restaurant' },
-    { id: 'site', label: 'Hours, address and menu', url: 'https://www.calgarypubrestaurant.ca/', publisher: 'calgarypubrestaurant.ca' },
+    { id: 'site', label: 'Hours, address, menu and delivery areas', url: 'https://www.calgarypubrestaurant.ca/', publisher: 'calgarypubrestaurant.ca' },
+    { id: 'fb', label: 'Free darts, free parking, karaoke photos', url: 'https://www.facebook.com/p/Calgary-Pub-Restaurant-61576079884312/', publisher: 'Calgary Pub & Restaurant on Facebook' },
   ],
 };
 

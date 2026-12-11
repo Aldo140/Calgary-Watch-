@@ -41481,6 +41481,59 @@
         "Market pop-ups"
       ],
       "email": "contact@trishaflanagan.com"
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-11T09:40:00-06:00",
+      "updatedAt": "2026-12-11T09:40:00-06:00",
+      "id": "biz-kimis-bakehouse",
+      "slug": "kimis-bakehouse",
+      "name": "Kimi's Bakehouse",
+      "title": "Kimi's Bakehouse",
+      "summary": "Calgary's oatmeal-based cookie brand, with brownie buckets and cookie packs to order online for pickup in Shawnessy, local delivery or Canada-wide shipping.",
+      "description": "Kimi's Bakehouse bills itself as Calgary's first oatmeal-based cookie brand. Owner and baker Kimberly Castro sells cookies, cookie four-packs and fudgy brownie bites in buckets through the online shop. Orders get free pickup in Shawnessy, local delivery on Fridays and Saturdays, or shipping across Canada every Wednesday.",
+      "categories": [
+        "food"
+      ],
+      "tags": [
+        "bakery",
+        "cookies",
+        "brownies",
+        "oatmeal cookies",
+        "gifts",
+        "online shop",
+        "shawnessy",
+        "delivery"
+      ],
+      "address": "Calgary, AB (online shop, pickup in Shawnessy)",
+      "neighbourhood": "Shawnessy",
+      "website": "https://www.kimisbakehouse.ca/",
+      "sources": [
+        {
+          "name": "Kimi's Bakehouse",
+          "url": "https://www.kimisbakehouse.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-11T09:40:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://www.kimisbakehouse.ca/",
+        "instagram": "https://www.instagram.com/kimisbakehouse.ca/"
+      },
+      "services": [
+        "Oatmeal-based cookies",
+        "Buckets of Cheer brownie bites ($15)",
+        "Free pickup in Shawnessy",
+        "Local delivery Fri and Sat",
+        "Canada-wide shipping"
+      ],
+      "email": "hello@kimisbakehouse.ca"
     }
   ]
 }

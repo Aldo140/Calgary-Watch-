@@ -162,7 +162,7 @@ export function Sources({ pulse }: { pulse: LivePulse }) {
     <section className="cv-sec cv-sources" aria-labelledby="cv-sources-title">
       <div className="cw-wrap">
         <div className="cv-head cv-head-split">
-          <div><p className="cv-section-label">01 / A clearer picture</p>
+          <div><p className="cv-section-label">A clearer picture</p>
           <h2 id="cv-sources-title">Five sources, <mark>one map.</mark></h2>
           </div>
           <p>What each one covers and how often it updates. Official sources are pinned automatically; neighbours add the rest.</p>
@@ -231,7 +231,7 @@ export function ExampleReports() {
       <div className="cw-wrap">
         <div className="cv-head cv-head-split cv-examples-head">
           <div>
-            <p className="cv-section-label">02 / Show what neighbours should look for</p>
+            <p className="cv-section-label">Show what neighbours should look for</p>
             <h2 id="cv-examples-title">A useful report is <mark>easy to picture.</mark></h2>
           </div>
           <p>A clear photo and a few local details can help your neighbours recognize what you saw.</p>
@@ -270,7 +270,7 @@ export function Steps() {
     <section className="cv-sec cv-steps" aria-labelledby="cv-steps-title">
       <div className="cw-wrap">
         <div className="cv-head">
-          <p className="cv-section-label">03 / How it works</p>
+          <p className="cv-section-label">How it works</p>
           <h2 id="cv-steps-title">From your phone to the map <mark>in about a minute.</mark></h2>
         </div>
         <ol className="cv-step-list">
@@ -335,7 +335,7 @@ export function ReadingReports() {
       <div className="cw-wrap">
         <div className="cv-trust-grid">
           <div>
-            <p className="cv-section-label">04 / Read the signals</p>
+            <p className="cv-section-label">Read the signals</p>
             <h2 id="cv-trust-title">How much to trust a report, <mark>at a glance.</mark></h2>
             <p className="cv-sub">Neighbour reports aren't checked by police. Four things on every report tell you how much weight to give it.</p>
             <ol className="cv-trust-list">

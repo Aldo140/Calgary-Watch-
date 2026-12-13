@@ -43,7 +43,7 @@ const VIEWS: Record<View, { label: string; statuses: PostStatus[] }> = {
 const STATUS_TONE: Partial<Record<PostStatus, Tone>> = {
   drafted: 'attention', approved: 'signal', published: 'ok', 'needs-correction': 'critical', failed: 'critical', requested: 'neutral', redraft: 'neutral',
 };
-const BRAND_LABEL: Record<BrandId, string> = { calgarywatch: 'CalgaryWatch', calgarydaily: 'CalgaryDaily' };
+const BRAND_LABEL: Record<BrandId, string> = { calgarywatch: 'CalgaryWatch', calgarydaily: 'CalgaryDaily', arctos: 'Arctos' };
 
 const when = (ms: number | null | undefined) => ms ? calgaryDateTimeFormat('en-CA', { timeZone: 'America/Edmonton', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(ms)) : '—';
 const sourceHost=(url:string)=>{try{return new URL(url).hostname;}catch{return url;}};

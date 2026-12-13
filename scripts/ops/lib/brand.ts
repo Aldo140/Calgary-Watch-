@@ -10,6 +10,8 @@ export interface BrandKit {
   name: string;
   /** false = the agent never drafts or publishes for this account (templates and previews still work). */
   enabled?: boolean;
+  /** false = the agent never drafts for this account; it only publishes posts queued by hand. */
+  autoDraft?: boolean;
   confirmed: boolean;
   confirmNote?: string;
   site: string;
@@ -63,6 +65,6 @@ export function playbook(id: BrandId): string | null {
 }
 
 export const outreachConfig = (): OutreachConfig => load<OutreachConfig>('outreach.json');
-export const ALL_BRANDS: BrandId[] = ['calgarywatch', 'calgarydaily'];
+export const ALL_BRANDS: BrandId[] = ['calgarywatch', 'calgarydaily', 'arctos'];
 /** Accounts the agent posts for. CalgaryWatch has no Instagram of its own; @calgarydaily is its sister account. */
 export const BRANDS: BrandId[] = ALL_BRANDS.filter(b => brandKit(b).enabled !== false);

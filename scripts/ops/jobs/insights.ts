@@ -80,6 +80,8 @@ export async function collectInsights(db: Firestore, now: number, log: Log): Pro
   const followers: Record<string, number> = { ...(((await perfRef.get()).get('followers')) ?? {}) };
   const published = (await db.collection(COLLECTIONS.posts).where('status', '==', 'published').get()).docs;
   for (const brand of BRANDS) {
+    // Follower history tracks @calgarydaily; hand-run accounts (Arctos) are skipped so they don't overwrite it.
+    if (brandKit(brand).autoDraft === false) continue;
     const token = await currentToken(db, brand);
     if (!token) continue;
     try {

@@ -24,6 +24,7 @@ const wednesday = calgaryToEpoch(addDays(today, (3 - dow + 7) % 7), '06:30');
 const written: string[] = [];
 for (const brand of BRANDS) {
   const kit = brandKit(brand);
+  if (kit.autoDraft === false) continue;
   await writeFile(join(out, `${brand}-profile.png`), await renderProfile(kit));
   const candidates = selectCandidates(index, { ...kit, postsPerDay: 4 }, brand === 'calgarydaily' ? calgaryToEpoch(addDays(today, 1), '06:30') : wednesday, new Set());
   let i = 0;

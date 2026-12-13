@@ -17,7 +17,8 @@ const base = (token: string) => (isInstagramLoginToken(token) ? IG : FB);
 
 /** The token configured in GitHub secrets. The daily job may hold a fresher one (see jobs/igTokens.ts). */
 export function igToken(brand: BrandId): string | undefined {
-  return (brand === 'calgarywatch' ? process.env.IG_TOKEN_CALGARYWATCH : process.env.IG_TOKEN_CALGARYDAILY) || undefined;
+  const env = { calgarywatch: 'IG_TOKEN_CALGARYWATCH', calgarydaily: 'IG_TOKEN_CALGARYDAILY', arctos: 'IG_TOKEN_ARCTOS' }[brand];
+  return process.env[env] || undefined;
 }
 
 async function graph(path: string, token: string, init?: { method?: 'GET' | 'POST'; params?: Record<string, string>; root?: string }) {

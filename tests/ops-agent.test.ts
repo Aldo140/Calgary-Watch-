@@ -305,8 +305,12 @@ describe('hand-written drafts', () => {
 
 describe('one Instagram account', () => {
   it('posts only for CalgaryDaily; CalgaryWatch has no account of its own', () => {
-    assert.deepEqual(BRANDS, ['calgarydaily']);
+    assert.deepEqual(BRANDS, ['calgarydaily', 'arctos']);
     assert.equal(cw.enabled, false);
+  });
+  it('publishes hand-queued Arctos posts but never drafts for Arctos', () => {
+    assert.equal(brandKit('arctos').autoDraft, false);
+    assert.equal(brandKit('arctos').handle, 'arctoslaunchpad');
   });
   it('points CalgaryDaily readers to CalgaryWatch', () => {
     const c = selectCandidates({ entities: [event('a', '2026-09-26T11:00:00-06:00')], occurrences: [] }, cd, calgaryToEpoch('2026-09-26', '06:30'), new Set());

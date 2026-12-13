@@ -105,6 +105,7 @@ export async function draftPosts(db: Firestore | null, index: DiscoveryIndex, no
   let made = 0;
   for (const brand of BRANDS) {
     const kit = brandKit(brand);
+    if (kit.autoDraft === false) continue;
     const best = bestCaptions(published, brand, now);
     const writerKit: BrandKit = best.length ? { ...kit, voice: { ...kit.voice, examples: [...kit.voice.examples, ...best] } } : kit;
     // Leave room for posts already waiting: don't pile up more drafts than a day's worth.

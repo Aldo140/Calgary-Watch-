@@ -1,0 +1,46 @@
+{
+  "id": "arctos",
+  "name": "Arctos Launchpad",
+  "confirmed": true,
+  "confirmNote": "Added Dec 13 2026 so hand-queued Arctos posts (scripts/ops/partner-posts) publish to @arctoslaunchpad. The agent never drafts for Arctos (autoDraft false); every post is written and approved by hand.",
+  "site": "https://arctoslaunchpad.com",
+  "handle": "arctoslaunchpad",
+  "wordmark": "ARCTOS",
+  "colors": {
+    "background": "#0D1B1E",
+    "surface": "#1C1C1C",
+    "ink": "#FFFFFF",
+    "muted": "#B8B8B8",
+    "line": "#333333",
+    "brand": "#E57A42",
+    "live": "#111111",
+    "onLive": "#FFFFFF"
+  },
+  "fonts": {
+    "display": "Bricolage Grotesque",
+    "body": "Inter",
+    "data": "IBM Plex Mono"
+  },
+  "voice": {
+    "summary": "Arctos Launchpad: a small Calgary web and marketing studio. Plain, confident, specific; real numbers only.",
+    "examples": [],
+    "rules": [
+      "Posts are written by hand and queued through scripts/ops/partner-posts."
+    ],
+    "bannedPhrases": []
+  },
+  "hashtags": [],
+  "linkInBio": "https://arctoslaunchpad.com",
+  "autoPublish": {
+    "events": false,
+    "markets": false,
+    "roundups": false,
+    "partner": false,
+    "incidents": false
+  },
+  "postsPerDay": 2,
+  "postingSlots": [
+    "13:00"
+  ],
+  "autoDraft": false
+}

@@ -2,7 +2,7 @@
 // job health. Written by scripts/ops/* (GitHub Actions, admin SDK) and reviewed
 // in the admin Operations and Partners workspaces. Nothing here is public.
 
-export type BrandId = 'calgarywatch' | 'calgarydaily';
+export type BrandId = 'calgarywatch' | 'calgarydaily' | 'arctos';
 
 export type PostStatus =
   | 'requested'        // admin asked for a brief to be drafted (CalgaryDaily news)

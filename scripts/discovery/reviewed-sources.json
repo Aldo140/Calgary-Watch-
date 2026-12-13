@@ -12312,5 +12312,175 @@
         }
       }
     ]
+  },
+  {
+    "source": {
+      "id": "paradigm-spark",
+      "name": "Paradigm Spark",
+      "approved": true,
+      "hosts": [
+        "paradigmspark.com",
+        "www.paradigmspark.com"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "paradigm-spark-coffee-omakase-2026-12-19",
+        "input": {
+          "kind": "event",
+          "title": "Coffee Omakase at Paradigm Spark",
+          "summary": "A three-course coffee tasting at Paradigm Spark on 11 Ave SE: rare Gesha filter side by side, espresso or shakerato, and a milk drink, with snacks. Seatings at 10 am, 1 pm and 4 pm.",
+          "description": "Omakase means leaving it to your host: Paradigm Spark's baristas pick the coffees and preparations for a three-course tasting, with a few choices along the way. It starts with Jhoan & Diego's Anaerobic Washed Gesha brewed with two different water recipes side by side, then an espresso or shakerato and a macchiato or cortado made with your pick of two rare coffees. Snacks are included, and oat milk is available.\n\n$75 for one or $135 for two. Four seats per session, reservations only; cancellations up to 3 days ahead.",
+          "organizer": "Paradigm Spark",
+          "venue": "Paradigm Spark",
+          "address": "422 11 Ave SE, Calgary, AB",
+          "neighbourhood": "Victoria Park",
+          "categories": [
+            "food"
+          ],
+          "tags": [
+            "coffee",
+            "coffee tasting",
+            "date idea",
+            "gift idea",
+            "weekend"
+          ],
+          "pricing": "paid",
+          "tickets": "https://paradigmspark.com/products/coffee-omakase",
+          "sourceUrl": "https://paradigmspark.com/products/coffee-omakase",
+          "start": "2026-12-19T10:00:00-06:00",
+          "end": "2026-12-19T17:30:00-06:00"
+        }
+      },
+      {
+        "id": "paradigm-spark-coffee-omakase-2026-12-20",
+        "input": {
+          "kind": "event",
+          "title": "Coffee Omakase at Paradigm Spark",
+          "summary": "A three-course coffee tasting at Paradigm Spark on 11 Ave SE: rare Gesha filter side by side, espresso or shakerato, and a milk drink, with snacks. Seatings at 10 am, 1 pm and 4 pm.",
+          "description": "Omakase means leaving it to your host: Paradigm Spark's baristas pick the coffees and preparations for a three-course tasting, with a few choices along the way. It starts with Jhoan & Diego's Anaerobic Washed Gesha brewed with two different water recipes side by side, then an espresso or shakerato and a macchiato or cortado made with your pick of two rare coffees. Snacks are included, and oat milk is available.\n\n$75 for one or $135 for two. Four seats per session, reservations only; cancellations up to 3 days ahead.",
+          "organizer": "Paradigm Spark",
+          "venue": "Paradigm Spark",
+          "address": "422 11 Ave SE, Calgary, AB",
+          "neighbourhood": "Victoria Park",
+          "categories": [
+            "food"
+          ],
+          "tags": [
+            "coffee",
+            "coffee tasting",
+            "date idea",
+            "gift idea",
+            "weekend"
+          ],
+          "pricing": "paid",
+          "tickets": "https://paradigmspark.com/products/coffee-omakase",
+          "sourceUrl": "https://paradigmspark.com/products/coffee-omakase",
+          "start": "2026-12-20T10:00:00-06:00",
+          "end": "2026-12-20T17:30:00-06:00"
+        }
+      },
+      {
+        "id": "paradigm-spark-coffee-omakase-2026-12-26",
+        "input": {
+          "kind": "event",
+          "title": "Coffee Omakase at Paradigm Spark",
+          "summary": "A three-course coffee tasting at Paradigm Spark on 11 Ave SE: rare Gesha filter side by side, espresso or shakerato, and a milk drink, with snacks. Seatings at 10 am, 1 pm and 4 pm.",
+          "description": "Omakase means leaving it to your host: Paradigm Spark's baristas pick the coffees and preparations for a three-course tasting, with a few choices along the way. It starts with Jhoan & Diego's Anaerobic Washed Gesha brewed with two different water recipes side by side, then an espresso or shakerato and a macchiato or cortado made with your pick of two rare coffees. Snacks are included, and oat milk is available.\n\n$75 for one or $135 for two. Four seats per session, reservations only; cancellations up to 3 days ahead.",
+          "organizer": "Paradigm Spark",
+          "venue": "Paradigm Spark",
+          "address": "422 11 Ave SE, Calgary, AB",
+          "neighbourhood": "Victoria Park",
+          "categories": [
+            "food"
+          ],
+          "tags": [
+            "coffee",
+            "coffee tasting",
+            "date idea",
+            "gift idea",
+            "weekend"
+          ],
+          "pricing": "paid",
+          "tickets": "https://paradigmspark.com/products/coffee-omakase",
+          "sourceUrl": "https://paradigmspark.com/products/coffee-omakase",
+          "start": "2026-12-26T10:00:00-06:00",
+          "end": "2026-12-26T17:30:00-06:00"
+        }
+      },
+      {
+        "id": "paradigm-spark-coffee-omakase-2026-12-27",
+        "input": {
+          "kind": "event",
+          "title": "Coffee Omakase at Paradigm Spark",
+          "summary": "A three-course coffee tasting at Paradigm Spark on 11 Ave SE: rare Gesha filter side by side, espresso or shakerato, and a milk drink, with snacks. Seatings at 10 am, 1 pm and 4 pm.",
+          "description": "Omakase means leaving it to your host: Paradigm Spark's baristas pick the coffees and preparations for a three-course tasting, with a few choices along the way. It starts with Jhoan & Diego's Anaerobic Washed Gesha brewed with two different water recipes side by side, then an espresso or shakerato and a macchiato or cortado made with your pick of two rare coffees. Snacks are included, and oat milk is available.\n\n$75 for one or $135 for two. Four seats per session, reservations only; cancellations up to 3 days ahead. The 4 pm seating on Dec 27 is already sold out.",
+          "organizer": "Paradigm Spark",
+          "venue": "Paradigm Spark",
+          "address": "422 11 Ave SE, Calgary, AB",
+          "neighbourhood": "Victoria Park",
+          "categories": [
+            "food"
+          ],
+          "tags": [
+            "coffee",
+            "coffee tasting",
+            "date idea",
+            "gift idea",
+            "weekend"
+          ],
+          "pricing": "paid",
+          "tickets": "https://paradigmspark.com/products/coffee-omakase",
+          "sourceUrl": "https://paradigmspark.com/products/coffee-omakase",
+          "start": "2026-12-27T10:00:00-06:00",
+          "end": "2026-12-27T17:30:00-06:00"
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sonora-latin-dance",
+      "name": "Sonora Latin Dance",
+      "approved": true,
+      "hosts": [
+        "sonoralatindance.com",
+        "www.sonoralatindance.com"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "sonora-noche-de-velitas-2026-12-19",
+        "input": {
+          "kind": "event",
+          "title": "Noche de Velitas: Sonora's Christmas Party by Candlelight",
+          "summary": "Sonora Latin Dance's Christmas party at Dance Code YYC: Colombian food and treats, a beginner-friendly dance workshop, then a candlelit salsa and bachata social until 2 am, with a WestJet gift card raffle at midnight.",
+          "description": "Inspired by Colombia's Día de las Velitas, the candle night that opens the Christmas season. Every guest writes a wish for the new year and lights a candle on the wall of lights.\n\n7 to 9 pm: food, drinks and Colombian treats like buñuelos and natilla. 9 to 9:50 pm: a group dance workshop, beginner friendly, no partner needed. 10 pm to 2 am: candlelit social with salsa, bachata and more. A WestJet gift card is drawn at midnight.\n\nTickets are $20 if you pre-register online (until noon on Dec 19) or $25 at the door, and cover the whole night.",
+          "organizer": "Sonora Latin Dance",
+          "venue": "Dance Code YYC",
+          "address": "618 36 Ave NE, Calgary, AB T2E 2L7",
+          "neighbourhood": "Greenview",
+          "categories": [
+            "nightlife",
+            "music"
+          ],
+          "tags": [
+            "dance",
+            "salsa",
+            "bachata",
+            "latin",
+            "christmas party",
+            "beginner friendly"
+          ],
+          "pricing": "paid",
+          "tickets": "https://sonoralatindance.com/noche-de-velitas?utm_source=calgarywatch&utm_medium=referral&utm_campaign=noche-de-velitas",
+          "sourceUrl": "https://sonoralatindance.com/noche-de-velitas-page",
+          "start": "2026-12-19T19:00:00-06:00",
+          "end": "2026-12-20T02:00:00-06:00"
+        }
+      }
+    ]
   }
 ]

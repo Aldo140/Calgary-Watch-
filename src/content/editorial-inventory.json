@@ -41318,6 +41318,21 @@
           "src": "/images/orgs/monster-hobbies-warhammer-wall.webp",
           "alt": "The Games Workshop wall at Monster Hobbies with Warhammer kits and Citadel paints",
           "credit": "Monster Hobbies"
+        },
+        {
+          "src": "/images/orgs/monster-hobbies-car-kits-wall.webp",
+          "alt": "The car kit wall at Monster Hobbies: Chrysler, Ford and GM model kits stacked floor to ceiling, with prices",
+          "credit": "Monster Hobbies"
+        },
+        {
+          "src": "/images/orgs/monster-hobbies-figures-and-aircraft.webp",
+          "alt": "Military figure sets, history series and aircraft kits on the pegboard wall at Monster Hobbies",
+          "credit": "Monster Hobbies"
+        },
+        {
+          "src": "/images/orgs/monster-hobbies-books-and-magazines.webp",
+          "alt": "Modelling guides, aircraft books and car magazines on the racks at Monster Hobbies",
+          "credit": "Monster Hobbies"
         }
       ],
       "claimed": false,
@@ -41326,7 +41341,7 @@
       "status": "published",
       "verification": "source-checked",
       "verifiedAt": "2026-12-10T23:45:00-06:00",
-      "updatedAt": "2026-12-11T14:50:00-06:00",
+      "updatedAt": "2026-12-13T11:40:00-06:00",
       "id": "biz-monster-hobbies",
       "slug": "monster-hobbies",
       "name": "Monster Hobbies",
@@ -42095,6 +42110,113 @@
       ],
       "email": "theoldwayjiujitsu@gmail.com",
       "phone": "+1 403-969-4260"
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-13T11:40:00-06:00",
+      "updatedAt": "2026-12-13T11:40:00-06:00",
+      "id": "biz-paradigm-spark",
+      "slug": "paradigm-spark",
+      "name": "Paradigm Spark",
+      "title": "Paradigm Spark",
+      "summary": "Specialty coffee roaster and café on 11 Ave SE, home of David Kim Coffee and a weekend three-course Coffee Omakase.",
+      "description": "Paradigm Spark is a specialty coffee roaster and café at 422 11 Ave SE that calls itself a house of coffee creators. They roast their own beans (including the David Kim Coffee line), run coffee classes and host tasting events. On weekends they pour a Coffee Omakase: a three-course tasting of rare coffees (filter, espresso or shakerato, and a milk drink) for $75 for one or $135 for two, at 10 am, 1 pm and 4 pm, four seats per session, reservations only.",
+      "categories": [
+        "food"
+      ],
+      "tags": [
+        "coffee",
+        "specialty coffee",
+        "roaster",
+        "cafe",
+        "coffee tasting",
+        "coffee classes",
+        "gift idea"
+      ],
+      "address": "422 11 Ave SE, Calgary, AB",
+      "neighbourhood": "Victoria Park",
+      "website": "https://paradigmspark.com/",
+      "sources": [
+        {
+          "name": "Paradigm Spark",
+          "url": "https://paradigmspark.com/products/coffee-omakase",
+          "kind": "official",
+          "retrievedAt": "2026-12-13T11:40:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://paradigmspark.com/",
+        "instagram": "https://www.instagram.com/paradigm_spark/"
+      },
+      "services": [
+        "Specialty coffee and espresso",
+        "Coffee beans and subscriptions",
+        "Coffee classes",
+        "Coffee Omakase tasting (weekends)"
+      ],
+      "email": "david@paradigmspark.com"
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-13T11:40:00-06:00",
+      "updatedAt": "2026-12-13T11:40:00-06:00",
+      "id": "biz-sonora-latin-dance",
+      "slug": "sonora-latin-dance",
+      "name": "Sonora Latin Dance",
+      "title": "Sonora Latin Dance",
+      "summary": "Salsa, bachata and rueda classes at Dance Code YYC in NE Calgary. No partner or experience needed; the 8-week beginner combo is $170.",
+      "description": "Sonora Latin Dance teaches salsa On1, salsa On2, bachata, salsa rueda and salsa body movement four nights a week at Dance Code YYC, 618 36 Ave NE. No partner and no experience needed. The best way in is the 8-week beginner combo: 16 classes (8 salsa On1 plus 8 bachata) for $170, or drop in for $25. They also throw socials and parties, like the Noche de Velitas Christmas party on December 19.",
+      "categories": [
+        "recreation",
+        "nightlife"
+      ],
+      "tags": [
+        "dance classes",
+        "salsa",
+        "bachata",
+        "latin dance",
+        "beginner friendly",
+        "no partner needed",
+        "new year"
+      ],
+      "address": "618 36 Ave NE, Calgary, AB T2E 2L7",
+      "neighbourhood": "Greenview",
+      "website": "https://sonoralatindance.com/",
+      "sources": [
+        {
+          "name": "Sonora Latin Dance",
+          "url": "https://sonoralatindance.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-13T11:40:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://sonoralatindance.com/",
+        "instagram": "https://www.instagram.com/sonoralatindance",
+        "facebook": "https://www.facebook.com/sonoralatindance"
+      },
+      "services": [
+        "8-week beginner combo (salsa + bachata), $170",
+        "Salsa On1 and On2 classes",
+        "Bachata classes",
+        "Salsa rueda",
+        "Drop-in classes ($25)",
+        "Socials and parties"
+      ],
+      "email": "hola@sonoralatindanceteam.com",
+      "phone": "+1 825-533-4227"
     }
   ]
 }

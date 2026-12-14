@@ -95,5 +95,9 @@
     "15:00",
     "17:00",
     "21:00"
-  ]
+  ],
+  "facebook": {
+    "page": "CalgaryWatch",
+    "tokenEnv": "IG_TOKEN_ARCTOS"
+  }
 }

@@ -10,6 +10,7 @@ import { BRANDS, ROOT, brandKit, playbook, type BrandKit } from '../lib/brand';
 import { claudeConfigured, extractBrief, writePost } from '../lib/claude';
 import { COLLECTIONS, uploadImage, uploadVideo } from '../lib/firebase';
 import { publishCarousel, publishImage, publishReel } from '../lib/instagram';
+import { facebookPage, publishFacebookReel } from '../lib/facebook';
 import { currentToken } from './igTokens';
 import { bestCaptions } from './insights';
 import { featuredListings, type CoordinatorDoc } from './coordinator';
@@ -302,6 +303,37 @@ export async function publishDue(db: Firestore, now: number, log: Log): Promise<
       const attempts = (p.attempts ?? 0) + 1;
       await doc.ref.update({ attempts, error: e instanceof Error ? e.message : String(e), publishingAt: null, status: attempts >= 3 ? 'failed' : 'approved', updatedAt: Date.now() });
       log(`publish failed for ${p.id} (attempt ${attempts}): ${e instanceof Error ? e.message : e}`);
+    }
+  }
+}
+
+/**
+ * Viral reels that went out on Instagram also go to the brand's Facebook Page
+ * (brand kit "facebook"). Runs after publishing, so a Facebook problem never
+ * holds the Instagram post; it is retried up to 3 times and the error is kept
+ * on the post (fbError) for the health report.
+ */
+export async function crosspostFacebook(db: Firestore, now: number, log: Log): Promise<void> {
+  const recent = await db.collection(COLLECTIONS.posts).where('publishedAt', '>=', now - 24 * 3_600_000).get();
+  const pages = new Map<string, Promise<{ id: string; token: string }>>();
+  for (const doc of recent.docs) {
+    const p = doc.data() as OpsPost & { fbVideoId?: string | null; fbAttempts?: number; fbError?: string | null };
+    const fb = brandKit(p.brand).facebook;
+    if (!fb || !p.videoUrl || !p.id.includes('-viral-') || p.fbVideoId || (p.fbAttempts ?? 0) >= 3) continue;
+    const token = process.env[fb.tokenEnv];
+    if (!token) { log(`facebook: ${fb.tokenEnv} not set; ${p.id} not cross-posted.`); continue; }
+    const attempts = (p.fbAttempts ?? 0) + 1;
+    try {
+      const key = `${fb.tokenEnv}|${fb.page}`;
+      if (!pages.has(key)) pages.set(key, facebookPage(token, fb.page));
+      const page = await pages.get(key)!;
+      const r = await publishFacebookReel(page.id, page.token, p.videoUrl, p.caption);
+      await doc.ref.update({ fbVideoId: r.videoId, fbError: null, fbAttempts: attempts, updatedAt: Date.now() });
+      log(`facebook: ${p.id} → ${fb.page} (video ${r.videoId})`);
+    } catch (e) {
+      const error = e instanceof Error ? e.message : String(e);
+      await doc.ref.update({ fbAttempts: attempts, fbError: error, updatedAt: Date.now() });
+      log(`facebook: ${p.id} failed (attempt ${attempts}): ${error}`);
     }
   }
 }

@@ -42,5 +42,9 @@
   "postingSlots": [
     "13:00"
   ],
-  "autoDraft": false
+  "autoDraft": false,
+  "facebook": {
+    "page": "Arctos Launchpad",
+    "tokenEnv": "IG_TOKEN_ARCTOS"
+  }
 }

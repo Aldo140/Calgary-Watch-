@@ -43,6 +43,18 @@ export interface PubFeature {
   /** The pub's own food photos. */
   gallery?: { src: string; alt: string; caption: string }[];
   order: { label: string; url: string };
+  /** Visual theme. Default is the neighbourhood-pub chalkboard; 'bistro' is a candlelit trattoria look. */
+  theme?: 'pub' | 'bistro';
+  /** Section wording for venues that aren't a pub. Anything left out keeps the pub wording. */
+  copy?: {
+    dealsCta?: string; dealsEyebrow?: string; dealsTitle?: string; dealsAccent?: string; dealsNote?: string; todayLabel?: string;
+    perksEyebrow?: string; perksTitle?: string; perksAccent?: string;
+    menuEyebrow?: string; menuTitle?: string; menuAccent?: string;
+    visitEyebrow?: string; dockOrder?: string; datesLabel?: string;
+    nightIcon?: 'mic' | 'glass';
+  };
+  /** Icon per perk, same order as perks. */
+  perkIcons?: ('car' | 'target' | 'circle' | 'trophy' | 'moon' | 'smile' | 'wine' | 'gift' | 'users' | 'utensils' | 'beer' | 'sun')[];
 }
 
 export interface FeatureOffer { title: string; price: string; detail: string; url: string; cta: string }
@@ -241,4 +253,106 @@ export const CALGARY_PUB: Feature = {
   ],
 };
 
-export const FEATURES: Feature[] = [COMEDY_CAVE, CALGARY_PUB];
+const NIKOS_RESERVE = 'https://www.opentable.ca/nikos-bistro';
+const NIKOS_DELIVERY = 'https://www.ubereats.com/ca/store/nikos-bistro/G_T9ckg8VQmncU-MmouxzA';
+
+export const NIKOS_BISTRO: Feature = {
+  slug: 'nikos-bistro',
+  entityId: 'biz-nikos-bistro',
+  name: 'Niko’s Bistro',
+  title: 'A week of Italian dinners at Niko’s Bistro in Kensington',
+  dek: 'An intimate Italian bistro in the heart of Kensington: pasta, veal and mussels from a kitchen that makes its own crepes, meatballs and sausage, a cellar of small Italian growers, and a dining room made for a quiet weeknight dinner or your next private event.',
+  published: '2026-12-14',
+  updated: '2026-12-14',
+  seo: {
+    title: 'Niko’s Bistro, Italian Restaurant in Kensington, Calgary: Dinner Every Night, Private Events | CalgaryWatch',
+    description: 'Niko’s Bistro at 1241 Kensington Rd NW: Italian dinner seven nights a week, lunch Wednesday to Friday, a $72 five-course family-style dinner, private events, and a cellar of small Italian growers.',
+  },
+  label: 'Featured partner',
+  season: 'January 2027',
+  card: { line: 'Five-course family dinner $72 · Private events', cta: 'See the week at Niko’s' },
+  disclosure: 'Niko’s Bistro is a CalgaryWatch Featured partner, and this feature is a paid placement. Dishes, prices and photos come from Niko’s own menu, website and Instagram; menus and prices can change, so check with the bistro before you go.',
+  promo: { from: '2027-01-01T00:00:00-06:00', until: '2027-02-01T00:00:00-06:00' },
+  relatedSourceIds: [],
+  brand: { logo: '/images/features/nikos-bistro/logo.webp', logoAlt: 'Niko’s Bistro logo', badge: '/images/features/nikos-bistro/logo.webp' },
+  hero: { kicker: 'Italian bistro · 1241 Kensington Rd NW', quote: 'A refined menu of fresh Italian dishes, wrapped in ambience and sensational service.', quoteBy: 'Niko’s Bistro' },
+  shows: [],
+  pub: {
+    theme: 'bistro',
+    copy: {
+      dealsCta: 'Your week at Niko’s', dealsEyebrow: 'Seven nights a week', dealsTitle: 'A night for', dealsAccent: 'every night.', todayLabel: 'Tonight',
+      dealsNote: 'One pick from the regular menu for each night, at menu prices. Dinner every night, lunch Wednesday to Friday.',
+      perksEyebrow: 'Good to know', perksTitle: 'Small bistro,', perksAccent: 'big details.',
+      menuEyebrow: 'From the kitchen', menuTitle: 'Worth the trip', menuAccent: 'to Kensington.',
+      visitEyebrow: 'Find the bistro', dockOrder: 'Reserve', nightIcon: 'glass',
+    },
+    hero: { image: '/images/features/nikos-bistro/dining-room.webp', alt: 'The candlelit dining room at Niko’s Bistro at night, glasses and plates on the tables', title: 'Kensington’s Italian bistro,', titleAccent: 'seven nights a week.' },
+    facts: [
+      { big: '7', small: 'nights a week for dinner' },
+      { big: 'Wed–Fri', small: 'open for lunch too' },
+      { big: '$72', small: 'five-course family dinner' },
+    ],
+    deals: [
+      { day: 'Sunday', deal: 'Family-style dinner, five courses · $72 a person' },
+      { day: 'Monday', deal: 'Penne con vodka · $25' },
+      { day: 'Tuesday', deal: 'Pasta combo, chef’s choice of three · $25' },
+      { day: 'Wednesday', deal: 'Lunch + dinner · gnocchi alla panna $28' },
+      { day: 'Thursday', deal: 'Lunch + dinner · cozze alla crema $20' },
+      { day: 'Friday', deal: 'Lunch + dinner · Aperol spritz $16' },
+      { day: 'Saturday', deal: 'Vitello saltimbocca · $33' },
+    ],
+    night: {
+      eyebrow: 'Private events',
+      title: 'Your people,',
+      titleAccent: 'our dining room.',
+      detail: 'Birthdays, rehearsal dinners, a team night out: Niko’s loves hosting private events in its intimate Kensington dining room. Go family style and the kitchen sends out a five-course sampling of its best sellers, $72 a person, with a cellar of Italian bottles to match.',
+      when: 'Book it: troy@nikosbistro.ca · 403.270.0082',
+      image: '/images/features/nikos-bistro/bar-spritz.webp',
+      alt: 'Spritzes being poured at the bar at Niko’s Bistro',
+      image2: { src: '/images/features/nikos-bistro/mussels-flame.webp', alt: 'Mussels cooking in a pan over the flame in Niko’s kitchen', caption: 'Straight from the pass' },
+    },
+    perkIcons: ['wine', 'users', 'utensils', 'beer', 'gift', 'sun'],
+    perks: [
+      { title: 'An Italian cellar', detail: 'Bottles from independent growers and family estates across Italy, seldom found on conventional lists.' },
+      { title: 'Family style', detail: 'A five-course sampling of best sellers for the table, $72 a person.' },
+      { title: 'Made in-house', detail: 'The crepes for the cannelloni and manicotti, the meatballs and the Italian sausage.' },
+      { title: 'Calgary beer', detail: 'Every beer poured comes from Calgary’s Establishment Brewing Company.' },
+      { title: 'Gift certificates', detail: 'A Niko’s gift certificate, for a dinner someone will remember. Ask at the bistro.' },
+      { title: 'Lunch midweek', detail: 'Open for lunch Wednesday, Thursday and Friday, in the heart of Kensington.' },
+    ],
+    menu: [
+      { title: 'Penne con vodka · $25', detail: 'Mushrooms, pancetta, onion and a vodka rosé sauce.' },
+      { title: 'Cozze alla crema · $20', detail: 'Steamed mussels, garlic, white wine, cream and butter, with bread.' },
+      { title: 'Vitello saltimbocca · $33', detail: 'Veal scallopini, prosciutto, sage, garlic and a white wine sauce.' },
+      { title: 'Tiramisu · $14', detail: 'Creamy custard over espresso-soaked ladyfingers.' },
+    ],
+    menuNote: 'Entrees come with pasta and steamed vegetables, and any pasta can be gluten-free (+$5). Parties of eight or more have a 20% gratuity added. Dine in, reserve on OpenTable, or order delivery on Uber Eats.',
+    gallery: [
+      { src: '/images/features/nikos-bistro/penne-con-vodka.webp', alt: 'Penne con vodka with mushrooms in a rosé sauce at Niko’s Bistro', caption: 'Penne con vodka' },
+      { src: '/images/features/nikos-bistro/cozze-alla-crema.webp', alt: 'Cozze alla crema: mussels in a cream sauce with garlic bread at Niko’s Bistro', caption: 'Cozze alla crema' },
+      { src: '/images/features/nikos-bistro/gnocchi-alla-panna.webp', alt: 'Gnocchi alla panna with peas in a parmesan cream sauce at Niko’s Bistro', caption: 'Gnocchi alla panna' },
+    ],
+    order: { label: 'Reserve a table', url: NIKOS_RESERVE },
+  },
+  offers: [],
+  visit: {
+    address: '1241 Kensington Rd NW, Calgary',
+    area: 'Kensington, northwest Calgary',
+    phone: '403-270-0082',
+    mapQuery: 'Niko’s Bistro, 1241 Kensington Rd NW, Calgary, AB',
+    hours: 'Dinner seven nights a week; lunch Wednesday to Friday.',
+  },
+  links: [
+    { id: 'tickets', label: 'Reserve on OpenTable', url: NIKOS_RESERVE },
+    { id: 'delivery', label: 'Delivery on Uber Eats', url: NIKOS_DELIVERY },
+    { id: 'website', label: 'nikosbistro.ca', url: 'https://nikosbistro.ca/' },
+    { id: 'instagram', label: '@nikosbistro', url: 'https://www.instagram.com/nikosbistro/' },
+  ],
+  sources: [
+    { id: 'menu', label: 'Dinner, wine and dessert menu', url: 'https://nikosbistro.ca/wp-content/uploads/2026/09/Nikos-Bistro-Menu-Authentic-Italian-26.08.30.pdf', publisher: 'Niko’s Bistro' },
+    { id: 'site', label: 'Hours, cellar, address', url: 'https://nikosbistro.ca/', publisher: 'nikosbistro.ca' },
+    { id: 'ig', label: 'Photos', url: 'https://www.instagram.com/nikosbistro/', publisher: 'Niko’s Bistro on Instagram' },
+  ],
+};
+
+export const FEATURES: Feature[] = [COMEDY_CAVE, CALGARY_PUB, NIKOS_BISTRO];

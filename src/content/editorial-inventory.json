@@ -42379,6 +42379,57 @@
           "retrievedAt": "2026-12-14T10:30:00-06:00"
         }
       ]
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-14T11:30:00-06:00",
+      "updatedAt": "2026-12-14T11:30:00-06:00",
+      "id": "biz-dots-and-lines",
+      "slug": "dots-and-lines",
+      "name": "Dots & Lines",
+      "title": "Dots & Lines",
+      "summary": "Hands-on creative workshops around Calgary led by vetted local artists: stained glass, painting and more, plus private team bookings.",
+      "description": "Dots & Lines is a Calgary platform for hands-on art workshops, founded by Di Wu Munk after she moved to Calgary in 2022. Every workshop is hosted by a vetted local artist at venues around the city, and classes cover skills like stained glass, painting and other crafts for beginners. You can join a public class, buy a gift card, or book a private session for your team or group in Calgary or Edmonton.",
+      "categories": [
+        "arts",
+        "learning"
+      ],
+      "tags": [
+        "art classes",
+        "workshops",
+        "stained glass",
+        "team building",
+        "gift cards",
+        "beginner friendly",
+        "new year"
+      ],
+      "address": "Workshops at venues across Calgary",
+      "neighbourhood": "Calgary",
+      "website": "https://dotslines.ca/",
+      "sources": [
+        {
+          "name": "Dots & Lines",
+          "url": "https://dotslines.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-14T11:30:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://dotslines.ca/"
+      },
+      "services": [
+        "Public art workshops",
+        "Private and team bookings",
+        "Gift cards",
+        "Calgary and Edmonton"
+      ],
+      "email": "di@dotslines.ca"
     }
   ]
 }

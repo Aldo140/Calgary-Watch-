@@ -12640,5 +12640,75 @@
         }
       }
     ]
+  },
+  {
+    "source": {
+      "id": "uke-night",
+      "name": "Uke Night",
+      "approved": true,
+      "hosts": [
+        "ukenight.ca",
+        "www.ukenight.ca"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "uke-night-2027-01-21",
+        "input": {
+          "kind": "event",
+          "title": "Uke Night: Beginner Ukulele Night",
+          "summary": "Learn about a dozen well-known songs on the ukulele in two hours. Ukulele provided, no experience needed, capped at 30 people.",
+          "description": "A relaxed, beginner-friendly night where you learn a few simple chord shapes, practise together and finish by playing about a dozen recognizable songs as a group, from the Beatles and Journey to Taylor Swift. The ukulele is provided and you go home with a free ukulele ebook.\n\n$40 per person, no experience needed, capped at 30 people. Hosted by Uke Night.",
+          "organizer": "Uke Night",
+          "venue": "Shedpoint Community Hall",
+          "address": "1212 34 Ave SE, Calgary, AB",
+          "neighbourhood": "Highfield",
+          "categories": [
+            "music"
+          ],
+          "tags": [
+            "ukulele",
+            "music class",
+            "beginner friendly",
+            "night out",
+            "new year"
+          ],
+          "pricing": "paid",
+          "tickets": "https://ukenight.ca/",
+          "sourceUrl": "https://ukenight.ca/",
+          "start": "2027-01-21T18:30:00-06:00",
+          "end": "2027-01-21T20:30:00-06:00"
+        }
+      },
+      {
+        "id": "uke-night-2027-02-16",
+        "input": {
+          "kind": "event",
+          "title": "Uke Night: Beginner Ukulele Night",
+          "summary": "Learn about a dozen well-known songs on the ukulele in two hours. Ukulele provided, no experience needed, capped at 30 people.",
+          "description": "A relaxed, beginner-friendly night where you learn a few simple chord shapes, practise together and finish by playing about a dozen recognizable songs as a group, from the Beatles and Journey to Taylor Swift. The ukulele is provided and you go home with a free ukulele ebook.\n\n$40 per person, no experience needed, capped at 30 people. Hosted by Uke Night.",
+          "organizer": "Uke Night",
+          "venue": "Shedpoint Community Hall",
+          "address": "1212 34 Ave SE, Calgary, AB",
+          "neighbourhood": "Highfield",
+          "categories": [
+            "music"
+          ],
+          "tags": [
+            "ukulele",
+            "music class",
+            "beginner friendly",
+            "night out",
+            "new year"
+          ],
+          "pricing": "paid",
+          "tickets": "https://ukenight.ca/",
+          "sourceUrl": "https://ukenight.ca/",
+          "start": "2027-02-16T18:30:00-06:00",
+          "end": "2027-02-16T20:30:00-06:00"
+        }
+      }
+    ]
   }
 ]

@@ -238,4 +238,18 @@ export const GIFT_PICKS: GiftPick[] = [
     ready: true,
     added: '2026-12-11',
   },
+  {
+    id: 'music-central',
+    shop: 'Music Central (powered by Rock Academy)',
+    gift: 'Gift certificate for four 30-minute music lessons',
+    price: '$140',
+    kind: 'Experiences',
+    line: 'Four one-on-one lessons in guitar, bass, drums, vocals, piano, violin, flute or ukulele, at a music school with 35+ years in Okotoks, now with Rock Academy band programs and student shows.',
+    url: 'https://www.rockacademy.ca/',
+    where: 'Music Central, 20 Crystalridge Dr, Okotoks. Buy by email (musiccentral@telus.net) or call 403-938-2700',
+    image: { src: '/images/gift-guide/music-central-lessons.webp', alt: 'Music Central and Rock Academy gift certificate styled as a concert ticket: music lessons, four 30 minute sets' },
+    // Mike Sands (owner) picked it Dec 14 and gave the price and how to buy himself.
+    ready: true,
+    added: '2026-12-14',
+  },
 ];

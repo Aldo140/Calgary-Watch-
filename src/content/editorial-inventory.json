@@ -42275,14 +42275,19 @@
     },
     {
       "kind": "business",
-      "images": [],
+      "images": [
+        {
+          "src": "/images/orgs/biz-triple-threat-yyc.webp",
+          "alt": "Triple Threat YYC logo surrounded by photos of young performers on stage in costume"
+        }
+      ],
       "claimed": false,
       "partner": false,
       "editorialSelection": false,
       "status": "published",
       "verification": "source-checked",
       "verifiedAt": "2026-12-14T10:30:00-06:00",
-      "updatedAt": "2026-12-14T10:30:00-06:00",
+      "updatedAt": "2026-12-14T14:20:00-06:00",
       "id": "biz-triple-threat-yyc",
       "slug": "triple-threat-yyc",
       "name": "Triple Threat YYC",

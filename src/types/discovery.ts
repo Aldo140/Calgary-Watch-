@@ -16,7 +16,9 @@ export interface EntityBase {
   ownerContentAppliedAt?: number;
   scores?: { featured?: number; editorial?: number; demand?: number; popularity?: number };
 }
-export interface Location { address: string; coordinates?: { lat: number; lng: number }; venue?: string }
+export interface Location { address: string; coordinates?: { lat: number; lng: number }; venue?: string;
+  /** The owner's own map link, used for Directions when the address alone finds the wrong place (e.g. several host gyms). */
+  directionsUrl?: string }
 export interface Event extends EntityBase, Location {
   kind: 'event'; start: string; end: string; timezone: 'America/Edmonton';
   endTimeEstimated?: boolean; schedulePrecision?: 'date'; ticketSaleStatus?: 'not-on-sale' | 'on-sale' | 'unknown';

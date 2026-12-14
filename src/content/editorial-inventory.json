@@ -42481,6 +42481,58 @@
         "Ages 16+"
       ],
       "email": "captivategymnastics@gmail.com"
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-14T13:00:00-06:00",
+      "updatedAt": "2026-12-14T13:00:00-06:00",
+      "id": "biz-to-rest-yall-souls-spa",
+      "slug": "to-rest-yall-souls-spa",
+      "name": "To Rest Y'all Souls SPA",
+      "title": "To Rest Y'all Souls SPA",
+      "summary": "A southwest Calgary skin care spa with a three-step anti-aging facial trio: smooth and exfoliate, firm and lift, nourish and illuminate.",
+      "description": "To Rest Y'all Souls SPA is a skin care spa in Silverton, southwest Calgary, run by owner Sydell Altris Jensen, who has worked with all skin types since 1995. Its signature is the Problem Solver Trio: three tailored anti-aging facials (Smooth and Exfoliate, Firm and Lift, Nourish and Illuminate) that build on each other. The spa also offers skin analysis consultations, hair reduction services and gift cards. Closed Sundays and statutory holidays.",
+      "categories": [
+        "wellness"
+      ],
+      "tags": [
+        "spa",
+        "facials",
+        "skin care",
+        "anti-aging",
+        "gift cards",
+        "new year"
+      ],
+      "address": "10 Silverton Glen Landing SW, Calgary, AB",
+      "neighbourhood": "Silverton",
+      "website": "https://torestyallsoulsspa.ca/",
+      "phone": "403-371-1706",
+      "socials": {
+        "website": "https://torestyallsoulsspa.ca/"
+      },
+      "services": [
+        "Problem Solver Trio facials",
+        "Smooth and Exfoliate facial",
+        "Firm and Lift facial",
+        "Nourish and Illuminate facial",
+        "Skin analysis consultation",
+        "Gift cards"
+      ],
+      "email": "torestyalsouls@gmail.com",
+      "sources": [
+        {
+          "name": "To Rest Y'all Souls SPA",
+          "url": "https://torestyallsoulsspa.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-14T13:00:00-06:00"
+        }
+      ]
     }
   ]
 }

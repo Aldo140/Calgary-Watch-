@@ -12522,6 +12522,122 @@
           "start": "2027-01-17T12:30:00-06:00",
           "end": "2027-01-17T17:00:00-06:00"
         }
+      },
+      {
+        "id": "dots-lines-paint-sip-winter-cards-2027-01-09",
+        "input": {
+          "kind": "event",
+          "title": "Paint & Sip: Handmade Winter Cards in Watercolour",
+          "summary": "A cozy beginner watercolour workshop downtown: paint two handmade winter cards with step-by-step help.",
+          "description": "Learn watercolour basics (colour mixing, blending, layering and brush work) while you paint two winter cards inspired by snowy landscapes and snowflakes. Instructor Yazhini guides each step, and reference images are provided, or bring your own idea.\n\nBeginner level, ages 8 and up. CAD $35 to $65. Hosted by Dots & Lines.",
+          "organizer": "Dots & Lines",
+          "venue": "Marriott Residence Inn Calgary Downtown",
+          "address": "610 10 Ave SW, Calgary, AB T2R 1M3",
+          "neighbourhood": "Beltline",
+          "categories": [
+            "arts"
+          ],
+          "tags": [
+            "watercolour",
+            "paint and sip",
+            "workshop",
+            "art class",
+            "beginner friendly",
+            "new year"
+          ],
+          "pricing": "paid",
+          "tickets": "https://dotslines.ca/events/paint-sip-watercolour-jan9/",
+          "sourceUrl": "https://dotslines.ca/events/paint-sip-watercolour-jan9/",
+          "start": "2027-01-09T13:00:00-06:00",
+          "end": "2027-01-09T14:30:00-06:00"
+        }
+      },
+      {
+        "id": "dots-lines-3d-floral-texture-2027-01-17",
+        "input": {
+          "kind": "event",
+          "title": "3D Floral Texture Art",
+          "summary": "Sculpt raised blush and sage florals with a palette knife at the Aloft Hotel's WXYZ Bar.",
+          "description": "Build a soft layered background, then sculpt every petal and leaf from texture paste with a palette knife until the flowers lift off the surface, finished with a wash of blush pink and sage. Artist Prajkta guides each step, and you leave with a finished piece for your wall.\n\nBeginner level, ages 12 and up, no experience needed. CAD $68 to $120. Hosted by Dots & Lines.",
+          "organizer": "Dots & Lines",
+          "venue": "WXYZ Bar, Aloft Hotel",
+          "address": "2359 Banff Trail NW, Calgary, AB T2M 4L2",
+          "neighbourhood": "Banff Trail",
+          "categories": [
+            "arts"
+          ],
+          "tags": [
+            "palette knife",
+            "texture art",
+            "workshop",
+            "art class",
+            "beginner friendly",
+            "new year"
+          ],
+          "pricing": "paid",
+          "tickets": "https://dotslines.ca/events/3d-texture-painting-2027-01-17/",
+          "sourceUrl": "https://dotslines.ca/events/3d-texture-painting-2027-01-17/",
+          "start": "2027-01-17T17:30:00-06:00",
+          "end": "2027-01-17T19:30:00-06:00"
+        }
+      },
+      {
+        "id": "dots-lines-polymer-clay-earrings-2027-01-23",
+        "input": {
+          "kind": "event",
+          "title": "Polymer Clay Earring-Making Workshop",
+          "summary": "Design, shape and bake your own polymer clay earrings downtown, then pick beads and findings to finish them.",
+          "description": "Learn to shape, sculpt and texture polymer clay into your own earrings. While your pieces bake, choose beads, chains and findings to finish one or two pairs. Artist Devanshi guides you through each step.\n\nBeginner level, ages 12 and up. CAD $65 to $85. Hosted by Dots & Lines.",
+          "organizer": "Dots & Lines",
+          "venue": "Marriott Residence Inn Calgary Downtown",
+          "address": "610 10 Ave SW, Calgary, AB T2R 1M3",
+          "neighbourhood": "Beltline",
+          "categories": [
+            "arts"
+          ],
+          "tags": [
+            "polymer clay",
+            "jewelry making",
+            "earrings",
+            "workshop",
+            "beginner friendly",
+            "new year"
+          ],
+          "pricing": "paid",
+          "tickets": "https://dotslines.ca/events/polymer-clay-earring-making-workshop-jan/",
+          "sourceUrl": "https://dotslines.ca/events/polymer-clay-earring-making-workshop-jan/",
+          "start": "2027-01-23T12:30:00-06:00",
+          "end": "2027-01-23T15:30:00-06:00"
+        }
+      },
+      {
+        "id": "dots-lines-valentines-soapstone-2027-02-13",
+        "input": {
+          "kind": "event",
+          "title": "Leave Your CAN'T at the Door: A Valentine's Soapstone Carve",
+          "summary": "A 90-minute Valentine's soapstone carving session downtown: pick a pre-cut heart shape and carve, sand and polish your own keepsake.",
+          "description": "Carve alongside a partner, a friend or your team. Choose a pre-cut Valentine's shape, then carve, sand and polish it at your own pace with juried stone artist Michael Emery of Unique Soapstone Experiences. Pairs go home with two keepsakes.\n\nBeginner level, ages 18 and up. CAD $70 to $130. Hosted by Dots & Lines.",
+          "organizer": "Dots & Lines",
+          "venue": "Marriott Residence Inn Calgary Downtown",
+          "address": "610 10 Ave SW, Calgary, AB T2R 1M3",
+          "neighbourhood": "Beltline",
+          "categories": [
+            "arts"
+          ],
+          "tags": [
+            "soapstone",
+            "carving",
+            "valentines",
+            "date night",
+            "workshop",
+            "beginner friendly"
+          ],
+          "pricing": "paid",
+          "tickets": "https://dotslines.ca/events/valentines-soapstone/",
+          "sourceUrl": "https://dotslines.ca/events/valentines-soapstone/",
+          "start": "2027-02-13T15:30:00-06:00",
+          "end": "2027-02-13T17:00:00-06:00"
+        }
       }
     ]
   }

@@ -7,7 +7,7 @@ import { ROOT } from './lib/brand';
 import { hasFirebase, opsDb } from './lib/firebase';
 import type { DiscoveryIndex } from './lib/posts';
 import { queueDrafts } from './jobs/drafts';
-import { resolveDoubleBookings, autoApprove, publishDue, redraftAndBriefs } from './jobs/posts';
+import { resolveDoubleBookings, autoApprove, crosspostFacebook, publishDue, redraftAndBriefs } from './jobs/posts';
 import { sendApproved, syncReplies } from './jobs/outreach';
 import { isClaudeUnavailable } from './lib/claude';
 import { isOutlookBusy } from './lib/outlook';
@@ -41,6 +41,7 @@ await step('queue drafts', () => queueDrafts(db, now, log));
 await step('auto-approve', () => autoApprove(db, now, log));
 await step('one post per slot', () => resolveDoubleBookings(db, now, log));
 await step('publish', () => publishDue(db, now, log));
+await step('facebook', () => crosspostFacebook(db, now, log));
 await step('publish backup', () => saveBackup(db, now, log));
 await step('redrafts and briefs', () => redraftAndBriefs(db, now, log));
 // The listings, so suggested replies only offer a claim for a real, unclaimed one.

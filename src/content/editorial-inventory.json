@@ -42430,6 +42430,57 @@
         "Calgary and Edmonton"
       ],
       "email": "di@dotslines.ca"
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-14T12:30:00-06:00",
+      "updatedAt": "2026-12-14T12:30:00-06:00",
+      "id": "biz-captivate-gymnastics",
+      "slug": "captivate-gymnastics",
+      "name": "CAPTivate Gymnastics",
+      "title": "CAPTivate Gymnastics",
+      "summary": "Adult gymnastics for every skill level (16+): weekly classes at host gyms around Calgary, plus bring-a-friend classes and make-up classes.",
+      "description": "CAPTivate Gymnastics is an adult gymnastics club for all skill levels and all genders, ages 16 and up. Programs run once a week out of host gyms in Calgary and nearby towns, with the same nationally certified coaches and teammates each week. Artistic gymnastics covers bars, beam, vault and floor, and depending on the gym may include rings, trampolines and tumble tracks. New people can start with a bring-a-friend class, winter weekly classes or a winter camp, and missed classes can be made up later in the session.",
+      "categories": [
+        "recreation",
+        "wellness"
+      ],
+      "tags": [
+        "adult gymnastics",
+        "fitness",
+        "beginner friendly",
+        "bring a friend",
+        "new year",
+        "classes"
+      ],
+      "address": "Classes at host gyms across Calgary",
+      "neighbourhood": "Calgary",
+      "website": "https://www.captivategymnastics.com/",
+      "sources": [
+        {
+          "name": "CAPTivate Gymnastics",
+          "url": "https://www.captivategymnastics.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-14T12:30:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://www.captivategymnastics.com/"
+      },
+      "services": [
+        "Bring-a-friend classes",
+        "Winter weekly classes",
+        "Winter camp",
+        "Make-up classes",
+        "Ages 16+"
+      ],
+      "email": "captivategymnastics@gmail.com"
     }
   ]
 }

@@ -12482,5 +12482,47 @@
         }
       }
     ]
+  },
+  {
+    "source": {
+      "id": "dots-and-lines",
+      "name": "Dots & Lines",
+      "approved": true,
+      "hosts": [
+        "dotslines.ca",
+        "www.dotslines.ca"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "dots-lines-stained-glass-101-2027-01-17",
+        "input": {
+          "kind": "event",
+          "title": "Stained Glass 101: Suncatchers",
+          "summary": "A beginner stained glass workshop at NVRLND. Arts Foundation: cut, foil and solder your own suncatcher in one afternoon, no experience needed.",
+          "description": "In this 4.5-hour beginner workshop you pick a simple pattern (a mushroom, crystal, mountain or feather, among others) or bring your own, and learn the foundations of copper foil stained glass: scoring and breaking glass, grinding pieces to shape, foiling, and soldering with lead-free solder. Instructor Kara guides you step by step, and you head home with your own handmade suncatcher.\n\nBeginner level, ages 14 and up. $165. Hosted by Dots & Lines.",
+          "organizer": "Dots & Lines",
+          "venue": "NVRLND. Arts Foundation",
+          "address": "1048 21 Ave SE, Calgary, AB T2G 1N2",
+          "neighbourhood": "Ramsay",
+          "categories": [
+            "arts"
+          ],
+          "tags": [
+            "stained glass",
+            "workshop",
+            "art class",
+            "beginner friendly",
+            "new year"
+          ],
+          "pricing": "paid",
+          "tickets": "https://dotslines.ca/events/stained-glass-101-suncatchers-jan17",
+          "sourceUrl": "https://dotslines.ca/events/stained-glass-101-suncatchers-jan17",
+          "start": "2027-01-17T12:30:00-06:00",
+          "end": "2027-01-17T17:00:00-06:00"
+        }
+      }
+    ]
   }
 ]

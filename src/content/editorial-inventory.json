@@ -42533,6 +42533,58 @@
           "retrievedAt": "2026-12-14T13:00:00-06:00"
         }
       ]
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-14T14:00:00-06:00",
+      "updatedAt": "2026-12-14T14:00:00-06:00",
+      "id": "biz-uke-night",
+      "slug": "uke-night",
+      "name": "Uke Night",
+      "title": "Uke Night",
+      "summary": "A two-hour beginner ukulele night out: learn about a dozen well-known songs, ukulele provided, no experience needed.",
+      "description": "Uke Night is a relaxed, beginner-friendly night out where people with no musical experience learn to play real, well-known songs on the ukulele, from the Beatles and Journey to Bob Marley and Taylor Swift. You start with a few simple chord shapes, practise together at a comfortable pace and finish by playing about a dozen songs as a group. The ukulele is provided and you leave with a free ukulele ebook. Public nights run about once a month at Shedpoint Community Hall, $40 per person and capped at 30 people, and private and team-building nights can be booked too.",
+      "categories": [
+        "music",
+        "learning"
+      ],
+      "tags": [
+        "ukulele",
+        "music lessons",
+        "beginner friendly",
+        "night out",
+        "team building",
+        "new year"
+      ],
+      "address": "Shedpoint Community Hall, 1212 34 Ave SE, Calgary, AB",
+      "neighbourhood": "Highfield",
+      "website": "https://ukenight.ca/",
+      "phone": "403-990-2290",
+      "socials": {
+        "website": "https://ukenight.ca/"
+      },
+      "services": [
+        "Public Uke Nights ($40)",
+        "Private Uke Nights",
+        "Team building nights",
+        "Ukulele provided",
+        "Free ukulele ebook"
+      ],
+      "email": "info@ukenight.ca",
+      "sources": [
+        {
+          "name": "Uke Night",
+          "url": "https://ukenight.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-14T14:00:00-06:00"
+        }
+      ]
     }
   ]
 }

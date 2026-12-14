@@ -315,7 +315,12 @@ export async function publishDue(db: Firestore, now: number, log: Log): Promise<
  */
 export function autoPublishable(p: OpsPost): boolean {
   const kit = brandKit(p.brand);
-  if (!kit.confirmed || p.sponsored || p.status !== 'drafted' || (p.warnings ?? []).length) return false;
+  if (!kit.confirmed || p.sponsored || p.status !== 'drafted') return false;
+  // "Everything" brands (Aldo, Dec 14: @calgarydaily is auto-approved, nothing waits for review):
+  // any drafted post goes out on schedule unless it breaks a brand or Instagram rule. Info notes
+  // ("check the facts", repost permission) don't hold it; only a live checkDraft problem does.
+  if (kit.autoPublish.all) return checkDraft({ caption: p.caption, altText: p.altText, imageText: p.imageText }, kit).length === 0;
+  if ((p.warnings ?? []).length) return false;
   if (p.template === 'roundup') return kit.autoPublish.roundups;
   // Text-only spotlights drew a median of 45 views, so only spotlights carrying the listing's real photo go out on their own.
   if (p.template === 'event') return Boolean(p.imageText.photo) && (p.fingerprint.includes('|market|') ? kit.autoPublish.markets : kit.autoPublish.events);

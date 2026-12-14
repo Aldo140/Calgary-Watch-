@@ -85,7 +85,8 @@
     "markets": true,
     "roundups": true,
     "partner": false,
-    "incidents": false
+    "incidents": false,
+    "all": true
   },
   "postsPerDay": 5,
   "postingSlots": [

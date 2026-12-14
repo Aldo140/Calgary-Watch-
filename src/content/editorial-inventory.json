@@ -42217,6 +42217,168 @@
       ],
       "email": "hola@sonoralatindanceteam.com",
       "phone": "+1 825-533-4227"
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-14T10:30:00-06:00",
+      "updatedAt": "2026-12-14T10:30:00-06:00",
+      "id": "biz-sew-happy",
+      "slug": "sew-happy",
+      "name": "Sew Happy",
+      "title": "Sew Happy",
+      "summary": "Project-based sewing classes on Elbow Drive SW: single sessions, 2 to 3 students, and you go home with something you made.",
+      "description": "Sew Happy is a small sewing school at 4312 Elbow Drive SW run by instructor Emily Grunberg. Classes are project based and short, a single session or two rather than a multi-week course, with just 2 to 3 students so everyone gets real one-on-one help. Popular first classes include Meet Your Sewing Machine, sewing your own PJ pants and a reversible tote bag for beginners, plus classes for teens, private lessons and gift cards.",
+      "categories": [
+        "learning",
+        "recreation"
+      ],
+      "tags": [
+        "sewing",
+        "sewing classes",
+        "crafts",
+        "beginner friendly",
+        "teens",
+        "gift cards",
+        "new year"
+      ],
+      "address": "4312 Elbow Drive SW, Calgary, AB T2S 2K6",
+      "neighbourhood": "Elboya",
+      "website": "https://sewhappy.ca/",
+      "socials": {
+        "website": "https://sewhappy.ca/",
+        "instagram": "https://www.instagram.com/sewhappycalgary",
+        "facebook": "https://www.facebook.com/sewhappycalgary"
+      },
+      "services": [
+        "Meet Your Sewing Machine",
+        "Sew your own PJ pants",
+        "Reversible tote bag for beginners",
+        "Classes for teens",
+        "Private sewing classes",
+        "Gift cards"
+      ],
+      "email": "hello@sewhappy.ca",
+      "sources": [
+        {
+          "name": "Sew Happy",
+          "url": "https://sewhappy.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-14T10:30:00-06:00"
+        }
+      ]
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-14T10:30:00-06:00",
+      "updatedAt": "2026-12-14T10:30:00-06:00",
+      "id": "biz-triple-threat-yyc",
+      "slug": "triple-threat-yyc",
+      "name": "Triple Threat YYC",
+      "title": "Triple Threat YYC",
+      "summary": "Musical theatre classes for kids 7+ in Meadowlark Park where students sing, dance and act in the same class, building to a real June show.",
+      "description": "Triple Threat YYC is a musical theatre program for children and youth at the Meadowlark Park Community Association, 623 58 Ave SW. Students sing, dance and act in the same class, and beginners are welcome. Session 2 runs February 2 to June 13, 2027 on Tuesday and Thursday evenings, with a Performance Program for ages 7+ and a Technical Theatre Program for ages 10+ (sets, props, costumes and tech). The session builds to School of Rock Young Actors Edition, performed June 12 and 13 at Vertigo Studio Theatre downtown.",
+      "categories": [
+        "arts",
+        "family",
+        "learning"
+      ],
+      "tags": [
+        "musical theatre",
+        "kids",
+        "theatre classes",
+        "dance",
+        "singing",
+        "acting",
+        "new year"
+      ],
+      "address": "Meadowlark Park Community Association, 623 58 Ave SW, Calgary, AB",
+      "neighbourhood": "Meadowlark Park",
+      "website": "https://triplethreatyyc.ca/",
+      "socials": {
+        "website": "https://triplethreatyyc.ca/",
+        "instagram": "https://www.instagram.com/tripletyyc/",
+        "facebook": "https://www.facebook.com/tripletyyc"
+      },
+      "services": [
+        "Performance Program (ages 7+)",
+        "Technical Theatre Program (ages 10+)",
+        "Session 2: Feb 2 to June 13, 2027",
+        "June show at Vertigo Studio Theatre"
+      ],
+      "email": "triplethreatyyc@gmail.com",
+      "sources": [
+        {
+          "name": "Triple Threat YYC",
+          "url": "https://triplethreatyyc.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-14T10:30:00-06:00"
+        }
+      ]
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-14T10:30:00-06:00",
+      "updatedAt": "2026-12-14T10:30:00-06:00",
+      "id": "biz-nice-on-indoor-golf",
+      "slug": "nice-on-indoor-golf",
+      "name": "Nice On Indoor Golf",
+      "title": "Nice On Indoor Golf",
+      "summary": "24/7 indoor golf lounge on Macleod Trail SE: five private TrackMan iO bays, a putting green and lessons with certified coaches.",
+      "description": "Nice On is a 24/7 premium indoor golf lounge at 10206 Macleod Trail SE, a few minutes from Southcentre and Chinook Centre, with free parking. Five private TrackMan iO simulator bays, each with a 4K projector and pro-grade hitting mat, let you practise or play 260+ courses any hour of the year. There's a dedicated putting green, 40 private lockers and a lounge, plus lessons with four certified coaches through J.golf Academy. Book online and walk in, no front desk and no waiting.",
+      "categories": [
+        "recreation"
+      ],
+      "tags": [
+        "indoor golf",
+        "golf simulator",
+        "trackman",
+        "golf lessons",
+        "24/7",
+        "winter",
+        "date night"
+      ],
+      "address": "10206 Macleod Trail SE, Calgary, AB T2J 0P8",
+      "neighbourhood": "Willow Park",
+      "website": "https://www.niceon.ca/",
+      "socials": {
+        "website": "https://www.niceon.ca/"
+      },
+      "services": [
+        "Private TrackMan iO bays",
+        "Putting green",
+        "Golf lessons",
+        "Memberships",
+        "Private lockers",
+        "Open 24/7"
+      ],
+      "email": "niceongolf.info@gmail.com",
+      "phone": "+1 403-607-9482",
+      "sources": [
+        {
+          "name": "Nice On Indoor Golf",
+          "url": "https://www.niceon.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-14T10:30:00-06:00"
+        }
+      ]
     }
   ]
 }

@@ -42652,6 +42652,63 @@
           "retrievedAt": "2026-12-15T10:45:00-06:00"
         }
       ]
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-15T11:35:00-06:00",
+      "updatedAt": "2026-12-15T11:35:00-06:00",
+      "id": "biz-adela-toms-flamenco",
+      "slug": "adela-toms-flamenco",
+      "name": "Adela & Tom's Flamenco",
+      "title": "Adela & Tom's Flamenco",
+      "summary": "Friendly flamenco classes for newcomers and amateurs in SE Calgary, with a Tuesday evening foundations class starting January 5, 2027.",
+      "description": "Adela & Tom's Flamenco is a Calgary flamenco school built for newcomers and amateurs, named after founder Judith Romero's Andalusian grandparents. Judith trained in Seville for two years and teaches adults to find their own artistry with the skills they have now. Classes are welcoming for all levels: movements are broken down so everyone can manage the coordination, and flamenco shoes are not required. The winter Tuesday evening class, Flamenco Solo Dance Foundations: Tientos/Tangos, runs January 5 to February 23, 2027, 7:30 to 9 pm, with guitar and singing, rhythm studies and groupwork, and is open to people with no dance experience (8 classes at $30 each plus GST). Classes are at The Room YYC (back door, COL Studio). They also perform flamenco for events in Calgary and Southern Alberta and publish a bi-weekly Substack, Your FLAMENCO is Showing.",
+      "categories": [
+        "arts",
+        "learning"
+      ],
+      "tags": [
+        "flamenco",
+        "dance classes",
+        "adult classes",
+        "beginner friendly",
+        "live music",
+        "new year"
+      ],
+      "address": "#3, 5918 5 St SE, Calgary, AB T2H 1L4",
+      "neighbourhood": "Manchester Industrial",
+      "website": "https://adelatomsflamenco.com/",
+      "socials": {
+        "website": "https://adelatomsflamenco.com/"
+      },
+      "services": [
+        "Flamenco Solo Dance Foundations, Tuesdays Jan 5-Feb 23, 2027, 7:30-9 pm",
+        "Beginner and amateur friendly, no flamenco shoes needed",
+        "Live guitar and singing in class",
+        "Flamenco entertainment for events",
+        "Bi-weekly Substack: Your FLAMENCO is Showing"
+      ],
+      "email": "info@adelatomsflamenco.com",
+      "sources": [
+        {
+          "name": "Adela & Tom's Flamenco classes",
+          "url": "https://adelatomsflamenco.com/store-7",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T11:35:00-06:00"
+        },
+        {
+          "name": "Adela & Tom's Flamenco about",
+          "url": "https://adelatomsflamenco.com/about",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T11:35:00-06:00"
+        }
+      ]
     }
   ]
 }

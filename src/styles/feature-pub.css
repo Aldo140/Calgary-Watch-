@@ -1,7 +1,7 @@
 /* Calgary Pub & Restaurant Feature (/feature/calgary-pub).
  * A Dover neighbourhood pub: the room's own photos (giant Canadian flag,
  * Flames banner, pool table), a chalkboard of daily deals, warm red and cream. */
-@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Anton&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap');
 
 .cp {
   --cp-ink: #141110;
@@ -209,3 +209,46 @@
 @media (max-width: 760px) { .cp--bistro .cp-dock { border-radius: 6px; border-color: rgba(210,171,99,.4); } }
 .cp--bistro .cp-slate .cp-eyebrow { display: flex; justify-content: center; }
 .cp--bistro .cp-kicker { color: var(--cp-cream); }
+
+/* ── Gym theme (Dec 15): fight-poster look, black, Thai red and gold, the gym's own photos ── */
+.cp--gym {
+  --cp-ink: #0d0d0e;
+  --cp-red: #d71e28;
+  --cp-red-deep: #7c0d12;
+  --cp-gold: #f6c21c;
+  --cp-cream: #f4f1ea;
+  --cp-chalk: #f4f1ea;
+  --cp-display: 'Anton', 'Bricolage Grotesque', Impact, sans-serif;
+  --cp-hand: 'Anton', Impact, sans-serif;
+}
+.cp--gym h2 { font: 400 clamp(2.4rem, 7vw, 4.4rem)/.95 var(--cp-display); text-transform: uppercase; letter-spacing: .01em; }
+.cp--gym .cp-hero h1 { font: 400 clamp(3rem, 10vw, 6.6rem)/.92 var(--cp-display); text-transform: uppercase; text-shadow: 0 4px 0 var(--cp-red-deep); }
+.cp--gym .cp-hero-img { object-position: 50% 35%; filter: contrast(1.05) saturate(1.05); }
+.cp--gym .cp-logo { border-radius: 0; box-shadow: none; width: clamp(110px, 18vw, 160px); filter: drop-shadow(0 8px 20px rgba(0,0,0,.6)); }
+.cp--gym .cp-kicker { color: var(--cp-cream); }
+.cp--gym .cp-facts li { border-top: 4px solid var(--cp-red); }
+.cp--gym .cp-btn { border-radius: 4px; text-transform: uppercase; letter-spacing: .04em; }
+.cp--gym .cp-board { background: var(--cp-ink); }
+.cp--gym .cp-slate {
+  background: #161617; border: 0; border-radius: 6px; color: var(--cp-cream);
+  border-top: 10px solid var(--cp-red); box-shadow: 0 30px 60px rgba(0,0,0,.5);
+}
+.cp--gym .cp-slate h2 { color: #fff; }
+.cp--gym .cp-tonight { border: 0; border-left: 4px solid var(--cp-gold); border-radius: 0; background: rgba(246,194,28,.1); font: 400 1.25rem/1.25 var(--cp-display); text-transform: uppercase; letter-spacing: .02em; }
+.cp--gym .cp-days li { font: 600 clamp(1rem, 2.6vw, 1.2rem)/1.3 Inter, system-ui, sans-serif; }
+.cp--gym .cp-days li.is-today { background: rgba(215,30,40,.18); color: #fff; }
+.cp--gym .cp-day { font: 400 clamp(1.1rem, 3vw, 1.35rem)/1 var(--cp-display); letter-spacing: .03em; color: var(--cp-gold); }
+.cp--gym .cp-dots { border-bottom: 2px dotted rgba(244,241,234,.25); }
+.cp--gym .cp-night { background: linear-gradient(135deg, #a3141b, #4a070b); }
+.cp--gym .cp-stamp { border-radius: 2px; transform: none; font: 400 1.15rem/1.2 var(--cp-display); text-transform: uppercase; letter-spacing: .03em; }
+.cp--gym .cp-night-photo figcaption { font: 400 1.05rem/1 var(--cp-display); text-transform: uppercase; letter-spacing: .03em; }
+.cp--gym .cp-perk-grid li { background: #161617; border: 0; border-top: 4px solid var(--cp-red); border-radius: 4px; }
+.cp--gym .cp-perk-grid h3 { font: 400 1.45rem/1.05 var(--cp-display); text-transform: uppercase; letter-spacing: .02em; }
+.cp--gym .cp-menu { background: var(--cp-cream); }
+.cp--gym .cp-num { display: none; }
+.cp--gym .cp-dishes li { border-radius: 4px; border-top: 6px solid var(--cp-red); }
+.cp--gym .cp-dishes h3 { font: 400 1.5rem/1.05 var(--cp-display); text-transform: uppercase; margin: 0 0 .4rem; }
+.cp--gym .cp-gallery li, .cp--gym .cp-gallery img { border-radius: 4px; }
+.cp--gym .cp-gallery span { border-radius: 2px; background: var(--cp-red); color: #fff; font: 400 .95rem/1.2 var(--cp-display); text-transform: uppercase; letter-spacing: .03em; }
+.cp--gym .cp-badge { border-radius: 0; animation: none; }
+@media (max-width: 760px) { .cp--gym .cp-dock { border-radius: 8px; border-color: rgba(215,30,40,.6); } }

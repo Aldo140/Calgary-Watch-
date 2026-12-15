@@ -133,20 +133,22 @@ describe('automatic posting', () => {
   it('lets CalgaryDaily roundups go out on their own', () => {
     assert.ok(autoPublishable(post({})));
   });
-  it('holds text-only event and market posts for a person (they drew a median of 45 views)', () => {
-    assert.ok(!autoPublishable(post({ template: 'event', fingerprint: 'calgarydaily|event|x' })));
-    assert.ok(!autoPublishable(post({ template: 'event', fingerprint: 'calgarydaily|market|x' })));
+  it('lets every CalgaryDaily post go out on its own (Aldo, Dec 14: nothing waits for review)', () => {
+    assert.ok(autoPublishable(post({ template: 'event', fingerprint: 'calgarydaily|event|x' })));
+    assert.ok(autoPublishable(post({ template: 'update' })));
+    assert.ok(autoPublishable(post({ warnings: ['News post drafted by Claude from the sources listed. Check the facts before approving.'] })));
   });
   it('lets event and market posts with the listing\'s own photo go out on their own', () => {
     const imageText = { eyebrow: '', headline: 'h', details: [], footer: '', photo: { url: 'https://x/p.jpg', credit: 'Image via University of Calgary' } };
     assert.ok(autoPublishable(post({ template: 'event', fingerprint: 'calgarydaily|event|x', imageText })));
     assert.ok(autoPublishable(post({ template: 'event', fingerprint: 'calgarydaily|market|x', imageText })));
   });
-  it('keeps CalgaryWatch, briefs, paid posts and anything with a warning for a person', () => {
+  it('keeps CalgaryWatch, paid posts, rule-breaking captions and anything with a warning on other brands for a person', () => {
     assert.ok(!autoPublishable(post({ brand: 'calgarywatch' })));
-    assert.ok(!autoPublishable(post({ template: 'update' })));
+    assert.ok(!autoPublishable(post({ brand: 'calgarywatch', template: 'update' })));
     assert.ok(!autoPublishable(post({ template: 'partner', sponsored: true })));
-    assert.ok(!autoPublishable(post({ warnings: ['Sensitive story'] })));
+    assert.ok(!autoPublishable(post({ caption: "Don't miss this." })));
+    assert.ok(!autoPublishable(post({ brand: 'calgarywatch', warnings: ['Sensitive story'] })));
     assert.ok(!autoPublishable(post({ status: 'rejected' })));
   });
 });

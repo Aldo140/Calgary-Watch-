@@ -43,18 +43,18 @@ export interface PubFeature {
   /** The pub's own food photos. */
   gallery?: { src: string; alt: string; caption: string }[];
   order: { label: string; url: string };
-  /** Visual theme. Default is the neighbourhood-pub chalkboard; 'bistro' is a candlelit trattoria look. */
-  theme?: 'pub' | 'bistro';
+  /** Visual theme. Default is the neighbourhood-pub chalkboard; 'bistro' is a candlelit trattoria look; 'gym' is a fight-gym poster look. */
+  theme?: 'pub' | 'bistro' | 'gym';
   /** Section wording for venues that aren't a pub. Anything left out keeps the pub wording. */
   copy?: {
     dealsCta?: string; dealsEyebrow?: string; dealsTitle?: string; dealsAccent?: string; dealsNote?: string; todayLabel?: string;
     perksEyebrow?: string; perksTitle?: string; perksAccent?: string;
     menuEyebrow?: string; menuTitle?: string; menuAccent?: string;
     visitEyebrow?: string; dockOrder?: string; datesLabel?: string;
-    nightIcon?: 'mic' | 'glass';
+    nightIcon?: 'mic' | 'glass' | 'flame';
   };
   /** Icon per perk, same order as perks. */
-  perkIcons?: ('car' | 'target' | 'circle' | 'trophy' | 'moon' | 'smile' | 'wine' | 'gift' | 'users' | 'utensils' | 'beer' | 'sun')[];
+  perkIcons?: ('car' | 'target' | 'circle' | 'trophy' | 'moon' | 'smile' | 'wine' | 'gift' | 'users' | 'utensils' | 'beer' | 'sun' | 'shield' | 'flame' | 'heart')[];
 }
 
 export interface FeatureOffer { title: string; price: string; detail: string; url: string; cta: string }

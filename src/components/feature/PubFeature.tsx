@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowUpRight, Beer, Car, Clock, Gift, MapPin, Mic2, Moon, Phone, Smile, Sun, Target, Trophy, Truck, Users, UtensilsCrossed, Circle, Wine } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Beer, Car, Clock, Flame, Gift, Heart, MapPin, Shield, Mic2, Moon, Phone, Smile, Sun, Target, Trophy, Truck, Users, UtensilsCrossed, Circle, Wine } from 'lucide-react';
 import { SiteLayout } from '../site/SiteLayout';
 import { entityPath } from '../../lib/discovery';
 import { trackFeatureLink } from '../../lib/features';
@@ -8,7 +8,7 @@ import type { DiscoveryEntity } from '../../types/discovery';
 import '../../styles/feature-pub.css';
 
 const PERK_ICONS = [Car, Target, Circle, Trophy, Moon, Smile];
-const ICONS = { car: Car, target: Target, circle: Circle, trophy: Trophy, moon: Moon, smile: Smile, wine: Wine, gift: Gift, users: Users, utensils: UtensilsCrossed, beer: Beer, sun: Sun };
+const ICONS = { car: Car, target: Target, circle: Circle, trophy: Trophy, moon: Moon, smile: Smile, wine: Wine, gift: Gift, users: Users, utensils: UtensilsCrossed, beer: Beer, sun: Sun, shield: Shield, flame: Flame, heart: Heart };
 
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
@@ -23,11 +23,11 @@ export default function PubFeature({ f, pub, profile }: { f: Feature; pub: PubDa
   const today = todayInCalgary();
   const tonight = pub.deals.find(d => d.day === today);
   const c = pub.copy ?? {};
-  const NightIcon = c.nightIcon === 'glass' ? Wine : Mic2;
+  const NightIcon = c.nightIcon === 'glass' ? Wine : c.nightIcon === 'flame' ? Flame : Mic2;
 
   return (
     <SiteLayout>
-      <article className={pub.theme === 'bistro' ? 'cp cp--bistro' : 'cp'}>
+      <article className={pub.theme && pub.theme !== 'pub' ? `cp cp--${pub.theme}` : 'cp'}>
         <header className="cp-hero">
           <img className="cp-hero-img" src={pub.hero.image} alt={pub.hero.alt} width={1600} height={728} fetchPriority="high" />
           <div className="cw-wrap cp-hero-in">

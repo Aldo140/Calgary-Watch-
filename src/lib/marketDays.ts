@@ -122,7 +122,8 @@ export const MARKET_TYPES: { id: string; label: string; test: (m: Market) => boo
 ];
 
 /** Directions to a place. A pinned spot (coordinates) wins over the street address, for entrances an address can't pin down. */
-export function directionsUrl(market: Pick<Market, 'venue' | 'address' | 'coordinates'>) {
+export function directionsUrl(market: Pick<Market, 'venue' | 'address' | 'coordinates' | 'directionsUrl'>) {
+  if (market.directionsUrl) return market.directionsUrl;
   const to = market.coordinates ? `${market.coordinates.lat},${market.coordinates.lng}` : [market.venue, market.address].filter(Boolean).join(', ');
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(to)}`;
 }

@@ -21,9 +21,14 @@ export interface BrandKit {
   voice: { summary: string; examples: string[]; rules: string[]; bannedPhrases: string[] };
   hashtags: string[];
   linkInBio: string;
-  autoPublish: Record<'events' | 'markets' | 'roundups' | 'partner' | 'incidents', boolean>;
+  autoPublish: Record<'events' | 'markets' | 'roundups' | 'partner' | 'incidents', boolean> & {
+    /** true = every drafted post that passes the brand checks is approved and scheduled; nothing waits for review. */
+    all?: boolean;
+  };
   postsPerDay: number;
   postingSlots: string[];
+  /** Cross-post published viral reels (post ids containing "-viral-") to this Facebook Page, using the Facebook-login token in tokenEnv. */
+  facebook?: { page: string; tokenEnv: string };
 }
 
 export interface OutreachConfig {

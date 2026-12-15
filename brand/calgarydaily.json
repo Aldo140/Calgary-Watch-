@@ -85,7 +85,8 @@
     "markets": true,
     "roundups": true,
     "partner": false,
-    "incidents": false
+    "incidents": false,
+    "all": true
   },
   "postsPerDay": 5,
   "postingSlots": [
@@ -94,5 +95,9 @@
     "15:00",
     "17:00",
     "21:00"
-  ]
+  ],
+  "facebook": {
+    "page": "CalgaryWatch",
+    "tokenEnv": "IG_TOKEN_ARCTOS"
+  }
 }

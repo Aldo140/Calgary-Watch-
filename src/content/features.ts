@@ -43,8 +43,8 @@ export interface PubFeature {
   /** The pub's own food photos. */
   gallery?: { src: string; alt: string; caption: string }[];
   order: { label: string; url: string };
-  /** Visual theme. Default is the neighbourhood-pub chalkboard; 'bistro' is a candlelit trattoria look; 'gym' is a fight-gym poster look. */
-  theme?: 'pub' | 'bistro' | 'gym';
+  /** Visual theme. Default is the neighbourhood-pub chalkboard; 'bistro' is a candlelit trattoria look; 'gym' is a fight-gym poster look; 'golf' is a late-night simulator-lounge look. */
+  theme?: 'pub' | 'bistro' | 'gym' | 'golf';
   /** Section wording for venues that aren't a pub. Anything left out keeps the pub wording. */
   copy?: {
     dealsCta?: string; dealsEyebrow?: string; dealsTitle?: string; dealsAccent?: string; dealsNote?: string; todayLabel?: string;
@@ -253,4 +253,95 @@ export const CALGARY_PUB: Feature = {
   ],
 };
 
-export const FEATURES: Feature[] = [COMEDY_CAVE, CALGARY_PUB];
+const NICEON_BOOK = 'https://booking.trackmangolf.com/venues/nice-on/booking';
+const NICEON_IMG = '/images/features/nice-on';
+
+export const NICE_ON: Feature = {
+  slug: 'nice-on-indoor-golf',
+  entityId: 'biz-nice-on-indoor-golf',
+  name: 'Nice On Indoor Golf',
+  title: 'Winter can’t cancel your tee time: Nice On is open 24/7 on Macleod Trail',
+  dek: 'Five private TrackMan iO bays, 260+ courses and a putting green, open every hour of every day. Book online, walk in, play. No front desk, no waiting, and free parking minutes from Southcentre and Chinook.',
+  published: '2026-12-15',
+  updated: '2026-12-15',
+  seo: {
+    title: 'Nice On Indoor Golf, 24/7 TrackMan Simulator Bays in Calgary | CalgaryWatch',
+    description: 'Nice On Indoor Golf at 10206 Macleod Trail SE: five private TrackMan iO bays open 24/7, 260+ courses, a putting green, 40 lockers, free parking and lessons with J.golf Academy coaches. Book online.',
+  },
+  label: 'Featured partner',
+  season: 'January 2027',
+  card: { line: 'Five TrackMan bays · Open 24/7', cta: 'Book a bay at Nice On' },
+  disclosure: 'Nice On Indoor Golf is a CalgaryWatch Featured partner, and this feature is a paid placement. Details and photos come from Nice On’s own website; check availability when you book.',
+  promo: { from: '2027-01-01T00:00:00-06:00', until: '2027-02-01T00:00:00-06:00' },
+  relatedSourceIds: [],
+  brand: { logo: `${NICEON_IMG}/logo.webp`, logoAlt: 'Nice On logo', badge: `${NICEON_IMG}/logo.webp` },
+  hero: { kicker: 'Indoor golf lounge · 10206 Macleod Trail SE', quote: 'Ready when you are, always On.', quoteBy: 'Nice On' },
+  shows: [],
+  pub: {
+    theme: 'golf',
+    copy: {
+      dealsCta: 'How it works', dealsEyebrow: 'Open 24 hours, 365 days', dealsTitle: 'Your bay is', dealsAccent: 'always waiting.', todayLabel: 'Today',
+      dealsNote: 'Book a bay online on TrackMan, then walk in at your time. Bring your clubs; everything else is here.',
+      perksEyebrow: 'Why Nice On', perksTitle: 'A private club feel,', perksAccent: 'at any hour.',
+      menuEyebrow: 'Ways to play', menuTitle: 'Practise, play', menuAccent: 'or get coached.',
+      visitEyebrow: 'Find the lounge', dockOrder: 'Book', nightIcon: 'flame',
+    },
+    hero: { image: `${NICEON_IMG}/bay-lesson.webp`, alt: 'A golfer swinging in a TrackMan simulator bay at Nice On while a coach watches', title: 'Winter can’t cancel', titleAccent: 'your tee time.' },
+    facts: [
+      { big: '24/7', small: 'open every day of the year' },
+      { big: '5', small: 'private TrackMan iO bays' },
+      { big: '260+', small: 'world courses to play' },
+    ],
+    deals: [
+      { day: 'Book', deal: 'Pick a bay and a time online' },
+      { day: 'Walk in', deal: 'No front desk, no waiting' },
+      { day: 'Play', deal: '260+ courses or pure practice' },
+      { day: 'Putt', deal: 'A dedicated high-tech putting green' },
+      { day: 'Store', deal: '40 private lockers for your clubs' },
+      { day: 'Park', deal: 'Free, minutes from Southcentre' },
+    ],
+    night: {
+      eyebrow: 'J.golf Academy',
+      title: 'Fix your swing',
+      titleAccent: 'before the snow melts.',
+      detail: 'Lessons run right in the bays with J.golf Academy’s certified coaches, CPGA, KPGA and LPGA pros, with TrackMan data on every shot. Start with a consultation and show up to spring with a better game.',
+      when: 'Book a consultation · (403) 607-9482',
+      image: `${NICEON_IMG}/coach-watching.webp`,
+      alt: 'A coach watching a student’s shot on the TrackMan screen at Nice On',
+    },
+    perkIcons: ['moon', 'target', 'car', 'shield', 'trophy', 'users'],
+    perks: [
+      { title: 'Any hour', detail: 'Open 24 hours, 365 days. Swing at 6 am before work or midnight after the kids are down.' },
+      { title: 'Tour-level data', detail: 'TrackMan iO, the launch monitor trusted by 95% of PGA Tour pros, with a 4K projector in every bay.' },
+      { title: 'Free parking', detail: 'Plenty of it, at 10206 Macleod Trail SE, minutes from Southcentre and Chinook.' },
+      { title: 'Private bays', detail: 'Five enclosed bays and a pro-grade hitting mat, just you and your group.' },
+      { title: '260+ courses', detail: 'Play famous courses around the world, or run practice drills with every number on screen.' },
+      { title: 'Lounge + lockers', detail: 'A comfortable waiting area and 40 private lockers, so your clubs can live here all winter.' },
+    ],
+    menu: [
+      { title: 'Practice session', detail: 'Range mode with full TrackMan numbers: carry, spin, club path and more.' },
+      { title: 'Play a round', detail: 'Bring friends and take on 260+ world courses in your own private bay.' },
+      { title: 'Lessons', detail: 'One-on-one coaching with J.golf Academy’s certified pros, inside the bays.' },
+      { title: 'Membership', detail: 'For regulars: join the membership list and the team will help you pick a plan.' },
+    ],
+    menuNote: 'Bays are booked online through TrackMan. Questions about lessons or memberships: niceongolf.info@gmail.com or (403) 607-9482.',
+    order: { label: 'Book a bay', url: NICEON_BOOK },
+  },
+  offers: [],
+  visit: {
+    address: '10206 Macleod Trail SE, Calgary',
+    area: 'Willow Park, south Calgary',
+    phone: '403-607-9482',
+    mapQuery: 'Nice On Indoor Golf, 10206 Macleod Trail SE, Calgary, AB',
+    hours: 'Open 24 hours, 365 days a year. Book online and walk in.',
+  },
+  links: [
+    { id: 'tickets', label: 'Book a bay on TrackMan', url: NICEON_BOOK },
+    { id: 'website', label: 'niceon.ca', url: 'https://www.niceon.ca/' },
+  ],
+  sources: [
+    { id: 'site', label: 'Bays, hours, location, coaches', url: 'https://www.niceon.ca/', publisher: 'niceon.ca' },
+  ],
+};
+
+export const FEATURES: Feature[] = [COMEDY_CAVE, CALGARY_PUB, NICE_ON];

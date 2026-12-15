@@ -42840,6 +42840,183 @@
         "No cuts, evaluations only"
       ],
       "email": "respectbball@gmail.com"
+    },
+    {
+      "kind": "business",
+      "images": [
+        {
+          "src": "/images/orgs/biz-vibe-high-sound-baths.webp",
+          "alt": "Jessica Arnatt playing Alchemy crystal singing bowls by a round window"
+        }
+      ],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-15T13:30:00-06:00",
+      "updatedAt": "2026-12-15T13:30:00-06:00",
+      "id": "biz-vibe-high-sound-baths",
+      "slug": "vibe-high-sound-baths",
+      "name": "Vibe High Sound Baths",
+      "title": "Vibe High Sound Baths",
+      "summary": "Crystal bowl sound baths with Jessica Arnatt in Inglewood, south of Calgary and the foothills, plus New Year's Eve and New Year's Day sessions.",
+      "description": "Vibe High is sound practitioner Jessica Arnatt, who has led crystal bowl sound baths since 2014 with more than 20 Alchemy Crystal Singing Bowls. You lie back on a mat while the bowls are played around you, after a short grounding exercise, with time afterwards for questions. No experience is needed. Calgary sessions include the Winter Solstice Dual Sound Bath at Inglewood Community Hall (Sat Dec 19, 7 to 9 pm, $55) with Jenna Dillon of Golden Harmonics, and the monthly Alchemy of Sound & Energy at Yahweh Wellness Lounge about 30 minutes south of the city. Weekly sessions run Friday to Sunday at The Landing Dome on Hwy 22 S and Tuesdays in a silk hammock at The Common Works in Cochrane, with family sound baths once a month. For the new year there are New Year's Eve sound baths on Dec 31 and a New Year's Day floral mandala and sound bath on Jan 1. Gift cards and crystal bowl facilitator training are also available.",
+      "categories": [
+        "wellness",
+        "recreation"
+      ],
+      "tags": [
+        "sound bath",
+        "crystal bowls",
+        "meditation",
+        "relaxation",
+        "new year",
+        "gift cards",
+        "inglewood"
+      ],
+      "address": "Inglewood Community Hall and venues around Calgary (based in Cochrane)",
+      "neighbourhood": "Inglewood",
+      "website": "https://www.vibehigh.ca/",
+      "sources": [
+        {
+          "name": "Vibe High",
+          "url": "https://www.vibehigh.ca/crystal-bowl-sound-baths/calgary/",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T13:30:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://www.vibehigh.ca/",
+        "instagram": "https://www.instagram.com/vibehigh.ca/",
+        "facebook": "https://www.facebook.com/vibehigh.ca"
+      },
+      "services": [
+        "Crystal bowl sound baths",
+        "Winter Solstice sound bath (Dec 19, Inglewood)",
+        "New Year's Eve and New Year's Day sessions",
+        "Family sound baths",
+        "Silk hammock sound bath",
+        "Gift cards",
+        "Crystal bowl facilitator training"
+      ],
+      "email": "register@vibehigh.ca",
+      "phone": "403-803-9177"
+    },
+    {
+      "kind": "business",
+      "images": [
+        {
+          "src": "/images/orgs/biz-soccer-heroes.webp",
+          "alt": "Young kids and parents at a Soccer Heroes class on an indoor turf field"
+        }
+      ],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-15T13:30:00-06:00",
+      "updatedAt": "2026-12-15T13:30:00-06:00",
+      "id": "biz-soccer-heroes",
+      "slug": "soccer-heroes",
+      "name": "Soccer Heroes",
+      "title": "Soccer Heroes",
+      "summary": "Indoor soccer adventures for kids 2 to 5 and skills classes to Grade 5, at Accurate Fieldhouse SE and a new Capitol Hill location. Free trial class.",
+      "description": "Soccer Heroes builds physical literacy through play. The Adventurers program for ages 2 to 5 turns each class into a weekly themed soccer adventure that works on balance, agility and coordination, with no team-versus-team games: Parent & Tot for 24 to 36 months (45 minutes, parents on the field), then Age 3-4 and Age 4-5 classes. Super Soccer Skills for 5.5 years and up adds small-sided games (2v2 up to 4v4 by grade), led by internationally licensed youth coach Charles. The main location is Accurate Fieldhouse at 7575 57 Street SE, with two FIFA-certified indoor grass fields, and new northwest classes run at Summit View United Church in Capitol Hill with a Founding Families promo. Winter 2027 registration is open, and you can book a free trial class first.",
+      "categories": [
+        "recreation",
+        "family"
+      ],
+      "tags": [
+        "soccer",
+        "kids",
+        "toddlers",
+        "parent and tot",
+        "indoor",
+        "free trial",
+        "new year"
+      ],
+      "address": "7575 57 Street SE, Calgary, AB",
+      "neighbourhood": "Foothills Industrial",
+      "website": "https://www.soccerheroes.ca/",
+      "sources": [
+        {
+          "name": "Soccer Heroes",
+          "url": "https://www.soccerheroes.ca/programs",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T13:30:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://www.soccerheroes.ca/"
+      },
+      "services": [
+        "Parent & Tot (2-3)",
+        "Adventurers (3-5)",
+        "Super Soccer Skills (5.5 to Grade 5)",
+        "Free trial class",
+        "Camps",
+        "Northwest classes in Capitol Hill"
+      ],
+      "email": "hello@soccerheroes.ca"
+    },
+    {
+      "kind": "business",
+      "images": [
+        {
+          "src": "/images/orgs/biz-south-calgary-squash-club.webp",
+          "alt": "South Calgary Squash Club logo"
+        }
+      ],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-15T13:30:00-06:00",
+      "updatedAt": "2026-12-15T13:30:00-06:00",
+      "id": "biz-south-calgary-squash-club",
+      "slug": "south-calgary-squash-club",
+      "name": "South Calgary Squash Club",
+      "title": "South Calgary Squash Club",
+      "summary": "Three regulation squash courts in Braeside, open 6 am to 11 pm every day, and a family-run Sunday junior program for every level.",
+      "description": "South Calgary Squash Club in Braeside has three regulation courts open seven days a week from 6 am to 11 pm, with online court booking and plans for novices through experienced players. Its junior program grew out of the volunteer program Mick and Judy Grigg ran at Heritage Squash Club 30 years ago; Matt Grigg and Leona Faller have run it since 2003, with Kyla Workman and Level 1 coaches Finley Faller and Emma Williams. Juniors are grouped by age and skill, from beginners to experienced players, in 45-minute to 1-hour Sunday lessons between noon and 4 pm, about six lessons per session (the fall session was $100 per child). The focus is confidence and fun, with no pressure to compete unless a kid wants to. Join the club's email list to hear when registration opens.",
+      "categories": [
+        "recreation",
+        "family"
+      ],
+      "tags": [
+        "squash",
+        "junior squash",
+        "kids",
+        "court booking",
+        "braeside",
+        "new year"
+      ],
+      "address": "10401 Braeside Dr SW, Calgary, AB T2W 1B5",
+      "neighbourhood": "Braeside",
+      "website": "https://www.southcalgarysquashclub.com/",
+      "sources": [
+        {
+          "name": "South Calgary Squash Club",
+          "url": "https://www.southcalgarysquashclub.com/junior-program",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T13:30:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://www.southcalgarysquashclub.com/"
+      },
+      "services": [
+        "3 regulation squash courts",
+        "Open 6 am-11 pm daily",
+        "Online court booking",
+        "Sunday junior program",
+        "Beginner to experienced groups"
+      ],
+      "email": "peter@southcalgarysquashclub.com",
+      "phone": "403-966-7668"
     }
   ]
 }

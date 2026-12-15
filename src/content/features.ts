@@ -79,6 +79,8 @@ export interface Feature {
   hero: { kicker: string; quote: string; quoteBy: string };
   shows: FeatureShow[];
   nye?: { title: string; headliner: string; headlinerLine: string; image: string; options: { name: string; time: string; price: string; detail: string; url: string }[]; after?: { title: string; detail: string; url: string } };
+  /** A one-off custom page for this partner, instead of the shared layouts. */
+  layout?: 'mike-miles';
   /** Season tag on the label and card, e.g. "Holiday 2026", "January 2027". */
   season?: string;
   /** Card copy when there are no shows: the line and the call to action. */
@@ -259,7 +261,7 @@ export const MIKE_MILES: Feature = {
   slug: 'mike-miles-muay-thai',
   entityId: 'biz-mike-miles-muay-thai',
   name: 'Mike Miles Muay Thai & Kickboxing',
-  title: 'Start Muay Thai in January at Mike Miles, Calgary’s original Muay Thai gym',
+  title: 'New year, new goals: start Muay Thai at Mike Miles, Calgary’s original Muay Thai gym',
   dek: 'Calgary’s original Muay Thai gym, open since 1977 and led by four-time world champion Ajarn Mike Miles. New members start with five beginner lessons, no gear needed, and your first class is free.',
   published: '2026-12-15',
   updated: '2026-12-15',
@@ -276,65 +278,7 @@ export const MIKE_MILES: Feature = {
   brand: { logo: '/images/features/mike-miles/logo.webp', logoAlt: 'Mike Miles Muay Thai logo', badge: '/images/features/mike-miles/logo.webp' },
   hero: { kicker: 'Muay Thai & kickboxing · 6041 6 St SE · since 1977', quote: 'Whether you’re stepping on the mat for the first time or preparing to compete on the world stage, this is where champions are made.', quoteBy: 'Mike Miles Muay Thai' },
   shows: [],
-  pub: {
-    theme: 'gym',
-    copy: {
-      dealsCta: 'See the gym hours', dealsEyebrow: 'Gym hours', dealsTitle: 'Show up', dealsAccent: 'any day.', todayLabel: 'Today',
-      dealsNote: 'Your first class is free. Beginners, mixed, cardio kickboxing, Thai pads, kids, teens and sparring classes run through the week.',
-      perksEyebrow: 'Why Mike Miles', perksTitle: 'Calgary’s original', perksAccent: 'Muay Thai gym.',
-      menuEyebrow: 'Classes', menuTitle: 'Find', menuAccent: 'your class.',
-      visitEyebrow: 'Find the gym', dockOrder: 'Free class', nightIcon: 'flame', datesLabel: 'Ways to start',
-    },
-    hero: { image: '/images/features/mike-miles/in-the-gym.webp', alt: 'A kick on the pads in the red, yellow and blue training room at Mike Miles Muay Thai', title: 'Start Muay Thai', titleAccent: 'this January.' },
-    facts: [
-      { big: '1977', small: 'Calgary’s original Muay Thai gym' },
-      { big: 'Free', small: 'your first class' },
-      { big: '5', small: 'beginner lessons, no gear needed' },
-    ],
-    deals: [
-      { day: 'Monday', deal: '9:30 am–2 pm · 4:30–9 pm' },
-      { day: 'Tuesday', deal: '11 am–2 pm · 4:30–9 pm' },
-      { day: 'Wednesday', deal: '9:30 am–2 pm · 4:30–9 pm' },
-      { day: 'Thursday', deal: '11 am–2 pm · 4:30–9 pm' },
-      { day: 'Friday', deal: '9:30 am–2 pm · 4:30–9 pm' },
-      { day: 'Saturday', deal: '9 am–3 pm' },
-      { day: 'Sunday', deal: '9:30–10:30 am' },
-    ],
-    night: {
-      eyebrow: 'Start here',
-      title: 'Five lessons,',
-      titleAccent: 'no gear needed.',
-      detail: 'Every new member starts with five beginner lessons that break down punching, kicking, knees and elbows, so nobody gets thrown in the deep end. You don’t need any gear for lessons one to five. After that you join the mixed classes, a mix of technique and fitness for every fitness level.',
-      when: 'First class free · then 5 classes for $125 + GST',
-      image: '/images/features/mike-miles/pads-with-mike.webp',
-      alt: 'Ajarn Mike Miles holding pads for a student in the gym',
-      image2: { src: '/images/features/mike-miles/team-miles.webp', alt: 'Team Miles lined up in the gym with coach Mike Miles', caption: 'Team Miles' },
-      dates: ['First class: free', '5 classes: $125 + GST', '10 classes: $225 + GST', 'Drop-in: $30'],
-      datesNote: 'Package prices are the gym’s current holiday deal. Adult memberships start at $480 for 3 months.',
-    },
-    perkIcons: ['trophy', 'shield', 'users', 'heart', 'flame', 'smile'],
-    perks: [
-      { title: 'A world champion coach', detail: 'Ajarn Yai Mike Miles: four professional world titles, and almost 40 world champions coached.' },
-      { title: 'Egos at the door', detail: 'Sparring is technical and controlled, no hard sparring, so nobody gets hurt.' },
-      { title: 'Kids 5 to 12', detail: 'Children’s classes several times a week: self-defence, respect and confidence.' },
-      { title: 'Teens 13 to 17', detail: 'Technique, pads and sparring for teens, with coaches who came up through the juniors.' },
-      { title: 'Cardio kickboxing', detail: 'Heavy bags, partner drills and conditioning. All fitness levels welcome.' },
-      { title: 'A real community', detail: 'Members talk about the friends they’ve made as much as the training.' },
-    ],
-    menu: [
-      { title: 'Beginners', detail: 'Your first five lessons: punches, kicks, knees and elbows, broken down step by step.' },
-      { title: 'Mixed Muay Thai', detail: 'Technique plus fitness, after your first five lessons. Every fitness level.' },
-      { title: 'Cardio kickboxing', detail: 'A fitness class: bag drills, partner drills, body weight and free weights.' },
-      { title: 'Kids & teens', detail: 'Ages 5 to 12 and 13 to 17, several times a week.' },
-    ],
-    menuNote: 'Thai pads, sparring and clinch classes run for experienced students, and the fighters class is by invitation. Bring gloves and hand wraps once you move past the beginner lessons. Prices are before GST.',
-    gallery: [
-      { src: '/images/features/mike-miles/sparring-class.webp', alt: 'Students drilling kicks on pads in class at Mike Miles Muay Thai', caption: 'Class night' },
-      { src: '/images/features/mike-miles/kick-on-pads.webp', alt: 'A student throwing a kick on the pads in the gym at Mike Miles Muay Thai', caption: 'Kicks on the pads' },
-      { src: '/images/features/mike-miles/fight-night.webp', alt: 'Two fighters in the ring at a Muay Thai fight night', caption: 'Fight night' },
-    ],
-    order: { label: 'Book your free class', url: MIKE_MILES_SITE },
-  },
+  layout: 'mike-miles',
   offers: [],
   visit: {
     address: '6041 6 St SE, Calgary',

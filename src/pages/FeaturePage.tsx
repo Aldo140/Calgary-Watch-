@@ -7,6 +7,7 @@ import { entityPath } from '../lib/discovery';
 import { featureBySlug, trackFeatureLink, upcomingShows } from '../lib/features';
 import NotFoundPage from './NotFoundPage';
 import PubFeature from '../components/feature/PubFeature';
+import MikeMilesFeature from '../components/feature/MikeMilesFeature';
 import '../styles/feature-cave.css';
 
 /** Little bulbs around a marquee sign. Purely decorative. */
@@ -36,6 +37,7 @@ export default function FeaturePage() {
   const f = featureBySlug(slug);
   const profile = useMemo(() => (f ? discoveryRepository.list().find(e => e.id === f.entityId) : undefined), [f]);
   if (!f) return <NotFoundPage />;
+  if (f.layout === 'mike-miles') return <MikeMilesFeature f={f} profile={profile} />;
   if (f.pub) return <PubFeature f={f} pub={f.pub} profile={profile} />;
 
   const out = (id: string) => () => trackFeatureLink(f, id);

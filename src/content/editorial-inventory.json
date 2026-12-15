@@ -42596,14 +42596,19 @@
     },
     {
       "kind": "business",
-      "images": [],
+      "images": [
+        {
+          "src": "/images/orgs/biz-vanshaw-academy.webp",
+          "alt": "Six Irish dance ghillies and white socks meeting in a circle, from Vanshaw Academy of Irish Dance"
+        }
+      ],
       "claimed": false,
       "partner": false,
       "editorialSelection": false,
       "status": "published",
       "verification": "source-checked",
       "verifiedAt": "2026-12-15T10:45:00-06:00",
-      "updatedAt": "2026-12-15T10:45:00-06:00",
+      "updatedAt": "2026-12-15T12:25:00-06:00",
       "id": "biz-vanshaw-academy",
       "slug": "vanshaw-academy-of-irish-dance",
       "name": "Vanshaw Academy of Irish Dance",
@@ -42655,14 +42660,19 @@
     },
     {
       "kind": "business",
-      "images": [],
+      "images": [
+        {
+          "src": "/images/orgs/biz-adela-toms-flamenco.webp",
+          "alt": "Founder Judith Romero smiling in a flamenco pose in the studio, wearing flamenco shoes"
+        }
+      ],
       "claimed": false,
       "partner": false,
       "editorialSelection": false,
       "status": "published",
       "verification": "source-checked",
       "verifiedAt": "2026-12-15T11:35:00-06:00",
-      "updatedAt": "2026-12-15T11:35:00-06:00",
+      "updatedAt": "2026-12-15T12:25:00-06:00",
       "id": "biz-adela-toms-flamenco",
       "slug": "adela-toms-flamenco",
       "name": "Adela & Tom's Flamenco",

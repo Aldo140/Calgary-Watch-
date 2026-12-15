@@ -10,7 +10,7 @@ import { BRANDS, ROOT, brandKit, playbook, type BrandKit } from '../lib/brand';
 import { claudeConfigured, extractBrief, writePost } from '../lib/claude';
 import { COLLECTIONS, uploadImage, uploadVideo } from '../lib/firebase';
 import { publishCarousel, publishImage, publishReel } from '../lib/instagram';
-import { facebookPage, publishFacebookReel } from '../lib/facebook';
+import { facebookPage, publishFacebookReel, publishFacebookPhotos } from '../lib/facebook';
 import { currentToken } from './igTokens';
 import { bestCaptions } from './insights';
 import { featuredListings, type CoordinatorDoc } from './coordinator';
@@ -317,9 +317,12 @@ export async function crosspostFacebook(db: Firestore, now: number, log: Log): P
   const recent = await db.collection(COLLECTIONS.posts).where('publishedAt', '>=', now - 24 * 3_600_000).get();
   const pages = new Map<string, Promise<{ id: string; token: string }>>();
   for (const doc of recent.docs) {
-    const p = doc.data() as OpsPost & { fbVideoId?: string | null; fbAttempts?: number; fbError?: string | null };
+    const p = doc.data() as OpsPost & { fbVideoId?: string | null; fbPostId?: string | null; fbAttempts?: number; fbError?: string | null };
     const fb = brandKit(p.brand).facebook;
-    if (!fb || !p.videoUrl || !p.id.includes('-viral-') || p.fbVideoId || (p.fbAttempts ?? 0) >= 3) continue;
+    // Viral reels go up as Page Reels; Arctos educational carousels ("-edu-" ids) as photo posts.
+    const reel = !!p.videoUrl && p.id.includes('-viral-');
+    const photos = !p.videoUrl && p.id.includes('-edu-') && !!(p.imageUrls?.length || p.imageUrl);
+    if (!fb || !(reel || photos) || p.fbVideoId || p.fbPostId || (p.fbAttempts ?? 0) >= 3) continue;
     const token = process.env[fb.tokenEnv];
     if (!token) { log(`facebook: ${fb.tokenEnv} not set; ${p.id} not cross-posted.`); continue; }
     const attempts = (p.fbAttempts ?? 0) + 1;
@@ -327,7 +330,13 @@ export async function crosspostFacebook(db: Firestore, now: number, log: Log): P
       const key = `${fb.tokenEnv}|${fb.page}`;
       if (!pages.has(key)) pages.set(key, facebookPage(token, fb.page));
       const page = await pages.get(key)!;
-      const r = await publishFacebookReel(page.id, page.token, p.videoUrl, p.caption);
+      if (photos) {
+        const r = await publishFacebookPhotos(page.id, page.token, p.imageUrls?.length ? p.imageUrls : [p.imageUrl!], p.caption);
+        await doc.ref.update({ fbPostId: r.postId, fbError: null, fbAttempts: attempts, updatedAt: Date.now() });
+        log(`facebook: ${p.id} → ${fb.page} (photos, post ${r.postId})`);
+        continue;
+      }
+      const r = await publishFacebookReel(page.id, page.token, p.videoUrl!, p.caption);
       await doc.ref.update({ fbVideoId: r.videoId, fbError: null, fbAttempts: attempts, updatedAt: Date.now() });
       log(`facebook: ${p.id} → ${fb.page} (video ${r.videoId})`);
     } catch (e) {

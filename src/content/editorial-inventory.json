@@ -42593,6 +42593,65 @@
           "retrievedAt": "2026-12-14T14:00:00-06:00"
         }
       ]
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-15T10:45:00-06:00",
+      "updatedAt": "2026-12-15T10:45:00-06:00",
+      "id": "biz-vanshaw-academy",
+      "slug": "vanshaw-academy-of-irish-dance",
+      "name": "Vanshaw Academy of Irish Dance",
+      "title": "Vanshaw Academy of Irish Dance",
+      "summary": "Recreational and competitive Irish dance for ages 4 and up in SW and SE Calgary, with an 8-week Winter Beginner session in January and February.",
+      "description": "Vanshaw Academy of Irish Dance teaches Irish dance to dancers from age 4, with recreational and competitive classes and a simple welcome: you don't need to be Irish to Irish dance. Classes cover proper technique, traditional movement and ceili dancing, led by director Stephanie Henshaw (TCRG) with assistant instructors in larger classes. For new dancers, the Winter Beginner session runs 8 weeks in January and February, one class a week, with full tuition paid at registration and no monthly payments, so families can try it before committing to a full season. Classes run at three community halls: WoodCreek (Monday and Tuesday evenings), Cedarbrae (Wednesday evenings) and Parkland (Thursday evenings). Homeschool classes and performance bookings are also available.",
+      "categories": [
+        "arts",
+        "family",
+        "learning"
+      ],
+      "tags": [
+        "irish dance",
+        "dance classes",
+        "kids classes",
+        "beginner friendly",
+        "homeschool",
+        "new year"
+      ],
+      "address": "WoodCreek Community Association, 1991 Woodview Dr SW, Calgary, AB",
+      "neighbourhood": "Woodbine",
+      "website": "https://vanshawirishdance.ca/",
+      "socials": {
+        "website": "https://vanshawirishdance.ca/"
+      },
+      "services": [
+        "Winter Beginner 8-week session (Jan-Feb)",
+        "Recreational classes, ages 4+",
+        "Competitive classes",
+        "Homeschool Irish dance classes",
+        "Performance bookings",
+        "Studios in WoodCreek, Cedarbrae and Parkland"
+      ],
+      "email": "vanshawacademy@gmail.com",
+      "sources": [
+        {
+          "name": "Vanshaw Academy of Irish Dance",
+          "url": "https://vanshawirishdance.ca/beginner-winter-session/",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T10:45:00-06:00"
+        },
+        {
+          "name": "Vanshaw Academy studios",
+          "url": "https://vanshawirishdance.ca/our-dance-studios/",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T10:45:00-06:00"
+        }
+      ]
     }
   ]
 }

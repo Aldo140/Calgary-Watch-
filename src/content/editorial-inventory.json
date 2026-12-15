@@ -42498,6 +42498,67 @@
       "editorialSelection": false,
       "status": "published",
       "verification": "source-checked",
+      "verifiedAt": "2026-12-15T09:30:00-06:00",
+      "updatedAt": "2026-12-15T09:30:00-06:00",
+      "id": "biz-belle-beauty-lounge",
+      "slug": "belle-beauty-lounge",
+      "name": "Belle Beauty Lounge",
+      "title": "Belle Beauty Lounge",
+      "summary": "Beauty and wellness salon in Marda Loop: permanent jewelry, facials, European nail services, permanent makeup, Reiki and sound healing, and private parties.",
+      "description": "Belle Beauty Lounge is a beauty and wellness salon at #201-1907 34 Ave SW in Marda Loop, run by owner Maria, a Reiki Master and Teacher, sound healer and certified hypnotist. Permanent jewelry is custom-fit and welded on: bracelets in sterling silver, 14K gold-filled or 14K solid gold from $70, plus anklets, necklaces and charms. Facials run 60 to 75 minutes, from a $129 custom facial to the $139 HydroGlow, Acne Balance and Lift & Sculpt facials, with LED, extractions and peels as add-ons. The salon also does European manicures and dry pedicures (first nail service 20% off), permanent makeup, Reiki, reflexology, sound healing and hypnotherapy, and hosts private parties for six or more. Book through Jane.",
+      "categories": [
+        "wellness"
+      ],
+      "tags": [
+        "permanent jewelry",
+        "facials",
+        "nails",
+        "manicure",
+        "pedicure",
+        "permanent makeup",
+        "reiki",
+        "sound healing",
+        "beauty salon",
+        "private parties",
+        "marda loop"
+      ],
+      "address": "#201-1907 34 Ave SW, Calgary, AB",
+      "neighbourhood": "Marda Loop",
+      "website": "https://bellebeautylounge.ca/",
+      "sources": [
+        {
+          "name": "Belle Beauty Lounge",
+          "url": "https://bellebeautylounge.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T09:30:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://bellebeautylounge.ca/",
+        "instagram": "https://www.instagram.com/bellebeautyloungeyyc/",
+        "facebook": "https://www.facebook.com/103430288193980"
+      },
+      "services": [
+        "Permanent jewelry (bracelets, anklets, necklaces, charms)",
+        "Facials from $129",
+        "European manicures and dry pedicures",
+        "Permanent makeup",
+        "Reiki, reflexology and sound healing",
+        "Private parties for 6+",
+        "E-gift cards",
+        "Online booking on Jane"
+      ],
+      "email": "maria@bellebeautylounge.ca",
+      "phone": "403-585-2521"
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
       "verifiedAt": "2026-12-14T13:00:00-06:00",
       "updatedAt": "2026-12-14T13:00:00-06:00",
       "id": "biz-to-rest-yall-souls-spa",

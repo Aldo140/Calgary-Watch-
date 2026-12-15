@@ -43017,6 +43017,126 @@
       ],
       "email": "peter@southcalgarysquashclub.com",
       "phone": "403-966-7668"
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-15T17:45:00-06:00",
+      "updatedAt": "2026-12-15T17:45:00-06:00",
+      "images": [
+        {
+          "src": "/images/orgs/biz-grasby-art-studio.webp",
+          "alt": "A student painting a mountain sunset on canvas at Grasby Art Studio"
+        }
+      ],
+      "id": "biz-grasby-art-studio",
+      "slug": "grasby-art-studio",
+      "name": "Grasby Art Studio",
+      "title": "Grasby Art Studio",
+      "summary": "NW Calgary art hub on Bowness Road since 2011: weekly classes for kids, teens and adults, beginner workshops and a monthly Friday paint night. First class $46.",
+      "description": "Grasby Art Studio has three instruction studios, the Art Cellar gallery, and an art supply and framing store under one roof on Bowness Road NW. Weekly classes for kids, teens and adults include all supplies, either on a fixed timeslot ($171 a month for four classes) or with pass cards so you can come whenever you like, and a first class for new students is $46. Three-hour beginner workshops ($95) cover watercolour, oil, acrylic and drawing with no experience needed. Once a month there's a Friday paint night: three hours with an instructor, all supplies and a 16x20 canvas to take home for $65. The next one is Friday, January 29. The studio is closed for classes December 24 to January 3.",
+      "categories": [
+        "arts",
+        "community"
+      ],
+      "tags": [
+        "art classes",
+        "painting",
+        "paint night",
+        "workshops",
+        "kids",
+        "adults",
+        "framing",
+        "new year"
+      ],
+      "address": "6520 Bowness Road NW, Calgary, AB",
+      "neighbourhood": "Bowness",
+      "website": "https://grasbyartstudio.com/",
+      "sources": [
+        {
+          "name": "Grasby Art Studio",
+          "url": "https://grasbyartstudio.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T17:45:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://grasbyartstudio.com/"
+      },
+      "services": [
+        "Weekly classes for kids, teens and adults",
+        "First class $46",
+        "Beginner workshops",
+        "Monthly Friday paint night",
+        "Art Cellar gallery",
+        "Art supplies and framing"
+      ],
+      "email": "info@grasbyartstudio.com",
+      "phone": "403-453-1722"
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-15T17:45:00-06:00",
+      "updatedAt": "2026-12-15T17:45:00-06:00",
+      "images": [
+        {
+          "src": "/images/orgs/biz-taekwondo-on.webp",
+          "alt": "Taekwondo ON students in white uniforms holding their new belt certificates"
+        }
+      ],
+      "id": "biz-taekwondo-on",
+      "slug": "taekwondo-on",
+      "name": "Taekwondo ON",
+      "title": "Taekwondo ON",
+      "summary": "Traditional Korean Taekwondo in NE Calgary (Redstone and Savanna) for Little Warriors from 4 up to adults. Every new student starts with a free trial class.",
+      "description": "Taekwondo ON is a traditional Korean Taekwondo academy with two NE Calgary locations, in Redstone and Savanna. Certified black belt masters teach Little Warriors (4 to 6), beginner and intermediate kids' classes (7 to 11), all-belt classes, a teen leadership program (12 to 17) and adult classes focused on fitness and self-defence, with belt promotions that follow Kukkiwon and World Taekwondo standards. Every new student can start with a free trial class. The Redstone academy is at 235 Red Embers Way NE and Savanna is at 5850 88 Ave NE.",
+      "categories": [
+        "recreation",
+        "family"
+      ],
+      "tags": [
+        "taekwondo",
+        "martial arts",
+        "kids",
+        "teens",
+        "adults",
+        "self-defence",
+        "free trial",
+        "new year"
+      ],
+      "address": "#4140, 235 Red Embers Way NE, Calgary, AB",
+      "neighbourhood": "Redstone",
+      "website": "https://www.taekwondoon.com/",
+      "sources": [
+        {
+          "name": "Taekwondo ON",
+          "url": "https://www.taekwondoon.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T17:45:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://www.taekwondoon.com/"
+      },
+      "services": [
+        "Little Warriors (4-6)",
+        "Kids classes (7-11)",
+        "Teen & Leadership (12-17)",
+        "Adult classes (17+)",
+        "Free trial class",
+        "Redstone and Savanna locations"
+      ],
+      "email": "martialartson@gmail.com",
+      "phone": "825-513-4000"
     }
   ]
 }

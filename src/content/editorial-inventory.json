@@ -42596,14 +42596,19 @@
     },
     {
       "kind": "business",
-      "images": [],
+      "images": [
+        {
+          "src": "/images/orgs/biz-vanshaw-academy.webp",
+          "alt": "Six Irish dance ghillies and white socks meeting in a circle, from Vanshaw Academy of Irish Dance"
+        }
+      ],
       "claimed": false,
       "partner": false,
       "editorialSelection": false,
       "status": "published",
       "verification": "source-checked",
       "verifiedAt": "2026-12-15T10:45:00-06:00",
-      "updatedAt": "2026-12-15T10:45:00-06:00",
+      "updatedAt": "2026-12-15T12:25:00-06:00",
       "id": "biz-vanshaw-academy",
       "slug": "vanshaw-academy-of-irish-dance",
       "name": "Vanshaw Academy of Irish Dance",
@@ -42655,14 +42660,19 @@
     },
     {
       "kind": "business",
-      "images": [],
+      "images": [
+        {
+          "src": "/images/orgs/biz-adela-toms-flamenco.webp",
+          "alt": "Founder Judith Romero smiling in a flamenco pose in the studio, wearing flamenco shoes"
+        }
+      ],
       "claimed": false,
       "partner": false,
       "editorialSelection": false,
       "status": "published",
       "verification": "source-checked",
       "verifiedAt": "2026-12-15T11:35:00-06:00",
-      "updatedAt": "2026-12-15T11:35:00-06:00",
+      "updatedAt": "2026-12-15T12:25:00-06:00",
       "id": "biz-adela-toms-flamenco",
       "slug": "adela-toms-flamenco",
       "name": "Adela & Tom's Flamenco",
@@ -42709,6 +42719,127 @@
           "retrievedAt": "2026-12-15T11:35:00-06:00"
         }
       ]
+    },
+    {
+      "kind": "business",
+      "images": [
+        {
+          "src": "/images/orgs/biz-calgary-tennis-society.webp",
+          "alt": "A Calgary Tennis Society coach tossing red balls to young players on an outdoor court"
+        }
+      ],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-15T13:00:00-06:00",
+      "updatedAt": "2026-12-15T13:00:00-06:00",
+      "id": "biz-calgary-tennis-society",
+      "slug": "calgary-tennis-society",
+      "name": "Calgary Tennis Society",
+      "title": "Calgary Tennis Society",
+      "summary": "Non-profit youth tennis on weekends across Calgary: $15 an hour, all equipment provided, with financial help for families who need it.",
+      "description": "Calgary Tennis Society works to make tennis accessible and affordable for every kid, with a priority on families in need and BIPOC and newcomer communities. Junior programs are open to all genders and follow the ball-colour progression with certified coaches: Red Ball for ages 5 to 9, Orange Ball for ages 8 to 13 (beginner to advanced), and Green Dot and Yellow Ball for older and stronger players. Girls & Women programs are led by female coaches. Sessions run in 1-hour blocks on Saturdays and Sundays between 1 and 3 pm, indoors or outdoors depending on the season, at four locations across Calgary. It costs $15 per hour per person, all equipment is provided, and financial help is available through KidSport Calgary & Area.",
+      "categories": [
+        "recreation",
+        "family",
+        "community"
+      ],
+      "tags": [
+        "tennis",
+        "youth sports",
+        "kids",
+        "girls and women",
+        "non-profit",
+        "affordable",
+        "new year"
+      ],
+      "address": "Weekend sessions at four locations across Calgary",
+      "neighbourhood": "Calgary",
+      "website": "https://www.calgarytennissociety.org/",
+      "sources": [
+        {
+          "name": "Calgary Tennis Society",
+          "url": "https://www.calgarytennissociety.org/programs",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T13:00:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://www.calgarytennissociety.org/",
+        "instagram": "https://www.instagram.com/calgarytennissociety/",
+        "facebook": "https://www.facebook.com/p/calgarytennissociety-100089249465657/"
+      },
+      "services": [
+        "Junior programs (Red, Orange, Green Dot and Yellow Ball)",
+        "Girls & Women programs with female coaches",
+        "Weekend 1-hour sessions",
+        "$15 per hour, equipment provided",
+        "Financial help via KidSport"
+      ],
+      "email": "contact@calgarytennissociety.org",
+      "phone": "403-870-8952"
+    },
+    {
+      "kind": "business",
+      "images": [
+        {
+          "src": "/images/orgs/biz-respect-basketball.webp",
+          "alt": "Respect Basketball House of Hoops logo"
+        }
+      ],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-15T13:00:00-06:00",
+      "updatedAt": "2026-12-15T13:00:00-06:00",
+      "id": "biz-respect-basketball",
+      "slug": "respect-basketball",
+      "name": "Respect Basketball",
+      "title": "Respect Basketball",
+      "summary": "Not-for-profit youth basketball for boys and girls 5 to 18, beginners to travel teams. No cuts, and free winter training with spring registration.",
+      "description": "Respect Basketball runs year-round youth basketball in Calgary for boys and girls of every skill level, from kids picking up a ball for the first time to competitive players chasing high school, college and travel basketball. Squads go by age: Rookie (beginners 5 to 10), Freshman (U10-U11), Sophomore (U11-U13), Junior (U14-U15) and Senior (U16-U18). Programs include fall, winter training, spring and full-year basketball, skills training and competitive travel teams. Coaches include high school, NCCP, AAU and NCAA-certified coaches and former university and college players, and the focus goes past shooting and defending to basketball IQ, physical and mental development and character. There are no tryouts, only evaluations, so no player gets cut. Families who register for spring can opt into free winter training.",
+      "categories": [
+        "recreation",
+        "family",
+        "community"
+      ],
+      "tags": [
+        "basketball",
+        "youth sports",
+        "kids",
+        "teens",
+        "non-profit",
+        "winter training",
+        "new year"
+      ],
+      "address": "Practices at gyms across Calgary",
+      "neighbourhood": "Calgary",
+      "website": "https://www.respectbasketball.ca/",
+      "sources": [
+        {
+          "name": "Respect Basketball",
+          "url": "https://www.respectbasketball.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T13:00:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://www.respectbasketball.ca/",
+        "instagram": "https://www.instagram.com/respectbball/"
+      },
+      "services": [
+        "Rookie squad (beginners 5-10)",
+        "U10 to U18 squads",
+        "Winter basketball training (free with spring registration)",
+        "Skills training",
+        "Competitive travel teams",
+        "No cuts, evaluations only"
+      ],
+      "email": "respectbball@gmail.com"
     }
   ]
 }

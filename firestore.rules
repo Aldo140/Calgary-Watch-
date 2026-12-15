@@ -913,6 +913,16 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // Client desk (CRM + billing), admin-only. No card data or passwords are ever stored.
+    match /crm_clients/{id} { allow read, write: if isAdmin(); }
+    match /crm_plans/{id} { allow read, write: if isAdmin(); }
+    match /crm_invoices/{id} { allow read, write: if isAdmin(); }
+    match /crm_payments/{id} { allow read, write: if isAdmin(); }
+    match /crm_documents/{id} { allow read, write: if isAdmin(); }
+    match /crm_obligations/{id} { allow read, write: if isAdmin(); }
+    match /crm_touches/{id} { allow read, write: if isAdmin(); }
+    match /crm_counters/{id} { allow read, write: if isAdmin(); }
+
     match /partner_leads/{leadId} {
       allow read: if isAdmin();
       // Manual leads start as "new" and go through the same research and review.

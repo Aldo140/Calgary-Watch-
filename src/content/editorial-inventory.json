@@ -42112,7 +42112,15 @@
         "Gift certificates"
       ],
       "email": "troy@nikosbistro.ca",
-      "phone": "403-270-0082"
+      "phone": "403-270-0082",
+      "featuredNiches": [
+        "italian",
+        "italian restaurant",
+        "pasta",
+        "bistro",
+        "private dining"
+      ],
+      "featuredUntil": "2027-02-01T00:00:00-06:00"
     },
     {
       "kind": "business",

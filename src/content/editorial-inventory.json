@@ -44012,6 +44012,115 @@
       "editorialSelection": false,
       "status": "published",
       "verification": "source-checked",
+      "verifiedAt": "2026-12-16T16:45:00-06:00",
+      "updatedAt": "2026-12-16T16:45:00-06:00",
+      "id": "biz-riverside-golf-centre",
+      "slug": "riverside-golf-centre",
+      "name": "Riverside Golf Centre",
+      "title": "Riverside Golf Centre",
+      "summary": "Indoor golf in southeast Calgary: 11 TruGolf Apogee simulator bays from $50 an hour, a driving range, PGA lessons and a lounge that serves food to your bay.",
+      "description": "Riverside Golf Centre is an indoor golf centre at 4417 Manhattan Rd SE with eleven TruGolf Apogee simulator bays, open year-round, rain or shine. Play a round on 15,000+ courses in 4K for $50 an hour per bay, or practise on the three-stall Apogee driving range from $15 per 20 minutes, with trajectory, carry, spin and club path on every ball. The lounge brings pizza, wings, shareables and a Big Rock lager brewed for Riverside right to your bay, with live sports on the big screens. Lessons are with Jay Myren, a PGA of Canada teaching professional, for adults and juniors, and Riverside also sells and installs TruGolf simulators and does PING club fitting. Gift cards are available.",
+      "categories": [
+        "sports",
+        "indoor"
+      ],
+      "tags": [
+        "indoor golf",
+        "golf simulator",
+        "golf lessons",
+        "date night",
+        "valentine's",
+        "winter",
+        "driving range"
+      ],
+      "address": "4417 Manhattan Rd SE, Calgary, AB",
+      "website": "https://rgcgolf.ca/",
+      "sources": [
+        {
+          "name": "Riverside Golf Centre",
+          "url": "https://rgcgolf.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-16T16:45:00-06:00"
+        }
+      ],
+      "images": [],
+      "socials": {
+        "website": "https://rgcgolf.ca/"
+      },
+      "services": [
+        "11 TruGolf Apogee simulator bays ($50/hour)",
+        "Apogee driving range (from $15 per 20 minutes)",
+        "Lessons with a PGA of Canada pro",
+        "Lounge with food and drinks to your bay",
+        "Simulator sales and installs",
+        "PING club fitting",
+        "Gift cards"
+      ],
+      "phone": "403-287-4653",
+      "email": "info@rgcgolf.ca"
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-16T16:45:00-06:00",
+      "updatedAt": "2026-12-16T16:45:00-06:00",
+      "id": "biz-vibetribeyyc",
+      "slug": "vibetribeyyc",
+      "name": "VibeTribeYYC",
+      "title": "VibeTribeYYC",
+      "summary": "Calgary hip hop dance classes for all ages and abilities: drop in or use a class pass, plus a performance crew and choreography for hire.",
+      "description": "VibeTribeYYC is a Calgary hip hop dance movement built around classes, choreography and crew. Classes are open to all ages, genders and abilities, and it describes itself as a safe space where everyone is welcome. You can drop in to any class without booking (booking online guarantees your spot), register and pay in person or online, and save with class passes. Wear whatever you can move in, bring indoor shoes and water. Dancers can also join the performance crew and community piece, and VibeTribe can be hired for choreography and performances.",
+      "categories": [
+        "arts",
+        "wellness"
+      ],
+      "tags": [
+        "hip hop",
+        "dance classes",
+        "drop-in",
+        "beginner friendly",
+        "new year",
+        "all ages"
+      ],
+      "address": "Calgary, AB",
+      "website": "https://www.vibetribeyyc.com/",
+      "sources": [
+        {
+          "name": "VibeTribeYYC",
+          "url": "https://www.vibetribeyyc.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-16T16:45:00-06:00"
+        },
+        {
+          "name": "VibeTribeYYC FAQ",
+          "url": "https://www.vibetribeyyc.com/faq",
+          "kind": "official",
+          "retrievedAt": "2026-12-16T16:45:00-06:00"
+        }
+      ],
+      "images": [],
+      "socials": {
+        "website": "https://www.vibetribeyyc.com/"
+      },
+      "services": [
+        "Drop-in hip hop classes",
+        "Class passes",
+        "Performance crew and community piece",
+        "Choreography and performance hire"
+      ],
+      "email": "vibetribeyyc@gmail.com"
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
       "verifiedAt": "2026-12-16T13:05:00-06:00",
       "updatedAt": "2026-12-16T13:05:00-06:00",
       "id": "biz-mru-squash-club",

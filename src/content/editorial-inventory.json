@@ -43888,6 +43888,60 @@
       "editorialSelection": false,
       "status": "published",
       "verification": "source-checked",
+      "verifiedAt": "2026-12-16T15:25:00-06:00",
+      "updatedAt": "2026-12-16T15:25:00-06:00",
+      "id": "biz-purple-gorilla-comics",
+      "slug": "purple-gorilla-comics",
+      "name": "Purple Gorilla Comics",
+      "title": "Purple Gorilla Comics",
+      "summary": "Comic book shop inside Crossroads Market, buying and selling comics in Calgary since 2008. Open Friday to Sunday.",
+      "description": "Purple Gorilla Comics has been buying and selling comic books in Calgary since 2008, from its shop inside Crossroads Market on 26 Avenue SE. Come dig through the racks on a weekend, ask about a specific issue you're hunting for, or bring in a collection you want to sell. Open Friday to Sunday, 9 a.m. to 5 p.m., the same days as the market.",
+      "categories": [
+        "shopping"
+      ],
+      "tags": [
+        "comic books",
+        "comics",
+        "collectibles",
+        "crossroads market",
+        "buy and sell",
+        "weekend market",
+        "winter"
+      ],
+      "address": "1235 26 Avenue SE, Calgary, AB T2G 1R7",
+      "website": "https://purplegorillacomics.com/",
+      "sources": [
+        {
+          "name": "Purple Gorilla Comics",
+          "url": "https://purplegorillacomics.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-16T15:25:00-06:00"
+        }
+      ],
+      "images": [],
+      "socials": {
+        "website": "https://purplegorillacomics.com/"
+      },
+      "services": [
+        "Comic books for sale",
+        "Buying comic collections",
+        "Back-issue searches"
+      ],
+      "hours": {
+        "Friday": "9 a.m.–5 p.m.",
+        "Saturday": "9 a.m.–5 p.m.",
+        "Sunday": "9 a.m.–5 p.m."
+      },
+      "phone": "403-826-5593",
+      "email": "purplegorillacomics@gmail.com"
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
       "verifiedAt": "2026-12-16T13:05:00-06:00",
       "updatedAt": "2026-12-16T13:05:00-06:00",
       "id": "biz-mru-squash-club",

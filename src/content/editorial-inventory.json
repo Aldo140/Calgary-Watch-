@@ -43137,6 +43137,70 @@
       ],
       "email": "martialartson@gmail.com",
       "phone": "825-513-4000"
+    },
+    {
+      "kind": "business",
+      "images": [
+        {
+          "src": "/images/orgs/biz-canadian-mindfulness-research-center.webp",
+          "alt": "Founder Sanjeev Kumar sitting by a mountain river"
+        }
+      ],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-15T18:30:00-06:00",
+      "updatedAt": "2026-12-15T18:30:00-06:00",
+      "id": "biz-canadian-mindfulness-research-center",
+      "slug": "canadian-mindfulness-research-center",
+      "name": "Canadian Mindfulness Research Center (Meditation Center)",
+      "title": "Canadian Mindfulness Research Center (Meditation Center)",
+      "summary": "Calgary meditation and mindfulness classes with founder Sanjeev Kumar: private one-on-one sessions, meditation for beginners, stress relief and overthinking, plus teacher certification and workplace programs.",
+      "description": "The Canadian Mindfulness Research Center, also known as the Meditation Center, is a Calgary studio founded by mindfulness teacher and author Sanjeev Kumar, with more than 13 years of meditation teaching behind it. Most people start with private one-on-one meditation and mindfulness classes or the Meditation for Beginners program, and there are focused programs for stress relief, overthinking, anxiety, burnout recovery and self-compassion. For people who want to go further there's a Mindfulness Meditation Teacher Certification program, and for employers there are corporate mindfulness and employee wellness programs. You can book a free discovery session first. The studio is at 1001 1 St SE, #217.",
+      "categories": [
+        "wellness"
+      ],
+      "tags": [
+        "meditation",
+        "mindfulness",
+        "stress relief",
+        "beginners",
+        "teacher training",
+        "corporate wellness",
+        "new year"
+      ],
+      "address": "1001 1 St SE #217, Calgary, AB",
+      "neighbourhood": "Beltline",
+      "website": "https://meditationcenter.ca/",
+      "sources": [
+        {
+          "name": "Canadian Mindfulness Research Center",
+          "url": "https://santeaching.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T18:30:00-06:00"
+        },
+        {
+          "name": "Meditation Center",
+          "url": "https://meditationcenter.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T18:30:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://meditationcenter.ca/"
+      },
+      "services": [
+        "Private one-on-one meditation classes",
+        "Meditation for Beginners",
+        "Mindfulness for stress relief and overthinking",
+        "Teacher training and certification",
+        "Corporate mindfulness and employee wellness",
+        "Free discovery session"
+      ],
+      "email": "info@meditationcenter.ca",
+      "phone": "403-466-3161"
     }
   ]
 }

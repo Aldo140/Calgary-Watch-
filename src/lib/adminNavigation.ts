@@ -8,6 +8,15 @@ export const ADMIN_SECTIONS = [
     keywords: "home watch desk tasks pending queue",
   },
   {
+    id: "clients",
+    title: "Clients & billing",
+    description:
+      "Paying clients, plans, invoices, payments, signed documents and work we owe.",
+    group: "Daily work",
+    keywords:
+      "crm money invoices payments billing retainers contracts agreements docusign stripe e-transfer renewals arctos",
+  },
+  {
     id: "partners",
     title: "Organizations & claims",
     description:

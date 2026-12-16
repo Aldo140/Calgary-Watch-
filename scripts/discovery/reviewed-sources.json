@@ -12710,5 +12710,47 @@
         }
       }
     ]
+  },
+  {
+    "source": {
+      "id": "grasby-art-studio",
+      "name": "Grasby Art Studio",
+      "approved": true,
+      "hosts": [
+        "grasbyartstudio.com",
+        "www.grasbyartstudio.com"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "grasby-paint-night-2027-01-29",
+        "input": {
+          "kind": "event",
+          "title": "Paint Night at Grasby Art Studio",
+          "summary": "Three hours with an instructor, all supplies and a 16x20 canvas to take home. No experience needed.",
+          "description": "Grasby Art Studio's monthly Friday paint night: an instructor walks the group through one painting step by step over three hours, with all supplies included and a 16x20 canvas you take home.\n\n$65 per person. Hosted by Grasby Art Studio, an NW Calgary art studio, gallery and supply shop on Bowness Road since 2011.",
+          "organizer": "Grasby Art Studio",
+          "venue": "Grasby Art Studio",
+          "address": "6520 Bowness Road NW, Calgary, AB",
+          "neighbourhood": "Bowness",
+          "categories": [
+            "arts"
+          ],
+          "tags": [
+            "paint night",
+            "painting",
+            "night out",
+            "beginner friendly",
+            "new year"
+          ],
+          "pricing": "paid",
+          "tickets": "https://grasbyartstudio.com/products/paint-night-ticket",
+          "sourceUrl": "https://grasbyartstudio.com/products/paint-night-ticket",
+          "start": "2027-01-29T18:30:00-06:00",
+          "end": "2027-01-29T21:30:00-06:00"
+        }
+      }
+    ]
   }
 ]

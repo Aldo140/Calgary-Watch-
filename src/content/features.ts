@@ -261,7 +261,7 @@ export const NIKOS_BISTRO: Feature = {
   entityId: 'biz-nikos-bistro',
   name: 'Niko’s Bistro',
   title: 'A week of Italian dinners at Niko’s Bistro in Kensington',
-  dek: 'An intimate Italian bistro in the heart of Kensington: pasta, veal and mussels from a kitchen that makes its own crepes, meatballs and sausage, a cellar of small Italian growers, and a dining room made for a quiet weeknight dinner or your next private event.',
+  dek: 'An intimate Italian bistro in the heart of Kensington: pasta, veal and mussels from a kitchen that makes almost everything from scratch, a cellar of small Italian growers, and a dining room made for a quiet weeknight dinner or your next private event.',
   published: '2026-12-14',
   updated: '2026-12-14',
   seo: {
@@ -280,8 +280,7 @@ export const NIKOS_BISTRO: Feature = {
   pub: {
     theme: 'bistro',
     copy: {
-      dealsCta: 'Your week at Niko’s', dealsEyebrow: 'Seven nights a week', dealsTitle: 'A night for', dealsAccent: 'every night.', todayLabel: 'Tonight',
-      dealsNote: 'One pick from the regular menu for each night, at menu prices. Dinner every night, lunch Wednesday to Friday.',
+      dealsCta: 'See the menu',
       perksEyebrow: 'Good to know', perksTitle: 'Small bistro,', perksAccent: 'big details.',
       menuEyebrow: 'From the kitchen', menuTitle: 'Worth the trip', menuAccent: 'to Kensington.',
       visitEyebrow: 'Find the bistro', dockOrder: 'Reserve', nightIcon: 'glass',
@@ -292,15 +291,7 @@ export const NIKOS_BISTRO: Feature = {
       { big: 'Wed–Fri', small: 'open for lunch too' },
       { big: '$72', small: 'five-course family dinner' },
     ],
-    deals: [
-      { day: 'Sunday', deal: 'Family-style dinner, five courses · $72 a person' },
-      { day: 'Monday', deal: 'Penne con vodka · $25' },
-      { day: 'Tuesday', deal: 'Pasta combo, chef’s choice of three · $25' },
-      { day: 'Wednesday', deal: 'Lunch + dinner · gnocchi alla panna $28' },
-      { day: 'Thursday', deal: 'Lunch + dinner · cozze alla crema $20' },
-      { day: 'Friday', deal: 'Lunch + dinner · Aperol spritz $16' },
-      { day: 'Saturday', deal: 'Vitello saltimbocca · $33' },
-    ],
+    deals: [],
     night: {
       eyebrow: 'Private events',
       title: 'Your people,',
@@ -315,7 +306,7 @@ export const NIKOS_BISTRO: Feature = {
     perks: [
       { title: 'An Italian cellar', detail: 'Bottles from independent growers and family estates across Italy, seldom found on conventional lists.' },
       { title: 'Family style', detail: 'A five-course sampling of best sellers for the table, $72 a person.' },
-      { title: 'Made in-house', detail: 'The crepes for the cannelloni and manicotti, the meatballs and the Italian sausage.' },
+      { title: 'Made in-house', detail: 'Almost everything on the menu is made from scratch in Niko’s own kitchen.' },
       { title: 'Calgary beer', detail: 'Every beer poured comes from Calgary’s Establishment Brewing Company.' },
       { title: 'Gift certificates', detail: 'A Niko’s gift certificate, for a dinner someone will remember. Ask at the bistro.' },
       { title: 'Lunch midweek', detail: 'Open for lunch Wednesday, Thursday and Friday, in the heart of Kensington.' },

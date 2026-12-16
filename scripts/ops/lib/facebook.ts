@@ -7,8 +7,15 @@ const FB = 'https://graph.facebook.com/v25.0';
 
 async function call(url: string, init?: RequestInit): Promise<any> {
   const res = await fetch(url, init);
-  const body: any = await res.json().catch(() => ({}));
-  if (!res.ok || body.error) throw new Error(`Facebook: ${body.error?.message ?? `HTTP ${res.status}`}`);
+  const text = await res.text();
+  let body: any = {};
+  try { body = text ? JSON.parse(text) : {}; } catch { body = {}; }
+  if (!res.ok || body.error) {
+    // Graph errors carry error.message; the rupload host answers with debug_info instead.
+    const detail = body.error?.message ?? body.debug_info?.message ?? (text.slice(0, 200) || 'no body');
+    const host = new URL(url).host;
+    throw new Error(`Facebook (${host}): HTTP ${res.status}: ${detail}`);
+  }
   return body;
 }
 
@@ -26,7 +33,20 @@ export async function facebookPage(token: string, name: string): Promise<{ id: s
 export async function publishFacebookReel(pageId: string, pageToken: string, videoUrl: string, description: string): Promise<{ videoId: string }> {
   const start = await call(`${FB}/${pageId}/video_reels`, { method: 'POST', body: new URLSearchParams({ upload_phase: 'start', access_token: pageToken }) });
   const videoId = String(start.video_id);
-  await call(start.upload_url ?? `https://rupload.facebook.com/video-upload/v25.0/${videoId}`, { method: 'POST', headers: { Authorization: `OAuth ${pageToken}`, file_url: videoUrl } });
+  const uploadUrl = start.upload_url ?? `https://rupload.facebook.com/video-upload/v25.0/${videoId}`;
+  try {
+    await call(uploadUrl, { method: 'POST', headers: { Authorization: `OAuth ${pageToken}`, file_url: videoUrl } });
+  } catch (hosted) {
+    // Facebook couldn't fetch the hosted file: send the bytes ourselves instead.
+    const file = await fetch(videoUrl);
+    if (!file.ok) throw hosted;
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    await call(uploadUrl, {
+      method: 'POST',
+      headers: { Authorization: `OAuth ${pageToken}`, offset: '0', file_size: String(bytes.length), 'Content-Type': 'application/octet-stream' },
+      body: bytes,
+    });
+  }
   // Facebook fetches the file in the background; finishing too early fails, so retry briefly.
   let lastError: unknown = null;
   for (let i = 0; i < 6; i++) {

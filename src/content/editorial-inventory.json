@@ -43502,6 +43502,106 @@
         "Alberta shipping"
       ],
       "email": "tuhamistudio@gmail.com"
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-16T12:40:00-06:00",
+      "updatedAt": "2026-12-16T12:40:00-06:00",
+      "id": "biz-primeflavour",
+      "slug": "primeflavour",
+      "name": "PrimeFlavour",
+      "title": "PrimeFlavour",
+      "summary": "Calgary private chef, catering and meal prep with global fusion flavours, from dinner for two at home to office meetings and weddings.",
+      "description": "PrimeFlavour is a Calgary-based private chef, catering and meal prep business bringing rich flavours inspired by cuisines from around the world. It was founded by a professionally trained chef who has lived in 8 countries across 5 continents. Book a personalized private chef dinner in your own home, whether it's dinner for two or a bigger gathering, catering for an office meeting or a wedding, or weekly meal prep. Gift cards are available, and PrimeFlavour hosts a romantic Valentine's private chef experience.",
+      "categories": [
+        "food"
+      ],
+      "tags": [
+        "private chef",
+        "catering",
+        "meal prep",
+        "date night",
+        "valentine's",
+        "dinner for two",
+        "gift cards"
+      ],
+      "address": "Calgary, AB",
+      "website": "https://primeflavour.ca/",
+      "sources": [
+        {
+          "name": "PrimeFlavour",
+          "url": "https://primeflavour.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-16T12:40:00-06:00"
+        }
+      ],
+      "images": [],
+      "socials": {
+        "website": "https://primeflavour.ca/"
+      },
+      "services": [
+        "Private chef dinners at home",
+        "Catering",
+        "Meal prep",
+        "Gift cards"
+      ],
+      "email": "hello@primeflavour.ca"
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-16T12:40:00-06:00",
+      "updatedAt": "2026-12-16T12:40:00-06:00",
+      "id": "biz-lather-and-life-wellness",
+      "slug": "lather-and-life-wellness",
+      "name": "Lather and Life Wellness",
+      "title": "Lather and Life Wellness",
+      "summary": "Calgary handmade soap maker: small-batch soap bars, whipped sugar scrubs and bath soaks, including the Softly Rose collection. Online orders, free shipping over $30.",
+      "description": "Lather and Life Wellness hand-makes soap in Calgary in small batches using skin-loving ingredients. The range goes beyond soap: whipped sugar scrubs, exfoliation bars, balms and lotions, a men's line, bath soaks, gift baskets and seasonal collections. For Valentine's, the Softly Rose soap and the Softly Rose rose clay and mineral bath soak are a sweet local gift. There's no storefront; everything is ordered online, with free shipping on orders of $30 or more.",
+      "categories": [
+        "shopping"
+      ],
+      "tags": [
+        "handmade soap",
+        "bath and body",
+        "gifts",
+        "valentine's gifts",
+        "made in calgary",
+        "online shop",
+        "gift baskets"
+      ],
+      "address": "Calgary, AB",
+      "website": "https://www.latherandlifewellness.ca/",
+      "sources": [
+        {
+          "name": "Lather and Life Wellness",
+          "url": "https://www.latherandlifewellness.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-16T12:40:00-06:00"
+        }
+      ],
+      "images": [],
+      "socials": {
+        "website": "https://www.latherandlifewellness.ca/"
+      },
+      "services": [
+        "Soap bars",
+        "Whipped sugar scrubs",
+        "Bath soaks",
+        "Balms and lotions",
+        "Gift baskets",
+        "Online ordering"
+      ],
+      "email": "angela.crmta000178@gmail.com"
     }
   ]
 }

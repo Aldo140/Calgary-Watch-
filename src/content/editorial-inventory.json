@@ -43560,13 +43560,13 @@
       "status": "published",
       "verification": "source-checked",
       "verifiedAt": "2026-12-16T12:40:00-06:00",
-      "updatedAt": "2026-12-16T12:40:00-06:00",
+      "updatedAt": "2026-12-16T13:35:00-06:00",
       "id": "biz-lather-and-life-wellness",
       "slug": "lather-and-life-wellness",
       "name": "Lather and Life Wellness",
       "title": "Lather and Life Wellness",
-      "summary": "Calgary handmade soap maker: small-batch soap bars, whipped sugar scrubs and bath soaks, including the Softly Rose collection. Online orders, free shipping over $30.",
-      "description": "Lather and Life Wellness hand-makes soap in Calgary in small batches using skin-loving ingredients. The range goes beyond soap: whipped sugar scrubs, exfoliation bars, balms and lotions, a men's line, bath soaks, gift baskets and seasonal collections. For Valentine's, the Softly Rose soap and the Softly Rose rose clay and mineral bath soak are a sweet local gift. There's no storefront; everything is ordered online, with free shipping on orders of $30 or more.",
+      "summary": "Calgary handmade soap maker: small-batch soap bars, whipped sugar scrubs and bath soaks, including the Softly Rose collection. Online orders with free delivery anywhere in Calgary.",
+      "description": "Lather and Life Wellness hand-makes soap in Calgary in small batches using skin-loving ingredients. The range goes beyond soap: whipped sugar scrubs, exfoliation bars, balms and lotions, a men's line, bath soaks, gift baskets and seasonal collections. For Valentine's, the Softly Rose soap and the Softly Rose rose clay and mineral bath soak are a sweet local gift. There's no storefront; everything is ordered online, with free delivery throughout Calgary.",
       "categories": [
         "shopping"
       ],
@@ -43599,9 +43599,10 @@
         "Bath soaks",
         "Balms and lotions",
         "Gift baskets",
-        "Online ordering"
+        "Online ordering",
+        "Free delivery in Calgary"
       ],
-      "email": "angela.crmta000178@gmail.com"
+      "email": "hello@latherandlifewellness.ca"
     },
     {
       "kind": "business",

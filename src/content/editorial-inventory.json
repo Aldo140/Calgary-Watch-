@@ -42383,7 +42383,14 @@
           "kind": "official",
           "retrievedAt": "2026-12-14T10:30:00-06:00"
         }
-      ]
+      ],
+      "featuredNiches": [
+        "indoor golf",
+        "golf simulator",
+        "golf lessons",
+        "golf"
+      ],
+      "featuredUntil": "2027-02-01T00:00:00-06:00"
     },
     {
       "kind": "business",

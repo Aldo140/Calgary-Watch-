@@ -12752,5 +12752,47 @@
         }
       }
     ]
+  },
+  {
+    "source": {
+      "id": "instrumental-society-of-calgary",
+      "name": "Instrumental Society of Calgary",
+      "approved": true,
+      "hosts": [
+        "instrumentalsociety.ca",
+        "www.instrumentalsociety.ca"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "isc-cellobration-2027-02-21",
+        "input": {
+          "kind": "event",
+          "title": "Cellobration! with the Instrumental Society of Calgary",
+          "summary": "The Calgary Philharmonic's cello section plays everything from Bruckner and Dvořák to Piazzolla, Gershwin and Bohemian Rhapsody.",
+          "description": "Eight cellists from the Calgary Philharmonic Orchestra (David Morrissey, Kathleen de Caen, Arnold Choi, Danny Poceta, Tom Megee, Clare Bradford, Josue Valdepenas and Robyn Niedhold) play in different groupings across a programme that runs from Bruckner's Os Justi, Wagner and Tchaikovsky to Villa-Lobos's Bachianas Brasileiras No. 5 with soprano Hannah Pagenkopf, Piazzolla's Libertango, Gershwin, Philip Glass and Queen's Bohemian Rhapsody.\n\nThe Amici String Program plays a pre-show at 2:30 pm, with a short conversation with the artists at 2:40 pm. Hosted by the Instrumental Society of Calgary, presenting chamber music in Calgary since 1979.",
+          "organizer": "Instrumental Society of Calgary",
+          "venue": "St. Stephen's Anglican Church",
+          "address": "1121 14 Ave SW, Calgary, AB",
+          "neighbourhood": "Beltline",
+          "categories": [
+            "music"
+          ],
+          "tags": [
+            "classical",
+            "chamber music",
+            "cello",
+            "concert",
+            "calgary philharmonic"
+          ],
+          "pricing": "paid",
+          "tickets": "https://www.showpass.com/cellobration/",
+          "sourceUrl": "https://www.instrumentalsociety.ca/cellobration",
+          "start": "2027-02-21T15:00:00-06:00",
+          "end": "2027-02-21T17:00:00-06:00"
+        }
+      }
+    ]
   }
 ]

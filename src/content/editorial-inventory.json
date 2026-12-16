@@ -43602,6 +43602,162 @@
         "Online ordering"
       ],
       "email": "angela.crmta000178@gmail.com"
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-16T13:05:00-06:00",
+      "updatedAt": "2026-12-16T13:05:00-06:00",
+      "id": "biz-inside-the-leather",
+      "slug": "inside-the-leather",
+      "name": "Inside the Leather (ITL Golf)",
+      "title": "Inside the Leather (ITL Golf)",
+      "summary": "Calgary-designed premium leather golf gloves, headcovers, apparel and golf kits, sold online.",
+      "description": "Inside the Leather (ITL Golf) is a Canadian-owned golf brand designed in Calgary. It makes premium leather golf gloves for men and women, plus travel gear, apparel, accessories, headcovers and golf kits, built around feel, craftsmanship and lasting quality. ITL sells online only at itlgolf.com, with no walk-in storefront, and offers wholesale and gifting orders. Shipping is free in Canada and the U.S. on orders over $100.",
+      "categories": [
+        "shopping",
+        "sports"
+      ],
+      "tags": [
+        "golf",
+        "golf gloves",
+        "leather goods",
+        "gifts",
+        "valentine's gifts",
+        "made in calgary",
+        "online shop"
+      ],
+      "address": "Calgary, AB",
+      "website": "https://itlgolf.com/",
+      "sources": [
+        {
+          "name": "Inside the Leather (ITL Golf)",
+          "url": "https://itlgolf.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-16T13:05:00-06:00"
+        }
+      ],
+      "images": [],
+      "socials": {
+        "website": "https://itlgolf.com/"
+      },
+      "services": [
+        "Men's and women's leather golf gloves",
+        "Headcovers and accessories",
+        "Golf apparel and travel gear",
+        "Golf kits",
+        "Wholesale and gifting orders",
+        "Free shipping over $100 (Canada and U.S.)"
+      ],
+      "email": "stefan@itlgolf.com"
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-16T13:05:00-06:00",
+      "updatedAt": "2026-12-16T13:05:00-06:00",
+      "id": "biz-butter-monty",
+      "slug": "butter-monty",
+      "name": "Butter Monty",
+      "title": "Butter Monty",
+      "summary": "Small Calgary bakery selling financiers and cookies online, from Earl Grey and black sesame to pistachio and matcha, plus gift boxes.",
+      "description": "Butter Monty is a small Calgary baker making fresh financiers and cookies that, in its own words, bring a little happiness to every moment. Financier flavours include classic vanilla, Earl Grey, matcha, black sesame, pistachio, maple pecan, chocolate hazelnut and cinnamon churro, alongside cookies like walnut chocolate chip, pistachio, black sesame and Oreo s'more. Order online by the piece, in half-dozen and dozen financier boxes, cookie packs or seasonal gift boxes. Butter Monty has also sold at Calgary markets, including the Inglewood Night Market.",
+      "categories": [
+        "food",
+        "shopping"
+      ],
+      "tags": [
+        "bakery",
+        "financiers",
+        "cookies",
+        "gift boxes",
+        "valentine's gifts",
+        "made in calgary",
+        "online shop"
+      ],
+      "address": "Calgary, AB",
+      "website": "https://buttermonty.com/",
+      "sources": [
+        {
+          "name": "Butter Monty",
+          "url": "https://buttermonty.com/shop",
+          "kind": "official",
+          "retrievedAt": "2026-12-16T13:05:00-06:00"
+        }
+      ],
+      "images": [],
+      "socials": {
+        "website": "https://buttermonty.com/"
+      },
+      "services": [
+        "Financiers in rotating flavours",
+        "Cookies",
+        "Half-dozen and dozen financier boxes",
+        "Seasonal gift boxes",
+        "Online ordering"
+      ],
+      "email": "buttermonty.yyc@gmail.com"
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-16T13:05:00-06:00",
+      "updatedAt": "2026-12-16T13:05:00-06:00",
+      "id": "biz-mru-squash-club",
+      "slug": "mru-squash-club",
+      "name": "MRU Squash Club",
+      "title": "MRU Squash Club",
+      "summary": "Community squash club at Mount Royal University: $75 yearly membership with weekend and Thursday drop-ins, box league, fun tournaments and Skills and Drills.",
+      "description": "MRU Squash Club plays out of Mount Royal University and exists to grow squash in Calgary with inclusive, accessible programming for every level. A 2026/27 membership is $75 and runs to August 31, 2027, covering select drop-ins on Saturdays, Sundays and Thursdays, fun tournaments, interclub play and the club box league. The club also runs Skills and Drills sessions, beginner junior girls lessons, a women's fun tournament, the annual club championship and the MRU Open, plus referee clinics.",
+      "categories": [
+        "recreation",
+        "sports"
+      ],
+      "tags": [
+        "squash",
+        "drop-in",
+        "box league",
+        "mount royal university",
+        "new year",
+        "beginners"
+      ],
+      "address": "4825 Mt. Royal Gate SW, Calgary, AB T3E 6K6",
+      "neighbourhood": "Lincoln Park",
+      "website": "https://www.mrusquashclub.com/",
+      "sources": [
+        {
+          "name": "MRU Squash Club",
+          "url": "https://www.mrusquashclub.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-16T13:05:00-06:00"
+        }
+      ],
+      "images": [],
+      "socials": {
+        "website": "https://www.mrusquashclub.com/"
+      },
+      "services": [
+        "$75 annual membership (to Aug 31, 2027)",
+        "Drop-ins Saturday, Sunday and Thursday",
+        "Box league",
+        "Fun tournaments and club championship",
+        "Skills and Drills sessions",
+        "Beginner junior girls lessons",
+        "Interclub play"
+      ],
+      "email": "mrusquashclub@gmail.com"
     }
   ]
 }

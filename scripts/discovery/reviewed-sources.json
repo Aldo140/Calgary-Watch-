@@ -12836,5 +12836,46 @@
         }
       }
     ]
+  },
+  {
+    "source": {
+      "id": "one-voice-chorus",
+      "name": "One Voice Chorus",
+      "approved": true,
+      "hosts": [
+        "onevoicechorus.ca",
+        "www.onevoicechorus.ca"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "ovc-rainbow-cabaret-2027-02-13",
+        "input": {
+          "kind": "event",
+          "title": "Rainbow Cabaret with One Voice Chorus",
+          "summary": "One Voice Chorus brings back its Rainbow Cabaret: an evening of joy and celebration starring chorus members and friends, the night before Valentine's Day.",
+          "description": "One Voice Chorus is bringing back its Rainbow Cabaret show, starring OVC members and friends. The chorus describes it as an evening of joy and celebration, with a multi-talented and diverse group of performers taking the stage.\n\nIt runs from 6 to 9 p.m. on Saturday, February 13, 2027 at the Calgary Unitarians. Check One Voice Chorus's event page for tickets and any updates.",
+          "organizer": "One Voice Chorus",
+          "venue": "Calgary Unitarians",
+          "address": "1703 1 Street NW, Calgary, AB T2M 0H4",
+          "categories": [
+            "music",
+            "arts"
+          ],
+          "tags": [
+            "cabaret",
+            "choir",
+                "valentine's",
+            "night out",
+            "live music"
+          ],
+          "pricing": "unknown",
+          "sourceUrl": "https://onevoicechorus.ca/event-list/ovc-presents-rainbow-cabaret",
+          "start": "2027-02-13T18:00:00-06:00",
+          "end": "2027-02-13T21:00:00-06:00"
+        }
+      }
+    ]
   }
 ]

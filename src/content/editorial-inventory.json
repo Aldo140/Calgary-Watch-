@@ -43511,7 +43511,7 @@
       "status": "published",
       "verification": "source-checked",
       "verifiedAt": "2026-12-16T12:40:00-06:00",
-      "updatedAt": "2026-12-16T12:40:00-06:00",
+      "updatedAt": "2026-12-16T14:05:00-06:00",
       "id": "biz-primeflavour",
       "slug": "primeflavour",
       "name": "PrimeFlavour",
@@ -43540,7 +43540,18 @@
           "retrievedAt": "2026-12-16T12:40:00-06:00"
         }
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/orgs/primeflavour-plated-sea-bass.webp",
+          "alt": "PrimeFlavour plated dinner: pan-seared sea bass with roasted cherry tomatoes and saffron sauce beside crispy potatoes",
+          "credit": "PrimeFlavour"
+        },
+        {
+          "src": "/images/orgs/primeflavour-event-spread.webp",
+          "alt": "PrimeFlavour catering spread with tandoori chicken, fajitas, creamy penne and mac and cheese",
+          "credit": "PrimeFlavour"
+        }
+      ],
       "socials": {
         "website": "https://primeflavour.ca/"
       },
@@ -43706,6 +43717,112 @@
         "Online ordering"
       ],
       "email": "buttermonty.yyc@gmail.com"
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-16T14:05:00-06:00",
+      "updatedAt": "2026-12-16T14:05:00-06:00",
+      "id": "biz-yyc-engraved",
+      "slug": "yyc-engraved",
+      "name": "YYC Engraved",
+      "title": "YYC Engraved",
+      "summary": "Calgary maker of personalized engraved gifts: name signs, keychains, charm bracelets, pet tags, plaques and live engraving at events.",
+      "description": "YYC Engraved makes personalized gifts in Calgary, engraving names, faces and favourite places into wood, metal and leather. Pieces include welcome and family name signs with line-art portraits, wood and metal keychains, engraved charm bracelets with Rockies, Banff, bear and maple leaf charms, bone-shaped pet tags, trinket trays, coasters, leather wallets and milestone plaques. Shop online, request a custom piece, or book live engraving for a market, community gathering or corporate event, where guests watch their keepsake get made.",
+      "categories": [
+        "shopping"
+      ],
+      "tags": [
+        "engraved gifts",
+        "personalized gifts",
+        "custom gifts",
+        "name signs",
+        "pet tags",
+        "valentine's gifts",
+        "made in calgary",
+        "online shop"
+      ],
+      "address": "Calgary, AB",
+      "website": "https://yycengraved.com/",
+      "sources": [
+        {
+          "name": "YYC Engraved",
+          "url": "https://yycengraved.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-16T14:05:00-06:00"
+        }
+      ],
+      "images": [],
+      "socials": {
+        "website": "https://yycengraved.com/"
+      },
+      "services": [
+        "Custom name signs and family portrait signs",
+        "Engraved keychains",
+        "Charm bracelets and pendants",
+        "Pet tags and pet name signs",
+        "Plaques, trinket trays and leather wallets",
+        "Live event engraving",
+        "Custom orders"
+      ],
+      "email": "yycengraved@gmail.com"
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-16T14:05:00-06:00",
+      "updatedAt": "2026-12-16T14:05:00-06:00",
+      "id": "biz-mo-lumiere",
+      "slug": "mo-lumiere",
+      "name": "Mo Lumière",
+      "title": "Mo Lumière",
+      "summary": "Calgary luxury candle and fragrance brand: hand-poured soy candles, wax melts, body oils, perfumes and gift sets, with pickup in Calgary.",
+      "description": "Mo Lumière is a Calgary luxury candle and home fragrance brand making hand-poured soy candles, wax melts and wax sachets in small batches. The shop also carries body fragrance (body oils, perfume sprays, roll-on perfume oils, body mists and body butters), room sprays, reed and car diffusers, and ready-made gift sets, including the L'amour Collection. Order online with pickup in Calgary or delivery, and free shipping in Canada on orders over $100.",
+      "categories": [
+        "shopping"
+      ],
+      "tags": [
+        "candles",
+        "soy candles",
+        "wax melts",
+        "perfume",
+        "body oils",
+        "gift sets",
+        "valentine's gifts",
+        "made in calgary",
+        "online shop"
+      ],
+      "address": "Calgary, AB",
+      "website": "https://www.molumiere.com/",
+      "sources": [
+        {
+          "name": "Mo Lumière",
+          "url": "https://www.molumiere.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-16T14:05:00-06:00"
+        }
+      ],
+      "images": [],
+      "socials": {
+        "website": "https://www.molumiere.com/"
+      },
+      "services": [
+        "Hand-poured soy candles",
+        "Wax melts and wax sachets",
+        "Body oils, perfumes and body mists",
+        "Room sprays and diffusers",
+        "Gift sets",
+        "Pickup in Calgary or delivery"
+      ],
+      "email": "houseof_mo@yahoo.com"
     },
     {
       "kind": "business",

@@ -42549,7 +42549,15 @@
         "Online booking on Jane"
       ],
       "email": "maria@bellebeautylounge.ca",
-      "phone": "403-585-2521"
+      "phone": "403-585-2521",
+      "featuredNiches": [
+        "permanent jewelry",
+        "facials",
+        "facial",
+        "beauty salon",
+        "lash lift"
+      ],
+      "featuredUntil": "2027-02-01T00:00:00-06:00"
     },
     {
       "kind": "business",

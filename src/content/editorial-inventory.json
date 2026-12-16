@@ -43201,6 +43201,63 @@
       ],
       "email": "info@meditationcenter.ca",
       "phone": "403-466-3161"
+    },
+    {
+      "kind": "business",
+      "images": [
+        {
+          "src": "/images/orgs/biz-artful-adventure.webp",
+          "alt": "A handmade speckled clay mug stamped with the word GROWTH"
+        }
+      ],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-15T21:10:00-06:00",
+      "updatedAt": "2026-12-15T21:10:00-06:00",
+      "id": "biz-artful-adventure",
+      "slug": "artful-adventure",
+      "name": "Artful Adventure",
+      "title": "Artful Adventure",
+      "summary": "Mobile clay workshops in Calgary: Liz brings everything to your home for a mug-making night with friends (about $65 each), plus gnome and needle-felting workshops and handmade ceramics.",
+      "description": "Artful Adventure is a small Calgary ceramics studio run by Liz Kane out of Auburn Bay, built around mobile, hands-on workshops. The mug workshop comes to your home, book club or team: in the first session you shape your mug, attach a handle and press in textures with custom 3D-printed stamps and word sets, then in a second session you glaze it, and Liz handles the firings so it comes back food-safe in a week or two. It's about $65 a person with no clay experience needed, and there are gnome and needle-felting workshops too. The online shop sells her handmade speckled ceramics, felted decor, sensory pieces and 3D-printed clay tools and texture rollers.",
+      "categories": [
+        "arts",
+        "community"
+      ],
+      "tags": [
+        "pottery",
+        "clay",
+        "mug workshop",
+        "in-home workshop",
+        "needle felting",
+        "handmade",
+        "new year"
+      ],
+      "address": "Auburn Bay, Calgary, AB",
+      "neighbourhood": "Auburn Bay",
+      "website": "https://www.artfuladventure.ca/",
+      "sources": [
+        {
+          "name": "Artful Adventure",
+          "url": "https://www.artfuladventure.ca/copy-of-gnome-workshop",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T21:10:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://www.artfuladventure.ca/"
+      },
+      "services": [
+        "In-home mug workshop (about $65 each)",
+        "Gnome workshop",
+        "Needle felting workshop",
+        "Handmade ceramics",
+        "3D-printed clay tools and texture rollers"
+      ],
+      "email": "liz@artfuladventure.ca"
     }
   ]
 }

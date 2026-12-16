@@ -42593,6 +42593,724 @@
           "retrievedAt": "2026-12-14T14:00:00-06:00"
         }
       ]
+    },
+    {
+      "kind": "business",
+      "images": [
+        {
+          "src": "/images/orgs/biz-vanshaw-academy.webp",
+          "alt": "Six Irish dance ghillies and white socks meeting in a circle, from Vanshaw Academy of Irish Dance"
+        }
+      ],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-15T10:45:00-06:00",
+      "updatedAt": "2026-12-15T12:25:00-06:00",
+      "id": "biz-vanshaw-academy",
+      "slug": "vanshaw-academy-of-irish-dance",
+      "name": "Vanshaw Academy of Irish Dance",
+      "title": "Vanshaw Academy of Irish Dance",
+      "summary": "Recreational and competitive Irish dance for ages 4 and up in SW and SE Calgary, with an 8-week Winter Beginner session in January and February.",
+      "description": "Vanshaw Academy of Irish Dance teaches Irish dance to dancers from age 4, with recreational and competitive classes and a simple welcome: you don't need to be Irish to Irish dance. Classes cover proper technique, traditional movement and ceili dancing, led by director Stephanie Henshaw (TCRG) with assistant instructors in larger classes. For new dancers, the Winter Beginner session runs 8 weeks in January and February, one class a week, with full tuition paid at registration and no monthly payments, so families can try it before committing to a full season. Classes run at three community halls: WoodCreek (Monday and Tuesday evenings), Cedarbrae (Wednesday evenings) and Parkland (Thursday evenings). Homeschool classes and performance bookings are also available.",
+      "categories": [
+        "arts",
+        "family",
+        "learning"
+      ],
+      "tags": [
+        "irish dance",
+        "dance classes",
+        "kids classes",
+        "beginner friendly",
+        "homeschool",
+        "new year"
+      ],
+      "address": "WoodCreek Community Association, 1991 Woodview Dr SW, Calgary, AB",
+      "neighbourhood": "Woodbine",
+      "website": "https://vanshawirishdance.ca/",
+      "socials": {
+        "website": "https://vanshawirishdance.ca/"
+      },
+      "services": [
+        "Winter Beginner 8-week session (Jan-Feb)",
+        "Recreational classes, ages 4+",
+        "Competitive classes",
+        "Homeschool Irish dance classes",
+        "Performance bookings",
+        "Studios in WoodCreek, Cedarbrae and Parkland"
+      ],
+      "email": "vanshawacademy@gmail.com",
+      "sources": [
+        {
+          "name": "Vanshaw Academy of Irish Dance",
+          "url": "https://vanshawirishdance.ca/beginner-winter-session/",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T10:45:00-06:00"
+        },
+        {
+          "name": "Vanshaw Academy studios",
+          "url": "https://vanshawirishdance.ca/our-dance-studios/",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T10:45:00-06:00"
+        }
+      ]
+    },
+    {
+      "kind": "business",
+      "images": [
+        {
+          "src": "/images/orgs/biz-adela-toms-flamenco.webp",
+          "alt": "Founder Judith Romero smiling in a flamenco pose in the studio, wearing flamenco shoes"
+        }
+      ],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-15T11:35:00-06:00",
+      "updatedAt": "2026-12-15T12:25:00-06:00",
+      "id": "biz-adela-toms-flamenco",
+      "slug": "adela-toms-flamenco",
+      "name": "Adela & Tom's Flamenco",
+      "title": "Adela & Tom's Flamenco",
+      "summary": "Friendly flamenco classes for newcomers and amateurs in SE Calgary, with a Tuesday evening foundations class starting January 5, 2027.",
+      "description": "Adela & Tom's Flamenco is a Calgary flamenco school built for newcomers and amateurs, named after founder Judith Romero's Andalusian grandparents. Judith trained in Seville for two years and teaches adults to find their own artistry with the skills they have now. Classes are welcoming for all levels: movements are broken down so everyone can manage the coordination, and flamenco shoes are not required. The winter Tuesday evening class, Flamenco Solo Dance Foundations: Tientos/Tangos, runs January 5 to February 23, 2027, 7:30 to 9 pm, with guitar and singing, rhythm studies and groupwork, and is open to people with no dance experience (8 classes at $30 each plus GST). Classes are at The Room YYC (back door, COL Studio). They also perform flamenco for events in Calgary and Southern Alberta and publish a bi-weekly Substack, Your FLAMENCO is Showing.",
+      "categories": [
+        "arts",
+        "learning"
+      ],
+      "tags": [
+        "flamenco",
+        "dance classes",
+        "adult classes",
+        "beginner friendly",
+        "live music",
+        "new year"
+      ],
+      "address": "#3, 5918 5 St SE, Calgary, AB T2H 1L4",
+      "neighbourhood": "Manchester Industrial",
+      "website": "https://adelatomsflamenco.com/",
+      "socials": {
+        "website": "https://adelatomsflamenco.com/"
+      },
+      "services": [
+        "Flamenco Solo Dance Foundations, Tuesdays Jan 5-Feb 23, 2027, 7:30-9 pm",
+        "Beginner and amateur friendly, no flamenco shoes needed",
+        "Live guitar and singing in class",
+        "Flamenco entertainment for events",
+        "Bi-weekly Substack: Your FLAMENCO is Showing"
+      ],
+      "email": "info@adelatomsflamenco.com",
+      "sources": [
+        {
+          "name": "Adela & Tom's Flamenco classes",
+          "url": "https://adelatomsflamenco.com/store-7",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T11:35:00-06:00"
+        },
+        {
+          "name": "Adela & Tom's Flamenco about",
+          "url": "https://adelatomsflamenco.com/about",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T11:35:00-06:00"
+        }
+      ]
+    },
+    {
+      "kind": "business",
+      "images": [
+        {
+          "src": "/images/orgs/biz-calgary-tennis-society.webp",
+          "alt": "A Calgary Tennis Society coach tossing red balls to young players on an outdoor court"
+        }
+      ],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-15T13:00:00-06:00",
+      "updatedAt": "2026-12-15T13:00:00-06:00",
+      "id": "biz-calgary-tennis-society",
+      "slug": "calgary-tennis-society",
+      "name": "Calgary Tennis Society",
+      "title": "Calgary Tennis Society",
+      "summary": "Non-profit youth tennis on weekends across Calgary: $15 an hour, all equipment provided, with financial help for families who need it.",
+      "description": "Calgary Tennis Society works to make tennis accessible and affordable for every kid, with a priority on families in need and BIPOC and newcomer communities. Junior programs are open to all genders and follow the ball-colour progression with certified coaches: Red Ball for ages 5 to 9, Orange Ball for ages 8 to 13 (beginner to advanced), and Green Dot and Yellow Ball for older and stronger players. Girls & Women programs are led by female coaches. Sessions run in 1-hour blocks on Saturdays and Sundays between 1 and 3 pm, indoors or outdoors depending on the season, at four locations across Calgary. It costs $15 per hour per person, all equipment is provided, and financial help is available through KidSport Calgary & Area.",
+      "categories": [
+        "recreation",
+        "family",
+        "community"
+      ],
+      "tags": [
+        "tennis",
+        "youth sports",
+        "kids",
+        "girls and women",
+        "non-profit",
+        "affordable",
+        "new year"
+      ],
+      "address": "Weekend sessions at four locations across Calgary",
+      "neighbourhood": "Calgary",
+      "website": "https://www.calgarytennissociety.org/",
+      "sources": [
+        {
+          "name": "Calgary Tennis Society",
+          "url": "https://www.calgarytennissociety.org/programs",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T13:00:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://www.calgarytennissociety.org/",
+        "instagram": "https://www.instagram.com/calgarytennissociety/",
+        "facebook": "https://www.facebook.com/p/calgarytennissociety-100089249465657/"
+      },
+      "services": [
+        "Junior programs (Red, Orange, Green Dot and Yellow Ball)",
+        "Girls & Women programs with female coaches",
+        "Weekend 1-hour sessions",
+        "$15 per hour, equipment provided",
+        "Financial help via KidSport"
+      ],
+      "email": "contact@calgarytennissociety.org",
+      "phone": "403-870-8952"
+    },
+    {
+      "kind": "business",
+      "images": [
+        {
+          "src": "/images/orgs/biz-respect-basketball.webp",
+          "alt": "Kids dribbling through a Respect Basketball practice in a Calgary gym"
+        }
+      ],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-15T13:00:00-06:00",
+      "updatedAt": "2026-12-15T15:30:00-06:00",
+      "id": "biz-respect-basketball",
+      "slug": "respect-basketball",
+      "name": "Respect Basketball",
+      "title": "Respect Basketball",
+      "summary": "Not-for-profit youth basketball for boys and girls 5 to 18, beginners to travel teams. No cuts, and free winter training with spring registration.",
+      "description": "Respect Basketball runs year-round youth basketball in Calgary for boys and girls of every skill level, from kids picking up a ball for the first time to competitive players chasing high school, college and travel basketball. Squads go by age: Rookie (beginners 5 to 10), Freshman (U10-U11), Sophomore (U11-U13), Junior (U14-U15) and Senior (U16-U18). Programs include fall, winter training, spring and full-year basketball, skills training and competitive travel teams. Coaches include high school, NCCP, AAU and NCAA-certified coaches and former university and college players, and the focus goes past shooting and defending to basketball IQ, physical and mental development and character. There are no tryouts, only evaluations, so no player gets cut. Families who register for spring can opt into free winter training.",
+      "categories": [
+        "recreation",
+        "family",
+        "community"
+      ],
+      "tags": [
+        "basketball",
+        "youth sports",
+        "kids",
+        "teens",
+        "non-profit",
+        "winter training",
+        "new year"
+      ],
+      "address": "Practices at gyms across Calgary",
+      "neighbourhood": "Calgary",
+      "website": "https://www.respectbasketball.ca/",
+      "sources": [
+        {
+          "name": "Respect Basketball",
+          "url": "https://www.respectbasketball.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T13:00:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://www.respectbasketball.ca/",
+        "instagram": "https://www.instagram.com/respectbball/"
+      },
+      "services": [
+        "Rookie squad (beginners 5-10)",
+        "U10 to U18 squads",
+        "Winter basketball training (free with spring registration)",
+        "Skills training",
+        "Competitive travel teams",
+        "No cuts, evaluations only"
+      ],
+      "email": "respectbball@gmail.com"
+    },
+    {
+      "kind": "business",
+      "images": [
+        {
+          "src": "/images/orgs/biz-vibe-high-sound-baths.webp",
+          "alt": "Jessica Arnatt playing Alchemy crystal singing bowls by a round window"
+        }
+      ],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-15T13:30:00-06:00",
+      "updatedAt": "2026-12-15T13:30:00-06:00",
+      "id": "biz-vibe-high-sound-baths",
+      "slug": "vibe-high-sound-baths",
+      "name": "Vibe High Sound Baths",
+      "title": "Vibe High Sound Baths",
+      "summary": "Crystal bowl sound baths with Jessica Arnatt in Inglewood, south of Calgary and the foothills, plus New Year's Eve and New Year's Day sessions.",
+      "description": "Vibe High is sound practitioner Jessica Arnatt, who has led crystal bowl sound baths since 2014 with more than 20 Alchemy Crystal Singing Bowls. You lie back on a mat while the bowls are played around you, after a short grounding exercise, with time afterwards for questions. No experience is needed. Calgary sessions include the Winter Solstice Dual Sound Bath at Inglewood Community Hall (Sat Dec 19, 7 to 9 pm, $55) with Jenna Dillon of Golden Harmonics, and the monthly Alchemy of Sound & Energy at Yahweh Wellness Lounge about 30 minutes south of the city. Weekly sessions run Friday to Sunday at The Landing Dome on Hwy 22 S and Tuesdays in a silk hammock at The Common Works in Cochrane, with family sound baths once a month. For the new year there are New Year's Eve sound baths on Dec 31 and a New Year's Day floral mandala and sound bath on Jan 1. Gift cards and crystal bowl facilitator training are also available.",
+      "categories": [
+        "wellness",
+        "recreation"
+      ],
+      "tags": [
+        "sound bath",
+        "crystal bowls",
+        "meditation",
+        "relaxation",
+        "new year",
+        "gift cards",
+        "inglewood"
+      ],
+      "address": "Inglewood Community Hall and venues around Calgary (based in Cochrane)",
+      "neighbourhood": "Inglewood",
+      "website": "https://www.vibehigh.ca/",
+      "sources": [
+        {
+          "name": "Vibe High",
+          "url": "https://www.vibehigh.ca/crystal-bowl-sound-baths/calgary/",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T13:30:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://www.vibehigh.ca/",
+        "instagram": "https://www.instagram.com/vibehigh.ca/",
+        "facebook": "https://www.facebook.com/vibehigh.ca"
+      },
+      "services": [
+        "Crystal bowl sound baths",
+        "Winter Solstice sound bath (Dec 19, Inglewood)",
+        "New Year's Eve and New Year's Day sessions",
+        "Family sound baths",
+        "Silk hammock sound bath",
+        "Gift cards",
+        "Crystal bowl facilitator training"
+      ],
+      "email": "register@vibehigh.ca",
+      "phone": "403-803-9177"
+    },
+    {
+      "kind": "business",
+      "images": [
+        {
+          "src": "/images/orgs/biz-soccer-heroes.webp",
+          "alt": "Young kids and parents at a Soccer Heroes class on an indoor turf field"
+        }
+      ],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-15T13:30:00-06:00",
+      "updatedAt": "2026-12-15T13:30:00-06:00",
+      "id": "biz-soccer-heroes",
+      "slug": "soccer-heroes",
+      "name": "Soccer Heroes",
+      "title": "Soccer Heroes",
+      "summary": "Indoor soccer adventures for kids 2 to 5 and skills classes to Grade 5, at Accurate Fieldhouse SE and a new Capitol Hill location. Free trial class.",
+      "description": "Soccer Heroes builds physical literacy through play. The Adventurers program for ages 2 to 5 turns each class into a weekly themed soccer adventure that works on balance, agility and coordination, with no team-versus-team games: Parent & Tot for 24 to 36 months (45 minutes, parents on the field), then Age 3-4 and Age 4-5 classes. Super Soccer Skills for 5.5 years and up adds small-sided games (2v2 up to 4v4 by grade), led by internationally licensed youth coach Charles. The main location is Accurate Fieldhouse at 7575 57 Street SE, with two FIFA-certified indoor grass fields, and new northwest classes run at Summit View United Church in Capitol Hill with a Founding Families promo. Winter 2027 registration is open, and you can book a free trial class first.",
+      "categories": [
+        "recreation",
+        "family"
+      ],
+      "tags": [
+        "soccer",
+        "kids",
+        "toddlers",
+        "parent and tot",
+        "indoor",
+        "free trial",
+        "new year"
+      ],
+      "address": "7575 57 Street SE, Calgary, AB",
+      "neighbourhood": "Foothills Industrial",
+      "website": "https://www.soccerheroes.ca/",
+      "sources": [
+        {
+          "name": "Soccer Heroes",
+          "url": "https://www.soccerheroes.ca/programs",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T13:30:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://www.soccerheroes.ca/"
+      },
+      "services": [
+        "Parent & Tot (2-3)",
+        "Adventurers (3-5)",
+        "Super Soccer Skills (5.5 to Grade 5)",
+        "Free trial class",
+        "Camps",
+        "Northwest classes in Capitol Hill"
+      ],
+      "email": "hello@soccerheroes.ca"
+    },
+    {
+      "kind": "business",
+      "images": [
+        {
+          "src": "/images/orgs/biz-south-calgary-squash-club.webp",
+          "alt": "South Calgary Squash Club logo"
+        }
+      ],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-15T13:30:00-06:00",
+      "updatedAt": "2026-12-15T13:30:00-06:00",
+      "id": "biz-south-calgary-squash-club",
+      "slug": "south-calgary-squash-club",
+      "name": "South Calgary Squash Club",
+      "title": "South Calgary Squash Club",
+      "summary": "Three regulation squash courts in Braeside, open 6 am to 11 pm every day, and a family-run Sunday junior program for every level.",
+      "description": "South Calgary Squash Club in Braeside has three regulation courts open seven days a week from 6 am to 11 pm, with online court booking and plans for novices through experienced players. Its junior program grew out of the volunteer program Mick and Judy Grigg ran at Heritage Squash Club 30 years ago; Matt Grigg and Leona Faller have run it since 2003, with Kyla Workman and Level 1 coaches Finley Faller and Emma Williams. Juniors are grouped by age and skill, from beginners to experienced players, in 45-minute to 1-hour Sunday lessons between noon and 4 pm, about six lessons per session (the fall session was $100 per child). The focus is confidence and fun, with no pressure to compete unless a kid wants to. Join the club's email list to hear when registration opens.",
+      "categories": [
+        "recreation",
+        "family"
+      ],
+      "tags": [
+        "squash",
+        "junior squash",
+        "kids",
+        "court booking",
+        "braeside",
+        "new year"
+      ],
+      "address": "10401 Braeside Dr SW, Calgary, AB T2W 1B5",
+      "neighbourhood": "Braeside",
+      "website": "https://www.southcalgarysquashclub.com/",
+      "sources": [
+        {
+          "name": "South Calgary Squash Club",
+          "url": "https://www.southcalgarysquashclub.com/junior-program",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T13:30:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://www.southcalgarysquashclub.com/"
+      },
+      "services": [
+        "3 regulation squash courts",
+        "Open 6 am-11 pm daily",
+        "Online court booking",
+        "Sunday junior program",
+        "Beginner to experienced groups"
+      ],
+      "email": "peter@southcalgarysquashclub.com",
+      "phone": "403-966-7668"
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-15T17:45:00-06:00",
+      "updatedAt": "2026-12-15T17:45:00-06:00",
+      "images": [
+        {
+          "src": "/images/orgs/biz-grasby-art-studio.webp",
+          "alt": "A student painting a mountain sunset on canvas at Grasby Art Studio"
+        }
+      ],
+      "id": "biz-grasby-art-studio",
+      "slug": "grasby-art-studio",
+      "name": "Grasby Art Studio",
+      "title": "Grasby Art Studio",
+      "summary": "NW Calgary art hub on Bowness Road since 2011: weekly classes for kids, teens and adults, beginner workshops and a monthly Friday paint night. First class $46.",
+      "description": "Grasby Art Studio has three instruction studios, the Art Cellar gallery, and an art supply and framing store under one roof on Bowness Road NW. Weekly classes for kids, teens and adults include all supplies, either on a fixed timeslot ($171 a month for four classes) or with pass cards so you can come whenever you like, and a first class for new students is $46. Three-hour beginner workshops ($95) cover watercolour, oil, acrylic and drawing with no experience needed. Once a month there's a Friday paint night: three hours with an instructor, all supplies and a 16x20 canvas to take home for $65. The next one is Friday, January 29. The studio is closed for classes December 24 to January 3.",
+      "categories": [
+        "arts",
+        "community"
+      ],
+      "tags": [
+        "art classes",
+        "painting",
+        "paint night",
+        "workshops",
+        "kids",
+        "adults",
+        "framing",
+        "new year"
+      ],
+      "address": "6520 Bowness Road NW, Calgary, AB",
+      "neighbourhood": "Bowness",
+      "website": "https://grasbyartstudio.com/",
+      "sources": [
+        {
+          "name": "Grasby Art Studio",
+          "url": "https://grasbyartstudio.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T17:45:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://grasbyartstudio.com/"
+      },
+      "services": [
+        "Weekly classes for kids, teens and adults",
+        "First class $46",
+        "Beginner workshops",
+        "Monthly Friday paint night",
+        "Art Cellar gallery",
+        "Art supplies and framing"
+      ],
+      "email": "info@grasbyartstudio.com",
+      "phone": "403-453-1722"
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-15T17:45:00-06:00",
+      "updatedAt": "2026-12-15T17:45:00-06:00",
+      "images": [
+        {
+          "src": "/images/orgs/biz-taekwondo-on.webp",
+          "alt": "Taekwondo ON students in white uniforms holding their new belt certificates"
+        }
+      ],
+      "id": "biz-taekwondo-on",
+      "slug": "taekwondo-on",
+      "name": "Taekwondo ON",
+      "title": "Taekwondo ON",
+      "summary": "Traditional Korean Taekwondo in NE Calgary (Redstone and Savanna) for Little Warriors from 4 up to adults. Every new student starts with a free trial class.",
+      "description": "Taekwondo ON is a traditional Korean Taekwondo academy with two NE Calgary locations, in Redstone and Savanna. Certified black belt masters teach Little Warriors (4 to 6), beginner and intermediate kids' classes (7 to 11), all-belt classes, a teen leadership program (12 to 17) and adult classes focused on fitness and self-defence, with belt promotions that follow Kukkiwon and World Taekwondo standards. Every new student can start with a free trial class. The Redstone academy is at 235 Red Embers Way NE and Savanna is at 5850 88 Ave NE.",
+      "categories": [
+        "recreation",
+        "family"
+      ],
+      "tags": [
+        "taekwondo",
+        "martial arts",
+        "kids",
+        "teens",
+        "adults",
+        "self-defence",
+        "free trial",
+        "new year"
+      ],
+      "address": "#4140, 235 Red Embers Way NE, Calgary, AB",
+      "neighbourhood": "Redstone",
+      "website": "https://www.taekwondoon.com/",
+      "sources": [
+        {
+          "name": "Taekwondo ON",
+          "url": "https://www.taekwondoon.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T17:45:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://www.taekwondoon.com/"
+      },
+      "services": [
+        "Little Warriors (4-6)",
+        "Kids classes (7-11)",
+        "Teen & Leadership (12-17)",
+        "Adult classes (17+)",
+        "Free trial class",
+        "Redstone and Savanna locations"
+      ],
+      "email": "martialartson@gmail.com",
+      "phone": "825-513-4000"
+    },
+    {
+      "kind": "business",
+      "images": [
+        {
+          "src": "/images/orgs/biz-canadian-mindfulness-research-center.webp",
+          "alt": "Founder Sanjeev Kumar sitting by a mountain river"
+        }
+      ],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-15T18:30:00-06:00",
+      "updatedAt": "2026-12-15T18:30:00-06:00",
+      "id": "biz-canadian-mindfulness-research-center",
+      "slug": "canadian-mindfulness-research-center",
+      "name": "Canadian Mindfulness Research Center (Meditation Center)",
+      "title": "Canadian Mindfulness Research Center (Meditation Center)",
+      "summary": "Calgary meditation and mindfulness classes with founder Sanjeev Kumar: private one-on-one sessions, meditation for beginners, stress relief and overthinking, plus teacher certification and workplace programs.",
+      "description": "The Canadian Mindfulness Research Center, also known as the Meditation Center, is a Calgary studio founded by mindfulness teacher and author Sanjeev Kumar, with more than 13 years of meditation teaching behind it. Most people start with private one-on-one meditation and mindfulness classes or the Meditation for Beginners program, and there are focused programs for stress relief, overthinking, anxiety, burnout recovery and self-compassion. For people who want to go further there's a Mindfulness Meditation Teacher Certification program, and for employers there are corporate mindfulness and employee wellness programs. You can book a free discovery session first. The studio is at 1001 1 St SE, #217.",
+      "categories": [
+        "wellness"
+      ],
+      "tags": [
+        "meditation",
+        "mindfulness",
+        "stress relief",
+        "beginners",
+        "teacher training",
+        "corporate wellness",
+        "new year"
+      ],
+      "address": "1001 1 St SE #217, Calgary, AB",
+      "neighbourhood": "Beltline",
+      "website": "https://meditationcenter.ca/",
+      "sources": [
+        {
+          "name": "Canadian Mindfulness Research Center",
+          "url": "https://santeaching.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T18:30:00-06:00"
+        },
+        {
+          "name": "Meditation Center",
+          "url": "https://meditationcenter.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T18:30:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://meditationcenter.ca/"
+      },
+      "services": [
+        "Private one-on-one meditation classes",
+        "Meditation for Beginners",
+        "Mindfulness for stress relief and overthinking",
+        "Teacher training and certification",
+        "Corporate mindfulness and employee wellness",
+        "Free discovery session"
+      ],
+      "email": "info@meditationcenter.ca",
+      "phone": "403-466-3161"
+    },
+    {
+      "kind": "business",
+      "images": [
+        {
+          "src": "/images/orgs/biz-artful-adventure.webp",
+          "alt": "A handmade speckled clay mug stamped with the word GROWTH"
+        }
+      ],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-15T21:10:00-06:00",
+      "updatedAt": "2026-12-15T21:10:00-06:00",
+      "id": "biz-artful-adventure",
+      "slug": "artful-adventure",
+      "name": "Artful Adventure",
+      "title": "Artful Adventure",
+      "summary": "Mobile clay workshops in Calgary: Liz brings everything to your home for a mug-making night with friends (about $65 each), plus gnome and needle-felting workshops and handmade ceramics.",
+      "description": "Artful Adventure is a small Calgary ceramics studio run by Liz Kane out of Auburn Bay, built around mobile, hands-on workshops. The mug workshop comes to your home, book club or team: in the first session you shape your mug, attach a handle and press in textures with custom 3D-printed stamps and word sets, then in a second session you glaze it, and Liz handles the firings so it comes back food-safe in a week or two. It's about $65 a person with no clay experience needed, and there are gnome and needle-felting workshops too. The online shop sells her handmade speckled ceramics, felted decor, sensory pieces and 3D-printed clay tools and texture rollers.",
+      "categories": [
+        "arts",
+        "community"
+      ],
+      "tags": [
+        "pottery",
+        "clay",
+        "mug workshop",
+        "in-home workshop",
+        "needle felting",
+        "handmade",
+        "new year"
+      ],
+      "address": "Auburn Bay, Calgary, AB",
+      "neighbourhood": "Auburn Bay",
+      "website": "https://www.artfuladventure.ca/",
+      "sources": [
+        {
+          "name": "Artful Adventure",
+          "url": "https://www.artfuladventure.ca/copy-of-gnome-workshop",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T21:10:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://www.artfuladventure.ca/"
+      },
+      "services": [
+        "In-home mug workshop (about $65 each)",
+        "Gnome workshop",
+        "Needle felting workshop",
+        "Handmade ceramics",
+        "3D-printed clay tools and texture rollers"
+      ],
+      "email": "liz@artfuladventure.ca"
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-15T21:35:00-06:00",
+      "updatedAt": "2026-12-15T21:35:00-06:00",
+      "id": "biz-fly-right-swing",
+      "slug": "fly-right-swing",
+      "name": "Fly Right Swing",
+      "title": "Fly Right Swing",
+      "summary": "Swing dance nights in Mount Pleasant: a beginner Lindy Hop lesson at 8:30, then social dancing to swinging jazz on the first and third Fridays. No partner or experience needed.",
+      "description": "Fly Right Swing runs Friday Night Hops on the first and third Fridays of every month at 602 22 Ave NW. Each night starts with a beginner lesson from 8:30 to 9:30 pm that teaches you everything you need for the rest of the night, then social dancing from 9:30 on, often to live bands. No partner or experience is needed. Admission is at the door: $15, or $10 for students and out-of-towners, plus $10 on live music nights. There are also bootcamps for dancers past the beginner lesson. Director Alexandria Lysholm teaches and DJs, with a focus on Lindy Hop and solo jazz, honouring the history of the dance.",
+      "categories": [
+        "arts",
+        "community"
+      ],
+      "tags": [
+        "swing dance",
+        "lindy hop",
+        "dance lessons",
+        "social dance",
+        "beginner friendly",
+        "live music",
+        "new year"
+      ],
+      "address": "602 22 Ave NW, Calgary, AB",
+      "neighbourhood": "Mount Pleasant",
+      "website": "https://www.flyrightswing.com/",
+      "sources": [
+        {
+          "name": "Fly Right Swing",
+          "url": "https://www.flyrightswing.com/events",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T21:35:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://www.flyrightswing.com/",
+        "instagram": "https://www.instagram.com/flyrightswing/",
+        "facebook": "https://www.facebook.com/flyrightswing"
+      },
+      "services": [
+        "Friday Night Hop (1st and 3rd Fridays)",
+        "Beginner lesson 8:30 pm",
+        "Social dancing",
+        "Live big band nights",
+        "Lindy Hop bootcamps"
+      ],
+      "email": "info@flyrightswing.com"
     }
   ]
 }

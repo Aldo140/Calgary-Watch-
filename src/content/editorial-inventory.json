@@ -43942,6 +43942,76 @@
       "editorialSelection": false,
       "status": "published",
       "verification": "source-checked",
+      "verifiedAt": "2026-12-16T16:15:00-06:00",
+      "updatedAt": "2026-12-16T16:15:00-06:00",
+      "id": "biz-cloud-land",
+      "slug": "cloud-land",
+      "name": "Cloud Land",
+      "title": "Cloud Land",
+      "summary": "Immersive indoor playground in Sage Hill for kids 10 and under, with interactive projection games, open daily 10 a.m. to 8 p.m.",
+      "description": "Cloud Land is an immersive indoor playground in northwest Calgary built for young kids, best for ages 10 and under. It blends physical play with interactive projection games for a calm, clean, sensory-rich space that's easy for parents to supervise, which makes it a good warm escape on a cold winter day. Visits are 2 or 3 hours; under-2s are free with an adult, and kids' admission includes two adults (from $16.95 plus GST on weekdays). Grippy socks are required. Cloud Land also hosts birthday and spa parties, private events for up to 80 guests and school field trips, and sells annual passes.",
+      "categories": [
+        "family",
+        "indoor"
+      ],
+      "tags": [
+        "indoor playground",
+        "kids",
+        "toddlers",
+        "birthday parties",
+        "winter",
+        "rainy day",
+        "field trips"
+      ],
+      "address": "#130 111 Sage Valley Common NW, Calgary, AB T3R 1T8",
+      "neighbourhood": "Sage Hill",
+      "website": "https://cloudlandcalgary.ca/",
+      "sources": [
+        {
+          "name": "Cloud Land",
+          "url": "https://cloudlandcalgary.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-16T16:15:00-06:00"
+        },
+        {
+          "name": "Cloud Land contact",
+          "url": "https://cloudlandcalgary.ca/contact",
+          "kind": "official",
+          "retrievedAt": "2026-12-16T16:15:00-06:00"
+        }
+      ],
+      "images": [],
+      "socials": {
+        "website": "https://cloudlandcalgary.ca/",
+        "instagram": "https://www.instagram.com/cloudlandcalgary/"
+      },
+      "services": [
+        "Open play, 2 or 3 hour visits",
+        "Birthday parties",
+        "Spa parties",
+        "Private events up to 80 guests",
+        "School field trips",
+        "Annual passes"
+      ],
+      "hours": {
+        "Monday": "10 a.m.–8 p.m.",
+        "Tuesday": "10 a.m.–8 p.m.",
+        "Wednesday": "10 a.m.–8 p.m.",
+        "Thursday": "10 a.m.–8 p.m.",
+        "Friday": "10 a.m.–8 p.m.",
+        "Saturday": "10 a.m.–8 p.m.",
+        "Sunday": "10 a.m.–8 p.m."
+      },
+      "phone": "403-453-5670",
+      "email": "cloudlandyyc@gmail.com"
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
       "verifiedAt": "2026-12-16T13:05:00-06:00",
       "updatedAt": "2026-12-16T13:05:00-06:00",
       "id": "biz-mru-squash-club",

@@ -43388,6 +43388,120 @@
         "Sunday": "9 a.m.–3 p.m."
       },
       "email": "clubgrupettoyyc@gmail.com"
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-16T12:10:00-06:00",
+      "updatedAt": "2026-12-16T12:10:00-06:00",
+      "id": "biz-ciy-house-of-yoga",
+      "slug": "ciy-house-of-yoga",
+      "name": "CIY House of Yoga",
+      "title": "CIY House of Yoga",
+      "summary": "Calgary Iyengar Yoga studio on 16 Avenue NE: therapeutic, alignment-focused classes for strength, flexibility and balance, with a 14-day trial for new students.",
+      "description": "CIY House of Yoga (Calgary Iyengar Yoga) teaches yoga built around real strength, flexibility, balance and wellbeing, with a therapeutic, healing focus. The studio is at #200, 208 16 Avenue NE. New students can start with a 14-day trial. The CIYogi membership gives unlimited access to all classes, and the Y60 membership covers all 45 and 60 minute classes. The studio also offers yoga therapy, an on-demand library, a prop shop, retreats and teacher training.",
+      "categories": [
+        "wellness",
+        "recreation"
+      ],
+      "tags": [
+        "yoga",
+        "iyengar yoga",
+        "yoga therapy",
+        "beginner friendly",
+        "new year",
+        "teacher training"
+      ],
+      "address": "#200, 208 16 Ave NE, Calgary, AB T2E 1J8",
+      "website": "https://yogayyc.com/",
+      "sources": [
+        {
+          "name": "CIY House of Yoga",
+          "url": "https://yogayyc.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-16T12:10:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://yogayyc.com/"
+      },
+      "services": [
+        "14-day trial",
+        "CIYogi unlimited membership",
+        "Y60 membership (45 and 60 minute classes)",
+        "Yoga therapy",
+        "On-demand library",
+        "Prop shop",
+        "Retreats",
+        "Teacher training"
+      ],
+      "hours": {
+        "Monday": "9 a.m.–1 p.m., 5:15–9:30 p.m.",
+        "Tuesday": "9 a.m.–1 p.m., 5:15–7:40 p.m.",
+        "Wednesday": "9 a.m.–1 p.m., 5:15–9:30 p.m.",
+        "Thursday": "9 a.m.–1 p.m., 5:15–9:30 p.m.",
+        "Friday": "9 a.m.–1 p.m.",
+        "Saturday": "8:30 a.m.–2 p.m.",
+        "Sunday": "9:30 a.m.–2 p.m."
+      },
+      "phone": "403-457-4070",
+      "email": "frontdesk@yogayyc.com"
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-16T12:10:00-06:00",
+      "updatedAt": "2026-12-16T12:10:00-06:00",
+      "id": "biz-tuhami-studio",
+      "slug": "tuhami-studio",
+      "name": "TUHAMI Studio",
+      "title": "TUHAMI Studio",
+      "summary": "Calgary online studio making original earrings, pendants and slate coasters shaped by Egyptian and Arabic heritage. Made to order, with Calgary pickup by arrangement.",
+      "description": "TUHAMI Studio makes original jewelry, artistic coasters and gifts by hand in Calgary, shaped by Egyptian and Arabic heritage, geometric rhythm and the natural world. Pieces are made to order and can be personalized by request: dangle and stud earrings (including the Modern Mashrabiya collection), engraved pendants, slate coasters and gift sets. TUHAMI is online only, with no walk-in storefront; Calgary pickup is by appointment, and Alberta shipping is CAD $12, free on eligible Alberta orders of $75 or more.",
+      "categories": [
+        "shopping",
+        "arts"
+      ],
+      "tags": [
+        "handmade jewelry",
+        "earrings",
+        "gifts",
+        "valentine's gifts",
+        "made in calgary",
+        "coasters",
+        "online shop"
+      ],
+      "address": "Calgary, AB",
+      "website": "https://tuhamistudio.com/",
+      "sources": [
+        {
+          "name": "TUHAMI Studio",
+          "url": "https://tuhamistudio.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-16T12:10:00-06:00"
+        }
+      ],
+      "images": [],
+      "socials": {
+        "website": "https://tuhamistudio.com/"
+      },
+      "services": [
+        "Made-to-order earrings",
+        "Pendants and necklaces",
+        "Slate coasters and gift sets",
+        "Personalization by request",
+        "Calgary pickup by appointment",
+        "Alberta shipping"
+      ],
+      "email": "tuhamistudio@gmail.com"
     }
   ]
 }

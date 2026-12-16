@@ -43258,6 +43258,59 @@
         "3D-printed clay tools and texture rollers"
       ],
       "email": "liz@artfuladventure.ca"
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-15T21:35:00-06:00",
+      "updatedAt": "2026-12-15T21:35:00-06:00",
+      "id": "biz-fly-right-swing",
+      "slug": "fly-right-swing",
+      "name": "Fly Right Swing",
+      "title": "Fly Right Swing",
+      "summary": "Swing dance nights in Mount Pleasant: a beginner Lindy Hop lesson at 8:30, then social dancing to swinging jazz on the first and third Fridays. No partner or experience needed.",
+      "description": "Fly Right Swing runs Friday Night Hops on the first and third Fridays of every month at 602 22 Ave NW. Each night starts with a beginner lesson from 8:30 to 9:30 pm that teaches you everything you need for the rest of the night, then social dancing from 9:30 on, often to live bands. No partner or experience is needed. Admission is at the door: $15, or $10 for students and out-of-towners, plus $10 on live music nights. There are also bootcamps for dancers past the beginner lesson. Director Alexandria Lysholm teaches and DJs, with a focus on Lindy Hop and solo jazz, honouring the history of the dance.",
+      "categories": [
+        "arts",
+        "community"
+      ],
+      "tags": [
+        "swing dance",
+        "lindy hop",
+        "dance lessons",
+        "social dance",
+        "beginner friendly",
+        "live music",
+        "new year"
+      ],
+      "address": "602 22 Ave NW, Calgary, AB",
+      "neighbourhood": "Mount Pleasant",
+      "website": "https://www.flyrightswing.com/",
+      "sources": [
+        {
+          "name": "Fly Right Swing",
+          "url": "https://www.flyrightswing.com/events",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T21:35:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://www.flyrightswing.com/",
+        "instagram": "https://www.instagram.com/flyrightswing/",
+        "facebook": "https://www.facebook.com/flyrightswing"
+      },
+      "services": [
+        "Friday Night Hop (1st and 3rd Fridays)",
+        "Beginner lesson 8:30 pm",
+        "Social dancing",
+        "Live big band nights",
+        "Lindy Hop bootcamps"
+      ],
+      "email": "info@flyrightswing.com"
     }
   ]
 }

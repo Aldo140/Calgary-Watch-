@@ -12794,5 +12794,47 @@
         }
       }
     ]
+  },
+  {
+    "source": {
+      "id": "fly-right-swing",
+      "name": "Fly Right Swing",
+      "approved": true,
+      "hosts": [
+        "flyrightswing.com",
+        "www.flyrightswing.com"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "fly-right-holiday-hop-2026-12-18",
+        "input": {
+          "kind": "event",
+          "title": "Holiday Hop with the Southern Stardust Big Band",
+          "summary": "Dress up for a full night of swing dancing to a live big band, with a beginner lesson at 8:30 so anyone can join in.",
+          "description": "Fly Right Swing's Holiday Hop: a beginner lesson from 8:30 to 9:30 pm teaches you everything you need, then social dancing until midnight to the Southern Stardust Big Band. No partner or experience needed.\n\n$25 general, $20 students, at the door. Hosted by Fly Right Swing.",
+          "organizer": "Fly Right Swing",
+          "venue": "Fly Right Swing",
+          "address": "602 22 Ave NW, Calgary, AB",
+          "neighbourhood": "Mount Pleasant",
+          "categories": [
+            "music"
+          ],
+          "tags": [
+            "swing dance",
+            "big band",
+            "live music",
+            "dance lesson",
+            "holiday"
+          ],
+          "pricing": "paid",
+          "tickets": "https://www.flyrightswing.com/events",
+          "sourceUrl": "https://www.flyrightswing.com/events",
+          "start": "2026-12-18T20:30:00-06:00",
+          "end": "2026-12-19T00:00:00-06:00"
+        }
+      }
+    ]
   }
 ]

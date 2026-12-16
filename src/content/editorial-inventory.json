@@ -43195,6 +43195,180 @@
       ],
       "email": "martialartson@gmail.com",
       "phone": "825-513-4000"
+    },
+    {
+      "kind": "business",
+      "images": [
+        {
+          "src": "/images/orgs/biz-canadian-mindfulness-research-center.webp",
+          "alt": "Founder Sanjeev Kumar sitting by a mountain river"
+        }
+      ],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-15T18:30:00-06:00",
+      "updatedAt": "2026-12-15T18:30:00-06:00",
+      "id": "biz-canadian-mindfulness-research-center",
+      "slug": "canadian-mindfulness-research-center",
+      "name": "Canadian Mindfulness Research Center (Meditation Center)",
+      "title": "Canadian Mindfulness Research Center (Meditation Center)",
+      "summary": "Calgary meditation and mindfulness classes with founder Sanjeev Kumar: private one-on-one sessions, meditation for beginners, stress relief and overthinking, plus teacher certification and workplace programs.",
+      "description": "The Canadian Mindfulness Research Center, also known as the Meditation Center, is a Calgary studio founded by mindfulness teacher and author Sanjeev Kumar, with more than 13 years of meditation teaching behind it. Most people start with private one-on-one meditation and mindfulness classes or the Meditation for Beginners program, and there are focused programs for stress relief, overthinking, anxiety, burnout recovery and self-compassion. For people who want to go further there's a Mindfulness Meditation Teacher Certification program, and for employers there are corporate mindfulness and employee wellness programs. You can book a free discovery session first. The studio is at 1001 1 St SE, #217.",
+      "categories": [
+        "wellness"
+      ],
+      "tags": [
+        "meditation",
+        "mindfulness",
+        "stress relief",
+        "beginners",
+        "teacher training",
+        "corporate wellness",
+        "new year"
+      ],
+      "address": "1001 1 St SE #217, Calgary, AB",
+      "neighbourhood": "Beltline",
+      "website": "https://meditationcenter.ca/",
+      "sources": [
+        {
+          "name": "Canadian Mindfulness Research Center",
+          "url": "https://santeaching.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T18:30:00-06:00"
+        },
+        {
+          "name": "Meditation Center",
+          "url": "https://meditationcenter.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T18:30:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://meditationcenter.ca/"
+      },
+      "services": [
+        "Private one-on-one meditation classes",
+        "Meditation for Beginners",
+        "Mindfulness for stress relief and overthinking",
+        "Teacher training and certification",
+        "Corporate mindfulness and employee wellness",
+        "Free discovery session"
+      ],
+      "email": "info@meditationcenter.ca",
+      "phone": "403-466-3161"
+    },
+    {
+      "kind": "business",
+      "images": [
+        {
+          "src": "/images/orgs/biz-artful-adventure.webp",
+          "alt": "A handmade speckled clay mug stamped with the word GROWTH"
+        }
+      ],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-15T21:10:00-06:00",
+      "updatedAt": "2026-12-15T21:10:00-06:00",
+      "id": "biz-artful-adventure",
+      "slug": "artful-adventure",
+      "name": "Artful Adventure",
+      "title": "Artful Adventure",
+      "summary": "Mobile clay workshops in Calgary: Liz brings everything to your home for a mug-making night with friends (about $65 each), plus gnome and needle-felting workshops and handmade ceramics.",
+      "description": "Artful Adventure is a small Calgary ceramics studio run by Liz Kane out of Auburn Bay, built around mobile, hands-on workshops. The mug workshop comes to your home, book club or team: in the first session you shape your mug, attach a handle and press in textures with custom 3D-printed stamps and word sets, then in a second session you glaze it, and Liz handles the firings so it comes back food-safe in a week or two. It's about $65 a person with no clay experience needed, and there are gnome and needle-felting workshops too. The online shop sells her handmade speckled ceramics, felted decor, sensory pieces and 3D-printed clay tools and texture rollers.",
+      "categories": [
+        "arts",
+        "community"
+      ],
+      "tags": [
+        "pottery",
+        "clay",
+        "mug workshop",
+        "in-home workshop",
+        "needle felting",
+        "handmade",
+        "new year"
+      ],
+      "address": "Auburn Bay, Calgary, AB",
+      "neighbourhood": "Auburn Bay",
+      "website": "https://www.artfuladventure.ca/",
+      "sources": [
+        {
+          "name": "Artful Adventure",
+          "url": "https://www.artfuladventure.ca/copy-of-gnome-workshop",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T21:10:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://www.artfuladventure.ca/"
+      },
+      "services": [
+        "In-home mug workshop (about $65 each)",
+        "Gnome workshop",
+        "Needle felting workshop",
+        "Handmade ceramics",
+        "3D-printed clay tools and texture rollers"
+      ],
+      "email": "liz@artfuladventure.ca"
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-15T21:35:00-06:00",
+      "updatedAt": "2026-12-15T21:35:00-06:00",
+      "id": "biz-fly-right-swing",
+      "slug": "fly-right-swing",
+      "name": "Fly Right Swing",
+      "title": "Fly Right Swing",
+      "summary": "Swing dance nights in Mount Pleasant: a beginner Lindy Hop lesson at 8:30, then social dancing to swinging jazz on the first and third Fridays. No partner or experience needed.",
+      "description": "Fly Right Swing runs Friday Night Hops on the first and third Fridays of every month at 602 22 Ave NW. Each night starts with a beginner lesson from 8:30 to 9:30 pm that teaches you everything you need for the rest of the night, then social dancing from 9:30 on, often to live bands. No partner or experience is needed. Admission is at the door: $15, or $10 for students and out-of-towners, plus $10 on live music nights. There are also bootcamps for dancers past the beginner lesson. Director Alexandria Lysholm teaches and DJs, with a focus on Lindy Hop and solo jazz, honouring the history of the dance.",
+      "categories": [
+        "arts",
+        "community"
+      ],
+      "tags": [
+        "swing dance",
+        "lindy hop",
+        "dance lessons",
+        "social dance",
+        "beginner friendly",
+        "live music",
+        "new year"
+      ],
+      "address": "602 22 Ave NW, Calgary, AB",
+      "neighbourhood": "Mount Pleasant",
+      "website": "https://www.flyrightswing.com/",
+      "sources": [
+        {
+          "name": "Fly Right Swing",
+          "url": "https://www.flyrightswing.com/events",
+          "kind": "official",
+          "retrievedAt": "2026-12-15T21:35:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://www.flyrightswing.com/",
+        "instagram": "https://www.instagram.com/flyrightswing/",
+        "facebook": "https://www.facebook.com/flyrightswing"
+      },
+      "services": [
+        "Friday Night Hop (1st and 3rd Fridays)",
+        "Beginner lesson 8:30 pm",
+        "Social dancing",
+        "Live big band nights",
+        "Lindy Hop bootcamps"
+      ],
+      "email": "info@flyrightswing.com"
     }
   ]
 }

@@ -12752,5 +12752,89 @@
         }
       }
     ]
+  },
+  {
+    "source": {
+      "id": "instrumental-society-of-calgary",
+      "name": "Instrumental Society of Calgary",
+      "approved": true,
+      "hosts": [
+        "instrumentalsociety.ca",
+        "www.instrumentalsociety.ca"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "isc-cellobration-2027-02-21",
+        "input": {
+          "kind": "event",
+          "title": "Cellobration! with the Instrumental Society of Calgary",
+          "summary": "The Calgary Philharmonic's cello section plays everything from Bruckner and Dvořák to Piazzolla, Gershwin and Bohemian Rhapsody.",
+          "description": "Eight cellists from the Calgary Philharmonic Orchestra (David Morrissey, Kathleen de Caen, Arnold Choi, Danny Poceta, Tom Megee, Clare Bradford, Josue Valdepenas and Robyn Niedhold) play in different groupings across a programme that runs from Bruckner's Os Justi, Wagner and Tchaikovsky to Villa-Lobos's Bachianas Brasileiras No. 5 with soprano Hannah Pagenkopf, Piazzolla's Libertango, Gershwin, Philip Glass and Queen's Bohemian Rhapsody.\n\nThe Amici String Program plays a pre-show at 2:30 pm, with a short conversation with the artists at 2:40 pm. Hosted by the Instrumental Society of Calgary, presenting chamber music in Calgary since 1979.",
+          "organizer": "Instrumental Society of Calgary",
+          "venue": "St. Stephen's Anglican Church",
+          "address": "1121 14 Ave SW, Calgary, AB",
+          "neighbourhood": "Beltline",
+          "categories": [
+            "music"
+          ],
+          "tags": [
+            "classical",
+            "chamber music",
+            "cello",
+            "concert",
+            "calgary philharmonic"
+          ],
+          "pricing": "paid",
+          "tickets": "https://www.showpass.com/cellobration/",
+          "sourceUrl": "https://www.instrumentalsociety.ca/cellobration",
+          "start": "2027-02-21T15:00:00-06:00",
+          "end": "2027-02-21T17:00:00-06:00"
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "fly-right-swing",
+      "name": "Fly Right Swing",
+      "approved": true,
+      "hosts": [
+        "flyrightswing.com",
+        "www.flyrightswing.com"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "fly-right-holiday-hop-2026-12-18",
+        "input": {
+          "kind": "event",
+          "title": "Holiday Hop with the Southern Stardust Big Band",
+          "summary": "Dress up for a full night of swing dancing to a live big band, with a beginner lesson at 8:30 so anyone can join in.",
+          "description": "Fly Right Swing's Holiday Hop: a beginner lesson from 8:30 to 9:30 pm teaches you everything you need, then social dancing until midnight to the Southern Stardust Big Band. No partner or experience needed.\n\n$25 general, $20 students, at the door. Hosted by Fly Right Swing.",
+          "organizer": "Fly Right Swing",
+          "venue": "Fly Right Swing",
+          "address": "602 22 Ave NW, Calgary, AB",
+          "neighbourhood": "Mount Pleasant",
+          "categories": [
+            "music"
+          ],
+          "tags": [
+            "swing dance",
+            "big band",
+            "live music",
+            "dance lesson",
+            "holiday"
+          ],
+          "pricing": "paid",
+          "tickets": "https://www.flyrightswing.com/events",
+          "sourceUrl": "https://www.flyrightswing.com/events",
+          "start": "2026-12-18T20:30:00-06:00",
+          "end": "2026-12-19T00:00:00-06:00"
+        }
+      }
+    ]
   }
 ]

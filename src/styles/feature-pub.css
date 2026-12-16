@@ -1,7 +1,7 @@
 /* Calgary Pub & Restaurant Feature (/feature/calgary-pub).
  * A Dover neighbourhood pub: the room's own photos (giant Canadian flag,
  * Flames banner, pool table), a chalkboard of daily deals, warm red and cream. */
-@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Anton&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Anton&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&display=swap');
 
 .cp {
   --cp-ink: #141110;
@@ -252,3 +252,155 @@
 .cp--gym .cp-gallery span { border-radius: 2px; background: var(--cp-red); color: #fff; font: 400 .95rem/1.2 var(--cp-display); text-transform: uppercase; letter-spacing: .03em; }
 .cp--gym .cp-badge { border-radius: 0; animation: none; }
 @media (max-width: 760px) { .cp--gym .cp-dock { border-radius: 8px; border-color: rgba(215,30,40,.6); } }
+
+/* Shared optional blocks: quote band, priced menu cards */
+.cp-quote { padding: clamp(4rem, 9vw, 7rem) 0; text-align: center; }
+.cp-quote blockquote { margin: 0 auto; max-width: 900px; }
+.cp-quote blockquote p { font: 400 clamp(2rem, 5.4vw, 3.6rem)/1.12 var(--cp-display); margin: 0; }
+.cp-quote footer { margin-top: 1.4rem; font: 600 .95rem/1 Inter, system-ui, sans-serif; }
+.cp-voices { list-style: none; padding: 0; margin: clamp(2.5rem, 5vw, 3.5rem) auto 0; max-width: 900px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; text-align: left; }
+.cp-voices li { padding: 1.4rem 1.5rem; border-radius: 22px; }
+.cp-voices p { margin: 0 0 .8rem; font: italic 400 1.2rem/1.4 var(--cp-display); }
+.cp-voices span { font: 600 .85rem/1 Inter, system-ui, sans-serif; opacity: .75; }
+@media (max-width: 640px) { .cp-voices { grid-template-columns: 1fr; } }
+.cp-price { display: block; font: 400 clamp(1.8rem, 4vw, 2.4rem)/1 var(--cp-display); }
+
+/* ── Ride theme (Dec 16): Club Grupetto YYC. The club's orange, carbon black, and the PowerWatts screens' live-data green ── */
+.cp--ride {
+  --cp-ink: #0c0f12;
+  --cp-red: #f58545;
+  --cp-red-deep: #d0601f;
+  --cp-gold: #f58545;
+  --cp-volt: #9ee35a;
+  --cp-cream: #f4f5f6;
+  --cp-chalk: #ffffff;
+  --cp-steel: #161b20;
+  --cp-display: 'Barlow Condensed', 'Arial Narrow', Inter, system-ui, sans-serif;
+  --cp-hand: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  background: var(--cp-ink);
+  color: #fff;
+}
+.cp--ride h2 { font: italic 800 clamp(2.6rem, 7vw, 4.6rem)/.92 var(--cp-display); text-transform: uppercase; letter-spacing: -.005em; }
+.cp--ride h2 span { color: var(--cp-red); }
+.cp--ride .cp-eyebrow { font: 700 1rem/1 var(--cp-display); letter-spacing: .06em; color: var(--cp-red); }
+.cp--ride .cp-btn { border-radius: 10px; font: 700 1.15rem/1 var(--cp-display); text-transform: uppercase; letter-spacing: .04em; border-color: rgba(255,255,255,.55); }
+.cp--ride .cp-btn.is-hot { background: var(--cp-red); border-color: var(--cp-red); color: #120804; }
+
+/* Hero: the club's own studio photo, full bleed, darkened from the left */
+.cp--ride .cp-hero { min-height: min(100svh, 860px); align-items: end; padding: 7rem 0 3.2rem; }
+.cp--ride .cp-hero-img { object-position: 62% 40%; animation-duration: 30s; }
+.cp--ride .cp-hero::after { background: linear-gradient(90deg, rgba(12,15,18,.92) 0%, rgba(12,15,18,.7) 42%, rgba(12,15,18,.15) 75%), linear-gradient(180deg, rgba(12,15,18,0) 55%, rgba(12,15,18,.95) 100%); }
+.cp--ride .cp-hero-in { max-width: 1180px; }
+.cp--ride .cp-hero-in > * { max-width: 620px; }
+.cp--ride .cp-logo { width: clamp(150px, 22vw, 210px); border-radius: 12px; background: #fff; padding: .65rem .9rem; box-shadow: 0 14px 40px rgba(0,0,0,.45); }
+.cp--ride .cp-label span { background: rgba(12,15,18,.6); border-color: rgba(245,133,69,.7); color: #fff; letter-spacing: .08em; }
+.cp--ride .cp-kicker { font: 700 1.15rem/1.2 var(--cp-display); text-transform: uppercase; letter-spacing: .05em; color: rgba(255,255,255,.85); }
+.cp--ride .cp-hero h1 { font: italic 800 clamp(3.6rem, 12vw, 8rem)/.84 var(--cp-display); text-transform: uppercase; letter-spacing: -.01em; text-shadow: 0 8px 40px rgba(0,0,0,.5); }
+.cp--ride .cp-hero h1 span { color: var(--cp-red); }
+.cp--ride .cp-dek { color: rgba(255,255,255,.9); }
+.cp--ride .cp-facts { gap: .6rem; }
+.cp--ride .cp-facts li { border: 0; padding: .8rem .9rem; border-radius: 12px; background: rgba(12,15,18,.62); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+.cp--ride .cp-facts b { font: italic 800 clamp(2rem, 5vw, 2.7rem)/1 var(--cp-display); color: var(--cp-volt); }
+.cp--ride .cp-facts span { font-size: .85rem; }
+
+/* Class times: a PowerWatts-style screen on a light floor */
+.cp--ride .cp-board { background: var(--cp-cream); }
+.cp--ride .cp-slate { max-width: 1000px; border: 0; border-radius: 22px; background: linear-gradient(160deg, #1b2229, #0d1115 70%); box-shadow: 0 40px 80px rgba(12,15,18,.28), inset 0 0 0 1px rgba(255,255,255,.06); }
+.cp--ride .cp-slate h2 { color: #fff; }
+.cp--ride .cp-tonight { display: none; }
+.cp--ride .cp-days { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .7rem; margin-top: 2rem; }
+.cp--ride .cp-days li { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; padding: 1.1rem 1rem 1.2rem; border-radius: 14px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); font: 500 .98rem/1.3 Inter, system-ui, sans-serif; color: rgba(255,255,255,.82); transition: transform .2s ease, background .2s ease; }
+.cp--ride .cp-days li:hover { transform: translateY(-3px); background: rgba(245,133,69,.12); }
+.cp--ride .cp-day { font: italic 800 clamp(1.9rem, 3.4vw, 2.5rem)/1 var(--cp-display); text-transform: none; letter-spacing: 0; color: var(--cp-volt); font-variant-numeric: tabular-nums; }
+.cp--ride .cp-days li:last-child .cp-day { color: var(--cp-red); }
+.cp--ride .cp-dots { display: none; }
+.cp--ride .cp-deal { text-align: left; }
+.cp--ride .cp-note { color: rgba(255,255,255,.75); opacity: 1; font-size: 1rem; line-height: 1.5; max-width: 46rem; }
+@media (max-width: 860px) { .cp--ride .cp-days { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cp--ride .cp-days li:last-child { grid-column: 1 / -1; } }
+
+/* How it works */
+.cp--ride .cp-night { background: #fff; color: var(--cp-ink); }
+.cp--ride .cp-night h2 { color: var(--cp-ink); }
+.cp--ride .cp-night p { color: #39424a; }
+.cp--ride .cp-night .cp-eyebrow { color: var(--cp-red-deep); }
+.cp--ride .cp-night-in { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+.cp--ride .cp-night-photo { transform: none; padding: 0; background: none; border-radius: 18px; overflow: hidden; max-width: none; box-shadow: 0 30px 60px rgba(12,15,18,.22); }
+.cp--ride .cp-night-photo img { aspect-ratio: 3 / 2; object-fit: cover; }
+.cp--ride .cp-night-photo.is-second { right: -1rem; bottom: -1.5rem; width: 54%; max-width: 330px; transform: none; padding: 0; border: 5px solid #fff; }
+.cp--ride .cp-night-photo.is-second img { aspect-ratio: 16 / 10; }
+.cp--ride .cp-night-photo figcaption { position: absolute; left: .6rem; bottom: .6rem; padding: .35rem .65rem; border-radius: 8px; background: rgba(12,15,18,.85); color: var(--cp-volt); font: italic 700 .95rem/1 var(--cp-display); text-transform: uppercase; letter-spacing: .04em; }
+.cp--ride .cp-stamp { transform: none; border: 0; border-radius: 10px; background: var(--cp-ink); color: #fff; font: italic 700 1.2rem/1 var(--cp-display); text-transform: uppercase; letter-spacing: .03em; padding: .75rem 1rem; }
+@media (max-width: 760px) { .cp--ride .cp-night-in { grid-template-columns: 1fr; } .cp--ride .cp-night-photo { max-width: none; } .cp--ride .cp-night-photo.is-second { right: .4rem; width: 56%; } }
+
+/* The name: an orange band */
+.cp--ride .cp-quote { background: var(--cp-red); color: #120804; }
+.cp--ride .cp-quote blockquote p { font: italic 800 clamp(2.1rem, 5.6vw, 3.9rem)/1 var(--cp-display); text-transform: uppercase; }
+.cp--ride .cp-quote footer { font: 700 1.1rem/1 var(--cp-display); text-transform: uppercase; letter-spacing: .06em; color: rgba(18,8,4,.75); }
+
+/* Hill climb: the course drawn in live-data green */
+.cp-climb { padding: clamp(3.5rem, 8vw, 6rem) 0; background: radial-gradient(ellipse at 80% 0%, #1d262e 0%, var(--cp-ink) 60%); color: #fff; }
+.cp-climb-head { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
+.cp-climb-detail { font-size: 1.1rem; line-height: 1.55; color: rgba(255,255,255,.82); max-width: 34rem; }
+.cp-climb-img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; box-shadow: 0 30px 60px rgba(0,0,0,.45); }
+.cp-profile { margin: clamp(2rem, 5vw, 3rem) 0 0; color: var(--cp-volt, #9ee35a); }
+.cp-profile svg { display: block; width: 100%; height: auto; overflow: visible; }
+.cp-profile text { font: italic 800 30px/1 var(--cp-display); fill: #fff; }
+.cp-profile text.is-down { fill: rgba(255,255,255,.55); }
+.cp-profile-line { stroke-dasharray: 1; stroke-dashoffset: 0; animation: cp-draw 2.4s cubic-bezier(.4,0,.2,1) both; }
+@keyframes cp-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.cp-profile figcaption { margin-top: .7rem; font-size: .85rem; color: rgba(255,255,255,.6); }
+.cp-climb-stats { list-style: none; padding: 0; margin: 1.8rem 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; max-width: 760px; }
+.cp-climb-stats li { padding: 1rem 1.1rem; border-radius: 14px; background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.cp-climb-stats b { display: block; font: italic 800 clamp(2rem, 5vw, 2.8rem)/1 var(--cp-display); color: var(--cp-volt, #9ee35a); }
+.cp-climb-stats span { font-size: .9rem; color: rgba(255,255,255,.75); }
+@media (max-width: 760px) { .cp-climb-head { grid-template-columns: 1fr; } .cp-profile text { font-size: 40px; } }
+@media (prefers-reduced-motion: reduce) { .cp-profile-line { animation: none; } }
+
+/* Why riders stay */
+.cp--ride .cp-perks { background: var(--cp-cream); color: var(--cp-ink); }
+.cp--ride .cp-perks h2 { color: var(--cp-ink); }
+.cp--ride .cp-perks .cp-eyebrow { color: var(--cp-red-deep); }
+.cp--ride .cp-perk-grid li { background: #fff; border: 0; border-radius: 16px; box-shadow: 0 12px 30px rgba(12,15,18,.07); }
+.cp--ride .cp-perk-grid svg { color: var(--cp-red-deep); }
+.cp--ride .cp-perk-grid h3 { font: italic 800 1.6rem/1 var(--cp-display); text-transform: uppercase; color: var(--cp-ink); }
+.cp--ride .cp-perk-grid p { color: #4a535b; opacity: 1; }
+
+/* Ways to ride: price cards on carbon */
+.cp--ride .cp-menu { background: var(--cp-ink); color: #fff; }
+.cp--ride .cp-menu h2 { color: #fff; }
+.cp--ride .cp-menu .cp-eyebrow { color: var(--cp-red); }
+.cp--ride .cp-num { display: none; }
+.cp--ride .cp-dishes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cp--ride .cp-dishes li { border: 0; border-radius: 16px; background: var(--cp-steel); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); padding: 1.4rem 1.3rem; }
+.cp--ride .cp-dishes li:first-child { background: var(--cp-red); color: #120804; box-shadow: none; }
+.cp--ride .cp-dishes li:first-child .cp-price, .cp--ride .cp-dishes li:first-child h3, .cp--ride .cp-dishes li:first-child p { color: #120804; }
+.cp--ride .cp-price { font: italic 800 clamp(2.4rem, 4.4vw, 3.1rem)/1 var(--cp-display); color: var(--cp-volt); }
+.cp--ride .cp-dishes h3 { font: 700 1.35rem/1.1 var(--cp-display); text-transform: uppercase; letter-spacing: .03em; margin: .55rem 0 .45rem; color: #fff; }
+.cp--ride .cp-dishes p { color: rgba(255,255,255,.75); line-height: 1.45; }
+.cp--ride .cp-menu-note { color: rgba(255,255,255,.75); }
+.cp--ride .cp-gallery { margin-top: 2.6rem; }
+.cp--ride .cp-gallery li { border-radius: 16px; box-shadow: none; }
+.cp--ride .cp-gallery img { aspect-ratio: 4 / 5; object-position: 50% 20%; }
+.cp--ride .cp-gallery span { border-radius: 8px; background: rgba(12,15,18,.85); color: #fff; font: italic 700 1.05rem/1 var(--cp-display); text-transform: uppercase; letter-spacing: .03em; }
+@media (max-width: 960px) { .cp--ride .cp-dishes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .cp--ride .cp-dishes { grid-template-columns: 1fr; } .cp--ride .cp-perk-grid { grid-template-columns: 1fr; } }
+
+/* Visit */
+.cp--ride .cp-visit { background: #070a0c; }
+.cp--ride .cp-visit h2 { font: italic 800 clamp(2rem, 5vw, 3.2rem)/1 var(--cp-display); text-transform: uppercase; }
+.cp--ride .cp-visit-acts a { color: var(--cp-red); }
+.cp--ride .cp-badge { animation: none; border-radius: 16px; background: #fff; padding: 1.1rem 1.3rem; object-fit: contain; height: auto; width: clamp(180px, 24vw, 280px); }
+@media (max-width: 760px) { .cp--ride .cp-dock { border-radius: 14px; border-color: rgba(245,133,69,.5); } .cp--ride .cp-dock a:first-child { color: var(--cp-red); } }
+.cp--ride .cp-hero h1 { margin-bottom: .2rem; }
+.cp--ride .cp-dek { margin-top: 1.4rem; }
+.cp--ride .cp-night .cp-stamp { color: #fff; }
+.cp--ride .cp-gallery img { aspect-ratio: 1 / 1; }
+@media (max-width: 760px) {
+  .cp--ride .cp-hero { min-height: 0; padding: 74vw 0 2.4rem; }
+  .cp--ride .cp-hero-img { height: 92vw; inset: 0 0 auto 0; object-position: 68% 30%; animation: none; }
+  .cp--ride .cp-hero::after { background: linear-gradient(180deg, rgba(12,15,18,0) 0%, rgba(12,15,18,.1) 45vw, rgba(12,15,18,.92) 80vw, var(--cp-ink) 92vw); }
+  .cp--ride .cp-kicker { font-size: 1rem; }
+  .cp--ride .cp-facts span { font-size: .78rem; }
+  .cp-climb-stats b { font-size: 1.7rem; }
+  .cp-profile text { font-size: 54px; }
+}

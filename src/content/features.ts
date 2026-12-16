@@ -33,28 +33,32 @@ export interface PubFeature {
   facts: { big: string; small: string }[];
   /** Every day of the week, as the pub prints it. */
   deals: { day: string; deal: string }[];
+  /** Optional quote band after the big-night section, with short verbatim client words from the business's own site. */
+  quote?: { text: string; by: string; voices?: { text: string; by: string }[] };
+  /** Optional course block (ride theme): a challenge described by the business, drawn as a simple profile from its own grade numbers. */
+  climb?: { eyebrow: string; title: string; titleAccent: string; detail: string; stats: { big: string; small: string }[]; grades: { pct: number; km: number }[]; note: string; image?: { src: string; alt: string } };
   night: { eyebrow: string; title: string; titleAccent: string; detail: string; when: string; image: string; alt: string; image2?: { src: string; alt: string; caption: string }; dates?: string[]; datesNote?: string };
   /** Small, checkable reasons to pick this pub (parking, games, late hours), from the pub's own posts. */
   perks?: { title: string; detail: string }[];
   /** Neighbourhoods the pub delivers to, as its website lists them. */
   delivery?: string[];
-  menu: { title: string; detail: string }[];
+  menu: { title: string; detail: string; price?: string }[];
   menuNote: string;
   /** The pub's own food photos. */
   gallery?: { src: string; alt: string; caption: string }[];
   order: { label: string; url: string };
-  /** Visual theme. Default is the neighbourhood-pub chalkboard; 'bistro' is a candlelit trattoria look; 'gym' is a fight-gym poster look. */
-  theme?: 'pub' | 'bistro' | 'gym';
+  /** Visual theme. Default is the neighbourhood-pub chalkboard; 'bistro' is a candlelit trattoria look; 'gym' is a fight-gym poster look; 'ride' is an indoor-cycling telemetry look. */
+  theme?: 'pub' | 'bistro' | 'gym' | 'ride';
   /** Section wording for venues that aren't a pub. Anything left out keeps the pub wording. */
   copy?: {
     dealsCta?: string; dealsEyebrow?: string; dealsTitle?: string; dealsAccent?: string; dealsNote?: string; todayLabel?: string;
     perksEyebrow?: string; perksTitle?: string; perksAccent?: string;
     menuEyebrow?: string; menuTitle?: string; menuAccent?: string;
     visitEyebrow?: string; dockOrder?: string; datesLabel?: string;
-    nightIcon?: 'mic' | 'glass' | 'flame';
+    nightIcon?: 'mic' | 'glass' | 'flame' | 'bike';
   };
   /** Icon per perk, same order as perks. */
-  perkIcons?: ('car' | 'target' | 'circle' | 'trophy' | 'moon' | 'smile' | 'wine' | 'gift' | 'users' | 'utensils' | 'beer' | 'sun' | 'shield' | 'flame' | 'heart')[];
+  perkIcons?: ('car' | 'target' | 'circle' | 'trophy' | 'moon' | 'smile' | 'wine' | 'gift' | 'users' | 'utensils' | 'beer' | 'sun' | 'shield' | 'flame' | 'heart' | 'bike' | 'gauge')[];
 }
 
 export interface FeatureOffer { title: string; price: string; detail: string; url: string; cta: string }
@@ -253,4 +257,123 @@ export const CALGARY_PUB: Feature = {
   ],
 };
 
-export const FEATURES: Feature[] = [COMEDY_CAVE, CALGARY_PUB];
+const CG_IMG = '/images/features/club-grupetto';
+const CG_JOIN = 'https://clubgrupettoyyc.com/membership/';
+
+export const CLUB_GRUPETTO: Feature = {
+  slug: 'club-grupetto-yyc',
+  entityId: 'biz-club-grupetto-yyc',
+  name: 'Club Grupetto YYC',
+  title: 'Ride through winter with Club Grupetto YYC',
+  dek: 'At WinSport’s Canada Olympic Park, Club Grupetto YYC runs power-based indoor cycling classes six days a week, and first-timers ride in the same room as elite athletes. Your first class is a free trial.',
+  published: '2026-12-16',
+  updated: '2026-12-16',
+  seo: {
+    title: 'Indoor Cycling Classes in Calgary at Canada Olympic Park, January 2027 | Club Grupetto YYC | CalgaryWatch',
+    description: 'Coached PowerWatts indoor cycling at WinSport’s Canada Olympic Park, Monday to Saturday from 7:30 am: free trial class, $30 drop-ins, $500 for any 4 months with lockers, showers and steam room, FTP testing, stage races and hill climb challenges.',
+  },
+  label: 'Featured partner',
+  season: 'January 2027',
+  card: { line: 'Free trial class · coached indoor cycling at Canada Olympic Park', cta: 'Ride free in January' },
+  disclosure: 'Club Grupetto YYC is a CalgaryWatch Featured partner, and this feature is a paid placement. Classes, prices, coach bios and photos come from the club’s own website, clubgrupettoyyc.com; check it for the latest schedule before you go.',
+  promo: { from: '2027-01-01T00:00:00-06:00', until: '2027-02-01T00:00:00-06:00' },
+  relatedSourceIds: [],
+  brand: { logo: `${CG_IMG}/logo.webp`, logoAlt: 'Grupetto YYC logo', badge: `${CG_IMG}/logo.webp` },
+  hero: { kicker: 'Indoor cycling club · WinSport’s Canada Olympic Park', quote: 'Come ride with us!', quoteBy: 'Club Grupetto YYC' },
+  shows: [],
+  pub: {
+    theme: 'ride',
+    copy: {
+      dealsCta: 'See class times', dealsEyebrow: 'Class schedule', dealsTitle: 'Monday to Saturday,', dealsAccent: 'pick your start.', todayLabel: 'Today',
+      dealsNote: 'Five scheduled classes a day, Monday to Saturday. Each week brings three new 60-minute workouts and one 90-minute workout, with 2-hour course rides too. Members can also train outside class times.',
+      perksEyebrow: 'Why riders stay', perksTitle: 'Serious training,', perksAccent: 'friendly room.',
+      menuEyebrow: 'Ways to ride', menuTitle: 'Start free,', menuAccent: 'ride all winter.',
+      visitEyebrow: 'Find the club', dockOrder: 'Free trial', nightIcon: 'bike',
+    },
+    hero: { image: `${CG_IMG}/hero.webp`, alt: 'Riders in team kit training side by side on PowerWatts bikes in the Club Grupetto YYC studio at Canada Olympic Park', title: 'Nobody', titleAccent: 'gets dropped.' },
+    facts: [
+      { big: 'Free', small: 'trial class to start' },
+      { big: '30', small: 'scheduled classes a week' },
+      { big: '$30', small: 'drop-in, no contract' },
+    ],
+    deals: [
+      { day: '7:30 am', deal: '60-minute class' },
+      { day: '8:00 am', deal: '60-minute class' },
+      { day: '9:00 am', deal: '90-minute class' },
+      { day: '9:30 am', deal: '60-minute class' },
+      { day: '5:30 pm', deal: '60-minute class after work' },
+    ],
+    night: {
+      eyebrow: 'How it works',
+      title: 'Every watt,',
+      titleAccent: 'on the screen.',
+      detail: 'PowerWatts is a power-based indoor cycling system built for high-intensity training. Each fully adjustable bike feeds live numbers to the screens, so you see your power as you ride and your progress from week to week. Coaches build the intervals around climbing, sprinting, steady power, gearing and pedalling skills, and because everyone rides to their own numbers, a complete beginner can train right beside an elite athlete.',
+      when: 'Coached · 60, 90 or 120 minutes',
+      image: `${CG_IMG}/class.webp`,
+      alt: 'A row of Club Grupetto riders pushing hard through an interval on PowerWatts bikes',
+      image2: { src: `${CG_IMG}/ride-summary.webp`, alt: 'PowerWatts ride summary screens showing average power, distance and calories for each rider', caption: 'Your ride, in numbers' },
+    },
+    quote: {
+      text: 'The grupetto forms on mountain stages as non-climbers fall off the back of the peloton and ride to the finish in a group.',
+      by: 'Club Grupetto YYC, on the name',
+    },
+    climb: {
+      eyebrow: 'Hill Climb Challenge',
+      title: '3.5 km.',
+      titleAccent: '10 minutes. Go.',
+      detail: 'Riders at every PowerWatts centre race the same mostly uphill course: finish it, or cover as much as you can, inside a 10-minute limit. There are stage races for points through the season too, and two FTP tests so you can see exactly how much fitter you got.',
+      stats: [
+        { big: '3.5 km', small: 'mostly uphill' },
+        { big: '9%', small: 'steepest climb' },
+        { big: '10:00', small: 'time limit' },
+      ],
+      grades: [{ pct: 5, km: 0.9 }, { pct: -5, km: 0.35 }, { pct: 7, km: 0.9 }, { pct: -5, km: 0.35 }, { pct: 9, km: 1.0 }],
+      note: 'Course shape drawn from the club’s description: climbs of 5, 7 and 9% with 5% descents between. Segment lengths are illustrative.',
+      image: { src: `${CG_IMG}/highwood.webp`, alt: 'Club Grupetto riders lined up with their road bikes at the Highwood Pass summit sign, 2206 metres' },
+    },
+    perkIcons: ['users', 'trophy', 'gauge', 'shield', 'heart', 'sun'],
+    perks: [
+      { title: 'Every level, one room', detail: 'Beginners and advanced riders train together in the same class, each working to their own power numbers.' },
+      { title: 'Coaches who race', detail: 'Tom Kemp holds a USA Cycling Expert coach’s licence, Anthony Killick has an MSc in Biomechanics, and Dave Duttchen rides 4,000 to 5,000 km a year.' },
+      { title: 'Know your FTP', detail: 'Two FTP tests a season measure the power you can hold for 20 minutes, so your progress is a number, not a feeling.' },
+      { title: 'Lockers, showers, steam', detail: 'The 4-month and annual options include the Performance Training Centre’s lockers, showers and steam room.' },
+      { title: 'Profits go to athletes', detail: 'A not-for-profit club: year-end surplus supports athletes, with part donated to WinSport for amateur athletes training there.' },
+      { title: 'Before work or after', detail: 'Classes from 7:30 am, plus a 5:30 pm class, Monday to Saturday at Canada Olympic Park.' },
+    ],
+    menu: [
+      { title: 'Free trial', price: 'Free', detail: 'One coached class on the PowerWatts system, bike provided and set up for you.' },
+      { title: 'Drop-in pass', price: '$30', detail: 'Any scheduled class, no limit on passes. Includes FTP testing, stage races and hill climbs.' },
+      { title: 'Any 4 months', price: '$500', detail: 'Unlimited riding, in class or on your own time, plus lockers, showers, steam room and $68/month Performance Training Centre access (instead of $99).' },
+      { title: 'Club membership', price: '$1,200/yr', detail: 'Train all year, coached or uncoached, as often as you like. Plus a $250 one-time initiation fee toward future equipment.' },
+    ],
+    menuNote: 'Prices as Club Grupetto YYC publishes them. Pick January to April for the 4-month option and the whole winter is covered. Bikes are fully adjustable and provided.',
+    gallery: [
+      { src: `${CG_IMG}/tom-kemp.webp`, alt: 'Coach Tom Kemp in cycling kit and helmet', caption: 'Tom Kemp' },
+      { src: `${CG_IMG}/anthony-killick.webp`, alt: 'Coach Anthony Killick smiling on a mountain ride', caption: 'Anthony Killick' },
+      { src: `${CG_IMG}/dave-duttchen.webp`, alt: 'Coach Dave Duttchen on a ride above a mountain lake', caption: 'Dave Duttchen' },
+    ],
+    order: { label: 'Request a free trial', url: CG_JOIN },
+  },
+  offers: [],
+  visit: {
+    address: '151 Canada Olympic Rd SW',
+    area: 'WinSport’s Canada Olympic Park, Calgary',
+    phone: '',
+    mapQuery: 'Club Grupetto YYC, WinSport Canada Olympic Park, 151 Canada Olympic Rd SW, Calgary, AB T3B 5R5',
+    hours: 'Mon to Fri 6 am to 9 pm, Sat 8 am to 6 pm, Sun and holidays 9 am to 3 pm.',
+  },
+  links: [
+    { id: 'tickets', label: 'Request a free trial', url: CG_JOIN },
+    { id: 'schedule', label: 'Class schedule', url: 'https://clubgrupettoyyc.com/class-schedule/' },
+    { id: 'website', label: 'clubgrupettoyyc.com', url: 'https://clubgrupettoyyc.com/' },
+    { id: 'email', label: 'clubgrupettoyyc@gmail.com', url: 'mailto:clubgrupettoyyc@gmail.com' },
+  ],
+  sources: [
+    { id: 'membership', label: 'Pricing and membership', url: CG_JOIN, publisher: 'Club Grupetto YYC' },
+    { id: 'schedule', label: 'Class schedule', url: 'https://clubgrupettoyyc.com/class-schedule/', publisher: 'Club Grupetto YYC' },
+    { id: 'classes', label: 'Classes', url: 'https://clubgrupettoyyc.com/classes/', publisher: 'Club Grupetto YYC' },
+    { id: 'coaches', label: 'Our coaches', url: 'https://clubgrupettoyyc.com/about-grupetto-yyc/our-coaches/', publisher: 'Club Grupetto YYC' },
+  ],
+};
+
+export const FEATURES: Feature[] = [COMEDY_CAVE, CALGARY_PUB, CLUB_GRUPETTO];

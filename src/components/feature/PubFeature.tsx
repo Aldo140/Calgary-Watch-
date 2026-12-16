@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowUpRight, Beer, Car, Clock, Flame, Gift, Heart, MapPin, Shield, Mic2, Moon, Phone, Smile, Sun, Target, Trophy, Truck, Users, UtensilsCrossed, Circle, Wine } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Beer, Car, Clock, Flame, Gift, Heart, MapPin, Shield, Mic2, Moon, Phone, Smile, Sun, Target, Trophy, Truck, Users, UtensilsCrossed, Circle, Wine, Bike, Gauge, Mail } from 'lucide-react';
 import { SiteLayout } from '../site/SiteLayout';
 import { entityPath } from '../../lib/discovery';
 import { trackFeatureLink } from '../../lib/features';
@@ -8,7 +8,7 @@ import type { DiscoveryEntity } from '../../types/discovery';
 import '../../styles/feature-pub.css';
 
 const PERK_ICONS = [Car, Target, Circle, Trophy, Moon, Smile];
-const ICONS = { car: Car, target: Target, circle: Circle, trophy: Trophy, moon: Moon, smile: Smile, wine: Wine, gift: Gift, users: Users, utensils: UtensilsCrossed, beer: Beer, sun: Sun, shield: Shield, flame: Flame, heart: Heart };
+const ICONS = { car: Car, target: Target, circle: Circle, trophy: Trophy, moon: Moon, smile: Smile, wine: Wine, gift: Gift, users: Users, utensils: UtensilsCrossed, beer: Beer, sun: Sun, shield: Shield, flame: Flame, heart: Heart, bike: Bike, gauge: Gauge };
 
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
@@ -23,7 +23,9 @@ export default function PubFeature({ f, pub, profile }: { f: Feature; pub: PubDa
   const today = todayInCalgary();
   const tonight = pub.deals.find(d => d.day === today);
   const c = pub.copy ?? {};
-  const NightIcon = c.nightIcon === 'glass' ? Wine : c.nightIcon === 'flame' ? Flame : Mic2;
+  const NightIcon = c.nightIcon === 'glass' ? Wine : c.nightIcon === 'flame' ? Flame : c.nightIcon === 'bike' ? Bike : Mic2;
+  const phone = f.visit.phone.replace(/\D/g, '');
+  const email = f.links.find(l => l.id === 'email');
 
   return (
     <SiteLayout>
@@ -38,7 +40,7 @@ export default function PubFeature({ f, pub, profile }: { f: Feature; pub: PubDa
             <p className="cp-dek">{f.dek}</p>
             <div className="cp-ctas">
               <a className="cp-btn is-hot" href="#deals">{c.dealsCta ?? 'This week’s deals'} <ArrowDown size={18} aria-hidden="true" /></a>
-              <a className="cp-btn" href={pub.order.url} target="_blank" rel="noopener noreferrer" onClick={out('hero-order')}><UtensilsCrossed size={18} aria-hidden="true" /> {pub.order.label}</a>
+              <a className="cp-btn" href={pub.order.url} target="_blank" rel="noopener noreferrer" onClick={out('hero-order')}>{pub.theme === 'ride' ? <Bike size={18} aria-hidden="true" /> : <UtensilsCrossed size={18} aria-hidden="true" />} {pub.order.label}</a>
             </div>
             <ul className="cp-facts" aria-label={`About ${f.name}`}>
               {pub.facts.map(x => <li key={x.small}><b>{x.big}</b><span>{x.small}</span></li>)}
@@ -97,6 +99,24 @@ export default function PubFeature({ f, pub, profile }: { f: Feature; pub: PubDa
           </div>
         </section>
 
+        {pub.quote ? (
+          <section className="cp-quote" aria-label={`In ${pub.quote.by}’s words`}>
+            <div className="cw-wrap">
+              <blockquote>
+                <p>{pub.quote.text}</p>
+                <footer>{pub.quote.by}</footer>
+              </blockquote>
+              {pub.quote.voices?.length ? (
+                <ul className="cp-voices">
+                  {pub.quote.voices.map(v => <li key={v.by}><p>“{v.text}”</p><span>{v.by}</span></li>)}
+                </ul>
+              ) : null}
+            </div>
+          </section>
+        ) : null}
+
+        {pub.climb ? <Climb climb={pub.climb} /> : null}
+
         {pub.perks?.length ? (
           <section className="cp-perks" aria-labelledby="perks-h">
             <div className="cw-wrap">
@@ -118,7 +138,7 @@ export default function PubFeature({ f, pub, profile }: { f: Feature; pub: PubDa
             <h2 id="menu-h">{c.menuTitle ?? 'Something new'} <span>{c.menuAccent ?? 'to try in January.'}</span></h2>
             <ul className="cp-dishes">
               {pub.menu.map((m, i) => (
-                <li key={m.title}><span className="cp-num">{String(i + 1).padStart(2, '0')}</span><h3>{m.title}</h3><p>{m.detail}</p></li>
+                <li key={m.title}><span className="cp-num">{String(i + 1).padStart(2, '0')}</span>{m.price ? <b className="cp-price">{m.price}</b> : null}<h3>{m.title}</h3><p>{m.detail}</p></li>
               ))}
             </ul>
             {pub.gallery?.length ? (
@@ -145,7 +165,7 @@ export default function PubFeature({ f, pub, profile }: { f: Feature; pub: PubDa
               <p><Clock size={16} aria-hidden="true" /> {f.visit.hours} {f.visit.area}.</p>
               <p className="cp-visit-acts">
                 <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f.visit.mapQuery)}`} target="_blank" rel="noopener noreferrer" onClick={out('directions')}><MapPin size={17} aria-hidden="true" /> Directions</a>
-                <a href={`tel:${f.visit.phone.replace(/\D/g, '')}`} onClick={out('phone')}><Phone size={17} aria-hidden="true" /> {f.visit.phone}</a>
+                {phone ? <a href={`tel:${phone}`} onClick={out('phone')}><Phone size={17} aria-hidden="true" /> {f.visit.phone}</a> : null}
               </p>
               <ul className="cp-links">
                 {f.links.map(l => <li key={l.id}><a href={l.url} target="_blank" rel="noopener noreferrer" onClick={out(l.id)}>{l.label} <ArrowUpRight size={15} aria-hidden="true" /></a></li>)}
@@ -164,11 +184,60 @@ export default function PubFeature({ f, pub, profile }: { f: Feature; pub: PubDa
           </div>
         </section>
         <nav className="cp-dock" aria-label={`Quick actions for ${f.name}`}>
-          <a href={pub.order.url} target="_blank" rel="noopener noreferrer" onClick={out('dock-order')}><UtensilsCrossed size={18} aria-hidden="true" /> {c.dockOrder ?? 'Order'}</a>
-          <a href={`tel:${f.visit.phone.replace(/\D/g, '')}`} onClick={out('dock-phone')}><Phone size={18} aria-hidden="true" /> Call</a>
+          <a href={pub.order.url} target="_blank" rel="noopener noreferrer" onClick={out('dock-order')}>{pub.theme === 'ride' ? <Bike size={18} aria-hidden="true" /> : <UtensilsCrossed size={18} aria-hidden="true" />} {c.dockOrder ?? 'Order'}</a>
+          {phone ? <a href={`tel:${phone}`} onClick={out('dock-phone')}><Phone size={18} aria-hidden="true" /> Call</a>
+            : email ? <a href={email.url} onClick={out('dock-email')}><Mail size={18} aria-hidden="true" /> Email</a> : null}
           <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f.visit.mapQuery)}`} target="_blank" rel="noopener noreferrer" onClick={out('dock-directions')}><MapPin size={18} aria-hidden="true" /> Directions</a>
         </nav>
       </article>
     </SiteLayout>
+  );
+}
+
+/** A course profile drawn from the business's own grade numbers (e.g. "+5/7/9% hills with -5% downhills"). */
+function Climb({ climb }: { climb: NonNullable<PubData['climb']> }) {
+  const W = 1000, H = 260, pad = 24;
+  const total = climb.grades.reduce((a, g) => a + g.km, 0);
+  let x = 0, y = 0, minY = 0, maxY = 0;
+  const pts: [number, number][] = [[0, 0]];
+  for (const g of climb.grades) { x += g.km; y += g.km * 1000 * g.pct / 100; pts.push([x, y]); minY = Math.min(minY, y); maxY = Math.max(maxY, y); }
+  const sx = (k: number) => pad + (k / total) * (W - pad * 2);
+  const sy = (m: number) => H - pad - ((m - minY) / (maxY - minY || 1)) * (H - pad * 2 - 40);
+  const line = pts.map(([k, m], i) => `${i ? 'L' : 'M'}${sx(k).toFixed(1)} ${sy(m).toFixed(1)}`).join(' ');
+  const area = `${line} L${sx(total).toFixed(1)} ${H} L${sx(0).toFixed(1)} ${H} Z`;
+  return (
+    <section className="cp-climb" aria-labelledby="climb-h">
+      <div className="cw-wrap">
+        <div className="cp-climb-head">
+          <div>
+            <p className="cp-eyebrow"><Gauge size={16} aria-hidden="true" /> {climb.eyebrow}</p>
+            <h2 id="climb-h">{climb.title} <span>{climb.titleAccent}</span></h2>
+            <p className="cp-climb-detail">{climb.detail}</p>
+          </div>
+          {climb.image ? <img className="cp-climb-img" src={climb.image.src} alt={climb.image.alt} width={1000} height={750} loading="lazy" /> : null}
+        </div>
+        <figure className="cp-profile">
+          <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Course profile: ${climb.grades.map(g => `${g.pct > 0 ? '+' : ''}${g.pct}%`).join(', ')}`}>
+            <defs>
+              <linearGradient id="cp-climb-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="currentColor" stopOpacity=".55" />
+                <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <path d={area} fill="url(#cp-climb-fill)" />
+            <path className="cp-profile-line" d={line} fill="none" stroke="currentColor" strokeWidth="5" strokeLinejoin="round" strokeLinecap="round" pathLength={1} />
+            {climb.grades.map((g, i) => {
+              const [k0, m0] = pts[i]; const [k1, m1] = pts[i + 1];
+              const cx = sx((k0 + k1) / 2), cy = Math.min(sy(m0), sy(m1)) - 16;
+              return <text key={i} x={cx} y={cy} textAnchor="middle" className={g.pct > 0 ? 'is-up' : 'is-down'}>{g.pct > 0 ? '+' : ''}{g.pct}%</text>;
+            })}
+          </svg>
+          <figcaption>{climb.note}</figcaption>
+        </figure>
+        <ul className="cp-climb-stats">
+          {climb.stats.map(st => <li key={st.small}><b>{st.big}</b><span>{st.small}</span></li>)}
+        </ul>
+      </div>
+    </section>
   );
 }

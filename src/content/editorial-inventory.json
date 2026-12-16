@@ -43311,6 +43311,83 @@
         "Lindy Hop bootcamps"
       ],
       "email": "info@flyrightswing.com"
+    },
+    {
+      "kind": "business",
+      "images": [
+        {
+          "src": "/images/orgs/biz-club-grupetto-yyc.webp",
+          "alt": "Riders in Club Grupetto YYC kit training on PowerWatts bikes at WinSport's Canada Olympic Park"
+        }
+      ],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-16T09:20:00-06:00",
+      "updatedAt": "2026-12-16T09:20:00-06:00",
+      "id": "biz-club-grupetto-yyc",
+      "slug": "club-grupetto-yyc",
+      "name": "Club Grupetto YYC",
+      "title": "Club Grupetto YYC",
+      "summary": "Not-for-profit indoor cycling club at WinSport's Canada Olympic Park: coached, power-based PowerWatts classes six days a week, where beginners ride alongside elite athletes. Your first class is a free trial.",
+      "description": "Club Grupetto YYC is a not-for-profit cycling club at WinSport's Canada Olympic Park. Classes use the PowerWatts power-based training system: fully adjustable bikes are provided, and software tracks every ride with real-time feedback and personal metrics, so cyclists of every level can train together. Coached interval classes run Monday to Saturday at 7:30, 8:00, 9:00 and 9:30 am and 5:30 pm, with three new 60-minute workouts and one 90-minute workout each week, plus 2-hour course rides, FTP testing, stage races and hill climb challenges. Pricing as the club publishes it: a free trial class, $30 drop-in passes, $500 for any 4 months, or $1,200 a year for club membership (plus a $250 one-time initiation fee). The 4-month and annual options include the Performance Training Centre's lockers, showers and steam room. Year-end profits support athletes, with part of the surplus donated to WinSport for amateur athletes.",
+      "categories": [
+        "recreation",
+        "wellness"
+      ],
+      "tags": [
+        "indoor cycling",
+        "cycling club",
+        "spin class",
+        "powerwatts",
+        "ftp testing",
+        "winter training",
+        "new year",
+        "canada olympic park"
+      ],
+      "address": "151 Canada Olympic Rd SW, Calgary, AB T3B 5R5",
+      "neighbourhood": "Canada Olympic Park",
+      "website": "https://clubgrupettoyyc.com/",
+      "sources": [
+        {
+          "name": "Club Grupetto YYC",
+          "url": "https://clubgrupettoyyc.com/membership/",
+          "kind": "official",
+          "retrievedAt": "2026-12-16T09:20:00-06:00"
+        },
+        {
+          "name": "Club Grupetto YYC",
+          "url": "https://clubgrupettoyyc.com/class-schedule/",
+          "kind": "official",
+          "retrievedAt": "2026-12-16T09:20:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://clubgrupettoyyc.com/",
+        "facebook": "https://www.facebook.com/grupettoyyc/"
+      },
+      "services": [
+        "Free trial class",
+        "Drop-in pass $30",
+        "Any 4 months $500",
+        "Club membership $1,200/year",
+        "Coached interval classes (60/90/120 min)",
+        "2-hour course rides",
+        "FTP testing",
+        "Stage races and hill climb challenges"
+      ],
+      "hours": {
+        "Monday": "6 a.m.–9 p.m.",
+        "Tuesday": "6 a.m.–9 p.m.",
+        "Wednesday": "6 a.m.–9 p.m.",
+        "Thursday": "6 a.m.–9 p.m.",
+        "Friday": "6 a.m.–9 p.m.",
+        "Saturday": "8 a.m.–6 p.m.",
+        "Sunday": "9 a.m.–3 p.m."
+      },
+      "email": "clubgrupettoyyc@gmail.com"
     }
   ]
 }

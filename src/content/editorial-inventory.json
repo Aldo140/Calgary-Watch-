@@ -43831,6 +43831,63 @@
       "editorialSelection": false,
       "status": "published",
       "verification": "source-checked",
+      "verifiedAt": "2026-12-16T14:40:00-06:00",
+      "updatedAt": "2026-12-16T14:40:00-06:00",
+      "id": "biz-swimx-community",
+      "slug": "swimx-community",
+      "name": "SwimX Community",
+      "title": "SwimX Community",
+      "summary": "Private and semi-private swim coaching in Calgary for ages 4 and up, from Intro to Swim lessons to video technical analysis with elite and Olympian coaches.",
+      "description": "SwimX Community coaches swimmers of every age and ability, from first-time learners to competitive athletes, with a presence in the Calgary area. Intro to Swim sessions are 30-minute private or semi-private lessons (1, 2 or 3 swimmers per coach) for ages 4 and up, teaching technique from the start using the same foundations competitive programs rely on. Technical Analysis sessions are one hour of in-water coaching plus video review for competitive swimmers, also offered with an Olympian coach. SwimX also runs clinics and online video analysis and mentorship. New Alberta clients get 50% off their first Intro to Swim or Technical Analysis session.",
+      "categories": [
+        "sports",
+        "family"
+      ],
+      "tags": [
+        "swim lessons",
+        "private swim lessons",
+        "swimming",
+        "kids activities",
+        "swim coaching",
+        "new year"
+      ],
+      "address": "Calgary, AB",
+      "website": "https://www.swimxcommunity.com/",
+      "sources": [
+        {
+          "name": "SwimX Community",
+          "url": "https://www.swimxcommunity.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-16T14:40:00-06:00"
+        },
+        {
+          "name": "SwimX Community FAQ",
+          "url": "https://www.swimxcommunity.com/faq",
+          "kind": "official",
+          "retrievedAt": "2026-12-16T14:40:00-06:00"
+        }
+      ],
+      "images": [],
+      "socials": {
+        "website": "https://www.swimxcommunity.com/"
+      },
+      "services": [
+        "Intro to Swim private and semi-private lessons (ages 4+)",
+        "Technical analysis with video review",
+        "Technical analysis with an Olympian coach",
+        "Swim clinics",
+        "Online stroke and race analysis",
+        "50% off first Alberta session for new clients"
+      ],
+      "email": "admin@swimxcommunity.com"
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
       "verifiedAt": "2026-12-16T13:05:00-06:00",
       "updatedAt": "2026-12-16T13:05:00-06:00",
       "id": "biz-mru-squash-club",

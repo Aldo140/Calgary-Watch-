@@ -6,6 +6,7 @@ import type { OpsHealth, OpsPerformance, OpsPost, PartnerLead } from '../../../s
 import { BRANDS, brandKit } from '../lib/brand';
 import { claudeStatus } from '../lib/claude';
 import { COLLECTIONS } from '../lib/firebase';
+import { moneyBrief } from './money';
 import { igAccount, igToken, tokenExpiry } from '../lib/instagram';
 import { currentToken, keepAlive } from './igTokens';
 import { scoutConfigured } from './scout';
@@ -193,7 +194,8 @@ export async function sendSummary(db: Firestore, health: OpsHealth, now: number,
   const warnings = health.items.filter(i => !i.ok);
   const perf = (await db.collection(COLLECTIONS.health).doc('performance').get()).data() as OpsPerformance | undefined;
   const perfHtml = perf ? performanceHtml(perf, now) : '';
-  const needsYou = lines[0][0] + lines[3][0] + lines[4][0] + lines[5][0] + lines[6][0];
+  const money = await moneyBrief(db, now).catch(e => { log(`money brief skipped: ${e instanceof Error ? e.message : e}`); return { html: '', needsYou: 0 }; });
+  const needsYou = lines[0][0] + lines[3][0] + lines[4][0] + lines[5][0] + lines[6][0] + money.needsYou;
   const subject = needsYou ? `CalgaryWatch ops: ${needsYou} thing${needsYou === 1 ? '' : 's'} need you` : 'CalgaryWatch ops: all quiet';
   const published = posts.filter(p => p.status === 'published' && p.permalink && (p.publishedAt ?? 0) > now - DAY);
   const upcoming = posts.filter(p => p.status === 'approved' && p.scheduledFor).sort((a, b) => a.scheduledFor! - b.scheduledFor!).slice(0, 8);
@@ -205,6 +207,7 @@ ${waitingReplies.length ? `<h3 style="margin:18px 0 6px">Replies waiting for you
 ${published.length ? `<h3 style="margin:18px 0 6px">Posted in the last 24 hours</h3><ul style="padding-left:18px;line-height:1.6">${published.map(p => `<li><a href="${esc(p.permalink ?? '')}" style="color:#1554D1">${esc(p.imageText.headline)}</a> · ${p.brand === 'calgarydaily' ? '@calgarydaily' : '@calgarywatch'}</li>`).join('')}</ul>` : ''}
 ${upcoming.length ? `<h3 style="margin:18px 0 6px">Scheduled next</h3><ul style="padding-left:18px;line-height:1.6">${upcoming.map(p => `<li>${esc(when(p.scheduledFor!))} · ${esc(p.imageText.headline)}${p.reviewedByEmail?.startsWith('auto') ? ' (automatic)' : ''}</li>`).join('')}</ul>` : ''}
 ${warnings.length ? `<h3 style="margin:18px 0 6px">Health</h3><ul style="padding-left:18px;line-height:1.6">${warnings.map(w => `<li><strong>${esc(w.label)}:</strong> ${esc(w.detail)}</li>`).join('')}</ul>` : ''}
+${money.html}
 ${perfHtml}
 <p><a href="https://calgarywatch.ca/admin" style="color:#1554D1">Open the admin Operations page</a></p></div>`;
   const res = await fetch('https://api.resend.com/emails', {

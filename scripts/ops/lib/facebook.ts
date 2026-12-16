@@ -37,3 +37,24 @@ export async function publishFacebookReel(pageId: string, pageToken: string, vid
   }
   throw lastError instanceof Error ? lastError : new Error(String(lastError));
 }
+
+/**
+ * Publishes one photo or a multi-photo post (Facebook's carousel equivalent) on
+ * the Page: each image is uploaded unpublished, then one feed post attaches them
+ * in order. Returns the post id.
+ */
+export async function publishFacebookPhotos(pageId: string, pageToken: string, imageUrls: string[], message: string): Promise<{ postId: string }> {
+  if (imageUrls.length === 1) {
+    const r = await call(`${FB}/${pageId}/photos`, { method: 'POST', body: new URLSearchParams({ url: imageUrls[0], message, access_token: pageToken }) });
+    return { postId: String(r.post_id ?? r.id) };
+  }
+  const ids: string[] = [];
+  for (const url of imageUrls) {
+    const r = await call(`${FB}/${pageId}/photos`, { method: 'POST', body: new URLSearchParams({ url, published: 'false', access_token: pageToken }) });
+    ids.push(String(r.id));
+  }
+  const body = new URLSearchParams({ message, access_token: pageToken });
+  ids.forEach((id, i) => body.set(`attached_media[${i}]`, JSON.stringify({ media_fbid: id })));
+  const r = await call(`${FB}/${pageId}/feed`, { method: 'POST', body });
+  return { postId: String(r.id) };
+}

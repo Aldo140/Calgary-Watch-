@@ -252,4 +252,19 @@ export const GIFT_PICKS: GiftPick[] = [
     ready: true,
     added: '2026-12-14',
   },
+  {
+    id: 'jaybee-design',
+    shop: 'Jaybee Design',
+    gift: 'Holiday greeting cards, designed and printed in Calgary',
+    price: '$6 each',
+    kind: 'Style',
+    line: 'Illustrated holiday cards like "Let\'s Ring In The Holiday Season!", designed, printed and packaged in-house in Calgary. All cards, stickers and notepads are buy 4, get 1 free, no code needed. Holiday gift tags and gift bags too.',
+    url: 'https://www.jaybeedesign.ca/',
+    where: 'Online at jaybeedesign.ca, with local pickup at the Manchester warehouse or Silverado (leave your choice in the checkout notes)',
+    image: { src: '/images/gift-guide/jaybee-holiday-cards.webp', alt: 'Jaybee Design holiday card reading "Let\'s Ring In The Holiday Season!" with gold bells and red bows on a green striped background' },
+    also: ['Holiday gift labels, $8', 'Places of Canada 2027 desktop calendar, $25'],
+    // Jaclyn Daw (owner) said yes Dec 15 and asked us to pick from her site; prices from jaybeedesign.ca.
+    ready: true,
+    added: '2026-12-15',
+  },
 ];

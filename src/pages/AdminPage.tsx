@@ -6,6 +6,7 @@ import {DemandWorkspace} from '../components/admin/DemandWorkspace';
 import {MembersWorkspace} from '../components/admin/MembersWorkspace';
 import {OpsWorkspace} from '../components/admin/OpsWorkspace';
 import {PartnersWorkspace} from '../components/admin/PartnersWorkspace';
+import {ClientsWorkspace} from '../components/admin/ClientsWorkspace';
 /**
  * Calgary Watch — admin console.
  *
@@ -30,7 +31,7 @@ import {
 } from 'recharts';
 import {
   Bot, ExternalLink, FileText, Globe, LayoutDashboard, Loader2, Lock,
-  CalendarDays, HeartHandshake, MailPlus, Map as MapIcon, RefreshCw, Save, Search, Store, Trash2, Users, Zap,
+  CalendarDays, HeartHandshake, Wallet, MailPlus, Map as MapIcon, RefreshCw, Save, Search, Store, Trash2, Users, Zap,
 } from 'lucide-react';
 
 import { useAuth } from '@/src/components/FirebaseProvider';
@@ -152,6 +153,7 @@ export default function AdminPage() {
       { id: 'content', label: 'Events & markets', short: 'Listings', icon: CalendarDays, group: 'Content' },
       { id: 'ops', label: 'Operations', short: 'Social', icon: Bot, group: 'Content' },
       { id: 'partners', label: 'Local partners', short: 'Partners', icon: Store, group: 'Content' },
+      { id: 'clients', label: 'Clients & billing', short: 'Clients', icon: Wallet, group: 'Content' },
       { id: 'city', label: 'City stats', short: 'City', icon: MapIcon, group: 'City' },
     ];
     return ADMIN_SECTIONS.map(def=>{
@@ -238,6 +240,7 @@ export default function AdminPage() {
       {section === 'content' && <DiscoveryContent />}
       {section === 'ops' && <OpsWorkspace />}
       {section === 'partners' && <PartnersWorkspace />}
+      {section === 'clients' && <ClientsWorkspace />}
       {section === 'demand' && <DemandWorkspace />}
       {section === 'members' && <MembersWorkspace d={d} onOpen={(id) => openSection(id as Section)} />}
       </Suspense></AdminSectionBoundary>

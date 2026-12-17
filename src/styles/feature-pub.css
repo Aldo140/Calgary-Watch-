@@ -252,3 +252,68 @@
 .cp--gym .cp-gallery span { border-radius: 2px; background: var(--cp-red); color: #fff; font: 400 .95rem/1.2 var(--cp-display); text-transform: uppercase; letter-spacing: .03em; }
 .cp--gym .cp-badge { border-radius: 0; animation: none; }
 @media (max-width: 760px) { .cp--gym .cp-dock { border-radius: 8px; border-color: rgba(215,30,40,.6); } }
+
+/* ── Lounge theme (Dec 15): Belle Beauty Lounge. Blush, black script, soft gold; the salon's own photos ── */
+.cp--lounge {
+  --cp-ink: #1f1719;
+  --cp-red: #b65a72;
+  --cp-red-deep: #4a2430;
+  --cp-gold: #d6ae6a;
+  --cp-cream: #fbf1ef;
+  --cp-chalk: #2a1d21;
+  --cp-blush: #f6dfe0;
+  --cp-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --cp-hand: 'Cormorant Garamond', Georgia, serif;
+}
+.cp--lounge h2 { font: 500 clamp(2.4rem, 6.8vw, 4.2rem)/1 var(--cp-display); letter-spacing: -.01em; }
+.cp--lounge h2 span { font-style: italic; color: var(--cp-red); }
+.cp--lounge .cp-eyebrow { font: 600 .95rem/1 Inter, system-ui, sans-serif; letter-spacing: 0; text-transform: none; color: var(--cp-red); }
+.cp--lounge .cp-hero::after { background: linear-gradient(180deg, rgba(31,23,25,.15) 0%, rgba(31,23,25,.45) 40%, rgba(31,23,25,.92) 100%); }
+.cp--lounge .cp-hero-img { object-position: 50% 62%; filter: saturate(1.05); }
+.cp--lounge .cp-hero h1 { font: 500 clamp(3rem, 9.5vw, 6.4rem)/.95 var(--cp-display); text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+.cp--lounge .cp-hero h1 span { font-style: italic; color: var(--cp-blush); }
+.cp--lounge .cp-logo { border-radius: 50%; box-shadow: 0 12px 36px rgba(0,0,0,.45); }
+.cp--lounge .cp-label span { background: var(--cp-blush); color: var(--cp-chalk); border-color: transparent; letter-spacing: 0; text-transform: none; font-size: .8rem; }
+.cp--lounge .cp-kicker { color: var(--cp-blush); }
+.cp--lounge .cp-facts li { border-top: 1px solid rgba(246,223,224,.6); }
+.cp--lounge .cp-facts b { font-weight: 500; font-style: italic; color: var(--cp-blush); }
+.cp--lounge .cp-btn { border-radius: 999px; }
+.cp--lounge .cp-btn.is-hot { background: var(--cp-blush); border-color: var(--cp-blush); color: var(--cp-chalk); }
+.cp--lounge .cp-board { background: var(--cp-blush); }
+.cp--lounge .cp-slate {
+  background: #fffaf9; color: var(--cp-chalk); border: 0; border-radius: 28px;
+  outline: 1px solid rgba(182,90,114,.35); outline-offset: -14px; box-shadow: 0 30px 70px rgba(74,36,48,.18);
+}
+.cp--lounge .cp-slate h2 { color: var(--cp-chalk); text-align: center; }
+.cp--lounge .cp-slate .cp-eyebrow { display: flex; justify-content: center; }
+.cp--lounge .cp-tonight { display: none; }
+.cp--lounge .cp-days li { font: 500 clamp(1.15rem, 3vw, 1.45rem)/1.25 var(--cp-display); }
+.cp--lounge .cp-day { font-style: italic; text-transform: none; letter-spacing: 0; color: var(--cp-red); }
+.cp--lounge .cp-dots { border-bottom: 1px dotted rgba(42,29,33,.35); }
+.cp--lounge .cp-note { text-align: center; color: #7a6067; opacity: 1; }
+.cp--lounge .cp-night { background: linear-gradient(135deg, #2a1d21, #1a1214); }
+.cp--lounge .cp-night .cp-eyebrow, .cp--lounge .cp-night h2 span { color: var(--cp-blush); }
+.cp--lounge .cp-night-photo { border-radius: 4px; }
+.cp--lounge .cp-night-photo figcaption { font: italic 500 1.2rem/1 var(--cp-hand); }
+.cp--lounge .cp-stamp { border: 1px solid var(--cp-blush); border-radius: 999px; transform: none; font: italic 500 1.15rem/1.2 var(--cp-display); color: var(--cp-blush); }
+.cp--lounge .cp-perks { background: var(--cp-cream); color: var(--cp-chalk); }
+.cp--lounge .cp-perks h2 { color: var(--cp-chalk); }
+.cp--lounge .cp-perk-grid li { background: #fff; border: 1px solid rgba(182,90,114,.18); border-radius: 22px; box-shadow: 0 10px 26px rgba(74,36,48,.06); }
+.cp--lounge .cp-perk-grid svg { color: var(--cp-red); }
+.cp--lounge .cp-perk-grid h3 { color: var(--cp-chalk); font-weight: 600; font-size: 1.55rem; }
+.cp--lounge .cp-perk-grid p { color: #6b5359; }
+.cp--lounge .cp-menu { background: var(--cp-blush); }
+.cp--lounge .cp-menu .cp-eyebrow { color: var(--cp-red); }
+.cp--lounge .cp-num { display: none; }
+.cp--lounge .cp-dishes li { border: 0; border-radius: 22px; background: #fffaf9; box-shadow: 0 10px 26px rgba(74,36,48,.08); }
+.cp--lounge .cp-dishes h3 { font: 600 1.5rem/1.15 var(--cp-display); margin: 0 0 .35rem; }
+.cp--lounge .cp-gallery li, .cp--lounge .cp-gallery img { border-radius: 22px; }
+.cp--lounge .cp-gallery span { font: italic 600 1.05rem/1.2 var(--cp-display); background: rgba(255,250,249,.92); color: var(--cp-chalk); }
+.cp--lounge .cp-visit-acts a { color: var(--cp-blush); }
+.cp--lounge .cp-badge { animation: none; }
+@media (max-width: 760px) { .cp--lounge .cp-dock { border-color: rgba(246,223,224,.5); } .cp--lounge .cp-dock a:first-child { color: var(--cp-blush); } }
+.cp--lounge .cp-hero h1 { font-size: clamp(2.8rem, 7.6vw, 5.2rem); }
+.cp--lounge .cp-hero-in { max-width: 820px; }
+.cp--lounge .cp-dek { margin-top: 1.4rem; }
+.cp--lounge .cp-menu .cp-btn.is-hot { background: var(--cp-chalk); border-color: var(--cp-chalk); color: #fff; }
+.cp--lounge .cp-ctas .cp-btn:not(.is-hot) svg, .cp--lounge .cp-dock a:first-child svg { display: none; }

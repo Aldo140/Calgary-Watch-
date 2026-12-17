@@ -43,8 +43,8 @@ export interface PubFeature {
   /** The pub's own food photos. */
   gallery?: { src: string; alt: string; caption: string }[];
   order: { label: string; url: string };
-  /** Visual theme. Default is the neighbourhood-pub chalkboard; 'bistro' is a candlelit trattoria look; 'gym' is a fight-gym poster look. */
-  theme?: 'pub' | 'bistro' | 'gym';
+  /** Visual theme. Default is the neighbourhood-pub chalkboard; 'bistro' is a candlelit trattoria look; 'gym' is a fight-gym poster look; 'lounge' is a soft blush beauty-salon look. */
+  theme?: 'pub' | 'bistro' | 'gym' | 'lounge';
   /** Section wording for venues that aren't a pub. Anything left out keeps the pub wording. */
   copy?: {
     dealsCta?: string; dealsEyebrow?: string; dealsTitle?: string; dealsAccent?: string; dealsNote?: string; todayLabel?: string;
@@ -253,4 +253,106 @@ export const CALGARY_PUB: Feature = {
   ],
 };
 
-export const FEATURES: Feature[] = [COMEDY_CAVE, CALGARY_PUB];
+const BELLE_BOOK = 'https://bellebeautylounge.janeapp.com/';
+const BELLE_IMG = '/images/features/belle-beauty-lounge';
+
+export const BELLE_BEAUTY_LOUNGE: Feature = {
+  slug: 'belle-beauty-lounge',
+  entityId: 'biz-belle-beauty-lounge',
+  name: 'Belle Beauty Lounge',
+  title: 'Forever pieces and a fresh-start glow at Belle Beauty Lounge in Marda Loop',
+  dek: 'Permanent jewelry welded on in minutes, facials tailored to your skin, European nails and a little Reiki on the side: Belle is a Marda Loop salon where beauty and wellness share one calm room. Start the year with something just for you, or a matching bracelet before Valentine’s.',
+  published: '2026-12-15',
+  updated: '2026-12-15',
+  seo: {
+    title: 'Belle Beauty Lounge, Permanent Jewelry and Facials in Marda Loop, Calgary | CalgaryWatch',
+    description: 'Belle Beauty Lounge at #201-1907 34 Ave SW, Marda Loop: permanent jewelry from $70, facials from $129, European nails with 20% off your first nail service, Reiki and sound healing, and private parties. Book on Jane.',
+  },
+  label: 'Featured partner',
+  season: 'January 2027',
+  card: { line: 'Permanent jewelry from $70 · Facials from $129', cta: 'See Belle’s January' },
+  disclosure: 'Belle Beauty Lounge is a CalgaryWatch Featured partner, and this feature is a paid placement. Services, prices and photos come from Belle’s own website and Instagram; prices can change, so check when you book.',
+  promo: { from: '2027-01-01T00:00:00-06:00', until: '2027-02-01T00:00:00-06:00' },
+  relatedSourceIds: [],
+  brand: { logo: `${BELLE_IMG}/logo.webp`, logoAlt: 'Belle Beauty Lounge logo', badge: `${BELLE_IMG}/logo.webp` },
+  hero: { kicker: 'Beauty & wellness salon · Marda Loop', quote: 'Beauty that empowers. Wellness that restores. Healing that connects.', quoteBy: 'Belle Beauty Lounge' },
+  shows: [],
+  pub: {
+    theme: 'lounge',
+    copy: {
+      dealsCta: 'See the menu', dealsEyebrow: 'The Belle menu', dealsTitle: 'Something', dealsAccent: 'just for you.', todayLabel: 'Today',
+      dealsNote: 'Prices as Belle lists them, before tax. Book any of it online through Jane, or ask Maria about a free consultation.',
+      perksEyebrow: 'Why Belle', perksTitle: 'Come for your nails,', perksAccent: 'stay for the energy.',
+      menuEyebrow: 'Facials', menuTitle: 'A fresh start', menuAccent: 'for your skin.',
+      visitEyebrow: 'Find the lounge', dockOrder: 'Book', nightIcon: 'glass',
+    },
+    hero: { image: `${BELLE_IMG}/salon.webp`, alt: 'The treatment room at Belle Beauty Lounge, warm lights and a pink crystal singing bowl on the counter', title: 'Forever pieces,', titleAccent: 'welded on in Marda Loop.' },
+    facts: [
+      { big: '$70', small: 'permanent bracelets from' },
+      { big: '$129', small: 'custom 60-minute facial' },
+      { big: '20%', small: 'off your first nail service' },
+    ],
+    deals: [
+      { day: 'Bracelet', deal: 'Permanent, custom-fit · from $70' },
+      { day: 'Anklet', deal: 'Silver, gold-filled or solid gold · from $95' },
+      { day: 'Necklace', deal: 'Up to 18 inches · from $115' },
+      { day: 'Charms', deal: 'Add one to any chain · from $20' },
+      { day: 'Facial', deal: 'Custom, HydroGlow or Lift & Sculpt · $129–139' },
+      { day: 'Manicure', deal: 'Shellac $69 · 20% off your first nail service' },
+      { day: 'Pedicure', deal: 'Dry European pedicure · from $60' },
+    ],
+    night: {
+      eyebrow: 'Private parties',
+      title: 'Bring your people,',
+      titleAccent: 'leave with matching chains.',
+      detail: 'Bachelorettes, engagement parties, baby showers, a Galentine’s night or a team outing: gather six or more and Belle closes the lounge for you. Permanent jewelry, nails and facials, with food and drinks, in a private Marda Loop salon.',
+      when: 'Plan yours with Maria · 403-585-2521',
+      image: `${BELLE_IMG}/salon-mirror.webp`,
+      alt: 'Belle Beauty Lounge’s mirrored counter and service board, softly lit',
+      image2: { src: `${BELLE_IMG}/nails-red.webp`, alt: 'Red and white swirl nails done at Belle Beauty Lounge', caption: 'Fresh from the nail chair' },
+    },
+    perkIcons: ['heart', 'sun', 'gift', 'users', 'moon', 'smile'],
+    perks: [
+      { title: 'Made to last', detail: 'Each chain is measured on you and welded closed, with welds and materials guaranteed for three months.' },
+      { title: 'Your skin first', detail: 'Every facial starts with a skin consultation, then LED, extractions or a peel only if you need them.' },
+      { title: 'Gift it', detail: 'Belle e-gift cards for a birthday, a thank-you or an early Valentine’s.' },
+      { title: 'Parties of six+', detail: 'Bridal, birthday or corporate: a private lounge with jewelry, nails and facials.' },
+      { title: 'Deeper calm', detail: 'Reiki, reflexology, sound healing and hypnotherapy with owner Maria, a Reiki Master and Teacher.' },
+      { title: 'Easy booking', detail: 'Book online through Jane any time, or start with a free consultation.' },
+    ],
+    menu: [
+      { title: 'Custom facial · $129', detail: '60 minutes, built from a skin consultation: hydration, brightening, barrier support or calming.' },
+      { title: 'HydroGlow facial · $139', detail: '60 minutes of hydrodermabrasion: deep cleanse, gentle exfoliation and serious hydration for an instant glow.' },
+      { title: 'Lift & Sculpt facial · $139', detail: '75 minutes of sculpting facial massage to ease tension and puffiness for a lifted look.' },
+      { title: 'Acne Balance facial · $139', detail: '60 minutes for oily, congested or breakout-prone skin.' },
+    ],
+    menuNote: 'Add LED light therapy (+$25), extractions (+$50) or a custom chemical peel (+$35). Not sure which facial fits? Book a free consultation first.',
+    gallery: [
+      { src: `${BELLE_IMG}/nails-pink.webp`, alt: 'Glossy hot pink manicure from Belle Beauty Lounge', caption: 'European manicure' },
+      { src: `${BELLE_IMG}/sound-healing.webp`, alt: 'Tuning forks laid out for a sound healing session at Belle', caption: 'Sound healing' },
+      { src: `${BELLE_IMG}/maria.webp`, alt: 'Maria, owner of Belle Beauty Lounge', caption: 'Maria, owner' },
+    ],
+    order: { label: 'Book on Jane', url: BELLE_BOOK },
+  },
+  offers: [],
+  visit: {
+    address: '#201-1907 34 Ave SW, Calgary',
+    area: 'Marda Loop, southwest Calgary',
+    phone: '403-585-2521',
+    mapQuery: 'Belle Beauty Lounge, 1907 34 Ave SW, Calgary, AB',
+    hours: 'By appointment; book online through Jane.',
+  },
+  links: [
+    { id: 'tickets', label: 'Book on Jane', url: BELLE_BOOK },
+    { id: 'website', label: 'bellebeautylounge.ca', url: 'https://bellebeautylounge.ca/' },
+    { id: 'instagram', label: '@bellebeautyloungeyyc', url: 'https://www.instagram.com/bellebeautyloungeyyc/' },
+  ],
+  sources: [
+    { id: 'pj', label: 'Permanent jewelry prices', url: 'https://bellebeautylounge.ca/permanent-jewelry', publisher: 'Belle Beauty Lounge' },
+    { id: 'facials', label: 'Facials', url: 'https://bellebeautylounge.ca/facials', publisher: 'Belle Beauty Lounge' },
+    { id: 'nails', label: 'Nail services', url: 'https://bellebeautylounge.ca/nail-services', publisher: 'Belle Beauty Lounge' },
+    { id: 'ig', label: 'Photos', url: 'https://www.instagram.com/bellebeautyloungeyyc/', publisher: 'Belle Beauty Lounge on Instagram' },
+  ],
+};
+
+export const FEATURES: Feature[] = [COMEDY_CAVE, CALGARY_PUB, BELLE_BEAUTY_LOUNGE];

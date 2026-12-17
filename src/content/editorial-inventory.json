@@ -44166,6 +44166,220 @@
         "Interclub play"
       ],
       "email": "mrusquashclub@gmail.com"
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-17T14:30:00-06:00",
+      "updatedAt": "2026-12-17T14:30:00-06:00",
+      "id": "biz-the-beach-yyc",
+      "slug": "the-beach-yyc",
+      "name": "The Beach YYC",
+      "title": "The Beach YYC",
+      "summary": "Calgary's indoor beach: 15,000 sq ft of real sand in Portland Street SE for beach volleyball leagues, drop-ins, kids' camps, birthday parties and private events.",
+      "description": "The Beach YYC is an indoor beach recreation facility in southeast Calgary, with 15,000 square feet of real sand, a Tiki Bar and George's Beach Club upstairs. It runs adult volleyball leagues, tournaments and drop-in nights, an ultimate frisbee league, youth beach volleyball programs, kids' beach day camps and a Kids Play drop-in, plus birthday parties, field trips, court rentals and corporate or private events for up to 150 guests.\n\nOver the 2026 holiday break: Kids Beach Day Camps on December 21, 22 and 23 (9 a.m. to 4 p.m., book only the days you need), a 3-day U17 beach camp for ages 13 to 16 on the same dates (11 a.m. to 1 p.m.), a Holiday 3's coed tournament on December 26, Kids Play drop-in mornings (10 to 11:30 a.m.) on Mondays December 21 and 28, Wednesdays December 23 and 30 and Friday January 1, and volleyball drop-ins on Friday January 1 and Sundays December 20, 27 and January 3. Closed December 25.",
+      "categories": [
+        "recreation",
+        "family"
+      ],
+      "tags": [
+        "beach volleyball",
+        "indoor beach",
+        "volleyball leagues",
+        "drop-in volleyball",
+        "kids day camps",
+        "birthday parties",
+        "corporate events",
+        "winter",
+        "holiday break"
+      ],
+      "address": "3030-2600 Portland Street SE, Calgary, AB T2G 4M6",
+      "website": "https://www.thebeachyyc.ca/",
+      "services": [
+        "Volleyball leagues and tournaments",
+        "Adult drop-in volleyball",
+        "Youth beach volleyball programs",
+        "Kids beach day camps",
+        "Kids Play drop-in",
+        "Birthday parties",
+        "Corporate and private events",
+        "Court rentals"
+      ],
+      "phone": "403-475-4031",
+      "sources": [
+        {
+          "name": "The Beach YYC",
+          "url": "https://www.thebeachyyc.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-17T14:30:00-06:00"
+        }
+      ],
+      "images": [],
+      "socials": {
+        "website": "https://www.thebeachyyc.ca/"
+      }
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-17T14:30:00-06:00",
+      "updatedAt": "2026-12-17T14:30:00-06:00",
+      "id": "biz-kookies-cookies-dog-treats",
+      "slug": "kookies-cookies-dog-treats",
+      "name": "Kookies Cookies Dog Treats",
+      "title": "Kookies Cookies Dog Treats",
+      "summary": "Calgary dog bakery in Hawkwood making healthy dog birthday cakes, cupcakes and treats from human-grade ingredients, with free pickup or paid doorstep delivery.",
+      "description": "Kookies Cookies Dog Treats is a small Calgary dog bakery that started in 2022, when the owners wanted a healthy birthday cake for their adopted pup, Kookie. Everything is made from nutritionally balanced recipes with human-grade ingredients: custom dog birthday cakes, mousse cakes, cupcakes, a dog charcuterie board, holiday gift boxes and single-ingredient treats like beef trios and sweet potato twirls.\n\nQuantities are limited, and recipes can be adjusted for a dog's allergies and preferences. Order at least 48 hours ahead. Pickup is free in Hawkwood, and doorstep delivery is available for an extra fee.",
+      "categories": [
+        "shopping",
+        "food"
+      ],
+      "tags": [
+        "dog treats",
+        "dog birthday cake",
+        "dog bakery",
+        "pet gifts",
+        "valentine's",
+        "hawkwood",
+        "custom cakes"
+      ],
+      "address": "Hawkwood, Calgary, AB",
+      "neighbourhood": "Hawkwood",
+      "website": "https://www.kookiescookies.ca/",
+      "services": [
+        "Custom dog birthday cakes",
+        "Dog cupcakes and mousse cakes",
+        "Dog treat gift boxes",
+        "Allergy-friendly adjustments",
+        "Free pickup",
+        "Doorstep delivery (extra fee)"
+      ],
+      "phone": "587-581-8263",
+      "email": "info@kookiescookies.ca",
+      "sources": [
+        {
+          "name": "Kookies Cookies Dog Treats",
+          "url": "https://www.kookiescookies.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-17T14:30:00-06:00"
+        }
+      ],
+      "images": [],
+      "socials": {
+        "website": "https://www.kookiescookies.ca/"
+      }
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-17T14:30:00-06:00",
+      "updatedAt": "2026-12-17T14:30:00-06:00",
+      "id": "biz-euphoriel-beauty",
+      "slug": "euphoriel-beauty",
+      "name": "Euphoriel Beauty",
+      "title": "Euphoriel Beauty",
+      "summary": "Calgary-made natural skincare for dry, sensitive skin: plant-based face and body oils handcrafted in small batches, sold online with free shipping over $75.",
+      "description": "Euphoriel Beauty makes plant-powered skincare for dry, sensitive skin, handcrafted in small batches in its Calgary space. Founder Abby Raheem oversees every formulation, from choosing the ingredients to final testing. The range centres on concentrated botanical face and body oils, with bundles and a skin quiz on the online shop to help pick the right products.\n\nShop online with free shipping across Canada on orders over $75.",
+      "categories": [
+        "shopping",
+        "wellness"
+      ],
+      "tags": [
+        "natural skincare",
+        "face oil",
+        "body oil",
+        "sensitive skin",
+        "made in calgary",
+        "valentine's",
+        "gifts"
+      ],
+      "address": "Calgary, AB",
+      "website": "https://euphorielbeauty.com/",
+      "services": [
+        "Natural face and body oils",
+        "Skincare bundles",
+        "Online skin quiz",
+        "Free shipping over $75"
+      ],
+      "email": "info@euphorielbeauty.com",
+      "sources": [
+        {
+          "name": "Euphoriel Beauty",
+          "url": "https://euphorielbeauty.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-17T14:30:00-06:00"
+        }
+      ],
+      "images": [],
+      "socials": {
+        "website": "https://euphorielbeauty.com/"
+      }
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-17T14:30:00-06:00",
+      "updatedAt": "2026-12-17T14:30:00-06:00",
+      "id": "biz-alberta-mountain-air",
+      "slug": "alberta-mountain-air",
+      "name": "Alberta Mountain Air",
+      "title": "Alberta Mountain Air",
+      "summary": "Calgary furnace and HVAC company since 2004: furnace, AC and heat pump repair, installation and maintenance, plus duct cleaning, with written pricing before work begins.",
+      "description": "Alberta Mountain Air has been fixing and installing heating and cooling systems for Calgary homeowners since 2004. The team handles furnace, air conditioner and heat pump repair, installation and maintenance, along with hot water systems, plumbing and electrical, indoor air quality and duct cleaning, and offers maintenance plans. It is a Lennox Premier Dealer, gives written pricing before approved work begins, and serves Calgary, Okotoks, Airdrie, Cochrane, Chestermere and High River.\n\nCall the office for service or request a free quote through the website.",
+      "categories": [
+        "services"
+      ],
+      "tags": [
+        "furnace repair",
+        "hvac",
+        "furnace installation",
+        "air conditioning",
+        "heat pump",
+        "duct cleaning",
+        "heating",
+        "winter"
+      ],
+      "address": "11929 40 Street SE #214, Calgary, AB T2Z 4M8",
+      "website": "https://albertamountainair.com/",
+      "services": [
+        "Furnace repair and installation",
+        "Furnace maintenance",
+        "Air conditioner repair and installation",
+        "Heat pump service",
+        "Hot water systems",
+        "Duct cleaning",
+        "Maintenance plans"
+      ],
+      "phone": "403-236-4366",
+      "email": "info@albertamountainair.com",
+      "sources": [
+        {
+          "name": "Alberta Mountain Air",
+          "url": "https://albertamountainair.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-17T14:30:00-06:00"
+        }
+      ],
+      "images": [],
+      "socials": {
+        "website": "https://albertamountainair.com/"
+      }
     }
   ]
 }

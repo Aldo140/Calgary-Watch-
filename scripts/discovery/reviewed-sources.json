@@ -12855,7 +12855,7 @@
           "kind": "event",
           "title": "Rainbow Cabaret with One Voice Chorus",
           "summary": "One Voice Chorus brings back its Rainbow Cabaret: an evening of joy and celebration starring chorus members and friends, the night before Valentine's Day.",
-          "description": "One Voice Chorus is bringing back its Rainbow Cabaret show, starring OVC members and friends. The chorus describes it as an evening of joy and celebration, with a multi-talented and diverse group of performers taking the stage.\n\nIt runs from 6 to 9 p.m. on Saturday, February 13, 2027 at the Calgary Unitarians. Check One Voice Chorus's event page for tickets and any updates.",
+          "description": "One Voice Chorus is bringing back its Rainbow Cabaret show, starring OVC members and friends. The chorus describes it as an evening of joy and celebration, with a multi-talented and diverse group of performers taking the stage.\n\nDoors open at 6:30 p.m. and the show runs from 7 to about 9:30 p.m. on Saturday, February 13, 2027 at the Calgary Unitarians. Check One Voice Chorus's event page for tickets and any updates.",
           "organizer": "One Voice Chorus",
           "venue": "Calgary Unitarians",
           "address": "1703 1 Street NW, Calgary, AB T2M 0H4",
@@ -12866,14 +12866,109 @@
           "tags": [
             "cabaret",
             "choir",
-                "valentine's",
+            "valentine's",
             "night out",
             "live music"
           ],
           "pricing": "unknown",
           "sourceUrl": "https://onevoicechorus.ca/event-list/ovc-presents-rainbow-cabaret",
-          "start": "2027-02-13T18:00:00-06:00",
-          "end": "2027-02-13T21:00:00-06:00"
+          "start": "2027-02-13T19:00:00-06:00",
+          "end": "2027-02-13T21:30:00-06:00"
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "the-beach-yyc",
+      "name": "The Beach YYC",
+      "approved": true,
+      "hosts": [
+        "thebeachyyc.ca",
+        "www.thebeachyyc.ca",
+        "apps.daysmartrecreation.com"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "beachyyc-kids-day-camps-2026-12-21",
+        "input": {
+          "kind": "event",
+          "title": "Kids Beach Day Camps at The Beach YYC",
+          "summary": "Holiday day camps on the indoor sand at The Beach YYC, December 21 to 23. Book only the days you need.",
+          "description": "The Beach YYC runs Kids Beach Day Camps over the holiday break on December 21, 22 and 23, from 9 a.m. to 4 p.m., with morning and after-care add-ons available. Register only for the days you need. The Beach says registration prices have dropped for these dates.\n\nRegister through The Beach YYC's online registration.",
+          "organizer": "The Beach YYC",
+          "venue": "The Beach YYC",
+          "address": "3030-2600 Portland Street SE, Calgary, AB T2G 4M6",
+          "categories": [
+            "family",
+            "recreation"
+          ],
+          "tags": [
+            "kids camp",
+            "day camp",
+            "holiday break",
+            "beach volleyball",
+            "indoor"
+          ],
+          "pricing": "paid",
+          "sourceUrl": "https://apps.daysmartrecreation.com/dash/x/beachyyc/programs/21/level?facility_ids=1&season_id=150",
+          "start": "2026-12-21T09:00:00-06:00",
+          "end": "2026-12-23T16:00:00-06:00"
+        }
+      },
+      {
+        "id": "beachyyc-u17-beach-camp-2026-12-21",
+        "input": {
+          "kind": "event",
+          "title": "3-Day U17 Beach Volleyball Camp",
+          "summary": "A 3-day holiday beach volleyball camp for ages 13 to 16 at The Beach YYC, coached by resident beach coach Kellie Maclean.",
+          "description": "A three-day U17 beach volleyball camp for players aged 13 to 16, running December 21 to 23 from 11 a.m. to 1 p.m. at The Beach YYC. It's coached by The Beach's resident beach volleyball coach, Kellie Maclean: a chance to get a few extra touches over the holidays.\n\nRegister through The Beach YYC's youth program registration.",
+          "organizer": "The Beach YYC",
+          "venue": "The Beach YYC",
+          "address": "3030-2600 Portland Street SE, Calgary, AB T2G 4M6",
+          "categories": [
+            "family",
+            "recreation"
+          ],
+          "tags": [
+            "youth volleyball",
+            "beach volleyball",
+            "camp",
+            "holiday break",
+            "teens"
+          ],
+          "pricing": "paid",
+          "sourceUrl": "https://apps.daysmartrecreation.com/dash/x/beachyyc/programs/8/level?facility_ids=1&season_id=147",
+          "start": "2026-12-21T11:00:00-06:00",
+          "end": "2026-12-23T13:00:00-06:00"
+        }
+      },
+      {
+        "id": "beachyyc-holiday-3s-tournament-2026-12-26",
+        "input": {
+          "kind": "event",
+          "title": "Holiday 3's Coed Beach Volleyball Tournament",
+          "summary": "A coed 3-on-3 beach volleyball tournament on the indoor sand at The Beach YYC on Boxing Day.",
+          "description": "The Beach YYC's Holiday 3's coed tournament is on Saturday, December 26, on its indoor sand courts. As of December 17 there were two spots left before the waitlist.\n\nRegister through The Beach YYC's tournament registration.",
+          "organizer": "The Beach YYC",
+          "venue": "The Beach YYC",
+          "address": "3030-2600 Portland Street SE, Calgary, AB T2G 4M6",
+          "categories": [
+            "recreation"
+          ],
+          "tags": [
+            "beach volleyball",
+            "tournament",
+            "boxing day",
+            "coed",
+            "indoor"
+          ],
+          "pricing": "paid",
+          "sourceUrl": "https://apps.daysmartrecreation.com/dash/x/beachyyc/programs/13/level?facility_ids=1&season_id=146",
+          "start": "2026-12-26T00:00:00-06:00",
+          "end": "2026-12-26T23:59:00-06:00"
         }
       }
     ]

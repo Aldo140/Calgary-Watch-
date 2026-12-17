@@ -37,7 +37,7 @@ export default function PubFeature({ f, pub, profile }: { f: Feature; pub: PubDa
             <h1>{pub.hero.title} <span>{pub.hero.titleAccent}</span></h1>
             <p className="cp-dek">{f.dek}</p>
             <div className="cp-ctas">
-              <a className="cp-btn is-hot" href="#deals">{c.dealsCta ?? 'This week’s deals'} <ArrowDown size={18} aria-hidden="true" /></a>
+              <a className="cp-btn is-hot" href={pub.deals.length ? '#deals' : '#menu'}>{c.dealsCta ?? 'This week’s deals'} <ArrowDown size={18} aria-hidden="true" /></a>
               <a className="cp-btn" href={pub.order.url} target="_blank" rel="noopener noreferrer" onClick={out('hero-order')}><UtensilsCrossed size={18} aria-hidden="true" /> {pub.order.label}</a>
             </div>
             <ul className="cp-facts" aria-label={`About ${f.name}`}>
@@ -46,7 +46,7 @@ export default function PubFeature({ f, pub, profile }: { f: Feature; pub: PubDa
           </div>
         </header>
 
-        <section id="deals" className="cp-board" aria-labelledby="deals-h">
+        {pub.deals.length ? <section id="deals" className="cp-board" aria-labelledby="deals-h">
           <div className="cw-wrap">
             <div className="cp-slate">
               <p className="cp-eyebrow">{c.dealsEyebrow ?? 'Daily deals'}</p>
@@ -64,7 +64,7 @@ export default function PubFeature({ f, pub, profile }: { f: Feature; pub: PubDa
               <p className="cp-note">{c.dealsNote ?? 'Deals as the pub posts them. Dine in or take out; ask your server for details.'}</p>
             </div>
           </div>
-        </section>
+        </section> : null}
 
         <section className="cp-night" aria-labelledby="night-h">
           <div className="cw-wrap cp-night-in">
@@ -112,7 +112,7 @@ export default function PubFeature({ f, pub, profile }: { f: Feature; pub: PubDa
           </section>
         ) : null}
 
-        <section className="cp-menu" aria-labelledby="menu-h">
+        <section id="menu" className="cp-menu" aria-labelledby="menu-h">
           <div className="cw-wrap">
             <p className="cp-eyebrow">{c.menuEyebrow ?? 'New on the menu'}</p>
             <h2 id="menu-h">{c.menuTitle ?? 'Something new'} <span>{c.menuAccent ?? 'to try in January.'}</span></h2>

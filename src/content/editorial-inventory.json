@@ -42064,6 +42064,72 @@
       "editorialSelection": false,
       "status": "published",
       "verification": "source-checked",
+      "verifiedAt": "2026-12-14T08:30:00-06:00",
+      "updatedAt": "2026-12-14T08:30:00-06:00",
+      "id": "biz-nikos-bistro",
+      "slug": "nikos-bistro",
+      "name": "Niko's Bistro",
+      "title": "Niko's Bistro",
+      "summary": "Intimate Italian bistro in Kensington: dinner seven nights a week, lunch Wednesday to Friday, a $72 five-course family-style dinner and private events.",
+      "description": "Niko's Bistro is an intimate Italian restaurant at 1241 Kensington Rd NW, open for dinner seven nights a week and for lunch on Wednesday, Thursday and Friday. The menu runs from antipasti like cozze alla crema and calamari all'inferno to pastas such as penne con vodka, spaghettini alle vongole and gnocchi alla panna, veal scallopini five ways, braised lamb shank and an Alberta sirloin, with tiramisu and cheesecake for dessert. Almost everything is made from scratch in the bistro's own kitchen, gluten-free pasta is available, and a family-style dinner brings five courses of best sellers to the table for $72 a person. The cellar focuses on small growers and family estates across Italy, and the beer comes from Calgary's Establishment Brewing. Reserve on OpenTable, order delivery on Uber Eats, or ask about private events.",
+      "categories": [
+        "food",
+        "nightlife"
+      ],
+      "tags": [
+        "italian",
+        "restaurant",
+        "pasta",
+        "bistro",
+        "wine",
+        "date night",
+        "private events",
+        "kensington"
+      ],
+      "address": "1241 Kensington Rd NW, Calgary, AB",
+      "neighbourhood": "Kensington",
+      "website": "https://nikosbistro.ca/",
+      "sources": [
+        {
+          "name": "Niko's Bistro",
+          "url": "https://nikosbistro.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-14T08:30:00-06:00"
+        }
+      ],
+      "socials": {
+        "website": "https://nikosbistro.ca/",
+        "instagram": "https://www.instagram.com/nikosbistro/",
+        "facebook": "https://www.facebook.com/nikosbistro"
+      },
+      "services": [
+        "Dinner seven nights a week",
+        "Lunch Wednesday to Friday",
+        "Family-style five-course dinner ($72 a person)",
+        "Private events",
+        "Reservations on OpenTable",
+        "Delivery on Uber Eats",
+        "Gift certificates"
+      ],
+      "email": "troy@nikosbistro.ca",
+      "phone": "403-270-0082",
+      "featuredNiches": [
+        "italian",
+        "italian restaurant",
+        "pasta",
+        "bistro",
+        "private dining"
+      ],
+      "featuredUntil": "2027-02-01T00:00:00-06:00"
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
       "verifiedAt": "2026-12-11T17:30:00-06:00",
       "updatedAt": "2026-12-11T17:30:00-06:00",
       "id": "biz-the-old-way-jiu-jitsu",

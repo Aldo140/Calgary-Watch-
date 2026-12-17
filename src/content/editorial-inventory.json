@@ -41941,7 +41941,13 @@
         "Fighters team"
       ],
       "email": "mike@mikemiles.com",
-      "phone": "403-244-8424"
+      "phone": "403-244-8424",
+      "featuredNiches": [
+        "muay thai",
+        "kickboxing",
+        "martial arts"
+      ],
+      "featuredUntil": "2027-02-01T00:00:00-06:00"
     },
     {
       "kind": "business",

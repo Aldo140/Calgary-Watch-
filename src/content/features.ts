@@ -79,6 +79,8 @@ export interface Feature {
   hero: { kicker: string; quote: string; quoteBy: string };
   shows: FeatureShow[];
   nye?: { title: string; headliner: string; headlinerLine: string; image: string; options: { name: string; time: string; price: string; detail: string; url: string }[]; after?: { title: string; detail: string; url: string } };
+  /** A one-off custom page for this partner, instead of the shared layouts. */
+  layout?: 'mike-miles';
   /** Season tag on the label and card, e.g. "Holiday 2026", "January 2027". */
   season?: string;
   /** Card copy when there are no shows: the line and the call to action. */
@@ -253,4 +255,46 @@ export const CALGARY_PUB: Feature = {
   ],
 };
 
-export const FEATURES: Feature[] = [COMEDY_CAVE, CALGARY_PUB];
+const MIKE_MILES_SITE = 'https://mikemiles.com/';
+
+export const MIKE_MILES: Feature = {
+  slug: 'mike-miles-muay-thai',
+  entityId: 'biz-mike-miles-muay-thai',
+  name: 'Mike Miles Muay Thai & Kickboxing',
+  title: 'New year, new goals: start Muay Thai at Mike Miles, Calgary’s original Muay Thai gym',
+  dek: 'Calgary’s original Muay Thai gym, open since 1977 and led by four-time world champion Ajarn Mike Miles. New members start with five beginner lessons, no gear needed, and your first class is free.',
+  published: '2026-12-15',
+  updated: '2026-12-15',
+  seo: {
+    title: 'Mike Miles Muay Thai & Kickboxing, Calgary: First Class Free, Beginner Lessons, Kids & Teens | CalgaryWatch',
+    description: 'Start Muay Thai in January at Mike Miles Muay Thai & Kickboxing, 6041 6 St SE: first class free, five beginner lessons with no gear needed, cardio kickboxing, kids (5-12) and teens (13-17) classes. Open since 1977.',
+  },
+  label: 'Featured partner',
+  season: 'January 2027',
+  card: { line: 'First class free · Five beginner lessons, no gear needed', cta: 'Start Muay Thai in January' },
+  disclosure: 'Mike Miles Muay Thai & Kickboxing is a CalgaryWatch Featured partner, and this feature is a paid placement. Classes, hours, prices and photos come from the gym’s own website; prices are before GST and can change, so check with the gym before you go.',
+  promo: { from: '2027-01-01T00:00:00-06:00', until: '2027-02-01T00:00:00-06:00' },
+  relatedSourceIds: [],
+  brand: { logo: '/images/features/mike-miles/logo.webp', logoAlt: 'Mike Miles Muay Thai logo', badge: '/images/features/mike-miles/logo.webp' },
+  hero: { kicker: 'Muay Thai & kickboxing · 6041 6 St SE · since 1977', quote: 'Whether you’re stepping on the mat for the first time or preparing to compete on the world stage, this is where champions are made.', quoteBy: 'Mike Miles Muay Thai' },
+  shows: [],
+  layout: 'mike-miles',
+  offers: [],
+  visit: {
+    address: '6041 6 St SE, Calgary',
+    area: 'Manchester, south of downtown',
+    phone: '403-244-8424',
+    mapQuery: 'Mike Miles Muay Thai & Kickboxing, 6041 6 St SE, Calgary, AB T2H 1L8',
+    hours: 'Open every day; see the hours above.',
+  },
+  links: [
+    { id: 'tickets', label: 'Book your free class', url: MIKE_MILES_SITE },
+    { id: 'website', label: 'mikemiles.com', url: MIKE_MILES_SITE },
+    { id: 'instagram', label: '@mikemilesmt', url: 'https://www.instagram.com/mikemilesmt/' },
+  ],
+  sources: [
+    { id: 'site', label: 'Classes, hours, prices, coaches and photos', url: MIKE_MILES_SITE, publisher: 'mikemiles.com' },
+  ],
+};
+
+export const FEATURES: Feature[] = [COMEDY_CAVE, CALGARY_PUB, MIKE_MILES];

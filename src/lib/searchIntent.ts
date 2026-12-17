@@ -77,21 +77,25 @@ export interface SearchIntent {
   town?: Town;
   /** "calgary" and nothing else: the whole city. */
   city?: boolean;
+  /** "checkstops tonight": police don't publish where, so the answer says so before showing what's posted. */
+  checkstop?: boolean;
 }
 
 // ─── Words ──────────────────────────────────────────────────────────────────
 
 const TOPIC_WORDS: Record<Topic, string[]> = {
-  police: ['police', 'cops', 'cop', 'cps', 'rcmp', 'officers', 'officer', 'swat', 'tactical', 'arrest', 'arrested', 'sirens', 'siren', 'manhunt', 'standoff'],
+  police: ['police', 'cops', 'cop', 'cps', 'rcmp', 'officers', 'officer', 'swat', 'tactical', 'arrest', 'arrested', 'sirens', 'siren', 'manhunt', 'standoff', 'checkstop', 'checkstops', 'check stop', 'check stops', 'impaired', 'drunk driving'],
   helicopter: ['helicopter', 'helicopters', 'hawcs', 'chopper', 'circling'],
   lockdown: ['lockdown', 'lockdowns', 'locked down', 'hold and secure', 'shelter in place'],
-  crime: ['crime', 'crimes', 'theft', 'thefts', 'stolen', 'break in', 'break ins', 'breakin', 'robbery', 'shooting', 'shootings', 'shots', 'stabbing', 'assault', 'vandalism', 'graffiti', 'suspicious', 'prowling', 'prowler', 'fraud', 'homicide', 'murder'],
+  crime: ['crime', 'crimes', 'theft', 'thefts', 'stolen', 'break in', 'break ins', 'breakin', 'robbery', 'robberies', 'gunshots', 'gunshot', 'gunfire', 'shooting', 'shootings', 'shots', 'stabbing', 'assault', 'vandalism', 'graffiti', 'suspicious', 'prowling', 'prowler', 'fraud', 'homicide', 'murder'],
   fire: ['fire', 'fires', 'smoke', 'firefighters', 'fire trucks', 'ambulance', 'ambulances', 'ems', 'explosion', 'emergency'],
-  traffic: ['traffic', 'crash', 'crashes', 'collision', 'accident', 'accidents', 'road closed', 'road closure', 'closure', 'closures', 'detour'],
+  traffic: ['traffic', 'crash', 'crashes', 'collision', 'accident', 'accidents', 'road closed', 'road closure', 'closure', 'closures', 'detour', 'checkstop', 'checkstops', 'check stop', 'check stops', 'road block', 'road blocks', 'roadblock', 'roadblocks'],
   outage: ['outage', 'outages', 'power out', 'power outage', 'blackout', 'enmax', 'no power', 'water main'],
   weather: ['weather', 'storm', 'hail', 'tornado', 'snowstorm', 'flood', 'flooding', 'wind warning'],
   news: ['news', 'happening', 'going on', 'what happened', 'incident', 'incidents', 'reports', 'report', 'alerts', 'alert', 'updates'],
 };
+
+const CHECKSTOP_WORDS = ['checkstop', 'checkstops', 'check stop', 'check stops'];
 
 const TIME_WORDS: Array<[TimeKey, string[]]> = [
   ['last-night', ['last night', 'overnight']],
@@ -114,6 +118,13 @@ const QUADRANTS = new Set(['nw', 'ne', 'sw', 'se']);
 export const LANDMARKS: Landmark[] = [
   { name: 'Westside Recreation Centre', address: '2000 69 St SW', near: ['Springbank Hill', 'Aspen Woods'], url: 'https://www.westsiderec.com',
     keys: ['westside', 'west side', 'westside rec', 'west side rec', 'westside recreation', 'westside recreation centre', 'westside rec centre'] },
+  // Searched for by name (Dec 2026 search demand): addresses from each place's own site.
+  { name: 'Foothills Medical Centre', address: '1403 29 St NW', near: ['St. Andrews Heights', 'Parkdale', 'University Heights'], url: 'https://www.albertahealthservices.ca/fmc/fmc.aspx',
+    keys: ['foothills hospital', 'foothills medical centre', 'foothills medical center', 'foothills medical', 'fmc'] },
+  { name: 'SAIT', address: '1301 16 Ave NW', near: ['Capitol Hill', 'Banff Trail', 'Mount Pleasant'], url: 'https://www.sait.ca',
+    keys: ['sait', 'sait polytechnic', 'southern alberta institute of technology'] },
+  { name: 'Olympic Oval', address: '188 University Gate NW', near: ['University Heights', 'Varsity', 'Banff Trail'], url: 'https://oval.ucalgary.ca',
+    keys: ['oval', 'olympic oval', 'the oval', 'calgary oval'] },
 ];
 
 const BEST_WORDS = new Set(['best', 'top', 'greatest', 'favourite', 'favorite']);
@@ -125,8 +136,8 @@ export const STREET_SUFFIX: Record<string, string> = {
   street: 'ST', st: 'ST', avenue: 'AV', ave: 'AV', av: 'AV', road: 'RD', rd: 'RD', drive: 'DR', dr: 'DR', boulevard: 'BV', blvd: 'BV',
   trail: 'TR', tr: 'TR', way: 'WY', wy: 'WY', close: 'CL', cl: 'CL', place: 'PL', pl: 'PL', crescent: 'CR', cres: 'CR', cr: 'CR',
   court: 'CO', ct: 'CO', co: 'CO', bay: 'BA', gate: 'GA', gardens: 'GD', green: 'GR', grove: 'GV', heights: 'HT', heath: 'HE',
-  hill: 'HL', hills: 'HL', landing: 'LD', lane: 'LN', link: 'LI', manor: 'MR', mews: 'ME', mount: 'MT', park: 'PA', parade: 'PR',
-  point: 'PT', rise: 'RI', row: 'RO', square: 'SQ', terrace: 'TC', view: 'VW', villas: 'VI', walk: 'WK', circle: 'CI', common: 'CM',
+  hill: 'HL', hills: 'HL', landing: 'LD', lane: 'LN', ln: 'LN', link: 'LI', manor: 'MR', mews: 'ME', mount: 'MT', park: 'PA', parade: 'PR',
+  point: 'PT', rise: 'RI', row: 'RO', square: 'SQ', sq: 'SQ', terrace: 'TC', view: 'VW', villas: 'VI', walk: 'WK', circle: 'CI', cir: 'CI', common: 'CM',
   commons: 'CM', cove: 'CV', plaza: 'PZ', passage: 'PS', highway: 'HI', path: 'PH', glen: 'GL', ridge: 'RG',
 };
 
@@ -274,6 +285,7 @@ export function parseSearchIntent(q: string, now = Date.now()): SearchIntent {
       if (stop >= 0) used[stop] = true;
     }
   }
+  const checkstop = CHECKSTOP_WORDS.some(p => hasPhrase(words, p) >= 0);
   const topics = best ? [] : (Object.keys(TOPIC_WORDS) as Topic[]).filter(t => TOPIC_WORDS[t].filter(claim).length > 0);
   const question = ['why', 'what', 'whats', 'how', 'who', 'is'].includes(words[0] ?? '');
   // "north east", "northeast", "ne": said out loud or abbreviated, it's a quadrant.
@@ -337,7 +349,7 @@ export function parseSearchIntent(q: string, now = Date.now()): SearchIntent {
     }
   }
 
-  return { communities: communities.slice(0, 3), ...(quadrant ? { quadrant } : {}), time, topics, street, question, ...(landmark ? { landmark } : {}), ...(best ? { best } : {}), ...(town ? { town } : {}) };
+  return { communities: communities.slice(0, 3), ...(quadrant ? { quadrant } : {}), time, topics, street, question, ...(landmark ? { landmark } : {}), ...(best ? { best } : {}), ...(town ? { town } : {}), ...(checkstop ? { checkstop } : {}) };
 }
 
 /** "north east" on its own: a quadrant and nothing narrower. */
@@ -472,10 +484,17 @@ export function streetLookupUrls(street: StreetGuess): string[] {
   const fuzzy = `address like '% ${stem}%${street.suffix ? ` ${street.suffix} ` : ''}%'`;
   const url = (where: string) => `${ASSESSMENTS}?$select=address,comm_name&$group=address,comm_name&$limit=200&$where=${encodeURIComponent(where)}`;
   // A bare word gets no typo pass: "% DOWNST%" would find a street nobody meant.
-  return !street.bare && stem.length >= 5 && stem !== name ? [url(exact), url(fuzzy)] : [url(exact)];
+  const urls = !street.bare && stem.length >= 5 && stem !== name ? [url(exact), url(fuzzy)] : [url(exact)];
+  // A newer "X Place" may not be on the register yet while X Close and X Road are: same name, any suffix, still names the community.
+  if (street.suffix && !street.bare) urls.push(url(`address like '% ${name} %'`));
+  return urls;
 }
 
-export interface StreetAnswer { street: string; community: string; quadrant?: string; addresses: number }
+export interface StreetAnswer {
+  street: string; community: string; quadrant?: string; addresses: number;
+  /** The typed street isn't on the register, but streets with the same name and another suffix are (all in this community). */
+  sameNameOnly?: boolean;
+}
 
 /** "CL" → "Close": the register abbreviates, people don't. */
 const SUFFIX_WORD: Record<string, string> = {
@@ -516,7 +535,12 @@ export function summarizeStreetRows(rows: Array<{ address?: string; comm_name?: 
   if (street.bare && distance(name) !== 0) return null;
   const community = [...row.comm.entries()].sort((a, b) => b[1] - a[1])[0][0];
   const quadrant = name.split(' ').pop();
-  return { street: titleRegistry(name), community: titleRegistry(community), ...(quadrant && QUADRANTS.has(quadrant.toLowerCase()) ? { quadrant } : {}), addresses: row.n };
+  // Same name, other suffix ("X CL NW" for "X Place"): only the community carries over.
+  const parts = name.split(' ');
+  const suffixOf = (p: string[]) => (QUADRANTS.has(p[p.length - 1]?.toLowerCase()) ? p[p.length - 2] : p[p.length - 1]);
+  const sameNameOnly = Boolean(street.suffix && distance(name) === 0 && suffixOf(parts) !== street.suffix);
+  if (sameNameOnly && new Set(ranked.filter(([n]) => distance(n) === 0).flatMap(([, r]) => [...r.comm.keys()])).size > 1) return null;
+  return { street: titleRegistry(name), community: titleRegistry(community), ...(quadrant && QUADRANTS.has(quadrant.toLowerCase()) ? { quadrant } : {}), addresses: row.n, ...(sameNameOnly ? { sameNameOnly } : {}) };
 }
 
 /** The bundled community for a registry name, when it's one we know. */

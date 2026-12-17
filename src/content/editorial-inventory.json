@@ -40492,15 +40492,18 @@
       "slug": "toppler-bowl",
       "name": "Toppler Bowl",
       "title": "Toppler Bowl",
-      "summary": "A Calgary bowling centre.",
-      "description": "Toppler Bowl is a bowling centre in Calgary. Prices, hours and bookings can change, so confirm the details on their official website.",
+      "summary": "16 lanes of 5-pin bowling on Fairmount Drive SE, with glow bowling and bumper bowling for kids.",
+      "description": "Toppler Bowl has 16 lanes of 5-pin bowling on Fairmount Drive SE, with glow bowling on Friday evenings and weekends, bumper bowling, a snack bar, leagues and birthday parties. Public hours shift around group bookings, so call 403-255-0101 to reserve.",
       "categories": [
         "recreation",
         "family"
       ],
       "tags": [
         "things-to-do",
-        "bowling-centre"
+        "bowling-centre",
+        "bowling",
+        "5-pin bowling",
+        "glow bowling"
       ],
       "address": "7640 Fairmount Drive SE, Calgary, AB",
       "website": "https://topplerbowl.com/",
@@ -40527,8 +40530,469 @@
       "status": "published",
       "verification": "source-checked",
       "verifiedAt": "2026-11-24T13:30:00-06:00",
-      "updatedAt": "2026-11-24T13:30:00-06:00",
-      "awaitingClaim": true
+      "updatedAt": "2026-12-17T17:30:00-06:00",
+      "awaitingClaim": true,
+      "phone": "403-255-0101"
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-17T17:30:00-06:00",
+      "updatedAt": "2026-12-17T17:30:00-06:00",
+      "id": "biz-splitsville-highfield",
+      "slug": "splitsville-highfield",
+      "name": "Splitsville Highfield",
+      "title": "Splitsville Highfield",
+      "summary": "10-pin bowling on 30 lanes in SE Calgary, plus an arcade, pool, mini golf and a golf simulator.",
+      "description": "Splitsville Highfield is one of Calgary's biggest bowling centres: 30 lanes of 10-pin, including VIP lanes, with an arcade, pool tables, mini golf and a golf simulator in the same building. Splitsville runs bowling, an arcade and food and drinks to the lane. Lane prices and availability change, so book or check on their website before a group outing.",
+      "categories": [
+        "recreation",
+        "family"
+      ],
+      "tags": [
+        "search-gap",
+        "organization",
+        "bowling",
+        "10-pin bowling",
+        "arcade",
+        "mini golf",
+        "things to do"
+      ],
+      "address": "1130 42 Avenue SE, Calgary, AB T2G 1Z4",
+      "website": "https://www.splitsvillebowl.ca/calgary-highfield",
+      "sources": [
+        {
+          "name": "Splitsville Highfield official website",
+          "url": "https://www.splitsvillebowl.ca/calgary-highfield",
+          "kind": "official",
+          "retrievedAt": "2026-12-17T17:30:00-06:00"
+        }
+      ],
+      "images": [],
+      "socials": {
+        "website": "https://www.splitsvillebowl.ca/calgary-highfield"
+      },
+      "services": [
+        "10-pin bowling",
+        "VIP lanes",
+        "Arcade",
+        "Mini golf",
+        "Golf simulator",
+        "Parties and group bookings"
+      ],
+      "hours": {
+        "Monday": "10 a.m.–11 p.m.",
+        "Tuesday": "10 a.m.–11 p.m.",
+        "Wednesday": "10 a.m.–midnight",
+        "Thursday": "10 a.m.–midnight",
+        "Friday": "10 a.m.–1 a.m.",
+        "Saturday": "10 a.m.–1 a.m.",
+        "Sunday": "10 a.m.–11 p.m."
+      }
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-17T17:30:00-06:00",
+      "updatedAt": "2026-12-17T17:30:00-06:00",
+      "id": "biz-splitsville-meridian",
+      "slug": "splitsville-meridian",
+      "name": "Splitsville Meridian",
+      "title": "Splitsville Meridian",
+      "summary": "10-pin bowling on 30 lanes in NE Calgary, with glow bowling, an arcade and food to the lane.",
+      "description": "Splitsville Meridian has 30 lanes of 10-pin bowling on 5 Avenue NE, with glow bowling, an arcade and food and drinks brought to your lane. It's a go-to for birthday parties and work nights out in the northeast. Check their website for lane prices and booking.",
+      "categories": [
+        "recreation",
+        "family"
+      ],
+      "tags": [
+        "search-gap",
+        "organization",
+        "bowling",
+        "10-pin bowling",
+        "glow bowling",
+        "arcade",
+        "things to do"
+      ],
+      "address": "2916 5 Avenue NE, Calgary, AB T2A 6K4",
+      "website": "https://www.splitsvillebowl.ca/calgary-meridian",
+      "sources": [
+        {
+          "name": "Splitsville Meridian official website",
+          "url": "https://www.splitsvillebowl.ca/calgary-meridian",
+          "kind": "official",
+          "retrievedAt": "2026-12-17T17:30:00-06:00"
+        }
+      ],
+      "images": [],
+      "socials": {
+        "website": "https://www.splitsvillebowl.ca/calgary-meridian"
+      },
+      "services": [
+        "10-pin bowling",
+        "Glow bowling",
+        "Arcade",
+        "Parties and group bookings"
+      ],
+      "hours": {
+        "Monday": "10 a.m.–11 p.m.",
+        "Tuesday": "10 a.m.–11 p.m.",
+        "Wednesday": "10 a.m.–midnight",
+        "Thursday": "10 a.m.–midnight",
+        "Friday": "10 a.m.–1 a.m.",
+        "Saturday": "10 a.m.–1 a.m.",
+        "Sunday": "10 a.m.–11 p.m."
+      }
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-17T17:30:00-06:00",
+      "updatedAt": "2026-12-17T17:30:00-06:00",
+      "id": "biz-splitsville-creekside",
+      "slug": "splitsville-creekside",
+      "name": "Splitsville Creekside",
+      "title": "Splitsville Creekside",
+      "summary": "10-pin bowling on 18 lanes in Creekside Shopping Centre, NW Calgary, with glow bowling and an arcade.",
+      "description": "Splitsville Creekside is the north end's bowling spot: 18 lanes of 10-pin in Creekside Shopping Centre on Symons Valley Road NW, with glow bowling, an arcade and food and drinks. Check their website for lane prices and booking.",
+      "categories": [
+        "recreation",
+        "family"
+      ],
+      "tags": [
+        "search-gap",
+        "organization",
+        "bowling",
+        "10-pin bowling",
+        "glow bowling",
+        "arcade",
+        "things to do"
+      ],
+      "address": "#120, 12330 Symons Valley Road NW, Calgary, AB T3P 0A3",
+      "website": "https://www.splitsvillebowl.ca/calgary-creekside",
+      "sources": [
+        {
+          "name": "Splitsville Creekside official website",
+          "url": "https://www.splitsvillebowl.ca/calgary-creekside",
+          "kind": "official",
+          "retrievedAt": "2026-12-17T17:30:00-06:00"
+        }
+      ],
+      "images": [],
+      "socials": {
+        "website": "https://www.splitsvillebowl.ca/calgary-creekside"
+      },
+      "services": [
+        "10-pin bowling",
+        "Glow bowling",
+        "Arcade",
+        "Parties and group bookings"
+      ],
+      "hours": {
+        "Monday": "10 a.m.–11 p.m.",
+        "Tuesday": "10 a.m.–11 p.m.",
+        "Wednesday": "10 a.m.–midnight",
+        "Thursday": "10 a.m.–midnight",
+        "Friday": "10 a.m.–1 a.m.",
+        "Saturday": "10 a.m.–1 a.m.",
+        "Sunday": "10 a.m.–11 p.m."
+      }
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-17T17:30:00-06:00",
+      "updatedAt": "2026-12-17T17:30:00-06:00",
+      "id": "biz-splitsville-glamorgan",
+      "slug": "splitsville-glamorgan",
+      "name": "Splitsville Glamorgan",
+      "title": "Splitsville Glamorgan",
+      "summary": "10-pin and 5-pin bowling in Glamorgan Shopping Centre, SW Calgary, with an arcade and pool.",
+      "description": "Splitsville Glamorgan in Glamorgan Shopping Centre on Richmond Road SW offers both 10-pin and 5-pin bowling, an arcade, pool tables, and food and drinks. Parking is free at the centre. Check their website for lane prices and booking.",
+      "categories": [
+        "recreation",
+        "family"
+      ],
+      "tags": [
+        "search-gap",
+        "organization",
+        "bowling",
+        "10-pin bowling",
+        "5-pin bowling",
+        "arcade",
+        "things to do"
+      ],
+      "address": "11-3919 Richmond Road SW, Calgary, AB T3E 4P2",
+      "website": "https://www.splitsvillebowl.ca/calgary-glamorgan",
+      "sources": [
+        {
+          "name": "Splitsville Glamorgan official website",
+          "url": "https://www.splitsvillebowl.ca/calgary-glamorgan",
+          "kind": "official",
+          "retrievedAt": "2026-12-17T17:30:00-06:00"
+        }
+      ],
+      "images": [],
+      "socials": {
+        "website": "https://www.splitsvillebowl.ca/calgary-glamorgan"
+      },
+      "services": [
+        "10-pin bowling",
+        "5-pin bowling",
+        "Arcade",
+        "Pool",
+        "Parties and group bookings"
+      ],
+      "hours": {
+        "Monday": "10 a.m.–11 p.m.",
+        "Tuesday": "10 a.m.–11 p.m.",
+        "Wednesday": "10 a.m.–midnight",
+        "Thursday": "10 a.m.–midnight",
+        "Friday": "10 a.m.–1 a.m.",
+        "Saturday": "10 a.m.–1 a.m.",
+        "Sunday": "10 a.m.–11 p.m."
+      }
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-17T17:30:00-06:00",
+      "updatedAt": "2026-12-17T17:30:00-06:00",
+      "id": "biz-splitsville-legacy",
+      "slug": "splitsville-legacy",
+      "name": "Splitsville Legacy",
+      "title": "Splitsville Legacy",
+      "summary": "10-pin bowling with VIP lanes at Township Shopping Centre in deep south Calgary, plus an arcade.",
+      "description": "Splitsville Legacy sits in Township Shopping Centre on Longview Common SE, serving the far south (Legacy, Walden, Silverado). It has 10-pin bowling with VIP lanes, an arcade, and food and drinks. Check their website for lane prices and booking.",
+      "categories": [
+        "recreation",
+        "family"
+      ],
+      "tags": [
+        "search-gap",
+        "organization",
+        "bowling",
+        "10-pin bowling",
+        "arcade",
+        "things to do"
+      ],
+      "address": "720-80 Longview Common SE, Calgary, AB T2X 4S7",
+      "website": "https://www.splitsvillebowl.ca/calgary-legacy",
+      "sources": [
+        {
+          "name": "Splitsville Legacy official website",
+          "url": "https://www.splitsvillebowl.ca/calgary-legacy",
+          "kind": "official",
+          "retrievedAt": "2026-12-17T17:30:00-06:00"
+        }
+      ],
+      "images": [],
+      "socials": {
+        "website": "https://www.splitsvillebowl.ca/calgary-legacy"
+      },
+      "services": [
+        "10-pin bowling",
+        "VIP lanes",
+        "Arcade",
+        "Parties and group bookings"
+      ],
+      "hours": {
+        "Monday": "10 a.m.–11 p.m.",
+        "Tuesday": "10 a.m.–11 p.m.",
+        "Wednesday": "10 a.m.–midnight",
+        "Thursday": "10 a.m.–midnight",
+        "Friday": "10 a.m.–1 a.m.",
+        "Saturday": "10 a.m.–1 a.m.",
+        "Sunday": "10 a.m.–11 p.m."
+      }
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-17T17:30:00-06:00",
+      "updatedAt": "2026-12-17T17:30:00-06:00",
+      "id": "biz-powerplay-southcentre",
+      "slug": "powerplay-southcentre",
+      "name": "PowerPlay Southcentre",
+      "title": "PowerPlay Southcentre",
+      "summary": "Bowling lanes, an arcade and a full bar at PowerPlay in Southcentre Mall.",
+      "description": "PowerPlay at Southcentre Mall pairs a movie theatre with bowling lanes, an arcade and a full bar with snacks and craft drinks. Lanes are booked by the hour (from $55 weekdays before 5 p.m. to $70 on weekends, shoes $5), so it suits a group night out. Prices and hours change; check their website before you go.",
+      "categories": [
+        "recreation",
+        "nightlife"
+      ],
+      "tags": [
+        "search-gap",
+        "organization",
+        "bowling",
+        "arcade",
+        "licensed",
+        "things to do",
+        "date night"
+      ],
+      "address": "100 Anderson Road SE, Calgary, AB T2J 3V1",
+      "website": "https://www.powerplay.ca/bowling",
+      "sources": [
+        {
+          "name": "PowerPlay Southcentre official website",
+          "url": "https://www.powerplay.ca/bowling",
+          "kind": "official",
+          "retrievedAt": "2026-12-17T17:30:00-06:00"
+        }
+      ],
+      "images": [],
+      "socials": {
+        "website": "https://www.powerplay.ca/bowling"
+      },
+      "services": [
+        "Bowling",
+        "Arcade",
+        "Full bar",
+        "Movies",
+        "Group bookings"
+      ],
+      "email": "elevate@powerplay.ca",
+      "hours": {
+        "Monday": "11 a.m.–11 p.m.",
+        "Tuesday": "11 a.m.–11 p.m.",
+        "Wednesday": "11 a.m.–11 p.m.",
+        "Thursday": "11 a.m.–11 p.m.",
+        "Friday": "10 a.m.–12:30 a.m.",
+        "Saturday": "10 a.m.–12:30 a.m.",
+        "Sunday": "10 a.m.–10 p.m."
+      }
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-17T17:30:00-06:00",
+      "updatedAt": "2026-12-17T17:30:00-06:00",
+      "id": "biz-national-on-10th-bowling",
+      "slug": "national-on-10th-bowling",
+      "name": "National on 10th Bowling",
+      "title": "National on 10th Bowling",
+      "summary": "An 8-lane bowling alley in the basement of National on 10th, a Beltline bar with arcade games and a full menu.",
+      "description": "Downstairs at National on 10th in the Beltline is an 8-lane bowling alley with arcade games, music and the bar's full food and drink menu. Lanes are $60 an hour (up to 8 people) plus $5 shoes. Book by text at 403-650-1045 or on their website.",
+      "categories": [
+        "recreation",
+        "nightlife"
+      ],
+      "tags": [
+        "search-gap",
+        "organization",
+        "bowling",
+        "arcade",
+        "licensed",
+        "bar",
+        "things to do",
+        "date night"
+      ],
+      "address": "341 10 Avenue SW, Calgary, AB T2R 0A5",
+      "website": "https://www.ntnl.ca/bowling-10th",
+      "sources": [
+        {
+          "name": "National on 10th Bowling official website",
+          "url": "https://www.ntnl.ca/bowling-10th",
+          "kind": "official",
+          "retrievedAt": "2026-12-17T17:30:00-06:00"
+        }
+      ],
+      "images": [],
+      "socials": {
+        "website": "https://www.ntnl.ca/bowling-10th"
+      },
+      "services": [
+        "Bowling",
+        "Arcade games",
+        "Food and drinks",
+        "Group bookings"
+      ],
+      "phone": "403-650-1045",
+      "email": "INFO10th@NTNL.CA",
+      "neighbourhood": "Beltline",
+      "hours": {
+        "Monday": "11 a.m.–midnight",
+        "Tuesday": "11 a.m.–midnight",
+        "Wednesday": "11 a.m.–midnight",
+        "Thursday": "11 a.m.–1 a.m.",
+        "Friday": "11 a.m.–late",
+        "Saturday": "Noon–late",
+        "Sunday": "Noon–late"
+      }
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-17T17:30:00-06:00",
+      "updatedAt": "2026-12-17T17:30:00-06:00",
+      "id": "biz-the-banquet-mahogany",
+      "slug": "the-banquet-mahogany",
+      "name": "The Banquet Mahogany",
+      "title": "The Banquet Mahogany",
+      "summary": "Bowling lanes at The Banquet in Mahogany, SE Calgary, with $2-an-hour bowling all day Mondays.",
+      "description": "The Banquet in Mahogany has bowling lanes priced per lane by the hour: $2 an hour all day Monday (walk-in, $2 shoes), $39.99 an hour Tuesday to Thursday before 4 p.m., and $59.99 an hour evenings and weekends. Prices change, so check their website before you go.",
+      "categories": [
+        "recreation",
+        "family"
+      ],
+      "tags": [
+        "search-gap",
+        "organization",
+        "bowling",
+        "things to do",
+        "cheap eats"
+      ],
+      "address": "#1000, 80 Mahogany Road SE, Calgary, AB T3M 3K9",
+      "website": "https://thebanquetbar.com/calgary-mahogany/games/bowling/",
+      "sources": [
+        {
+          "name": "The Banquet Mahogany official website",
+          "url": "https://thebanquetbar.com/calgary-mahogany/games/bowling/",
+          "kind": "official",
+          "retrievedAt": "2026-12-17T17:30:00-06:00"
+        }
+      ],
+      "images": [],
+      "socials": {
+        "website": "https://thebanquetbar.com/calgary-mahogany/games/bowling/"
+      },
+      "services": [
+        "Bowling",
+        "Group bookings"
+      ],
+      "neighbourhood": "Mahogany"
     },
     {
       "id": "biz-blox-arts-centre",

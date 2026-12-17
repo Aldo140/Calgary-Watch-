@@ -90,9 +90,10 @@ test('reports are narrowed by place, topic and time', () => {
 
 test('street lookup forgives a typo and names the community', () => {
   const urls = streetLookupUrls(parseSearchIntent('coppersome close', NOW).street!);
-  assert.equal(urls.length, 2);
+  assert.equal(urls.length, 3);
   assert.match(decodeURIComponent(urls[0]), /address like '% COPPERSOME CL %'/);
   assert.match(decodeURIComponent(urls[1]), /address like '% COPPERS% CL %'/);
+  assert.match(decodeURIComponent(urls[2]), /address like '% COPPERSOME %'/, 'last: the same name with any suffix');
   const answer = summarizeStreetRows([
     { address: '12 COPPERSTONE CL SE', comm_name: 'COPPERFIELD' },
     { address: '14 COPPERSTONE CL SE', comm_name: 'COPPERFIELD' },
@@ -188,4 +189,36 @@ test('Nov 12 admin terms: postal codes, quadrant slips, towns, the city, quadran
 test('two plain words aren’t a street just because one starts like a community', () => {
   assert.equal(parseSearchIntent('apple expert', NOW).street, null);
   assert.equal(parseSearchIntent('copperstone', NOW).street?.likely?.community.name, 'Copperfield');
+});
+
+test('Dec 2026 search demand: a street the register lacks still names its community from same-name streets', () => {
+  const street = parseSearchIntent('10 hollyhock place nw', NOW).street!;
+  assert.equal(street.suffix, 'PL');
+  const answer = summarizeStreetRows([
+    { address: '100 HOLLYHOCK CL NW', comm_name: 'SAGE HILL' },
+    { address: '12 HOLLYHOCK CI NW', comm_name: 'SAGE HILL' },
+    { address: '40 HOLLYHOCK RD NW', comm_name: 'SAGE HILL' },
+  ], street);
+  assert.equal(answer?.community, 'Sage Hill');
+  assert.equal(answer?.sameNameOnly, true);
+  // Same name in two communities: no guess.
+  assert.equal(summarizeStreetRows([
+    { address: '1 ELM CL NW', comm_name: 'VARSITY' }, { address: '2 ELM RD SE', comm_name: 'OGDEN' },
+  ], parseSearchIntent('elm place nw', NOW).street!), null);
+});
+
+test('Dec 2026 search demand: checkstops, road blocks, hospitals and campuses get answers', () => {
+  const check = parseSearchIntent('check stops', NOW);
+  assert.ok(check.checkstop);
+  assert.ok(check.topics.includes('police') && check.topics.includes('traffic'));
+  assert.ok(parseSearchIntent('checkstops tonight', NOW).checkstop);
+  assert.ok(parseSearchIntent('road block on 16 ave', NOW).topics.includes('traffic'));
+  assert.ok(parseSearchIntent('gunshots last night', NOW).topics.includes('crime'));
+  assert.equal(parseSearchIntent('sait', NOW).landmark?.name, 'SAIT');
+  assert.equal(parseSearchIntent('foothills hospital', NOW).landmark?.name, 'Foothills Medical Centre');
+  assert.equal(parseSearchIntent('oval', NOW).landmark?.name, 'Olympic Oval');
+  assert.equal(parseSearchIntent('hollyhock sq', NOW).street?.suffix, 'SQ');
+  // Words that only look alike stay what they were.
+  assert.equal(parseSearchIntent('highwood', NOW).landmark, undefined);
+  assert.ok(!parseSearchIntent('banff trail', NOW).checkstop);
 });

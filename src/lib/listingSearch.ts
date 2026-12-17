@@ -67,6 +67,7 @@ const SYNONYMS: Record<string, string[]> = {
   sport: ['sports', 'game', 'hockey', 'football', 'soccer'], hockey: ['flames', 'hitmen', 'wranglers'], football: ['stampeders'],
   talk: ['lecture', 'learning', 'workshop'], workshop: ['class', 'learning'], class: ['workshop'],
   // Admin Search demand, Nov 2026: seasonal words people type that listings spell another way.
+  hanukkah: ['chanukah', 'hanukah'], chanukah: ['hanukkah', 'hanukah'], hanukah: ['hanukkah', 'chanukah'], chanukkah: ['chanukah', 'hanukkah'],
   christmas: ['holiday', 'festive', 'santa'], holiday: ['christmas', 'festive'], festive: ['christmas', 'holiday'],
   // Admin Search demand, Nov 25: clinics people look for by the job, not the clinic's word for it.
   optometrist: ['optometry', 'optician', 'eyewear'], optometry: ['optometrist'], optician: ['optometrist', 'eyewear'],

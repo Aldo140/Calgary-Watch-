@@ -51,7 +51,11 @@ const PER_GROUP = 6;
 function detail(e: DiscoveryEntity) {
   const place = e.kind === 'event' || e.kind === 'market' || e.kind === 'business' ? e.neighbourhood || e.venue || e.address
     : e.kind === 'neighbourhood' ? `${e.quadrant} Calgary` : null;
-  const date = e.kind === 'event' && e.start ? when.format(new Date(e.start)) : null;
+  // A run that started weeks ago ("Visits with Santa", Nov 13 to Dec 24) reads as on now, not as a past date.
+  const start = e.kind === 'event' && e.start ? Date.parse(e.start) : NaN;
+  const end = e.kind === 'event' && e.end ? Date.parse(e.end) : NaN;
+  const running = start < Date.now() && end > Date.now() && end - start > 36 * 3_600_000;
+  const date = running ? `On now, until ${when.format(new Date(end))}` : Number.isFinite(start) ? when.format(new Date(start)) : null;
   return { place, date };
 }
 
@@ -182,7 +186,7 @@ export function SearchBoard({ q, intent, now, groups, resultCount, answers, part
                     <li key={b.to}>
                       <Link to={b.to} className="sx-result">
                         <span className="sx-thumb sx-thumb-best" aria-hidden="true"><Trophy size={26} /></span>
-                        <span className="sx-result-copy"><span className="sx-kind sx-kind-best">List</span><strong>{b.label}</strong><small>{b.note}</small></span>
+                        <span className="sx-result-copy"><span className="sx-kind sx-kind-best">{b.to.startsWith('/best') ? 'List' : 'Section'}</span><strong>{b.label}</strong><small>{b.note}</small></span>
                         <ArrowUpRight size={20} aria-hidden="true" className="sx-arrow" />
                       </Link>
                     </li>
@@ -286,7 +290,9 @@ function Thumb({ e, big = false }: { e: DiscoveryEntity; big?: boolean }) {
   const img = broken ? undefined : imageOf(e);
   if (img) return <span className={`sx-thumb${big ? ' is-big' : ''}`}><img src={img.src} alt="" loading="lazy" onError={() => setBroken(true)} /></span>;
   if (e.kind === 'event' && e.start) {
-    const parts = Object.fromEntries(when.formatToParts(new Date(e.start)).map(p => [p.type, p.value]));
+    // A long run already under way shows today's date, so the tile never shows a day that's gone.
+    const runningSince = Date.parse(e.start) < Date.now() && e.end && Date.parse(e.end) > Date.now();
+    const parts = Object.fromEntries(when.formatToParts(runningSince ? new Date() : new Date(e.start)).map(p => [p.type, p.value]));
     return <span className={`sx-thumb sx-thumb-date${big ? ' is-big' : ''}`} aria-hidden="true"><small>{parts.weekday}</small><b>{parts.day}</b><small>{parts.month}</small></span>;
   }
   return <span className={`sx-thumb sx-thumb-${e.kind}${big ? ' is-big' : ''}`} aria-hidden="true">{KIND_ICON[e.kind]}</span>;

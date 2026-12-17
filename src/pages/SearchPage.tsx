@@ -11,6 +11,7 @@ import { bestPicks, nearbyListings, searchListings, serviceFor } from '../lib/li
 import { answerCount, bareStreetGuess, normalizeWords, parseSearchIntent, quadrantOnly } from '../lib/searchIntent';
 import { useStreetLookup } from '../hooks/useStreetLookup';
 import { recordSearch } from '../lib/searchDemand';
+import { sectionsFor } from '../lib/searchSections';
 import { offersForSearch } from '../lib/communityOffers';
 import { POPULAR_VIA, TRENDING, popularHref, primeByDemand } from '../lib/searchTrends';
 import { BEST_CATEGORIES, type BestCategory } from '../content/bestOf';
@@ -66,16 +67,21 @@ export default function SearchPage() {
     const found = searchListings(discoveryRepository.claimable().filter(awaitingOwner), [], q, new Date(now));
     return found.partial ? [] : Object.values(found.groups).flat().filter((e): e is NonNullable<typeof e> => Boolean(e)).slice(0, 24);
   }, [q, now, all]);
+  const intentRaw = useMemo(() => parseSearchIntent(q, now), [q, now]);
   // An exact white-pages hit ("908 17 ave sw #212") beats listings that only match some of the words.
-  const results = useMemo(() => ranked.partial && directory.length ? { ...ranked, groups: {}, total: 0, partial: false } : ranked, [ranked, directory.length]);
+  // So does a street or postal code: "5732 18 ave ne" half-matching "Bridgeland-Riverside" on "ave" is noise.
+  const results = useMemo(() => ranked.partial && (directory.length || intentRaw.street || intentRaw.postal) ? { ...ranked, groups: {}, total: 0, partial: false } : ranked, [ranked, directory.length, intentRaw]);
   const parsed = useMemo(() => {
-    const p = parseSearchIntent(q, now);
+    const p = intentRaw;
     // "plumber", "mechanic", "snow removal" with no listing of our own: answer it like
     // "best plumbers" (the Local service and where to look) instead of an empty page.
     return !p.best && !p.topics.length && !p.communities.length && (!results.total || results.partial) && serviceFor(q) ? { ...p, best: { thing: q } } : p;
-  }, [q, now, results.total, results.partial]);
+  }, [q, intentRaw, results.total, results.partial]);
   const bestMatches = useMemo(() => bestForQuery(q), [q]);
-  const bestLists = useMemo(() => bestMatches.map(c => ({ to: bestPath(c), label: bestLabel(c), note: bestNote(c) })), [bestMatches]);
+  const bestLists = useMemo(() => [
+    ...bestMatches.map(c => ({ to: bestPath(c), label: bestLabel(c), note: bestNote(c) })),
+    ...sectionsFor(q, parsed.communities.length > 0),
+  ], [bestMatches, q, parsed.communities.length]);
   // "plumber", "window cleaning": a service list answers as a decision, Pick first (src/components/picks).
   // Community partner promos, only for searches about their topics.
   const offers = useMemo(() => offersForSearch(all, q, now), [all, q, now]);

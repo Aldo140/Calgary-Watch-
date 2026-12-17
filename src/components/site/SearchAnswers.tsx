@@ -234,7 +234,7 @@ function LandmarkCard({ landmark, reports, boundaries, now }: { landmark: Landma
         <p className="cw-answer-lead"><b>{landmark.address}</b>, between {names}.</p>
         <div className="cw-answer-actions">
           {near[0] ? <Link className="cw-answer-primary" to={`/map?area=${near[0].slug}`}>See the area on the live map <ArrowUpRight size={16} aria-hidden="true" /></Link> : null}
-          <a href={landmark.url} target="_blank" rel="noopener noreferrer">Hours and programs ↗</a>
+          <a href={landmark.url} target="_blank" rel="noopener noreferrer">Their website ↗</a>
           {near.map(n => <Link key={n.slug} to={`/search?q=${encodeURIComponent(n.community.name.toLowerCase())}`}>{n.community.name}</Link>)}
         </div>
       </div>
@@ -251,15 +251,17 @@ function StreetCard({ street, reports, now }: { street: StreetGuess; reports: La
   const found = answer ? communityByName(answer.community) : undefined;
   const hood = found ?? street.likely;
   const name = found?.community.name ?? answer?.community ?? street.likely?.community.name;
-  const corrected = answer && !answer.street.toUpperCase().startsWith(street.name);
+  const corrected = answer && !answer.sameNameOnly && !answer.street.toUpperCase().startsWith(street.name);
+  const title = (w: string) => w.toLowerCase().replace(/\b\p{Ll}/gu, ch => ch.toUpperCase());
   const houseLabel = street.houseNumber ? `${street.houseNumber} ` : '';
   return (
     <section className="cw-answer cw-answer-street">
       <div className="cw-answer-head">
         <p className="cw-answer-eyebrow"><Signpost size={15} aria-hidden="true" /> Street{corrected ? ` · closest match for “${street.typed}”` : ''}</p>
-        <h2>{houseLabel}{answer?.street ?? street.typed}</h2>
+        <h2>{houseLabel}{answer && !answer.sameNameOnly ? answer.street : street.typed}</h2>
         <p className="cw-answer-lead" aria-live="polite">
           {status === 'loading' ? <>Looking it up in the City’s address register…</>
+            : answer?.sameNameOnly ? <>{title(street.name)} streets are in <b>{name}</b>{answer.quadrant ? ` (${answer.quadrant})` : ''}. The City’s register doesn’t list {street.typed} itself yet, which is common on newer streets.</>
             : answer ? <>is in <b>{name}</b>{answer.quadrant ? ` (${answer.quadrant})` : ''}, {answer.addresses} {answer.addresses === 1 ? 'address' : 'addresses'} on the City’s register.</>
             : name ? <>Streets named like this are in <b>{name}</b>. We couldn’t confirm the exact street, so check the spelling.</>
             : <>We couldn’t find that street on the City’s address register. Check the spelling, or try the neighbourhood name.</>}
@@ -284,6 +286,8 @@ function StreetReports({ hood, reports, now }: { hood: CommunityMatch; reports: 
 
 /* ── Citywide: "yesterday police", "lockdowns" ─────────────────── */
 
+const CHECKSTOP_NOTE = 'Police don’t publish where Checkstops will be ahead of time. What we can show is what police, the City and neighbours have posted, newest first.';
+
 const EXPLAIN: Partial<Record<Topic, string>> = {
   helicopter: 'A police helicopter (HAWCS) circling usually means officers are searching for someone or following a vehicle. When police share what it was, it shows up here.',
   lockdown: 'Schools go into lockdown or hold-and-secure when police ask them to. Police and the school boards post when it’s lifted.',
@@ -293,7 +297,7 @@ const EXPLAIN: Partial<Record<Topic, string>> = {
 function CitywideCard({ intent, reports, now }: { intent: SearchIntent; reports: LatestReports; now: number }) {
   const answer = useMemo(() => reportsForIntent(reports.incidents, intent, now, undefined, 8), [reports.incidents, intent, now]);
   const safety = intent.topics.some(t => t === 'police' || t === 'helicopter' || t === 'lockdown' || t === 'crime' || t === 'fire');
-  const explain = intent.topics.map(t => EXPLAIN[t]).find(Boolean) ?? (intent.question && safety ? EXPLAIN.police : undefined);
+  const explain = intent.checkstop ? CHECKSTOP_NOTE : intent.topics.map(t => EXPLAIN[t]).find(Boolean) ?? (intent.question && safety ? EXPLAIN.police : undefined);
   const what = intent.city ? 'All of Calgary' : intent.topics.length ? topicLabel(intent.topics) : 'Everything reported';
   return (
     <section className="cw-answer cw-answer-city">

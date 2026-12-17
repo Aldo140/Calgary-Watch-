@@ -44380,6 +44380,57 @@
       "socials": {
         "website": "https://albertamountainair.com/"
       }
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-17T15:25:00-06:00",
+      "updatedAt": "2026-12-17T15:25:00-06:00",
+      "id": "biz-chai-spice",
+      "slug": "chai-spice",
+      "name": "Chai Spice",
+      "title": "Chai Spice",
+      "summary": "Calgary-based masala chai company: five loose leaf blends made with whole spices and no added sugar, sold online in 50 g and 125 g pouches, plus a chai strainer and bundles.",
+      "description": "Chai Spice makes authentic masala chai from Calgary. There are five loose leaf blends, all with whole spices and zero added sugar: Cutting (the classic, with cardamom and ginger), Kadak (bold and strong), Rose Patti (a fragrant rose twist), Taprri (refreshing fennel) and Ayur Shakti (golden and caffeine-free). Pouches come in 50 g and 125 g sizes, and mixing several 125 g pouches into a bundle brings the price down. A pouch or two with a chai strainer makes a cozy local gift for a tea lover. Orders are placed online, with free shipping over $38.",
+      "categories": [
+        "shopping"
+      ],
+      "tags": [
+        "masala chai",
+        "loose leaf tea",
+        "tea",
+        "gifts",
+        "valentine's gifts",
+        "made in calgary",
+        "online shop"
+      ],
+      "address": "Calgary, AB",
+      "website": "https://www.chaispice.ca/",
+      "sources": [
+        {
+          "name": "Chai Spice",
+          "url": "https://www.chaispice.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-17T15:25:00-06:00"
+        }
+      ],
+      "images": [],
+      "socials": {
+        "website": "https://www.chaispice.ca/",
+        "instagram": "https://www.instagram.com/thechaispiceofficial"
+      },
+      "services": [
+        "Loose leaf masala chai",
+        "Caffeine-free chai",
+        "Chai bundles",
+        "Chai strainer",
+        "Online ordering"
+      ],
+      "email": "contact@chaispice.ca"
     }
   ]
 }

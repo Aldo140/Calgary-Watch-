@@ -319,9 +319,9 @@ export async function crosspostFacebook(db: Firestore, now: number, log: Log): P
   for (const doc of recent.docs) {
     const p = doc.data() as OpsPost & { fbVideoId?: string | null; fbPostId?: string | null; fbAttempts?: number; fbError?: string | null };
     const fb = brandKit(p.brand).facebook;
-    // Viral reels go up as Page Reels; Arctos educational carousels ("-edu-" ids) as photo posts.
+    // Viral reels go up as Page Reels; Arctos educational and "Steal this" carousels ("-edu-"/"-steal-" ids) as photo posts.
     const reel = !!p.videoUrl && p.id.includes('-viral-');
-    const photos = !p.videoUrl && p.id.includes('-edu-') && !!(p.imageUrls?.length || p.imageUrl);
+    const photos = !p.videoUrl && (p.id.includes('-edu-') || p.id.includes('-steal-')) && !!(p.imageUrls?.length || p.imageUrl);
     if (!fb || !(reel || photos) || p.fbVideoId || p.fbPostId || (p.fbAttempts ?? 0) >= 3) continue;
     const token = process.env[fb.tokenEnv];
     if (!token) { log(`facebook: ${fb.tokenEnv} not set; ${p.id} not cross-posted.`); continue; }

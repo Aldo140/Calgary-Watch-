@@ -43739,12 +43739,12 @@
         }
       ],
       "claimed": false,
-      "partner": false,
+      "partner": true,
       "editorialSelection": false,
       "status": "published",
       "verification": "source-checked",
       "verifiedAt": "2026-12-16T09:20:00-06:00",
-      "updatedAt": "2026-12-16T09:20:00-06:00",
+      "updatedAt": "2026-12-17T19:00:00-06:00",
       "id": "biz-club-grupetto-yyc",
       "slug": "club-grupetto-yyc",
       "name": "Club Grupetto YYC",
@@ -43805,7 +43805,15 @@
         "Saturday": "8 a.m.–6 p.m.",
         "Sunday": "9 a.m.–3 p.m."
       },
-      "email": "clubgrupettoyyc@gmail.com"
+      "email": "clubgrupettoyyc@gmail.com",
+      "featuredNiches": [
+        "indoor cycling",
+        "spin class",
+        "cycling"
+      ],
+      "featuredUntil": "2027-02-01T00:00:00-06:00",
+      "sponsorshipDisclosure": "Featured partner placement, paid by Club Grupetto YYC for January 2027. It does not affect editorial picks.",
+      "featuredPlan": "paid"
     },
     {
       "kind": "business",

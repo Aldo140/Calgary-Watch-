@@ -1,0 +1,74 @@
+[
+  {
+    "id": "ar-2026-12-19-edu-news1",
+    "brand": "arctos",
+    "scheduledFor": "2026-12-19T10:00:00-06:00",
+    "relevantUntil": "2027-01-31T00:00:00-06:00",
+    "image": "https://calgarywatch.ca/images/social/arctos/news/n1_1.jpg",
+    "link": "https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/",
+    "headline": "Instagram will stop pushing your unlabelled AI photos.",
+    "altText": "2 slides: Instagram will stop pushing your unlabelled AI photos. What to do.",
+    "caption": "Instagram changed the rules on Dec. 2: realistic AI images and videos that could pass for real photos now need an AI label. Without one, Instagram won't recommend them to people who don't already follow you. Accounts that keep skipping the label can lose recommendations entirely.\n\nCartoons, digital art and small edits like cropping or brightness are fine.\n\nIf you run a business account, swipe for the 3 things to do. Your own photos of your product, team and space still beat AI for trust.\n\nUsing AI images on your page? Tell us below and we'll help you sort out which ones need the label.\n\nSource: TechCrunch, Dec. 2, 2026.\n\n#smallbusiness #calgarybusiness #instagramtips #yycbusiness #socialmediatips",
+    "sponsored": false,
+    "template": "slide",
+    "images": [
+      "https://calgarywatch.ca/images/social/arctos/news/n1_1.jpg",
+      "https://calgarywatch.ca/images/social/arctos/news/n1_2.jpg"
+    ],
+    "facts": "Arctos news-for-owners set Dec 18 2026 (Aldo: new set of posts for Arctos). Builder /mnt/project-files/social-setup/arctos-news/. Source: TechCrunch."
+  },
+  {
+    "id": "ar-2026-12-20-edu-news2",
+    "brand": "arctos",
+    "scheduledFor": "2026-12-20T10:00:00-06:00",
+    "relevantUntil": "2027-01-31T00:00:00-06:00",
+    "image": "https://calgarywatch.ca/images/social/arctos/news/n2_1.jpg",
+    "link": "https://www.jonloomer.com/should-you-turn-off-meta-automatic-events/",
+    "headline": "Meta is adding events to your pixel unless you say no.",
+    "altText": "2 slides: Meta is adding events to your pixel unless you say no. What to do.",
+    "caption": "If you run Meta ads, check your Events Manager this week.\n\nMeta's \"Automatic Events\" uses AI to spot actions on your website, like searches or sign-ups, and adds them to your Pixel for you. Each recommendation shows a countdown. If you do nothing, it gets added.\n\nFor some sites that's helpful. If you already track those actions yourself, the same sale can get counted twice, and your ads look better than they are.\n\nSwipe for the 3-step check.\n\nNot sure what your pixel is tracking? Comment PIXEL and we'll take a look.\n\nSource: Jon Loomer, Dec. 15, 2026.\n\n#metaads #facebookads #smallbusiness #calgarybusiness #yycbusiness",
+    "sponsored": false,
+    "template": "slide",
+    "images": [
+      "https://calgarywatch.ca/images/social/arctos/news/n2_1.jpg",
+      "https://calgarywatch.ca/images/social/arctos/news/n2_2.jpg"
+    ],
+    "facts": "Arctos news-for-owners set Dec 18 2026 (Aldo: new set of posts for Arctos). Builder /mnt/project-files/social-setup/arctos-news/. Source: Jon Loomer, Dec 15, 2026."
+  },
+  {
+    "id": "ar-2026-12-21-edu-news3",
+    "brand": "arctos",
+    "scheduledFor": "2026-12-21T09:00:00-06:00",
+    "relevantUntil": "2027-01-31T00:00:00-06:00",
+    "image": "https://calgarywatch.ca/images/social/arctos/news/n3_1.jpg",
+    "link": "https://calgarychamber.com/whats-new/federal-budget-2026-what-it-means-for-calgary-businesses/",
+    "headline": "Self-employed? Your return could be due a month earlier.",
+    "altText": "2 slides: Self-employed? Your return could be due a month earlier. What to do.",
+    "caption": "Self-employed in Calgary? Federal Budget 2026 proposes moving your filing deadline from June 15 to May 15, starting with the 2027 tax year.\n\nAlso proposed: tax instalments would only kick in once you owe $7,500 instead of $3,000, from 2028. The small business deduction limit stays at $500,000.\n\nThese are proposals, not law yet. Your 2026 return keeps today's dates. Swipe for the plain-words version.\n\nWould a May deadline change how you run your books? Tell us below.\n\nSource: Calgary Chamber of Commerce, Federal Budget 2026 analysis.\n\n#selfemployed #calgarybusiness #smallbusiness #yycbusiness #cdntax",
+    "sponsored": false,
+    "template": "slide",
+    "images": [
+      "https://calgarywatch.ca/images/social/arctos/news/n3_1.jpg",
+      "https://calgarywatch.ca/images/social/arctos/news/n3_2.jpg"
+    ],
+    "facts": "Arctos news-for-owners set Dec 18 2026 (Aldo: new set of posts for Arctos). Builder /mnt/project-files/social-setup/arctos-news/. Source: Calgary Chamber of Commerce."
+  },
+  {
+    "id": "ar-2026-12-23-edu-news4",
+    "brand": "arctos",
+    "scheduledFor": "2026-12-23T09:00:00-06:00",
+    "relevantUntil": "2027-01-31T00:00:00-06:00",
+    "image": "https://calgarywatch.ca/images/social/arctos/news/n4_1.jpg",
+    "link": "https://ppc.land/metas-muse-for-small-business-reaches-australia-with-6-new-connectors/",
+    "headline": "Meta's new AI wants to move your ad budget.",
+    "altText": "2 slides: Meta's new AI wants to move your ad budget. What to do.",
+    "caption": "Meta launched Muse for Small Business on Dec. 10. It reviews which of your ads are working, suggests where to move money, and asks for approval before it spends. It started in Australia and isn't in Canada yet.\n\nAI can be good at spotting patterns. It's only as smart as the goal you give it. Before you let it move your budget, know what one customer is worth to you and what counts as a win: calls, bookings or sales.\n\nSwipe for the 3 rules we'd set first.\n\nWould you let AI move your ad budget? Yes, no, or only with approval?\n\nSource: PPC Land.\n\n#metaads #ai #smallbusiness #calgarybusiness #yycbusiness",
+    "sponsored": false,
+    "template": "slide",
+    "images": [
+      "https://calgarywatch.ca/images/social/arctos/news/n4_1.jpg",
+      "https://calgarywatch.ca/images/social/arctos/news/n4_2.jpg"
+    ],
+    "facts": "Arctos news-for-owners set Dec 18 2026 (Aldo: new set of posts for Arctos). Builder /mnt/project-files/social-setup/arctos-news/. Source: PPC Land."
+  }
+]

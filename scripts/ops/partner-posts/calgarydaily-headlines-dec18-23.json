@@ -54,5 +54,33 @@
     "sponsored": false,
     "template": "news",
     "facts": "LiveWire Dec 16 2026: Given, Jasper CAO 5 yrs, Grande Prairie mayor 10 yrs, starts Mar 1 2027; Duckworth last day Nov 30; Floen acting; Farkas quote; Johnston, Ward, Schmidt quotes."
+  },
+  {
+    "id": "cd-2026-12-22-n05",
+    "brand": "calgarydaily",
+    "scheduledFor": "2026-12-22T09:00:00-06:00",
+    "relevantUntil": "2026-12-30T00:00:00-06:00",
+    "image": "https://calgarywatch.ca/images/social/calgarydaily/headlines-dec2/n05.jpg",
+    "link": "https://livewirecalgary.com/2026/12/16/calgary-42-new-firefighters-chief-warns-funding-gap/",
+    "headline": "42 new firefighters. The chief says Calgary still needs more.",
+    "altText": "42 new firefighters. The chief says Calgary still needs more.. Photo with a bold yellow and white headline.",
+    "caption": "Calgary Fire Department graduated 42 new firefighters on Dec. 15. Each one now heads to a station for an 18-month probation, starting right in the holiday rush.\n\nThe pressure: Chief Steve Dongworth says overdose calls rose steadily this year, along with several kinds of structure fires.\n\nThe money: council approved $43.5 million in extra operating funding, and the 2027-30 budget pays for two new fire stations and four ladder trucks. The department had asked for four stations plus more hires. Dongworth thanked council, called it \"a very difficult budget,\" and said the department did pretty well, but warned it may fall behind this cycle without more investment.\n\nIs two new stations enough for how fast Calgary is growing?\n\nSource: LiveWire Calgary.\nPhoto: Thank you for visiting my page from Canada (Flickr), CC BY 2.0.\n\n#yyc #calgary #calgarydaily #yycfire #calgaryfire",
+    "sponsored": false,
+    "template": "news",
+    "facts": "LiveWire Dec 16: 42 grads Dec 15 at MRU Ross Glen Hall, CFD 141st year, 18-month probation; Dongworth: overdose calls + structure fires up; council approved $43.5M additional operating; 2027-30 budget funds 2 stations + 4 ladder trucks vs request 4 stations + staff; quote 'going to fall behind during this cycle'; 'very difficult budget for council, and we did pretty well'."
+  },
+  {
+    "id": "cd-2026-12-23-n06",
+    "brand": "calgarydaily",
+    "scheduledFor": "2026-12-23T09:00:00-06:00",
+    "relevantUntil": "2027-01-08T00:00:00-06:00",
+    "image": "https://calgarywatch.ca/images/social/calgarydaily/headlines-dec2/n06.jpg",
+    "link": "https://livewirecalgary.com/2026/12/17/calgary-library-youth-alberta-rules/",
+    "headline": "Some Calgary library books move off the shelves on Jan. 1",
+    "altText": "Some Calgary library books move off the shelves on Jan. 1. Photo with a bold yellow and white headline.",
+    "caption": "Starting Jan. 1, Calgary Public Library will keep provincially restricted titles in a separate warehouse. To borrow one, you place a hold through the catalogue.\n\nWhy: Alberta amended the Libraries Act and its regulation this year to limit access for kids 15 and under to material with visual depictions of sexual acts. Almost every affected title at CPL is a graphic novel.\n\nWho can borrow: anyone 16+ has full access. For 15 and under, access stays on unless a parent or guardian signs an opt-out form.\n\nThe province says the rules keep explicit material away from kids. CPL says it questions the need for them but must follow the law, and staff have spent thousands of hours complying. A Calgary literary advocate calls it censorship.\n\nWhere do you land on it?\n\nSources: LiveWire Calgary, Calgary Public Library.\nPhoto: Calgary Public Library, CC0.\n\n#yyc #calgary #calgarydaily #yyclibrary #calgarylibrary",
+    "sponsored": false,
+    "template": "news",
+    "facts": "LiveWire Dec 17: CPL protocols after May Libraries Act amendment + July Libraries Regulation amendment; restricts visual depictions of sexual acts for 15 and under; from Jan 1 restricted materials separate at central warehouse, hold via catalogue; 16+ unrestricted; 15 and under allowed unless parent/guardian opt-out form; CPL Dec 2 statement 'continue to question the need' but must operate legally; Gillard: all but one restricted title graphic novels, thousands of hours; Spencer Miller calls it censorship."
   }
 ]

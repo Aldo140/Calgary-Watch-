@@ -267,7 +267,7 @@ export const CLUB_GRUPETTO: Feature = {
   title: 'Ride through winter with Club Grupetto YYC',
   dek: 'At WinSport’s Canada Olympic Park, Club Grupetto YYC runs power-based indoor cycling classes six days a week, and first-timers ride in the same room as elite athletes. Your first class is a free trial.',
   published: '2026-12-16',
-  updated: '2026-12-16',
+  updated: '2026-12-17',
   seo: {
     title: 'Indoor Cycling Classes in Calgary at Canada Olympic Park, January 2027 | Club Grupetto YYC | CalgaryWatch',
     description: 'Coached PowerWatts indoor cycling at WinSport’s Canada Olympic Park, Monday to Saturday from 7:30 am: free trial class, $30 drop-ins, $500 for any 4 months with lockers, showers and steam room, FTP testing, stage races and hill climb challenges.',
@@ -276,7 +276,7 @@ export const CLUB_GRUPETTO: Feature = {
   season: 'January 2027',
   card: { line: 'Free trial class · coached indoor cycling at Canada Olympic Park', cta: 'Ride free in January' },
   disclosure: 'Club Grupetto YYC is a CalgaryWatch Featured partner, and this feature is a paid placement. Classes, prices, coach bios and photos come from the club’s own website, clubgrupettoyyc.com; check it for the latest schedule before you go.',
-  promo: { from: '2027-01-01T00:00:00-06:00', until: '2027-02-01T00:00:00-06:00' },
+  promo: { from: '2026-12-18T00:00:00-06:00', until: '2027-02-01T00:00:00-06:00' },
   relatedSourceIds: [],
   brand: { logo: `${CG_IMG}/logo.webp`, logoAlt: 'Grupetto YYC logo', badge: `${CG_IMG}/logo.webp` },
   hero: { kicker: 'Indoor cycling club · WinSport’s Canada Olympic Park', quote: 'Come ride with us!', quoteBy: 'Club Grupetto YYC' },

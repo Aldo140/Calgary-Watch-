@@ -38,7 +38,7 @@ export interface SafetyTopic {
 }
 
 export const SAFETY_PATH = '/safety';
-export const SAFETY_UPDATED = '2026-10-21';
+export const SAFETY_UPDATED = '2026-12-17';
 
 export const SAFETY_CONTACTS = {
   emergency: { label: 'Call 911', tel: '911', note: 'Danger now, or a crime happening now' },
@@ -347,6 +347,49 @@ export const SAFETY_TOPICS: SafetyTopic[] = [
     ],
     keywords: ['missing person', 'missing persons', 'missing', 'amber alert', 'missing teen', 'missing woman', 'missing man'],
     patterns: [/\bmissing (?:\d+-year-old|person|persons|man|woman|boy|girl|teen|teenager|senior|child|children|youth|mother|father)\b/i, /\bamber alert\b/i, /\breported missing\b/i, /\b(?:man|woman|boy|girl|teen|teenager|senior|child)\b[^.]{0,24}\bmissing\b/i, /\bhave you seen\b/i],
+  },
+  {
+    slug: 'police-helicopter',
+    label: 'Police helicopter',
+    noun: 'police helicopter callouts',
+    seoTitle: 'Calgary Police Helicopter (HAWCS): Why It’s Circling | CalgaryWatch',
+    seoDescription: 'Why the Calgary Police HAWCS helicopter circles a neighbourhood, how to find out what’s going on near you, and recent news where the helicopter helped police.',
+    lead: 'The helicopter over your street is almost always HAWCS, the Calgary Police Service’s patrol helicopter. Here is what it does, how to find out what’s going on, and recent news where it was called in.',
+    steps: [
+      'A circling police helicopter usually means officers on the ground are searching for someone or following a vehicle. Stay inside and lock your doors and car.',
+      'If you see the person or vehicle police seem to be looking for, call 911 and say where and which way they went. Don’t follow them.',
+      'To find out what happened, check Calgary Police news releases and the CalgaryWatch map later in the day. Most callouts never become a news story.',
+      'Never point a laser, light or drone at the helicopter. It is a criminal offence and can blind the crew.',
+      'For a question that isn’t urgent, call Calgary Police non-emergency at 403-266-1234.',
+    ],
+    faqs: [
+      { question: 'Why is a police helicopter circling my neighbourhood in Calgary?', answer: 'It is almost always HAWCS (Helicopter Air Watch for Community Safety), the Calgary Police Service helicopter. It circles to keep its camera and searchlight on one area while officers on the ground search for someone, follow a vehicle, or look for a missing person. Calgary Police say it has been called out more than 30,000 times since 2019.' },
+      { question: 'Is there a live tracker for the Calgary police helicopter?', answer: 'Calgary Police do not publish a live tracker of the helicopter. Some public flight-tracking sites show aircraft when their transponder is picked up, but police flights may not appear. CalgaryWatch is not a live police tracker: it shows reports from neighbours and Calgary Police news releases after they are posted.' },
+      { question: 'What is HAWCS?', answer: 'HAWCS is the Calgary Police Service Air Support Unit. It first flew on July 18, 1995, making Calgary the first municipal police service in Canada with a full-time patrol helicopter. It flies two Airbus H125 helicopters with cameras, thermal imaging and a searchlight, each crewed by a police tactical flight officer and a civilian pilot.' },
+    ],
+    keywords: ['police helicopter', 'helicopter', 'hawcs', 'helicopter circling', 'helicopter tracker', 'police helicopter tracker', 'helicopter overhead'],
+    patterns: [/\bHAWCS\b/i, /\bpolice helicopter\b/i, /\bhelicopter\b[^.]{0,40}\b(?:police|officers|suspects?|search(?:ed|ing)?|track(?:ed|ing)?|spotted|circl(?:ed|ing))\b/i, /\b(?:police|officers)\b[^.]{0,40}\bhelicopter\b/i],
+  },
+  {
+    slug: 'police-activity',
+    label: 'Police activity today',
+    noun: 'police incidents',
+    seoTitle: 'Calgary Police Activity Today: Incidents & Road Closures | CalgaryWatch',
+    seoDescription: 'Recent police incidents, heavy police presence, road closures and shelter-in-place updates in Calgary, from Calgary Police news releases and local newsrooms.',
+    lead: 'Heavy police presence, closed roads and active scenes in Calgary, from Calgary Police news releases and local newsrooms. Headlines link to the original story.',
+    steps: [
+      'If police tell you to stay away or shelter in place, do that first. Updates come from Calgary Police, not social media.',
+      'Avoid the area so officers and emergency crews can work, and pick another route if roads are closed.',
+      'If you saw something that may help, call Calgary Police non-emergency at 403-266-1234, or 911 if it’s happening now.',
+      'Check back later: most incidents get a short police update once the scene is clear.',
+    ],
+    faqs: [
+      { question: 'Why are there so many police cars in my area in Calgary today?', answer: 'Calgary Police usually post a news release when a scene affects the public, such as a road closure or a request to avoid an area. Many calls never get a release. CalgaryWatch lists recent releases and local news here and pins reports from neighbours on the live map.' },
+      { question: 'Where can I see police activity near me in Calgary?', answer: 'Open the CalgaryWatch live map and use Near me to see recent reports around you, each with its source and time. Calgary Police do not publish a live map of officer locations, and CalgaryWatch does not track police.' },
+    ],
+    keywords: ['police activity', 'police presence', 'police incident', 'police incidents', 'police today', 'police chase', 'police near me', 'heavy police presence', 'shelter in place', 'road closure police', 'active police calls'],
+    patterns: [/\b(?:heavy |large )?police presence\b/i, /\bpolice (?:incident|activity|operation|standoff|pursuit|chase|scene)\b/i, /\bshelter[- ]in[- ]place\b/i, /\bhold[- ]and[- ]secure\b/i, /\block ?down\b/i, /\bavoid the area\b/i, /\broads? (?:closed|closure)s?\b[^.]{0,40}\bpolice\b/i],
+    notWith: ['police-helicopter'],
   },
 ];
 

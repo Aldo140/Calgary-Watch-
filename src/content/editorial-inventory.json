@@ -12427,7 +12427,7 @@
       "name": "Docere Wellness Centre",
       "title": "Docere Wellness Centre",
       "summary": "A Ranchlands wellness clinic in NW Calgary with naturopathic doctors, a nurse practitioner, an acupuncturist, a registered dietitian and a registered psychologist under one roof.",
-      "description": "Docere Wellness Centre is a multidisciplinary clinic at 15-7750 Ranchview Dr NW in Ranchlands. Its team includes naturopathic doctors (among them Dr. Rabia Meghji, the naturopathic medical director, Dr. Avni Harchad and Dr. Xermã Palmares), nurse practitioner Andy Haile, registered acupuncturist Dr. Marcia Gray, registered dietitian Michelle Capicio and registered psychologist Tina Nikolaou. Services include naturopathic medicine, functional medicine, bio-identical hormone therapy, NAET allergy care, lab testing, IV therapy and a vitamin shot bar, acupuncture and TCM, vein therapy (sclerotherapy), nutrition and weight management, and psychological counselling for individuals, couples and families. New patients can book online at docerewellness.janeapp.com or call 403-452-6262. The clinic direct-bills a number of insurers; its website lists which.",
+      "description": "Docere Wellness Centre is a multidisciplinary clinic at 15-7750 Ranchview Dr NW in Ranchlands. Its team includes naturopathic doctors (among them Dr. Rabia Meghji, the naturopathic medical director, Dr. Avni Harchad and Dr. Xermã Palmares), nurse practitioner Andy Haile, registered acupuncturist Dr. Marcia Gray, registered dietitian Michelle Capicio and registered psychologist Tina Nikolaou. Services include naturopathic medicine, functional medicine, bio-identical hormone therapy, NAET allergy care, lab testing, IV and injection therapy tailored by a naturopathic doctor after an assessment, acupuncture and TCM, vein therapy (sclerotherapy), nutrition and weight management, and psychological counselling for individuals, couples and families. New patients can book online at docerewellness.janeapp.com or call 403-452-6262. The clinic direct-bills a number of insurers; its website lists which.",
       "categories": [
         "wellness"
       ],
@@ -12504,53 +12504,7 @@
       "status": "published",
       "verification": "source-checked",
       "verifiedAt": "2026-11-25T16:30:00-06:00",
-      "updatedAt": "2026-11-25T18:15:00-06:00",
-      "communityOffers": [
-        {
-          "title": "$25 off the Immune IV",
-          "detail": "At Docere Wellness Centre in Ranchlands, after an assessment with their team. Runs through December 31.",
-          "topics": [
-            "iv",
-            "iv therapy",
-            "iv drip",
-            "vitamin iv",
-            "immune",
-            "immunity",
-            "immune boost",
-            "vitamin c",
-            "naturopath",
-            "naturopathic",
-            "naturopathic doctor",
-            "holistic",
-            "wellness"
-          ],
-          "until": "2027-01-01T00:00:00-06:00",
-          "url": "https://docerewellness.com/svc-shot-bar.html",
-          "urlLabel": "See the offer"
-        },
-        {
-          "title": "2 immune shots for $40",
-          "detail": "Two immune injections at Docere's shot bar, normally $25 each. Bring a partner or a friend. Runs through December 31.",
-          "topics": [
-            "b12",
-            "b12 shot",
-            "vitamin shot",
-            "vitamin injection",
-            "shot bar",
-            "immune",
-            "immunity",
-            "immune boost",
-            "naturopath",
-            "naturopathic",
-            "naturopathic doctor",
-            "holistic",
-            "wellness"
-          ],
-          "until": "2027-01-01T00:00:00-06:00",
-          "url": "https://docerewellness.com/svc-shot-bar.html",
-          "urlLabel": "See the offer"
-        }
-      ]
+      "updatedAt": "2026-11-25T18:15:00-06:00"
     },
     {
       "id": "biz-workshop-theatre",

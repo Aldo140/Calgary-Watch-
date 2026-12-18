@@ -16,7 +16,7 @@ const shell = '<html><head><title>x</title></head><body><div id="root"></div></b
 
 test('event titles name the date and venue, and stay short enough to show', () => {
   const title = listingTitle(event);
-  assert.equal(title, 'Little Shop of Horrors, Nov 4, 2026 at Max Bell Theatre, Calgary');
+  assert.equal(title, 'Little Shop of Horrors, Calgary: Nov 4, 2026, Max Bell Theatre');
   assert.ok(title.length <= TITLE_MAX + 6);
   const long = { ...event, title: 'An extremely long lecture title that goes on and on about many things at once' };
   assert.ok(listingTitle(long).length <= 70);
@@ -89,7 +89,7 @@ const nights = [9, 10, 16, 17, 30].map(night);
 const profile = { ...base, id: 'biz-scream', kind: 'business', slug: 'screamfest', title: 'ScreamFest', name: 'ScreamFest', summary: 'A Calgary Halloween attraction with haunted houses.', description: 'd', address: '2200 Stampede Trail SE, Calgary, AB', images: [], socials: {}, services: [], claimed: false, partner: false, editorialSelection: false, sources: event.sources } as Business;
 
 test('a 7 p.m. to midnight night is one evening, with its closing time in the snippet', () => {
-  assert.match(listingTitle(night(24)), /^ScreamFest at Stampede Park, Oct 24, 2026/);
+  assert.match(listingTitle(night(24)), /^ScreamFest at Stampede Park, Calgary: Oct 24, 2026/);
   assert.doesNotMatch(listingTitle(night(24)), /Oct 25/);
   assert.match(listingDescription(night(24)), /^Saturday, October 24, 2026, 7:00 p\.m\. to midnight at GMC Stadium/);
 });

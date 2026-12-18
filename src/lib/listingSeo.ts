@@ -127,6 +127,20 @@ export function organizerSeries(id: string, all: readonly DiscoveryEntity[], now
   return { title: tidy(nights[0].title), nights, upcoming, year: yearOf(new Date(shown[0].start)), venue: eventPlace(nights[0]) };
 }
 
+const nameKey = (s: string) => tidy(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+/**
+ * The organizer's series, only when the profile is named for it (ScreamFest runs "ScreamFest
+ * at Stampede Park"). A year-round place that hosts a recurring night (a market hall's
+ * Santa photos) is searched for the place itself, so its page keeps the place's title.
+ */
+export function namedSeries(entity: Pick<DiscoveryEntity, 'id' | 'title'>, all: readonly DiscoveryEntity[], now = new Date()): EventSeries | undefined {
+  const series = organizerSeries(entity.id, all, now);
+  if (!series) return undefined;
+  const a = nameKey(series.title), b = nameKey(entity.title);
+  return a && b && (a.includes(b) || b.includes(a)) ? series : undefined;
+}
+
 /** "11 nights, Oct 9 – Oct 31, 2026, from 7:00 p.m., at GMC Stadium." or the season that ended. */
 export function seriesLine(s: EventSeries, now = new Date()): string {
   const t = now.getTime();
@@ -151,7 +165,11 @@ export function listingTitle(entity: DiscoveryEntity, all: readonly DiscoveryEnt
       const place = eventPlace(entity);
       const placeCity = place && !hasCalgary(place) && !hasCalgary(title) ? `${place}, Calgary` : place;
       const prefix = entity.cancelled ? 'Cancelled: ' : '';
+      // Searchers type "<event> calgary" (often + the year): name the city right after the title.
+      const named = hasCalgary(title) ? title : `${title}, Calgary`;
       return withBrand(fit([
+        ...(place ? [`${prefix}${named}: ${when}, ${place}`] : []),
+        `${prefix}${named}: ${when}`,
         `${prefix}${title}, ${when}${placeCity ? ` at ${placeCity}` : city}`,
         `${prefix}${title}, ${when}${place ? ` at ${place}` : city}`,
         `${prefix}${title}, ${when}${city}`,
@@ -172,10 +190,10 @@ export function listingTitle(entity: DiscoveryEntity, all: readonly DiscoveryEnt
     case 'business': {
       const hood = tidy(entity.neighbourhood);
       // "Rosso Coffee Roasters — Inglewood" already names its neighbourhood.
-      const named = hood && title.toLowerCase().includes(hood.toLowerCase());
-      const where = hood && !named ? ` in ${hood}, Calgary` : named ? city : city ? ' in Calgary' : '';
+      const hoodNamed = hood && title.toLowerCase().includes(hood.toLowerCase());
+      const where = hood && !hoodNamed ? ` in ${hood}, Calgary` : hoodNamed ? city : city ? ' in Calgary' : '';
       const upcoming = organizerEvents(entity.id, all, now.getTime()).length;
-      const series = organizerSeries(entity.id, all, now);
+      const series = namedSeries(entity, all, now);
       // A profile that runs one recurring attraction (ScreamFest, a light festival) is the
       // evergreen page for it: people search "<name> hours", "<name> tickets", "<name> 2026".
       // Off-season the year is left out, so the page keeps fitting next year's searches.
@@ -188,10 +206,22 @@ export function listingTitle(entity: DiscoveryEntity, all: readonly DiscoveryEnt
       // An announced festival whose dates aren't out yet (tag "dates tbd"): searched as "<name> 2027".
       const tbdYear = !upcoming && entity.tags.some(t => t.toLowerCase() === 'dates tbd') ? tidy(entity.summary).match(/\b20\d\d\b/)?.[0] : undefined;
       const tbdTitles = tbdYear ? [`${title}${hasCalgary(title) ? '' : ' Calgary'} ${tbdYear}: Dates TBD & What to Expect`, `${title} ${tbdYear}: Dates TBD`] : [];
+      // Most profile visits are people looking the place up by name ("<name> calgary",
+      // "<name> hours"): say what it is and that the hours are here, from its own fields.
+      const withCity = hasCalgary(title) ? title : `${title}, Calgary`;
+      const hasHours = !!entity.hours && Object.keys(entity.hours).length > 0;
+      const hoursTitles = hasHours ? [
+        ...(upcoming ? [`${withCity}: Hours, Location & Events`] : []),
+        `${withCity}: Hours & Location`,
+      ] : [];
+      const summary = tidy(entity.summary).replace(/[.!]+$/, '');
+      const whatTitles = summary.length >= 12 && summary.length <= 48 && summary.includes(' ') && !/\n/.test(summary) ? [`${withCity}: ${summary}`] : [];
       return withBrand(fit([
         ...tbdTitles,
         ...seriesTitles,
+        ...hoursTitles,
         ...(upcoming ? [`${title}: Upcoming Events${where}`, `${title}: Upcoming Events${city}`] : []),
+        ...whatTitles,
         `${title}${where}`,
         `${title}${city}`,
       ], TITLE_MAX));
@@ -222,7 +252,7 @@ export function listingDescription(entity: DiscoveryEntity, occurrences: readonl
     }
     case 'business': {
       const upcoming = organizerEvents(entity.id, all, now.getTime()).length;
-      const series = organizerSeries(entity.id, all, now);
+      const series = namedSeries(entity, all, now);
       if (series) return clip([seriesLine(series, now), blurb].filter(Boolean).join(' '), DESCRIPTION_MAX);
       const events = upcoming ? `${upcoming} upcoming event${upcoming === 1 ? '' : 's'} listed.` : '';
       const address = tidy(entity.address);

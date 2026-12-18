@@ -1,0 +1,17 @@
+[
+ {
+  "id": "cd-2027-01-05-n13",
+  "brand": "calgarydaily",
+  "scheduledFor": "2027-01-05T12:00:00-06:00",
+  "relevantUntil": "2027-03-01T00:00:00-06:00",
+  "image": "https://calgarywatch.ca/images/social/calgarydaily/headlines-dec23/n13.jpg",
+  "link": "https://calgarycitizen.com/p/alberta-free-id-card-kids-under-14",
+  "headline": "Kids under 14 can now get a free Alberta ID card",
+  "altText": "Kids under 14 can now get a free Alberta ID card. Photo with a bold yellow and white headline.",
+  "caption": "Parents and guardians can now get a free Alberta ID card for kids under 14, at any registry agent. It puts your child's personal health number and, for Canadian citizens, a CAN marker on one card.\n\nUntil now, Alberta ID cards were only for ages 12 and up.\n\nWhat to bring: your own valid ID, proof your child can legally be in Canada, and documents showing they're eligible for Alberta health coverage. You or your partner must be on the same health coverage account as your child.\n\nA photo and signature are optional for kids under 14. If you want them on the card, bring your child along.\n\nIt's optional: paper and mobile health cards stay free if you'd rather keep those.\n\nWould you get one for your kids?\n\nSources: Government of Alberta, Calgary Citizen.\nPhoto: Oceanflynn, CC BY-SA 4.0.\n\n#yyc #calgary #calgarydaily #yycparents",
+  "sponsored": false,
+  "template": "news",
+  "replaces": "cd-2027-01-05-n10",
+  "facts": "Replaces the Jan 5 city manager post, which duplicated PR #461's Dec 21 post. Calgary Citizen Dec 2026: free Alberta ID for under-14s at registries, PHN + CAN marker, photo/signature optional, paper health cards stay free."
+ }
+]

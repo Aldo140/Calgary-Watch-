@@ -109,6 +109,8 @@ export function SearchBoard({ q, intent, now, groups, resultCount, answers, part
   // A Best list already shown as the service's Pick desk isn't listed (or counted) twice.
   const shownBest = bestLists.filter(b => !pickShelf?.bestSlug || b.to !== bestPath({ slug: pickShelf.bestSlug }));
   const deskCount = pickShelf?.contenders.length ?? 0;
+  // "day trips" → Getaways: a site section, not a Best of Calgary list.
+  const onlySections = shownBest.length > 0 && shownBest.every(b => !b.to.startsWith('/best'));
   const kinds = Object.keys(groups).filter(k => groups[k].some(e => !picked.has(e.id)));
   const collapsed = Object.fromEntries(kinds.map(k => [k, collapseRepeats(groups[k].filter(e => !picked.has(e.id)))]));
   const distinct = kinds.reduce((n, k) => n + collapsed[k].length, 0);
@@ -155,7 +157,7 @@ export function SearchBoard({ q, intent, now, groups, resultCount, answers, part
             <div className="sx-bar">
               <p className="sx-count" role="status">
                 {resultCount
-                  ? <>{deskCount ? <><b>{deskCount}</b> local {pickShelf!.service.label.toLowerCase()}{shownBest.length || answerTotal || distinct ? ', ' : null}</> : null}{shownBest.length ? <><b>{shownBest.length}</b> Best of Calgary {shownBest.length === 1 ? 'list' : 'lists'}{answerTotal || distinct ? ', ' : null}</> : null}{answerTotal ? ready : null}{answerTotal > 0 && distinct > 0 ? ' and ' : null}{distinct ? listings : null}{directory.length ? <>{shownBest.length || answerTotal || distinct || deskCount ? ' and ' : null}<b>{directory.length}</b> in the white pages</> : null}{partial ? '. Nothing matched every word, so these match most of them.' : null}</>
+                  ? <>{deskCount ? <><b>{deskCount}</b> local {pickShelf!.service.label.toLowerCase()}{shownBest.length || answerTotal || distinct ? ', ' : null}</> : null}{shownBest.length ? <><b>{shownBest.length}</b> {onlySections ? 'site' : 'Best of Calgary'} {onlySections ? (shownBest.length === 1 ? 'section' : 'sections') : shownBest.length === 1 ? 'list' : 'lists'}{answerTotal || distinct ? ', ' : null}</> : null}{answerTotal ? ready : null}{answerTotal > 0 && distinct > 0 ? ' and ' : null}{distinct ? listings : null}{directory.length ? <>{shownBest.length || answerTotal || distinct || deskCount ? ' and ' : null}<b>{directory.length}</b> in the white pages</> : null}{partial ? '. Nothing matched every word, so these match most of them.' : null}</>
                   : best && intent.best ? <>Nothing on CalgaryWatch for <b>“{intent.best.thing}”</b> yet. Here’s where to look.</>
                   : <>Nothing matched <b>“{q}”</b> yet. Try a neighbourhood, a street, or one of these.</>}
               </p>
@@ -180,7 +182,7 @@ export function SearchBoard({ q, intent, now, groups, resultCount, answers, part
             ) : null}
             {shownBest.length && tab === 'all' ? (
               <section className="bp-section sx-group" aria-labelledby="sx-best">
-                <div className="bp-head"><h2 id="sx-best">Best of <span>Calgary</span></h2><Link className="bp-link" to="/best">All lists <ArrowRight size={15} aria-hidden="true" /></Link></div>
+                <div className="bp-head"><h2 id="sx-best">{onlySections ? <>Where <span>to look</span></> : <>Best of <span>Calgary</span></>}</h2>{onlySections ? null : <Link className="bp-link" to="/best">All lists <ArrowRight size={15} aria-hidden="true" /></Link>}</div>
                 <ul className="sx-results">
                   {shownBest.map(b => (
                     <li key={b.to}>

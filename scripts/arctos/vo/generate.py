@@ -26,9 +26,10 @@ for name in pick:
             data=json.dumps(body).encode(),
             headers={"xi-api-key": key, "Content-Type": "application/json", "Accept": "audio/mpeg"},
         )
+        t0 = time.time()
         for attempt in range(3):
             try:
-                with urllib.request.urlopen(req, timeout=60) as r:
+                with urllib.request.urlopen(req, timeout=90) as r:
                     open(os.path.join(out, f"{i:02d}.mp3"), "wb").write(r.read())
                 break
             except urllib.error.HTTPError as e:
@@ -37,4 +38,4 @@ for name in pick:
                 if e.code in (401, 402, 403):
                     sys.exit(1)
                 time.sleep(3 * (attempt + 1))
-        print(f"{name} {i:02d} ok")
+        print(f"{name} {i:02d} ok {time.time()-t0:.1f}s", flush=True)

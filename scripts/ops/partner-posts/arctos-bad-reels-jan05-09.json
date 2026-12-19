@@ -1,0 +1,50 @@
+[
+ {
+  "id": "ar-2027-01-05-bad-r1-heinz",
+  "brand": "arctos",
+  "scheduledFor": "2027-01-05T18:00:00-06:00",
+  "relevantUntil": "2027-03-31T00:00:00-06:00",
+  "image": "https://calgarywatch.ca/images/social/arctos/bad/r1-steal-heinz-cover.jpg",
+  "video": "https://calgarywatch.ca/images/social/arctos/bad/r1-steal-heinz.mp4",
+  "link": "https://lbbonline.com/news/heinz-anonymously-asked-people-to-draw-ketchupthey-all-drew-heinz",
+  "headline": "Draw ketchup",
+  "altText": "Reel: Heinz asked people on five continents to draw ketchup and most drew a Heinz bottle. Then a $100 version for a Calgary cafe.",
+  "caption": "Heinz asked people on five continents to \"draw ketchup.\" Most drew a Heinz bottle.\n\nThat only works because Heinz has looked the same for decades. In January 2021 they put the drawings on their bottles and billboards (campaign by Rethink).\n\nThe $100 Calgary version: napkins and pens on every table, ask your regulars to draw your place, and put the best one in your window for a month.\n\nComment STEAL and we'll send you the one-page version for your business.",
+  "sponsored": false,
+  "template": "slide",
+  "replaces": "ar-2027-01-05-viral-ar5-scrunch3",
+  "facts": "Original Arctos reel (BAD-style 'Steal this'). Facts from LBB Online Jan 21 2021: Rethink Canada, five continents, drawings used as labels and on digital billboards. Pexels footage. Aldo said 'do it' Dec 18 2026 on the plan; Arctos posts auto-approved (Dec 9)."
+ },
+ {
+  "id": "ar-2027-01-07-bad-r3-fixed",
+  "brand": "arctos",
+  "scheduledFor": "2027-01-07T18:00:00-06:00",
+  "relevantUntil": "2027-03-31T00:00:00-06:00",
+  "image": "https://calgarywatch.ca/images/social/arctos/bad/r3-fixed-our-own-cover.jpg",
+  "video": "https://calgarywatch.ca/images/social/arctos/bad/r3-fixed-our-own.mp4",
+  "link": "https://arctoslaunchpad.com",
+  "headline": "We fixed our own post",
+  "altText": "Reel: an old busy Arctos post next to the cleaner version, with three rules: one idea, one big picture, one short line.",
+  "caption": "We fixed our own post first.\n\nThe old version had nine things on it. The new one has one idea, one big picture and one short line. Same message, and you get it in one look.\n\nThe same rule works for your ads and your homepage. Comment FIX and send us one. We'll show you the fix, free.",
+  "sponsored": false,
+  "template": "slide",
+  "replaces": "ar-2027-01-07-viral-ar5-chamoy4",
+  "facts": "Original Arctos reel: our own Dec 29 post, old version (redo-17 a9) vs v2 (p29). Aldo said 'do it' Dec 18 2026."
+ },
+ {
+  "id": "ar-2027-01-09-bad-r2-which",
+  "brand": "arctos",
+  "scheduledFor": "2027-01-09T18:00:00-06:00",
+  "relevantUntil": "2027-03-31T00:00:00-06:00",
+  "image": "https://calgarywatch.ca/images/social/arctos/bad/r2-which-ad-won-cover.jpg",
+  "video": "https://calgarywatch.ca/images/social/arctos/bad/r2-which-ad-won.mp4",
+  "link": "https://arctoslaunchpad.com",
+  "headline": "Which ad won?",
+  "altText": "Reel: two real Arctos ads shown side by side, labelled A and B, asking viewers which one got 12 of the 14 clicks.",
+  "caption": "We ran two ads to Calgary business owners in the same week and the same campaign. One got 12 of the 14 clicks, and Meta barely showed the other.\n\nWhich one won? Comment A or B. We'll pin the answer tomorrow.",
+  "sponsored": false,
+  "template": "slide",
+  "replaces": "ar-2027-01-09-viral-ar5-cannoli3",
+  "facts": "Original Arctos reel. Real numbers: Arctos owners Messenger test Dec 16-18 2026, image ad '33 of 76' got 12 of 14 link clicks, Ask-the-AI video barely delivered (ads thread memory). Answer A goes in a pinned comment Jan 10."
+ }
+]

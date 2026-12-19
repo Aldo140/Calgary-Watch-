@@ -7,7 +7,8 @@ import json, os, sys, time, urllib.request
 
 spec = json.load(open(sys.argv[1]))
 pick = sys.argv[2].split(",") if len(sys.argv) > 2 and sys.argv[2] else list(spec["voices"])
-key = os.environ["ELEVENLABS_API_KEY"]
+key = os.environ["ELEVENLABS_API_KEY"].strip()
+print(f"key check: starts with sk_ = {key.startswith('sk_')}, length {len(key)}", flush=True)
 lines = spec["lines"]
 for name in pick:
     vid = spec["voices"].get(name, name)

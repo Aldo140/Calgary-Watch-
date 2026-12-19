@@ -29850,6 +29850,608 @@
       ]
     },
     {
+      "id": "guide-new-year-picks-2027",
+      "kind": "guide",
+      "slug": "new-year-picks-calgary",
+      "title": "New Year picks",
+      "summary": "Thirty ways to start something new in Calgary this January, from local studios, gyms, clubs and teachers, with their own intro offers.",
+      "description": "CalgaryWatch's New Year 2027 picks: one way in from each local business, from a karate club in Capitol Hill to a ukulele night in Highfield. Every business said yes to being included, and nobody paid to be on the list.",
+      "categories": [
+        "guides",
+        "wellness",
+        "recreation",
+        "learning"
+      ],
+      "tags": [
+        "new year",
+        "new year resolutions",
+        "january 2027",
+        "try something new",
+        "beginner friendly",
+        "shop local"
+      ],
+      "sources": [
+        {
+          "name": "Elevate YYC",
+          "url": "https://www.elevateyyc.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-19T15:00:00Z"
+        },
+        {
+          "name": "YYC CrossFit",
+          "url": "https://yyccrossfit.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-19T15:00:00Z"
+        },
+        {
+          "name": "Only Nutrition & Fitness",
+          "url": "https://onlynutrition.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-19T15:00:00Z"
+        },
+        {
+          "name": "CAPTivate Gymnastics",
+          "url": "https://www.captivategymnastics.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-19T15:00:00Z"
+        },
+        {
+          "name": "CIY House of Yoga",
+          "url": "https://yogayyc.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-19T15:00:00Z"
+        },
+        {
+          "name": "Yoga Sukha YYC",
+          "url": "https://yogasukhayyc.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-19T15:00:00Z"
+        },
+        {
+          "name": "Canadian Mindfulness Research Center",
+          "url": "https://meditationcenter.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-19T15:00:00Z"
+        },
+        {
+          "name": "Vibe High Sound Baths",
+          "url": "https://www.vibehigh.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-19T15:00:00Z"
+        },
+        {
+          "name": "To Rest Y'all Souls SPA",
+          "url": "https://torestyallsoulsspa.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-19T15:00:00Z"
+        },
+        {
+          "name": "SwimX Community",
+          "url": "https://www.swimxcommunity.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-19T15:00:00Z"
+        },
+        {
+          "name": "Calgary Chito Ryu Karate",
+          "url": "https://www.calgarychitoryu.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-19T15:00:00Z"
+        },
+        {
+          "name": "The Old Way Jiu-Jitsu",
+          "url": "https://www.theoldwayjiujitsu.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-19T15:00:00Z"
+        },
+        {
+          "name": "Taekwondo ON",
+          "url": "https://www.taekwondoon.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-19T15:00:00Z"
+        },
+        {
+          "name": "Soccer Heroes",
+          "url": "https://www.soccerheroes.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-19T15:00:00Z"
+        },
+        {
+          "name": "Respect Basketball",
+          "url": "https://www.respectbasketball.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-19T15:00:00Z"
+        },
+        {
+          "name": "Calgary Tennis Society",
+          "url": "https://www.calgarytennissociety.org/",
+          "kind": "official",
+          "retrievedAt": "2026-12-19T15:00:00Z"
+        },
+        {
+          "name": "South Calgary Squash Club",
+          "url": "https://www.southcalgarysquashclub.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-19T15:00:00Z"
+        },
+        {
+          "name": "MRU Squash Club",
+          "url": "https://www.mrusquashclub.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-19T15:00:00Z"
+        },
+        {
+          "name": "Sonora Latin Dance",
+          "url": "https://sonoralatindance.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-19T15:00:00Z"
+        },
+        {
+          "name": "Fly Right Swing",
+          "url": "https://www.flyrightswing.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-19T15:00:00Z"
+        },
+        {
+          "name": "Adela & Tom's Flamenco",
+          "url": "https://adelatomsflamenco.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-19T15:00:00Z"
+        },
+        {
+          "name": "VibeTribeYYC",
+          "url": "https://www.vibetribeyyc.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-19T15:00:00Z"
+        },
+        {
+          "name": "Vanshaw Academy of Irish Dance",
+          "url": "https://vanshawirishdance.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-19T15:00:00Z"
+        },
+        {
+          "name": "Triple Threat YYC",
+          "url": "https://triplethreatyyc.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-19T15:00:00Z"
+        },
+        {
+          "name": "Uke Night",
+          "url": "https://ukenight.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-19T15:00:00Z"
+        },
+        {
+          "name": "Dots & Lines",
+          "url": "https://dotslines.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-19T15:00:00Z"
+        },
+        {
+          "name": "Grasby Art Studio",
+          "url": "https://grasbyartstudio.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-19T15:00:00Z"
+        },
+        {
+          "name": "Sew Happy",
+          "url": "https://sewhappy.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-19T15:00:00Z"
+        },
+        {
+          "name": "Artful Adventure",
+          "url": "https://www.artfuladventure.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-19T15:00:00Z"
+        },
+        {
+          "name": "Nice On Indoor Golf",
+          "url": "https://www.niceon.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-19T15:00:00Z"
+        }
+      ],
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-19T15:00:00Z",
+      "updatedAt": "2026-12-19T15:00:00Z",
+      "image": {
+        "src": "/images/photo/calgary4.webp",
+        "alt": "Calgary in winter"
+      },
+      "introduction": "January is when Calgary signs up for things. We asked local studios, gyms, clubs and teachers for the easiest way in for someone brand new. Here are their picks, most with a free trial or a first-timer price, sorted so you can find your kind of new.",
+      "methodology": "Each pick came from the business itself: we wrote it from their own website and they said yes to being included. Nobody paid to be on this list. Prices, dates and intro offers are as the business listed them in December 2026, so check with them before you sign up.",
+      "entries": [
+        {
+          "entityId": "biz-elevate-yyc",
+          "note": "Elevate YYC"
+        },
+        {
+          "entityId": "biz-yyc-crossfit",
+          "note": "YYC CrossFit"
+        },
+        {
+          "entityId": "biz-only-nutrition",
+          "note": "Only Nutrition & Fitness"
+        },
+        {
+          "entityId": "biz-captivate-gymnastics",
+          "note": "CAPTivate Gymnastics"
+        },
+        {
+          "entityId": "biz-ciy-house-of-yoga",
+          "note": "CIY House of Yoga"
+        },
+        {
+          "entityId": "biz-yoga-sukha-yyc",
+          "note": "Yoga Sukha YYC"
+        },
+        {
+          "entityId": "biz-canadian-mindfulness-research-center",
+          "note": "Canadian Mindfulness Research Center"
+        },
+        {
+          "entityId": "biz-vibe-high-sound-baths",
+          "note": "Vibe High Sound Baths"
+        },
+        {
+          "entityId": "biz-to-rest-yall-souls-spa",
+          "note": "To Rest Y'all Souls SPA"
+        },
+        {
+          "entityId": "biz-swimx-community",
+          "note": "SwimX Community"
+        },
+        {
+          "entityId": "biz-calgary-chito-ryu",
+          "note": "Calgary Chito Ryu Karate"
+        },
+        {
+          "entityId": "biz-the-old-way-jiu-jitsu",
+          "note": "The Old Way Jiu-Jitsu"
+        },
+        {
+          "entityId": "biz-taekwondo-on",
+          "note": "Taekwondo ON"
+        },
+        {
+          "entityId": "biz-soccer-heroes",
+          "note": "Soccer Heroes"
+        },
+        {
+          "entityId": "biz-respect-basketball",
+          "note": "Respect Basketball"
+        },
+        {
+          "entityId": "biz-calgary-tennis-society",
+          "note": "Calgary Tennis Society"
+        },
+        {
+          "entityId": "biz-south-calgary-squash-club",
+          "note": "South Calgary Squash Club"
+        },
+        {
+          "entityId": "biz-mru-squash-club",
+          "note": "MRU Squash Club"
+        },
+        {
+          "entityId": "biz-sonora-latin-dance",
+          "note": "Sonora Latin Dance"
+        },
+        {
+          "entityId": "biz-fly-right-swing",
+          "note": "Fly Right Swing"
+        },
+        {
+          "entityId": "biz-adela-toms-flamenco",
+          "note": "Adela & Tom's Flamenco"
+        },
+        {
+          "entityId": "biz-vibetribeyyc",
+          "note": "VibeTribeYYC"
+        },
+        {
+          "entityId": "biz-vanshaw-academy",
+          "note": "Vanshaw Academy of Irish Dance"
+        },
+        {
+          "entityId": "biz-triple-threat-yyc",
+          "note": "Triple Threat YYC"
+        },
+        {
+          "entityId": "biz-uke-night",
+          "note": "Uke Night"
+        },
+        {
+          "entityId": "biz-dots-and-lines",
+          "note": "Dots & Lines"
+        },
+        {
+          "entityId": "biz-grasby-art-studio",
+          "note": "Grasby Art Studio"
+        },
+        {
+          "entityId": "biz-sew-happy",
+          "note": "Sew Happy"
+        },
+        {
+          "entityId": "biz-artful-adventure",
+          "note": "Artful Adventure"
+        },
+        {
+          "entityId": "biz-nice-on-indoor-golf",
+          "note": "Nice On Indoor Golf"
+        }
+      ],
+      "relatedGuideIds": [
+        "guide-december-picks-2026",
+        "guide-calgary-for-free"
+      ],
+      "route": false,
+      "facts": {
+        "time": "January and February",
+        "distance": "Across the city",
+        "cost": "Free trials to about $170",
+        "season": "Winter 2027"
+      },
+      "tips": [
+        "Want to try before you commit? Calgary Chito Ryu, The Old Way, Taekwondo ON and Soccer Heroes all start with a free class or trial.",
+        "Signing the kids up? Look at Soccer Heroes, Respect Basketball, Calgary Tennis Society, Vanshaw and Triple Threat.",
+        "No partner needed for Sonora, Fly Right Swing or Adela & Tom's. Just show up.",
+        "Offers and dates are the business's own. Check with them before you go."
+      ],
+      "cover": {
+        "from": "#14213d",
+        "to": "#c46a2a",
+        "ink": "#ffffff",
+        "motif": "sunrise",
+        "label": "New Year"
+      },
+      "stops": [
+        {
+          "name": "Elevate YYC",
+          "area": "NE Calgary",
+          "entityId": "biz-elevate-yyc",
+          "mapQuery": "Elevate YYC, 640 42 Ave NE, Calgary, AB",
+          "note": "Owner Amanda Towstego's gym runs group classes, HYROX and interval training, women's fitness, youth and Legends classes, for all ages and abilities.",
+          "tip": "New members can try a first month of unlimited classes for $89."
+        },
+        {
+          "name": "YYC CrossFit",
+          "area": "NE Calgary",
+          "entityId": "biz-yyc-crossfit",
+          "mapQuery": "YYC CrossFit, 333 28 St NE, Calgary, AB",
+          "note": "Running since 2014 and now at LFG Labs, with about 26 coached classes a week, each scaled for every level. No experience needed, and drop-ins are welcome.",
+          "tip": "Start with the 4-week unlimited intro for $110."
+        },
+        {
+          "name": "Only Nutrition & Fitness",
+          "area": "Calgary",
+          "entityId": "biz-only-nutrition",
+          "mapQuery": "Only Nutrition & Fitness, Calgary, AB",
+          "note": "A women-only club built around real strength training, with a protein shake or energy juice on your way out.",
+          "tip": "Their January intro is 3 workouts for $79."
+        },
+        {
+          "name": "CAPTivate Gymnastics",
+          "area": "Host gyms across Calgary",
+          "entityId": "biz-captivate-gymnastics",
+          "mapQuery": "CAPTivate Gymnastics, Calgary, AB",
+          "note": "Adult gymnastics for 16+, brand new beginners included: bars, beam, trampoline, parkour and handstands, with the same certified coaches each week.",
+          "tip": "Every 10-week session opens with a 2-week trial, or start with a bring-a-friend class."
+        },
+        {
+          "name": "CIY House of Yoga",
+          "area": "16 Ave NE",
+          "entityId": "biz-ciy-house-of-yoga",
+          "mapQuery": "CIY House of Yoga, 208 16 Ave NE, Calgary, AB",
+          "note": "A yoga house on 16th Avenue across from Peters' Drive In, with classes, workshops, retreats and props for every body.",
+          "tip": "New students get a 14-day trial."
+        },
+        {
+          "name": "Yoga Sukha YYC",
+          "area": "Joy & Vitality salt cave",
+          "entityId": "biz-yoga-sukha-yyc",
+          "mapQuery": "Joy & Vitality Himalayan Salt Cave, Calgary, AB",
+          "note": "Lynne Crarer's weekly yoga and sound baths, plus The Return Within: six weeks of Yin yoga and sound healing in a Himalayan salt cave, capped at eight people.",
+          "tip": "No yoga experience needed."
+        },
+        {
+          "name": "Canadian Mindfulness Research Center",
+          "area": "Beltline",
+          "entityId": "biz-canadian-mindfulness-research-center",
+          "mapQuery": "Canadian Mindfulness Research Center, 1001 1 St SE, Calgary, AB",
+          "note": "Founder Sanjeev Kumar has taught meditation for more than 13 years. Start one-on-one or with Meditation for Beginners, with programs for stress, overthinking and burnout.",
+          "tip": "Book a free discovery session first."
+        },
+        {
+          "name": "Vibe High Sound Baths",
+          "area": "Inglewood and Cochrane",
+          "entityId": "biz-vibe-high-sound-baths",
+          "mapQuery": "Inglewood Community Hall, 1740 24 Ave SE, Calgary, AB",
+          "note": "Jessica Arnatt has led crystal bowl sound baths since 2014. You lie back on a mat while more than 20 crystal bowls are played around you.",
+          "tip": "Ring in the year with a New Year's Eve sound bath or the New Year's Day floral mandala session."
+        },
+        {
+          "name": "To Rest Y'all Souls SPA",
+          "area": "Silverton",
+          "entityId": "biz-to-rest-yall-souls-spa",
+          "mapQuery": "To Rest Y'all Souls SPA, 10 Silverton Glen Landing SW, Calgary, AB",
+          "note": "Owner Sydell Altris Jensen has worked with every skin type since 1995. Her Problem Solver Trio is three anti-aging facials that build on each other.",
+          "tip": "Start with a skin analysis consultation."
+        },
+        {
+          "name": "SwimX Community",
+          "area": "Calgary",
+          "entityId": "biz-swimx-community",
+          "mapQuery": "SwimX Community, Calgary, AB",
+          "note": "Private and semi-private swim coaching from age 4: 30-minute Intro to Swim lessons, up to video technical analysis with elite and Olympian coaches.",
+          "tip": "New Alberta clients get 50% off their first session."
+        },
+        {
+          "name": "Calgary Chito Ryu Karate",
+          "area": "Capitol Hill",
+          "entityId": "biz-calgary-chito-ryu",
+          "mapQuery": "Capitol Hill Community Association, 1531 21 Ave NW, Calgary, AB",
+          "note": "Traditional karate in Capitol Hill since 1980, where parents and kids can train together. No experience or flexibility needed.",
+          "tip": "Three weeks free for new students. Kids classes restart January 6, 6:30 to 7:30 pm."
+        },
+        {
+          "name": "The Old Way Jiu-Jitsu",
+          "area": "Southwood",
+          "entityId": "biz-the-old-way-jiu-jitsu",
+          "mapQuery": "The Old Way Jiu-Jitsu, 10233 Elbow Dr SW, Calgary, AB",
+          "note": "Brazilian jiu-jitsu on Elbow Drive with head instructor Revoy, a black belt: Gi, No Gi and kids classes, beginners welcome.",
+          "tip": "Start with a free trial class."
+        },
+        {
+          "name": "Taekwondo ON",
+          "area": "Redstone and Savanna",
+          "entityId": "biz-taekwondo-on",
+          "mapQuery": "Taekwondo ON, 235 Red Embers Way NE, Calgary, AB",
+          "note": "Traditional Korean Taekwondo at two NE academies, from Little Warriors aged 4 to teens and adults training for fitness and self-defence.",
+          "tip": "Every new student starts with a free trial class."
+        },
+        {
+          "name": "Soccer Heroes",
+          "area": "Foothills and Capitol Hill",
+          "entityId": "biz-soccer-heroes",
+          "mapQuery": "Accurate Fieldhouse, 7575 57 St SE, Calgary, AB",
+          "note": "Indoor soccer adventures for kids 2 to 5, Parent & Tot included, then skills classes to Grade 5, on FIFA-certified indoor grass.",
+          "tip": "Winter 2027 registration is open, and you can book a free trial class first."
+        },
+        {
+          "name": "Respect Basketball",
+          "area": "Gyms across Calgary",
+          "entityId": "biz-respect-basketball",
+          "mapQuery": "Respect Basketball, Calgary, AB",
+          "note": "Not-for-profit youth basketball for boys and girls 5 to 18, from first-timers to travel teams. Evaluations, not tryouts, so nobody gets cut.",
+          "tip": "Register for spring and you can opt into free winter training."
+        },
+        {
+          "name": "Calgary Tennis Society",
+          "area": "Four locations",
+          "entityId": "biz-calgary-tennis-society",
+          "mapQuery": "Calgary Tennis Society, Calgary, AB",
+          "note": "Non-profit weekend tennis for kids, plus Girls & Women programs led by female coaches. $15 an hour with all equipment provided.",
+          "tip": "Financial help is available through KidSport Calgary & Area."
+        },
+        {
+          "name": "South Calgary Squash Club",
+          "area": "Braeside",
+          "entityId": "biz-south-calgary-squash-club",
+          "mapQuery": "South Calgary Squash Club, 10401 Braeside Dr SW, Calgary, AB",
+          "note": "Three courts open 6 am to 11 pm every day, and a family-run Sunday junior program for every level that has run since 2003.",
+          "tip": "Join their email list to hear when junior registration opens."
+        },
+        {
+          "name": "MRU Squash Club",
+          "area": "Mount Royal University",
+          "entityId": "biz-mru-squash-club",
+          "mapQuery": "Mount Royal University, 4825 Mt Royal Gate SW, Calgary, AB",
+          "note": "A $75 membership to August 2027 covers drop-ins on Saturdays, Sundays and Thursdays, the box league and fun tournaments.",
+          "tip": "New to squash? Try their Skills and Drills sessions."
+        },
+        {
+          "name": "Sonora Latin Dance",
+          "area": "Greenview",
+          "entityId": "biz-sonora-latin-dance",
+          "mapQuery": "Dance Code YYC, 618 36 Ave NE, Calgary, AB",
+          "note": "Salsa, bachata and rueda four nights a week. No partner and no experience needed.",
+          "tip": "The 8-week beginner combo is 16 classes for $170."
+        },
+        {
+          "name": "Fly Right Swing",
+          "area": "Mount Pleasant",
+          "entityId": "biz-fly-right-swing",
+          "mapQuery": "602 22 Ave NW, Calgary, AB",
+          "note": "Friday Night Hops on the first and third Fridays: a beginner Lindy Hop lesson at 8:30, then social dancing to swinging jazz, often live.",
+          "tip": "$15 at the door, no partner needed."
+        },
+        {
+          "name": "Adela & Tom's Flamenco",
+          "area": "Manchester",
+          "entityId": "biz-adela-toms-flamenco",
+          "mapQuery": "The Room YYC, 5918 5 St SE, Calgary, AB",
+          "note": "Judith Romero trained in Seville and teaches flamenco for newcomers, with live guitar and singing. Flamenco shoes not required.",
+          "tip": "The Tuesday foundations class starts January 5, 7:30 to 9 pm, open to people with no dance experience."
+        },
+        {
+          "name": "VibeTribeYYC",
+          "area": "Calgary",
+          "entityId": "biz-vibetribeyyc",
+          "mapQuery": "VibeTribeYYC, Calgary, AB",
+          "note": "Hip hop classes for all ages and abilities. Drop in without booking, wear what you can move in and bring indoor shoes.",
+          "tip": "Class passes save you money once you're hooked."
+        },
+        {
+          "name": "Vanshaw Academy of Irish Dance",
+          "area": "SW and SE Calgary",
+          "entityId": "biz-vanshaw-academy",
+          "mapQuery": "WoodCreek Community Association, 1991 Woodview Dr SW, Calgary, AB",
+          "note": "Irish dance from age 4, recreational or competitive. As they put it, you don't need to be Irish to Irish dance.",
+          "tip": "The 8-week Winter Beginner session runs in January and February, with no monthly payments."
+        },
+        {
+          "name": "Triple Threat YYC",
+          "area": "Meadowlark Park",
+          "entityId": "biz-triple-threat-yyc",
+          "mapQuery": "Meadowlark Park Community Association, 623 58 Ave SW, Calgary, AB",
+          "note": "Musical theatre for kids 7+, singing, dancing and acting in the same class, building to School of Rock in June.",
+          "tip": "Session 2 runs February 2 to June 13, Tuesday and Thursday evenings."
+        },
+        {
+          "name": "Uke Night",
+          "area": "Highfield",
+          "entityId": "biz-uke-night",
+          "mapQuery": "Shedpoint Community Hall, 1212 34 Ave SE, Calgary, AB",
+          "note": "A two-hour night out where people with no musical experience play about a dozen well-known songs together. The ukulele is provided.",
+          "tip": "Next public nights: January 21 and February 16, $40, capped at 30 people."
+        },
+        {
+          "name": "Dots & Lines",
+          "area": "Venues across Calgary",
+          "entityId": "biz-dots-and-lines",
+          "mapQuery": "Dots & Lines, Calgary, AB",
+          "note": "Hands-on art workshops hosted by vetted local artists, from stained glass to painting, for beginners or your whole team.",
+          "tip": "Stained Glass 101 runs January 17."
+        },
+        {
+          "name": "Grasby Art Studio",
+          "area": "Bowness",
+          "entityId": "biz-grasby-art-studio",
+          "mapQuery": "Grasby Art Studio, 6520 Bowness Rd NW, Calgary, AB",
+          "note": "An art hub on Bowness Road since 2011 with weekly classes for kids, teens and adults. A first class for new students is $46.",
+          "tip": "Paint night is Friday, January 29: three hours and a canvas to take home for $65."
+        },
+        {
+          "name": "Sew Happy",
+          "area": "Elboya",
+          "entityId": "biz-sew-happy",
+          "mapQuery": "Sew Happy, 4312 Elbow Dr SW, Calgary, AB",
+          "note": "Short, project-based sewing classes with 2 to 3 students, so you go home with something you made, like your own PJ pants.",
+          "tip": "Brand new? Start with Meet Your Sewing Machine."
+        },
+        {
+          "name": "Artful Adventure",
+          "area": "Auburn Bay",
+          "entityId": "biz-artful-adventure",
+          "mapQuery": "Auburn Bay, Calgary, AB",
+          "note": "Liz Kane brings the clay to your home, book club or team for a mug-making night, then handles the firing so it comes back food-safe.",
+          "tip": "About $65 a person, no clay experience needed."
+        },
+        {
+          "name": "Nice On Indoor Golf",
+          "area": "Willow Park",
+          "entityId": "biz-nice-on-indoor-golf",
+          "mapQuery": "Nice On Indoor Golf, 10206 Macleod Trail SE, Calgary, AB",
+          "note": "Five private TrackMan bays open 24/7, a putting green and lessons with certified coaches, a few minutes from Southcentre.",
+          "tip": "Book online and walk in, any hour of the year."
+        }
+      ]
+    },
+    {
       "id": "biz-apple-expert",
       "kind": "business",
       "slug": "apple-expert",

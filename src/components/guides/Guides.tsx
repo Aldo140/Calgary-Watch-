@@ -167,7 +167,7 @@ export function GuideDetail({ guide, all, occurrences }: { guide: Guide; all: re
           <section aria-labelledby="gd-stops-title">
             <h2 id="gd-stops-title" className="gd-sr">{guide.route ? 'The route' : 'The list'}</h2>
             <div className="gd-track-head" id="gd-stops" aria-hidden="true">
-              <span>#</span><span>{guide.route ? 'Stop, in walking order' : 'Market'}</span><span>Map</span>
+              <span>#</span><span>{guide.route ? 'Stop, in walking order' : guide.stops?.every(s => s.entityId?.startsWith('biz-')) ? 'Pick' : 'Market'}</span><span>Map</span>
             </div>
             <ol className="gd-stops">
               {stops.map((s, i) => (

@@ -69,7 +69,7 @@ export const LOCAL_SERVICES: LocalService[] = [
     tip: 'Spring gravel chips a lot of windshields. A small chip fixed early often avoids a full replacement.' },
   { id: 'tailoring', label: 'Tailors and dry cleaners', group: 'everyday', trades: ['tailor', 'alterations', 'dry cleaning'], peak: [], match: ['tailor', 'alterations', 'dry cleaning'],
     tip: 'Bring the shoes you’ll wear when getting pants hemmed. It’s the most common redo.' },
-  { id: 'repair', label: 'Shoe, bike and phone repair', group: 'everyday', trades: ['shoe repair', 'bike tune-ups', 'phone screens'], peak: [3, 4, 5], match: ['shoe repair', 'bike repair', 'bike shop', 'phone repair'],
+  { id: 'repair', label: 'Shoe, bike and phone repair', group: 'everyday', trades: ['shoe repair', 'bike tune-ups', 'phone screens'], peak: [3, 4, 5], match: ['shoe repair', 'bike repair', 'bike shop', 'phone repair', 'iphone repair'],
     tip: 'Bike shops are busiest on the first warm weekend. A March tune-up gets your bike back in days, not weeks.' },
   { id: 'pets', label: 'Groomers and vets', group: 'everyday', trades: ['dog groomer', 'vet clinic', 'dog walker'], peak: [], match: ['groomer', 'veterinary', 'vet', 'dog walker', 'pet'],
     tip: 'In Calgary, cats and dogs over three months old need a City pet licence. Your vet can remind you when it’s due.' },
@@ -81,7 +81,8 @@ export const serviceById = (id: string) => LOCAL_SERVICES.find(s => s.id === id)
 /** True when a Local listing offers this service, by its tags or services. */
 export function offersService(entity: { tags?: string[]; services?: string[] }, service: LocalService): boolean {
   const words = [...(entity.tags ?? []), ...(entity.services ?? [])].map(w => w.toLowerCase());
-  return service.match.some(m => words.some(w => w === m || w.includes(m)));
+  // A match term counts at the start of a word, so "pet" finds "pet food" and "pets" but not "competitive".
+  return service.match.some(m => { const at = new RegExp(`(^|[^a-z0-9])${m.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`); return words.some(w => w === m || at.test(w)); });
 }
 
 export function inPeak(service: LocalService, month: number): boolean {

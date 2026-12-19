@@ -51,7 +51,7 @@ export interface GuideStop { name: string; area: string; note: string; tip?: str
 /** The at-a-glance strip on a guide: how long, how far, what it costs, when to go. */
 export interface GuideFacts { time: string; distance: string; cost: string; season: string }
 /** A guide's typographic cover: a two-colour wash, ink colour and one of the drawn motifs. */
-export interface GuideCover { from: string; to: string; ink: string; motif: 'river' | 'market' | 'brick' | 'free' | 'skyline'; label: string }
+export interface GuideCover { from: string; to: string; ink: string; motif: 'river' | 'market' | 'brick' | 'free' | 'skyline' | 'sunrise'; label: string }
 export interface Guide extends EntityBase {
   kind: 'guide'; introduction: string; methodology: string; entries: GuideEntry[]; relatedGuideIds: string[]; sponsorshipDisclosure?: string;
   /** Editorial route. Older guides without stops fall back to introduction + methodology. */

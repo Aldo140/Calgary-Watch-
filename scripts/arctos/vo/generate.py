@@ -27,15 +27,19 @@ for name in pick:
             headers={"xi-api-key": key, "Content-Type": "application/json", "Accept": "audio/mpeg"},
         )
         t0 = time.time()
+        done = False
         for attempt in range(3):
             try:
                 with urllib.request.urlopen(req, timeout=90) as r:
                     open(os.path.join(out, f"{i:02d}.mp3"), "wb").write(r.read())
+                done = True
                 break
             except urllib.error.HTTPError as e:
                 msg = e.read().decode(errors="replace")[:300]
                 print(f"{name} line {i}: HTTP {e.code} {msg}")
-                if e.code in (401, 402, 403):
+                if e.code in (401, 402, 403) or "invalid_api_key" in msg or "api_key" in msg:
                     sys.exit(1)
                 time.sleep(3 * (attempt + 1))
+        if not done:
+            sys.exit(f"{name} line {i} failed")
         print(f"{name} {i:02d} ok {time.time()-t0:.1f}s", flush=True)

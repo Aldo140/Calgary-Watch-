@@ -1,0 +1,26 @@
+{
+  "name": "peace-bridge-v2",
+  "model": "eleven_multilingual_v2",
+  "settings": {"stability": 0.32, "similarity_boost": 0.8, "style": 0.4, "use_speaker_boost": true},
+  "voices": {
+    "chris": "iP95p4xoKVk53GoZ742B"
+  },
+  "lines": [
+    "Ever had one person build your website,",
+    "someone else set up your Google listing,",
+    "and your nephew running the Instagram?",
+    "Oh, and you boosted a few ads too, right?",
+    "Everyone did their part.",
+    "So why does nothing connect?",
+    "Customers show up,",
+    "look around, and walk away.",
+    "Was it effort? Nope.",
+    "It was the missing bridge.",
+    "That's where Arctos comes in.",
+    "Website, Google, Instagram, ads. All connected.",
+    "One team.",
+    "One plan.",
+    "And one clear path to your door.",
+    "Wanna know what's broken on yours? Comment fix, and we'll fix one thing for free."
+  ]
+}

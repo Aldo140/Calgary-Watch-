@@ -1,0 +1,22 @@
+[
+ {
+  "id": "ar-2027-01-12-bad-contest-open",
+  "brand": "arctos",
+  "scheduledFor": "2027-01-12T18:00:00-06:00",
+  "relevantUntil": "2027-01-26T00:00:00-06:00",
+  "image": "https://calgarywatch.ca/images/social/arctos/bad/contest-1.jpg",
+  "link": "https://arctoslaunchpad.com",
+  "headline": "Who is Calgary's boldest small business?",
+  "altText": "3 slides: Who is Calgary's boldest small business? Comment and tag them. The winner gets a $149 fix plus a reel made for them.",
+  "caption": "Who is Calgary's boldest small business?\n\nTag them in the comments, with one line on why. The shop, café or trade that does things differently.\n\nOn Jan 26 we pick 3 finalists and you vote. The winner gets our $149 fix and a reel made for them, announced Feb 2.\n\nFree to enter: just comment and tag. No purchase, follow or share needed. One business per comment, tag as many as you like. Entries close Jan 26 at 11:59 pm MT.\n\nThis contest isn't sponsored, endorsed or run by Instagram or Facebook. The winning business has to agree before we work on anything.",
+  "sponsored": false,
+  "template": "slide",
+  "images": [
+   "https://calgarywatch.ca/images/social/arctos/bad/contest-1.jpg",
+   "https://calgarywatch.ca/images/social/arctos/bad/contest-2.jpg",
+   "https://calgarywatch.ca/images/social/arctos/bad/contest-3.jpg"
+  ],
+  "replaces": "ar-2027-01-12-viral-ar6-scrunch2",
+  "facts": "Arctos boldest-business contest, approved by Aldo Dec 18 2026 ('do it' on plan claude.ai/artifact/KuFfaKnq6RmeYnWPR2WpUs). Entry = comment+tag only. Finalists Jan 26, winner Feb 2 (posted later, depends on entries). Prize: free $149 fix + a reel. Thread 'Learn BAD Marketing's playbook for Arctos'."
+ }
+]

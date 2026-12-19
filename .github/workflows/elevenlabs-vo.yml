@@ -15,16 +15,19 @@ permissions:
 jobs:
   vo:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - name: Generate
+        timeout-minutes: 25
+        continue-on-error: true
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: |
           if [ -z "$ELEVENLABS_API_KEY" ]; then echo "ELEVENLABS_API_KEY secret is not set"; exit 1; fi
-          python3 scripts/arctos/vo/generate.py "scripts/arctos/vo/${{ inputs.script }}" "${{ inputs.voices }}"
+          python3 -u scripts/arctos/vo/generate.py "scripts/arctos/vo/${{ inputs.script }}" "${{ inputs.voices }}"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: vo-${{ github.run_id }}
           path: vo-out

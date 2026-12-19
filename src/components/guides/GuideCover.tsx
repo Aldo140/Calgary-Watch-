@@ -50,6 +50,19 @@ function Motif({ motif }: { motif: Cover['motif'] }) {
           <circle cx="74" cy="30" r="9" fill="currentColor" />
         </svg>
       );
+    case 'sunrise':
+      return (
+        <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          {/* A January sunrise over the Rockies: the year's first light. */}
+          {Array.from({ length: 9 }, (_, i) => {
+            const a = Math.PI + (i / 8) * Math.PI;
+            return <line key={i} x1={70 + Math.cos(a) * 17} y1={58 + Math.sin(a) * 17} x2={70 + Math.cos(a) * 46} y2={58 + Math.sin(a) * 46} stroke="currentColor" strokeWidth={i % 2 ? 0.9 : 1.8} strokeLinecap="round" opacity={i % 2 ? 0.3 : 0.55} />;
+          })}
+          <path d="M57 58 a13 13 0 0 1 26 0 Z" fill="currentColor" />
+          <path d="M0 74 L14 60 L22 66 L36 50 L48 62 L58 56 L70 66 L84 54 L100 68 V100 H0 Z" fill="currentColor" opacity=".16" />
+          <path d="M0 86 L18 74 L32 80 L50 70 L66 79 L82 72 L100 80 V100 H0 Z" fill="currentColor" opacity=".26" />
+        </svg>
+      );
     default:
       return (
         <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">

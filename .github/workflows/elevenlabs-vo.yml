@@ -1,0 +1,31 @@
+name: ElevenLabs voiceover
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: Script JSON under scripts/arctos/vo/
+        required: true
+        default: peace-bridge.json
+      voices:
+        description: Comma-separated voice names from the script (blank = all)
+        required: false
+        default: ""
+permissions:
+  contents: read
+jobs:
+  vo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          if [ -z "$ELEVENLABS_API_KEY" ]; then echo "ELEVENLABS_API_KEY secret is not set"; exit 1; fi
+          python3 scripts/arctos/vo/generate.py "scripts/arctos/vo/${{ inputs.script }}" "${{ inputs.voices }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vo-${{ github.run_id }}
+          path: vo-out
+          retention-days: 14

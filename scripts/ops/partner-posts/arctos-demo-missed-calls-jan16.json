@@ -1,0 +1,18 @@
+[
+ {
+  "id": "ar-2027-01-16-demo-missed-calls",
+  "brand": "arctos",
+  "scheduledFor": "2027-01-16T18:00:00-06:00",
+  "relevantUntil": "2027-03-31T00:00:00-06:00",
+  "image": "https://calgarywatch.ca/images/social/arctos/work/missed-calls-demo-cover.jpg",
+  "video": "https://calgarywatch.ca/images/social/arctos/work/missed-calls-demo.mp4",
+  "link": "https://arctoslaunchpad.com",
+  "headline": "Missing calls from Google?",
+  "altText": "Reel: a phone shows a bakery's search listing. The website loads slowly and hides the phone number, so the caller leaves. Then a Call button appears on the listing, followed by three fixes: tap to call, hours that match, a faster first screen.",
+  "caption": "People find you on Google. They tap your website. It loads, and loads. Where's the phone number?\n\nThat's where calls get lost. Our $149 fix takes one problem like this and fixes it in 2 business days: a tap-to-call button, hours that match everywhere, or a faster first screen.\n\nComment FIX and tell us what's bugging you about your site or listing.",
+  "sponsored": false,
+  "template": "slide",
+  "replaces": "ar-2027-01-16-viral-ar7-edison1",
+  "facts": "Phone-demo reel (AnaxisTech playbook, claude.ai/artifact/5w6NnvKEMA4kMd6vN3dtpY). Generic mock listing 'Your Bakery', no real business shown. $149 fix per Aldo's price ladder (Dec 11). No results claims. Arctos posts auto-approved (Aldo Dec 9)."
+ }
+]

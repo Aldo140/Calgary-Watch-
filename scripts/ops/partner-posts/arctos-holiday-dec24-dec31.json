@@ -1,0 +1,32 @@
+[
+ {
+  "id": "ar-2026-12-24-holiday-christmas",
+  "brand": "arctos",
+  "scheduledFor": "2026-12-24T18:00:00-06:00",
+  "relevantUntil": "2026-12-26T00:00:00-06:00",
+  "image": "https://calgarywatch.ca/images/social/arctos/holiday/christmas-2026.jpg",
+  "link": "https://arctoslaunchpad.com",
+  "headline": "Merry Christmas to every shop open late this week.",
+  "altText": "Line drawing of a small shop with string lights, a wreath on the door and two trees in the snow. Text: Merry Christmas to every shop open late this week.",
+  "caption": "Merry Christmas to every Calgary shop, café and trade open late this week.\n\nThank you for keeping the city lit up. From all of us at Arctos.",
+  "sponsored": false,
+  "template": "slide",
+  "replaces": "ar-2026-12-24-viral-ar5-judy5",
+  "facts": "Holiday one-liner from the AnaxisTech playbook plan (claude.ai/artifact/5w6NnvKEMA4kMd6vN3dtpY). Arctos posts auto-approved (Aldo Dec 9). Thread 'Learn BAD Marketing's playbook for Arctos'."
+ },
+ {
+  "id": "ar-2026-12-31-holiday-new-year",
+  "brand": "arctos",
+  "scheduledFor": "2026-12-31T18:00:00-06:00",
+  "relevantUntil": "2027-01-02T00:00:00-06:00",
+  "image": "https://calgarywatch.ca/images/social/arctos/holiday/new-year-2027.jpg",
+  "link": "https://arctoslaunchpad.com",
+  "headline": "2027: fewer things to fix, more people walking in.",
+  "altText": "Line drawing of three people walking toward a small shop with an OPEN sign, fireworks above. Text: 2027: fewer things to fix, more people walking in.",
+  "caption": "2027: fewer things to fix, more people walking in.\n\nHappy New Year, Calgary. Here's to your busiest year yet.",
+  "sponsored": false,
+  "template": "slide",
+  "replaces": "ar-2026-12-31-viral-ar6-noble2",
+  "facts": "Holiday one-liner from the AnaxisTech playbook plan (claude.ai/artifact/5w6NnvKEMA4kMd6vN3dtpY). Arctos posts auto-approved (Aldo Dec 9). Thread 'Learn BAD Marketing's playbook for Arctos'."
+ }
+]

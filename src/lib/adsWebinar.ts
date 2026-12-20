@@ -227,7 +227,7 @@ export function reminderDayBefore(s: Pick<WebinarSignup, 'name' | 'email'>): Web
     `Quick reminder: the free ads webinar is tomorrow, ${esc(WEBINAR.whenLabel)}.`,
     `To get the most out of it, have your Google and Meta (Facebook) logins handy if you have them, and think of the one service or product you'd most like more customers for. We'll use that as your example while I build mine.`,
     `Join here: <a href="${WEBINAR.liveUrl}">${WEBINAR.liveUrl.replace('https://', '')}</a>`,
-    `Something came up? No problem. Reply to this email and I'll send you the replay and the checklist after.`,
+    `Something came up? No problem. The session isn't recorded, but reply to this email and I'll set up a short one on one call to walk you through the basics for your business.`,
     `Aldo`,
   ], { label: 'Join link', href: WEBINAR.liveUrl }, sendAt);
 }
@@ -243,15 +243,15 @@ export function reminderHourBefore(s: Pick<WebinarSignup, 'name' | 'email'>): We
 }
 
 /**
- * The day-after note: the checklist and replay, then one paid next step.
+ * The day-after note: a one on one rundown offer (the session is not recorded), then one paid next step.
  * No promised results; ad spend is always paid by the business to Google/Meta.
  */
 export function followupEmail(s: Pick<WebinarSignup, 'name' | 'email' | 'business' | 'budget'>): WebinarEmail {
   const sendAt = new Date(Date.parse(WEBINAR.end) + 22 * 3_600_000).toISOString();
   const fresh = s.budget === 'Not spending on ads yet' || s.budget === 'Not sure yet';
-  return mail(s.email, `Your ads launch checklist (and the replay)`, [
+  return mail(s.email, `After the ads session: a one on one rundown`, [
     `Hi ${esc(first(s.name))},`,
-    `Thanks for signing up for yesterday's ads session. Whether you watched live or not, reply to this email and I'll send you the replay and the launch checklist we built.`,
+    `Thanks for signing up for yesterday's ads session. We didn't record it, so whether you watched live or not, I'd be glad to meet one on one and give you a basic rundown for your business, so you can see if ads are a good fit. We don't take on every business, so that call is where we find out if yours would actually benefit.`,
     fresh
       ? `If you'd rather not build your first campaign alone, we can do it with you. <strong>Ads Launch, $349 one time:</strong> we set up one Google Search or Facebook and Instagram campaign in your own account, connect the tracking so you can see calls and enquiries, and check it with you two weeks in. Your ad budget stays yours and is paid straight to Google or Meta.`
       : `Since you're already running ads, the quickest win is usually a second pair of eyes. <strong>Ads Tune-up, $349 one time:</strong> we go through your current campaigns, fix targeting, keywords and tracking, and walk you through what changed. Your ad budget stays yours and is paid straight to Google or Meta.`,

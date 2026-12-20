@@ -335,7 +335,7 @@ export default function AdsWebinarPage() {
             <details><summary>Is it really free?</summary><p>Yes. No payment details, no ad spend, nothing to buy to attend. At the very end I'll take two minutes to say how Arctos helps if you'd rather have us set it up for you. That's it.</p></details>
             <details><summary>Whose account are you using?</summary><p>A real, live ad account for a real Calgary business, so you see the actual settings and not a slideshow. Anything private (billing, customer details) stays off screen.</p></details>
             <details><summary>Do I need a Google Ads or Meta account?</summary><p>No. If you have one, keep your logins handy and you can follow along. If not, the checklist walks you through creating them afterwards.</p></details>
-            <details><summary>Will there be a recording?</summary><p>Yes. Everyone who signs up gets the replay and the checklist by email, so sign up even if you can't make it live.</p></details>
+            <details><summary>Will there be a recording?</summary><p>No, the session isn't recorded. If you can't make it live, sign up anyway and we'll offer you a short one on one rundown for your business instead.</p></details>
             <details><summary>Will this guarantee me more customers?</summary><p>No one honest can promise that. What you'll get is a setup that follows Google's and Meta's own guidelines, and tracking that shows you what's working so you can decide what to keep paying for.</p></details>
             <details><summary>Where does it happen?</summary><p>{WEBINAR.where}. Your join link is <a href={WEBINAR.liveUrl}>{WEBINAR.liveUrl.replace('https://', '')}</a> and it's in every email we send you.</p></details>
           </div>

@@ -266,7 +266,7 @@ export function buildStaticRouteBody(pathname: string, now = new Date()): string
         <li>Set up a Facebook and Instagram ad.</li>
         <li>Connect tracking so calls, forms and bookings are counted.</li>
         <li>Your questions, live.</li></ol>
-      <p>Everyone who signs up gets the replay and the launch checklist by email. No ad account or ad spend needed to attend.</p></section>
+      <p>The session isn't recorded; anyone who can't make it live can ask for a short one on one rundown instead. No ad account or ad spend needed to attend.</p></section>
       <p>${staticLink('/ads-webinar#register', 'Save your free seat')}</p>
     </article></main>`;
   }

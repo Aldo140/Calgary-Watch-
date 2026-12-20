@@ -22622,7 +22622,7 @@
           "entityId": "biz-captivate-gymnastics",
           "mapQuery": "CAPTivate Gymnastics, Calgary, AB",
           "note": "Adult gymnastics for 16+, brand new beginners included: bars, beam, trampoline, parkour and handstands, with the same certified coaches each week.",
-          "tip": "Every 10-week session opens with a 2-week trial, or start with a bring-a-friend class."
+          "tip": "Every 10-week session opens with a 2-week trial, and they even offer class-swapping for folks who need extra scheduling flexibility."
         },
         {
           "name": "CIY House of Yoga",
@@ -22949,8 +22949,8 @@
       "slug": "captivate-gymnastics",
       "name": "CAPTivate Gymnastics",
       "title": "CAPTivate Gymnastics",
-      "summary": "Adult gymnastics for every skill level (16+): weekly classes at host gyms around Calgary, plus bring-a-friend classes and make-up classes.",
-      "description": "Programs run once a week out of host gyms in Calgary and nearby towns, with the same nationally certified coaches and teammates each week. Classes are for all skill levels, including brand new beginners as well as folks with previous experience. Multiple disciplines offered, including artistic gymnastics (bars, beam, vault and floor, rings, etc), parkour, trampoline & tumbling, acrobatic gymnastics, and handstand classes. New people can start with a bring-a-friend class, or jump into winter weekly classes or a winter camp. Every 10-week session starts with a 2-week trial period, and missed classes can be made up later in the session.",
+      "summary": "Adult gymnastics for every skill level (16+): weekly classes at host gyms around Calgary, plus a 2-week trial every session and class-swapping for scheduling flexibility.",
+      "description": "Programs run once a week out of host gyms in Calgary and nearby towns, with the same nationally certified coaches and teammates each week. Classes are for all skill levels, including brand new beginners as well as folks with previous experience. Multiple disciplines offered, including artistic gymnastics (bars, beam, vault and floor, rings, etc), parkour, trampoline & tumbling, acrobatic gymnastics, and handstand classes. New people can jump into winter weekly classes or a winter camp. Every 10-week session starts with a 2-week trial period, and missed classes can be made up later in the session.",
       "directionsUrl": "https://maps.app.goo.gl/Zjn8ogejj8NejND99",
       "categories": [
         "recreation",
@@ -22960,7 +22960,6 @@
         "adult gymnastics",
         "fitness",
         "beginner friendly",
-        "bring a friend",
         "new year",
         "classes"
       ],
@@ -22979,7 +22978,7 @@
         "website": "https://www.captivategymnastics.com/"
       },
       "services": [
-        "Bring-a-friend classes",
+        "Class-swapping for flexible scheduling",
         "Winter weekly classes",
         "Winter camp",
         "Make-up classes",

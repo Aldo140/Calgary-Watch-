@@ -37,7 +37,7 @@ export default function AdsWebinarLivePage() {
           </>)}
           {phase === 'ended' && (<>
             <h1 className="aw-h1">That one's <em>a wrap</em>.</h1>
-            <p className="aw-lead" style={{ margin: '0 auto 24px' }}>Missed it? Email aldo@calgarywatch.ca and we'll send the replay and the launch checklist.</p>
+            <p className="aw-lead" style={{ margin: '0 auto 24px' }}>Missed it? The session isn't recorded, but email aldo@calgarywatch.ca and we'll set up a short one on one rundown for your business.</p>
           </>)}
         </div>
       </main>

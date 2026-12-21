@@ -22237,7 +22237,7 @@
       "kind": "guide",
       "slug": "new-year-picks-calgary",
       "title": "New Year picks",
-      "summary": "Thirty ways to start something new in Calgary this January, from local studios, gyms, clubs and teachers, with their own intro offers.",
+      "summary": "Thirty-one ways to start something new in Calgary this January, from local studios, gyms, clubs and teachers, with their own intro offers.",
       "description": "CalgaryWatch's New Year 2027 picks: one way in from each local business, from a karate club in Capitol Hill to a ukulele night in Highfield. Every business said yes to being included, and nobody paid to be on the list.",
       "categories": [
         "guides",
@@ -22438,7 +22438,7 @@
       "status": "published",
       "verification": "source-checked",
       "verifiedAt": "2026-12-19T15:00:00Z",
-      "updatedAt": "2026-12-19T15:00:00Z",
+      "updatedAt": "2026-12-21T09:00:00-06:00",
       "image": {
         "src": "/images/photo/calgary4.webp",
         "alt": "Calgary in winter"
@@ -22557,6 +22557,10 @@
         {
           "entityId": "biz-sew-happy",
           "note": "Sew Happy"
+        },
+        {
+          "entityId": "biz-gilli-hook-knitters",
+          "note": "Gilli-Hook Heritage Knitters Guild"
         },
         {
           "entityId": "biz-artful-adventure",
@@ -22815,6 +22819,14 @@
           "mapQuery": "Sew Happy, 4312 Elbow Dr SW, Calgary, AB",
           "note": "Short, project-based sewing classes with 2 to 3 students, so you go home with something you made, like your own PJ pants.",
           "tip": "Brand new? Start with Meet Your Sewing Machine."
+        },
+        {
+          "name": "Gilli-Hook Knitters",
+          "area": "Hounsfield Heights",
+          "entityId": "biz-gilli-hook-knitters",
+          "mapQuery": "Bethany Care Centre, 916 18A Street NW, Calgary, AB",
+          "note": "A knitting guild with mini-workshops, guest speakers and show and tell, meeting the third Tuesday of every month at 7 pm.",
+          "tip": "Come to two meetings as a guest before you join. First one of the year: Tuesday, January 19."
         },
         {
           "name": "Artful Adventure",
@@ -24188,6 +24200,53 @@
           "url": "https://ukenight.ca/",
           "kind": "official",
           "retrievedAt": "2026-12-14T14:00:00-06:00"
+        }
+      ]
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-21T09:00:00-06:00",
+      "updatedAt": "2026-12-21T09:00:00-06:00",
+      "id": "biz-gilli-hook-knitters",
+      "slug": "gilli-hook-knitters",
+      "name": "Gilli-Hook Heritage Knitters Guild",
+      "title": "Gilli-Hook Heritage Knitters Guild",
+      "summary": "A friendly Calgary knitting guild that meets the third Tuesday of every month at 7 pm, with mini-workshops, guest speakers and show and tell.",
+      "description": "The Gilli-Hook Heritage Knitters Guild is a Calgary knitting guild that meets the third Tuesday of every month at 7:00 pm in the Bethany Care Centre Link auditorium (5th floor), 916 18A Street NW. Meetings mix mini-workshops, guest speakers and show and tell, so there is always something to learn and something to admire. Newcomers can come to two meetings as a guest before deciding to join, which makes it an easy, low-pressure way to start knitting or to find other knitters in the city.",
+      "categories": [
+        "learning",
+        "community"
+      ],
+      "tags": [
+        "knitting",
+        "crochet",
+        "fibre arts",
+        "guild",
+        "beginner friendly",
+        "new year"
+      ],
+      "address": "Bethany Care Centre, 916 18A Street NW, Calgary, AB",
+      "neighbourhood": "Hounsfield Heights/Briar Hill",
+      "services": [
+        "Monthly meetings (third Tuesday, 7 pm)",
+        "Two guest meetings before joining",
+        "Mini-workshops",
+        "Guest speakers",
+        "Show and tell"
+      ],
+      "email": "gillihookknitters@gmail.com",
+      "sources": [
+        {
+          "name": "CalgaryWatch editors, details confirmed by the guild",
+          "url": "https://calgarywatch.ca/guides/new-year-picks-calgary",
+          "kind": "editorial",
+          "retrievedAt": "2026-12-21T09:00:00-06:00"
         }
       ]
     },

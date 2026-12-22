@@ -178,6 +178,7 @@ export function GuideDetail({ guide, all, occurrences }: { guide: Guide; all: re
                     <p className="gd-stop-area">{s.detour ? <em>Detour</em> : null}{s.area}</p>
                     <p className="gd-stop-note">{s.note}</p>
                     {s.tip && <p className="gd-stop-tip"><b>Tip</b> {s.tip}</p>}
+                    {s.action && <a className="gd-stop-action" href={s.action.url} target="_blank" rel="noopener noreferrer">{s.action.label}<ArrowUpRight size={14} aria-hidden="true" /></a>}
                     <StopLink entity={s.entityId ? byId.get(s.entityId) : undefined} occurrences={occurrences} />
                   </div>
                   <a className="gd-icon-btn is-small" href={mapSearchUrl(s.mapQuery)} target="_blank" rel="noopener noreferrer" aria-label={`${s.name} on the map`} title="Open in Maps">

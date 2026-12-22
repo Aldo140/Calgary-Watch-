@@ -47,7 +47,7 @@ export interface Business extends EntityBase, Location {
 }
 export interface GuideEntry { entityId: string; note: string; comparison?: Record<string, string> }
 /** One stop on a guide's route. `entityId` links a listing we already carry (a market, a local place). */
-export interface GuideStop { name: string; area: string; note: string; tip?: string; mapQuery: string; entityId?: string; detour?: boolean }
+export interface GuideStop { name: string; area: string; note: string; tip?: string; mapQuery: string; entityId?: string; detour?: boolean; /** The business's own booking or request link, shown under the tip. */ action?: { label: string; url: string } }
 /** The at-a-glance strip on a guide: how long, how far, what it costs, when to go. */
 export interface GuideFacts { time: string; distance: string; cost: string; season: string }
 /** A guide's typographic cover: a two-colour wash, ink colour and one of the drawn motifs. */

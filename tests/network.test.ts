@@ -46,3 +46,20 @@ describe('CalgaryWatch Network', () => {
     assert.match(t, /Ask both sides before connecting/);
   });
 });
+
+import { GIVE_ORGS, GIVE_HOSTS } from '../src/content/give';
+describe('Calgary Gives', () => {
+  it('is an indexed, prerendered route', () => {
+    assert.ok(ROUTE_SEO['/give']?.index);
+    assert.ok(PRERENDER_ROUTES.includes('/give'));
+  });
+  it('every charity is sourced from its own https page with a way to give', () => {
+    for (const o of GIVE_ORGS) {
+      assert.ok(o.source.length && o.source.every((s) => s.url.startsWith('https://')), o.slug);
+      assert.ok(o.donateUrl.startsWith('https://'), o.slug);
+      assert.ok(o.needs.length > 0, o.slug);
+      if (o.note) assert.match(o.note.until, /^\d{4}-\d{2}-\d{2}$/);
+    }
+    for (const h of GIVE_HOSTS) assert.ok(h.url.startsWith('https://') && /^\d{4}-\d{2}-\d{2}$/.test(h.until));
+  });
+});

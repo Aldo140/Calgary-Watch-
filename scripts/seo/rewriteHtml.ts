@@ -452,6 +452,11 @@ export function buildStaticRouteBody(pathname: string, now = new Date()): string
       copy: 'Every source behind the CalgaryWatch map: neighbour reports, Calgary Police news releases, City of Calgary 311, traffic and water main breaks, Environment Canada and Alberta Emergency Alerts, ENMAX outages and river levels, with how often each updates. Built for Calgary.',
       links: [['/map', 'View the Calgary-area incident map'], [AIRDRIE_GUIDE_PATH, 'Read the Airdrie crime map guide'], [GUIDE_PATH, 'Read the neighbourhood watch guide']],
     },
+    '/give': {
+      heading: 'Where to help in Calgary this winter.',
+      copy: 'What Calgary charities ask for this winter, from their own pages: the Calgary Food Bank (baby formula, diapers sizes 4 to 6, hygiene items, unopened pet food; warehouse Door 7, 5000 11 Street SE), The Mustard Seed (winter boots, jackets, gloves, blankets, new underwear; 102 11 Ave SE and 5495 61 Ave SE, every day), Inn from the Cold (new snow pants, baby clothes, diapers and family essentials; drop-offs arranged by email) and the Calgary Drop-In Centre (money buys essentials in bulk). With donate and volunteer links for each.',
+      links: [['/network', 'The CalgaryWatch Network'], ['/events', 'Events'], ['/neighbourhoods', 'Neighbourhoods']],
+    },
     '/network': {
       heading: 'The CalgaryWatch Network: Calgary businesses, introduced.',
       copy: 'A free network for Calgary businesses. Tell CalgaryWatch what you need and what you are good at, and we introduce you to the local business, community group or customer who fits. We ask both sides privately first and share nothing until both say yes. Members also get a perk swap, neighbourhood features on @calgarydaily, a monthly brief of what Calgarians search for, and a place on the map for community causes they host. Intros are never sold.',

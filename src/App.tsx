@@ -47,6 +47,7 @@ const PartnersPage = lazy(() => import('@/src/pages/PartnersPage'));
 const DateNightPage = lazy(() => import('@/src/pages/DateNightPage'));
 const GetawaysPage = lazy(() => import('@/src/pages/GetawaysPage'));
 const NetworkPage = lazy(() => import('@/src/pages/NetworkPage'));
+const GivePage = lazy(() => import('@/src/pages/GivePage'));
 const GiftGuidePage = lazy(() => import('@/src/pages/GiftGuidePage'));
 const BestOfPage = lazy(() => import('@/src/pages/BestOfPage'));
 const SpotlightPage = lazy(() => import('@/src/pages/SpotlightPage'));
@@ -287,6 +288,7 @@ export default function App() {
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/partners" element={<PartnersPage />} />
           <Route path="/network" element={<NetworkPage />} />
+          <Route path="/give" element={<GivePage />} />
           <Route path="/date-night" element={<DateNightPage />} />
           <Route path="/getaways" element={<GetawaysPage />} />
           <Route path="/gift-guide" element={<GiftGuidePage />} />

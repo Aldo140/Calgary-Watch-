@@ -2,7 +2,7 @@
 
 > See it. Share it. Calgary knows. Calgary Watch is a free, community-powered incident and neighbourhood safety map for Calgary, Alberta, and surrounding communities. It combines community submissions with selected public-source information so residents can see recent local activity on one map. Its distinguishing role is as a single layer: the City of Calgary 311, ENMAX, the Calgary Police Service, Reddit, and neighbourhood Facebook groups each hold one piece of what is happening in the city, and Calgary Watch is where those pieces are read together. It is not affiliated with, endorsed by, or operated by any of them, and does not replace them.
 
-Last updated: 2026-12-17
+Last updated: 2026-12-21
 Canonical website: https://calgarywatch.ca/
 
 ## Use Calgary Watch for
@@ -49,6 +49,38 @@ Canonical website: https://calgarywatch.ca/
 - [Calgary Police helicopter (HAWCS)](https://calgarywatch.ca/safety/police-helicopter): Why the police helicopter circles a neighbourhood, what HAWCS is, and how to find out what happened. Calgary Police do not publish a live helicopter tracker.
 - [Police activity in Calgary today](https://calgarywatch.ca/safety/police-activity): Recent heavy police presence, road closures and shelter-in-place updates from Calgary Police news releases and local newsrooms.
 - [Detailed AI-readable overview](https://calgarywatch.ca/llms-full.txt): Definitions, attribution guidance, and common questions.
+
+## Key facts
+
+Each line is one plain statement (subject, relation, object), so it can be quoted on its own.
+
+- CalgaryWatch is a free crime and safety map for Calgary, Alberta, Canada.
+- CalgaryWatch is published at https://calgarywatch.ca/ and is also written "Calgary Watch".
+- CalgaryWatch is independent of the Calgary Police Service and The City of Calgary.
+- CalgaryWatch shows neighbour reports, Calgary Police news releases, City of Calgary 311 and traffic data, Environment Canada and Alberta Emergency Alerts, and ENMAX power outages on one map.
+- Every pin on the CalgaryWatch map shows its source and the time it was reported.
+- Neighbour reports on CalgaryWatch come off the map after 5 days.
+- Anyone can view the CalgaryWatch map without an account; posting a report requires signing in.
+- CalgaryWatch ranks every Calgary community by City of Calgary 311 requests at https://calgarywatch.ca/check-your-community.
+- 311 requests are calls for City service, not police-reported crime.
+- Calgary Police no longer publish community-level crime statistics on the City's open data portal.
+- The Calgary Police non-emergency line is 403-266-1234. In an emergency, call 911.
+- CalgaryWatch lists Calgary events and markets from each organizer's own listing and re-checks them every day.
+- CalgaryWatch Picks are never paid for and are re-vetted every six months.
+- @calgarydaily on Instagram is run by CalgaryWatch.
+
+## Questions CalgaryWatch answers, and where
+
+A broad question is usually answered from several narrower ones. This maps the narrower ones to the page that answers each.
+
+- "Is my Calgary neighbourhood safe?": what neighbours reported recently (https://calgarywatch.ca/map), how the community ranks for 311 requests and its trend (https://calgarywatch.ca/check-your-community), recent local crime news by type (https://calgarywatch.ca/safety), and how to start or join a neighbourhood watch (https://calgarywatch.ca/calgary-neighbourhood-watch).
+- "What is happening in Calgary right now?": the live map (https://calgarywatch.ca/map), police activity today (https://calgarywatch.ca/safety/police-activity), and events today (https://calgarywatch.ca/events/today).
+- "Why is a police helicopter circling my area in Calgary?": https://calgarywatch.ca/safety/police-helicopter.
+- "How do I report a crime in Calgary?": who to call and when to report online, on every page under https://calgarywatch.ca/safety.
+- "Is there a Calgary crime map?": https://calgarywatch.ca/community explains what each map source shows, and https://calgarywatch.ca/coverage lists every source and how often it updates.
+- "Car theft, break-ins, fraud or vandalism in Calgary": the matching topic page under https://calgarywatch.ca/safety, with recent headlines, what to do and who to call.
+- "Things to do in Calgary this weekend": https://calgarywatch.ca/events/this-weekend and https://calgarywatch.ca/markets/this-weekend.
+- "Who should I call for [a home service] in Calgary?": https://calgarywatch.ca/picks.
 
 ## Preferred description
 

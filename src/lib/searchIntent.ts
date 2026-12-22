@@ -482,9 +482,12 @@ export function streetLookupUrls(street: StreetGuess): string[] {
   const exact = `address like '${head}${name}${sfx}%'`;
   const stem = name.split(' ')[0].slice(0, Math.max(5, name.split(' ')[0].length - 3));
   const fuzzy = `address like '% ${stem}%${street.suffix ? ` ${street.suffix} ` : ''}%'`;
-  const url = (where: string) => `${ASSESSMENTS}?$select=address,comm_name&$group=address,comm_name&$limit=200&$where=${encodeURIComponent(where)}`;
+  // A `like '% NAME %'` scan alone takes the register 90 seconds; the full-text $q on the name's longest word narrows it first (under 1 s).
+  const word = name.split(/[^A-Z]+/).filter(w => w.length >= 3).sort((a, b) => b.length - a.length)[0];
+  const url = (where: string, text = word) => `${ASSESSMENTS}?${text ? `$q=${encodeURIComponent(text)}&` : ''}$select=address,comm_name&$group=address,comm_name&$limit=200&$where=${encodeURIComponent(where)}`;
   // A bare word gets no typo pass: "% DOWNST%" would find a street nobody meant.
-  const urls = !street.bare && stem.length >= 5 && stem !== name ? [url(exact), url(fuzzy)] : [url(exact)];
+  // The typo pass can't use $q (it matches whole words), so it stays a slower scan, tried only after the exact one.
+  const urls = !street.bare && stem.length >= 5 && stem !== name ? [url(exact), url(fuzzy, '')] : [url(exact)];
   // A newer "X Place" may not be on the register yet while X Close and X Road are: same name, any suffix, still names the community.
   if (street.suffix && !street.bare) urls.push(url(`address like '% ${name} %'`));
   return urls;

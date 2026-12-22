@@ -71,6 +71,8 @@ export const LOCAL_SERVICES: LocalService[] = [
     tip: 'Bring the shoes you’ll wear when getting pants hemmed. It’s the most common redo.' },
   { id: 'repair', label: 'Shoe, bike and phone repair', group: 'everyday', trades: ['shoe repair', 'bike tune-ups', 'phone screens'], peak: [3, 4, 5], match: ['shoe repair', 'bike repair', 'bike shop', 'phone repair', 'iphone repair'],
     tip: 'Bike shops are busiest on the first warm weekend. A March tune-up gets your bike back in days, not weeks.' },
+  { id: 'tutoring', label: 'Tutors', group: 'everyday', trades: ['tutor', 'math tutoring', 'exam prep'], peak: [1, 5, 6, 9], match: ['tutor', 'tutoring', 'tutors', 'learning centre'],
+    tip: 'High school tutors book up in the weeks before January and June diploma exams. Ask for a short trial session before you commit to a package.' },
   { id: 'pets', label: 'Groomers and vets', group: 'everyday', trades: ['dog groomer', 'vet clinic', 'dog walker'], peak: [], match: ['groomer', 'veterinary', 'vet', 'dog walker', 'pet'],
     tip: 'In Calgary, cats and dogs over three months old need a City pet licence. Your vet can remind you when it’s due.' },
 ];

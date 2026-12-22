@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { bestPicks, correctQuery, daysFor, expandAbbreviations, parseListingQuery, searchListings, serviceFor, stem, addressKey } from '../src/lib/listingSearch';
+import { bestPicks, correctQuery, daysFor, endedListings, expandAbbreviations, nameKey, parseListingQuery, sameName, searchListings, serviceFor, stem, addressKey } from '../src/lib/listingSearch';
 import type { DiscoveryEntity, MarketOccurrence } from '../src/types/discovery';
 
 // Thursday 2026-10-15, 10:00 in Calgary.
@@ -133,5 +133,29 @@ describe('bowling', () => {
     const all = [biz('lanes', 'Paradise Lanes', 'A bowling alley with public bowling.', ['bowling']), biz('noodle', 'Oodle Noodle', 'Noodle bowls to go.', ['noodles', 'bowl'])];
     const ids = Object.values(searchListings(all, [], 'bowling', NOW).groups).flat().map(e => e.id);
     assert.deepEqual(ids, ['lanes']);
+  });
+  it('puts a listing typed by its exact name first, ahead of a niche owner (admin Search demand, Dec 2026)', () => {
+    const biz = (id: string, title: string, more: object = {}) => ({ ...base, id, slug: id, kind: 'business', title, name: title, summary: 'A Calgary theatre company', categories: ['arts'], tags: ['theatre'], services: [], images: [], socials: {}, claimed: true, partner: false, editorialSelection: false, address: '', ...more }) as unknown as DiscoveryEntity;
+    const list = [biz('owner', 'Corner Stage', { scores: { featured: 3, editorial: 0 } }), biz('named', 'Theatre Riverside')];
+    assert.equal(Object.values(searchListings(list, [], 'theatre riverside', NOW).groups).flat()[0]!.id, 'named');
+  });
+  it('reads a business name with its sign-off or web address', () => {
+    assert.equal(nameKey('Ridge Glow Inc.'), 'ridge glow');
+    assert.equal(nameKey('ridgegloweinc.com'), 'ridgegloweinc');
+    assert.ok(sameName('Ridge Glow', nameKey('ridge-glow')));
+    assert.ok(sameName('Ridge Glow', nameKey('www.ridgeglow.ca')));
+    assert.ok(!sameName('Ridge Glow Garage', nameKey('ridge glow')));
+    assert.deepEqual(parseListingQuery('qrx industries ltd').words, ['qrx']);
+  });
+  it('finds shows that already ended, by their title or by a longer description of it', () => {
+    const shows = [
+      event('dead', 'Night Owls the Musical', '2026-09-20T02:00:00Z'),
+      event('sailor', 'A Sailor’s Life', '2026-09-01T02:00:00Z'),
+      event('old', 'Night Owls Revival', '2026-03-01T02:00:00Z'),
+      event('soon', 'Night Owls Encore', '2026-10-30T02:00:00Z'),
+    ];
+    assert.deepEqual(endedListings(shows, 'night owls', NOW).map(e => e.id), ['dead'], 'ended, within 120 days, not the upcoming one');
+    assert.deepEqual(endedListings(shows, "a sailor's life with jo smith", NOW).map(e => e.id), ['sailor']);
+    assert.deepEqual(endedListings(shows, 'life', NOW), [], 'one short word is not a title');
   });
 });

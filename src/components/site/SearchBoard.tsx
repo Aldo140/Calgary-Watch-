@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, CalendarDays, Car, Compass, Map as MapIcon, MapPin, ShieldAlert, Sparkles, Store, TrendingUp, Zap, Clock3, Heart, Mountain, BookOpen, Trophy, ShieldCheck, BadgeCheck, ExternalLink, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CalendarDays, Car, Compass, Map as MapIcon, MapPin, ShieldAlert, Sparkles, Store, TrendingUp, Zap, Clock3, Heart, Mountain, BookOpen, Trophy, ShieldCheck, BadgeCheck, ExternalLink, ChevronLeft, ChevronRight, History } from 'lucide-react';
 import { useRef, useState, type ReactNode } from 'react';
 import { GlobalSearch, type Suggestion } from './GlobalSearch';
 import { SearchAnswers, type BestAnswer } from './SearchAnswers';
@@ -98,7 +98,7 @@ export function SearchBoard({ q, intent, now, groups, resultCount, answers, part
   /** "plumber", "snow removal": the service's Pick desk, compact. */
   pickShelf?: Shelf | null;
   /** Best of Calgary lists the search asks for ("pho", "junk removal"). */
-  bestLists?: Array<{ to: string; label: string; note: string }>;
+  bestLists?: Array<{ to: string; label: string; note: string; tag?: string }>;
   /** Safety topic pages and recent headlines for "car theft", "police news Bowness". */
   safety?: { topics: Array<{ to: string; label: string; note: string }>; headlines: SafetyHeadline[] };
 }) {
@@ -111,6 +111,7 @@ export function SearchBoard({ q, intent, now, groups, resultCount, answers, part
   const deskCount = pickShelf?.contenders.length ?? 0;
   // "day trips" → Getaways: a site section, not a Best of Calgary list.
   const onlySections = shownBest.length > 0 && shownBest.every(b => !b.to.startsWith('/best'));
+  const onlyEnded = shownBest.length > 0 && shownBest.every(b => b.tag === 'Ended');
   const kinds = Object.keys(groups).filter(k => groups[k].some(e => !picked.has(e.id)));
   const collapsed = Object.fromEntries(kinds.map(k => [k, collapseRepeats(groups[k].filter(e => !picked.has(e.id)))]));
   const distinct = kinds.reduce((n, k) => n + collapsed[k].length, 0);
@@ -157,7 +158,7 @@ export function SearchBoard({ q, intent, now, groups, resultCount, answers, part
             <div className="sx-bar">
               <p className="sx-count" role="status">
                 {resultCount
-                  ? <>{deskCount ? <><b>{deskCount}</b> local {pickShelf!.service.label.toLowerCase()}{shownBest.length || answerTotal || distinct ? ', ' : null}</> : null}{shownBest.length ? <><b>{shownBest.length}</b> {onlySections ? 'site' : 'Best of Calgary'} {onlySections ? (shownBest.length === 1 ? 'section' : 'sections') : shownBest.length === 1 ? 'list' : 'lists'}{answerTotal || distinct ? ', ' : null}</> : null}{answerTotal ? ready : null}{answerTotal > 0 && distinct > 0 ? ' and ' : null}{distinct ? listings : null}{directory.length ? <>{shownBest.length || answerTotal || distinct || deskCount ? ' and ' : null}<b>{directory.length}</b> in the white pages</> : null}{partial ? '. Nothing matched every word, so these match most of them.' : null}</>
+                  ? <>{deskCount ? <><b>{deskCount}</b> local {pickShelf!.service.label.toLowerCase()}{shownBest.length || answerTotal || distinct ? ', ' : null}</> : null}{shownBest.length ? <><b>{shownBest.length}</b> {onlyEnded ? (shownBest.length === 1 ? 'past event' : 'past events') : <>{onlySections ? 'site' : 'Best of Calgary'} {onlySections ? (shownBest.length === 1 ? 'section' : 'sections') : shownBest.length === 1 ? 'list' : 'lists'}</>}{answerTotal || distinct ? ', ' : null}</> : null}{answerTotal ? ready : null}{answerTotal > 0 && distinct > 0 ? ' and ' : null}{distinct ? listings : null}{directory.length ? <>{shownBest.length || answerTotal || distinct || deskCount ? ' and ' : null}<b>{directory.length}</b> in the white pages</> : null}{partial ? '. Nothing matched every word, so these match most of them.' : null}</>
                   : best && intent.best ? <>Nothing on CalgaryWatch for <b>“{intent.best.thing}”</b> yet. Here’s where to look.</>
                   : <>Nothing matched <b>“{q}”</b> yet. Try a neighbourhood, a street, or one of these.</>}
               </p>
@@ -177,18 +178,18 @@ export function SearchBoard({ q, intent, now, groups, resultCount, answers, part
             {pickShelf && tab === 'all' ? (
               <section className="bp-section sx-group" aria-labelledby="sx-pick">
                 <div className="bp-head"><h2 id="sx-pick">{pickShelf.service.label} <span>in Calgary</span></h2><Link className="bp-link" to="/picks">How Picks work <ArrowRight size={15} aria-hidden="true" /></Link></div>
-                <PickBoard shelf={pickShelf} via="search" compact searchQ={q} />
+                <PickBoard shelf={pickShelf} via="search" compact searchQ={q} unvetted={directory.length} />
               </section>
             ) : null}
             {shownBest.length && tab === 'all' ? (
               <section className="bp-section sx-group" aria-labelledby="sx-best">
-                <div className="bp-head"><h2 id="sx-best">{onlySections ? <>Where <span>to look</span></> : <>Best of <span>Calgary</span></>}</h2>{onlySections ? null : <Link className="bp-link" to="/best">All lists <ArrowRight size={15} aria-hidden="true" /></Link>}</div>
+                <div className="bp-head"><h2 id="sx-best">{onlyEnded ? <>Already <span>happened</span></> : onlySections ? <>Where <span>to look</span></> : <>Best of <span>Calgary</span></>}</h2>{onlySections ? null : <Link className="bp-link" to="/best">All lists <ArrowRight size={15} aria-hidden="true" /></Link>}</div>
                 <ul className="sx-results">
                   {shownBest.map(b => (
-                    <li key={b.to}>
+                    <li key={b.to + b.label}>
                       <Link to={b.to} className="sx-result">
-                        <span className="sx-thumb sx-thumb-best" aria-hidden="true"><Trophy size={26} /></span>
-                        <span className="sx-result-copy"><span className="sx-kind sx-kind-best">{b.to.startsWith('/best') ? 'List' : 'Section'}</span><strong>{b.label}</strong><small>{b.note}</small></span>
+                        <span className="sx-thumb sx-thumb-best" aria-hidden="true">{b.tag === 'Ended' ? <History size={26} /> : <Trophy size={26} />}</span>
+                        <span className="sx-result-copy"><span className="sx-kind sx-kind-best">{b.tag ?? (b.to.startsWith('/best') ? 'List' : 'Section')}</span><strong>{b.label}</strong><small>{b.note}</small></span>
                         <ArrowUpRight size={20} aria-hidden="true" className="sx-arrow" />
                       </Link>
                     </li>

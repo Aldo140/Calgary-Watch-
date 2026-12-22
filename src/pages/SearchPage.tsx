@@ -3,11 +3,12 @@ import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { SiteLayout } from '../components/site/SiteLayout';
 import { SearchBoard } from '../components/site/SearchBoard';
+import type { DiscoveryEntity } from '../types/discovery';
 import type { Suggestion } from '../components/site/GlobalSearch';
 import { discoveryRepository } from '../data/discovery';
 import { CALGARY_COMMUNITIES } from '../data/calgaryCommunities';
 import { DISCOVERY_SECTIONS, awaitingOwner, entityPath, normalizeSearch } from '../lib/discovery';
-import { bestPicks, nearbyListings, searchListings, serviceFor } from '../lib/listingSearch';
+import { bestPicks, endedListings, nameKey, nearbyListings, sameName, searchListings, serviceFor } from '../lib/listingSearch';
 import { answerCount, bareStreetGuess, normalizeWords, parseSearchIntent, quadrantOnly } from '../lib/searchIntent';
 import { useStreetLookup } from '../hooks/useStreetLookup';
 import { recordSearch } from '../lib/searchDemand';
@@ -34,6 +35,17 @@ const SHORTCUTS: Suggestion[] = [
 ];
 const NEWS = crimeNews as CrimeNewsFile;
 const NEWS_WORDS = /\b(?:police|crime|crimes|news|safety)\b/i;
+const endDay = new Intl.DateTimeFormat('en-CA', { month: 'short', day: 'numeric', timeZone: 'America/Edmonton' });
+/** "Evil Dead the Musical has ended": when it ran, where, and who to follow for the next one. */
+function endedCard(e: DiscoveryEntity, all: readonly DiscoveryEntity[]) {
+  const ev = e as DiscoveryEntity & { start?: string; end?: string; venue?: string; organizer?: string; organizerEntityId?: string };
+  const from = ev.start ? endDay.format(new Date(ev.start)) : '';
+  const to = ev.end ? endDay.format(new Date(ev.end)) : '';
+  const when = from && to && from !== to ? `Ran ${from} to ${to}` : from ? `Was on ${from}` : 'Already happened';
+  const host = ev.organizerEntityId ? all.find(x => x.id === ev.organizerEntityId) : undefined;
+  const next = host ? ` See what ${host.title} has on next.` : ' See what’s on now.';
+  return { to: host ? entityPath(host) : '/events', label: `${e.title} has ended`, note: `${when}${ev.venue ? ` at ${ev.venue}` : ''}.${next}`, tag: 'Ended' };
+}
 const bestLabel = (c: BestCategory) => c.kind === 'food' ? `Best ${c.noun} in Calgary` : `${c.label} in Calgary`;
 const bestNote = (c: BestCategory) => `${c.places.length} ${c.kind === 'food' ? 'spots' : 'companies'}, ${isRanked(c) ? 'ranked by how many guides name them' : 'A–Z with a source for every fact'}`;
 /** What an empty box offers: the places Calgary searched for most lately. */
@@ -70,7 +82,14 @@ export default function SearchPage() {
   const intentRaw = useMemo(() => parseSearchIntent(q, now), [q, now]);
   // An exact white-pages hit ("908 17 ave sw #212") beats listings that only match some of the words.
   // So does a street or postal code: "5732 18 ave ne" half-matching "Bridgeland-Riverside" on "ave" is noise.
-  const results = useMemo(() => ranked.partial && (directory.length || intentRaw.street || intentRaw.postal) ? { ...ranked, groups: {}, total: 0, partial: false } : ranked, [ranked, directory.length, intentRaw]);
+  // So does a white-pages business typed by name ("ridge glow inc"): a listing that only shares a word with it is noise.
+  const namedInDirectory = useMemo(() => {
+    const typed = nameKey(q);
+    return Boolean(typed) && directory.some(e => sameName(e.title, typed)) && !Object.values(ranked.groups).flat().some(e => e && sameName(e.title, typed));
+  }, [q, directory, ranked.groups]);
+  // A show that already ran ("night owls"): say so, with who put it on, instead of guessing from single words.
+  const ended = useMemo(() => q && (!ranked.total || ranked.partial) && !intentRaw.communities.length && !intentRaw.street && !intentRaw.topics.length ? endedListings(all, q, new Date(now)) : [], [q, ranked.total, ranked.partial, intentRaw, all, now]);
+  const results = useMemo(() => (ranked.partial && (directory.length || ended.length || intentRaw.street || intentRaw.postal)) || namedInDirectory ? { ...ranked, groups: {}, total: 0, partial: false } : ranked, [ranked, directory.length, ended.length, intentRaw, namedInDirectory]);
   const parsed = useMemo(() => {
     const p = intentRaw;
     // "plumber", "mechanic", "snow removal" with no listing of our own: answer it like
@@ -81,7 +100,8 @@ export default function SearchPage() {
   const bestLists = useMemo(() => [
     ...bestMatches.map(c => ({ to: bestPath(c), label: bestLabel(c), note: bestNote(c) })),
     ...sectionsFor(q, parsed.communities.length > 0),
-  ], [bestMatches, q, parsed.communities.length]);
+    ...ended.map(e => endedCard(e, all)),
+  ], [bestMatches, q, parsed.communities.length, ended, all]);
   // "plumber", "window cleaning": a service list answers as a decision, Pick first (src/components/picks).
   // Community partner promos, only for searches about their topics.
   const offers = useMemo(() => offersForSearch(all, q, now), [all, q, now]);

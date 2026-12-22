@@ -454,7 +454,7 @@ export function buildStaticRouteBody(pathname: string, now = new Date()): string
     },
     '/give': {
       heading: 'Where to help in Calgary this winter.',
-      copy: 'What Calgary charities ask for this winter, from their own pages: the Calgary Food Bank (baby formula, diapers sizes 4 to 6, hygiene items, unopened pet food; warehouse Door 7, 5000 11 Street SE), The Mustard Seed (winter boots, jackets, gloves, blankets, new underwear; 102 11 Ave SE and 5495 61 Ave SE, every day), Inn from the Cold (new snow pants, baby clothes, diapers and family essentials; drop-offs arranged by email) and the Calgary Drop-In Centre (money buys essentials in bulk). With donate and volunteer links for each.',
+      copy: 'What Calgary charities ask for this winter, from their own pages: the Calgary Food Bank (baby formula, diapers sizes 4 to 6, hygiene items, unopened pet food; warehouse Door 7, 5000 11 Street SE), The Mustard Seed (winter boots, jackets, gloves, blankets, new underwear; 102 11 Ave SE and 5495 61 Ave SE, every day), Inn from the Cold (new snow pants, baby clothes, diapers and family essentials; drop-offs arranged by email) the Calgary Drop-In Centre (money buys essentials in bulk), Alpha House (winter coats, boots, new socks, hand warmers, gift cards), the Veterans Association Food Bank (food and thrift donations; 820 28 Street NE, Mon to Sat) and Calgary Humane Society (pet food, litter, harnesses; 4455 110 Avenue SE). With donate and volunteer links for each.',
       links: [['/network', 'The CalgaryWatch Network'], ['/events', 'Events'], ['/neighbourhoods', 'Neighbourhoods']],
     },
     '/network': {

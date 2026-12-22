@@ -74,6 +74,43 @@ export const GIVE_ORGS: GiveOrg[] = [
     volunteerUrl: 'https://calgarydropin.ca/volunteer/',
     source: [{ label: 'Calgary Drop-In Centre', url: 'https://calgarydropin.ca/' }],
   },
+  {
+    slug: 'alpha-house',
+    name: 'Alpha House',
+    what: 'Shelter, detox, outreach and housing for Calgarians living with addiction and homelessness.',
+    needs: ['Winter coats, boots, mitts, gloves and toques', 'Towels (gently used is fine)', 'New socks and underwear', 'Shampoo, body wash, deodorant, toothpaste and toothbrushes', 'Hand warmers and bus tickets', 'Gift cards: $5 or $10 for coffee or sandwich shops, $25 or $50 for grocery stores'],
+    rules: 'Socks, underwear, toothbrushes, toothpaste and deodorant must be new.',
+    dropOffs: [],
+    dropOffNote: 'Its page lists the winter wish list but no drop-off times: call 403-234-7388 before you bring items to 203 15 Avenue SE.',
+    donateUrl: 'https://alphahousecalgary.com/donate/',
+    volunteerUrl: 'https://alphahousecalgary.com/how-you-can-help/',
+    source: [{ label: 'Donate and winter wish list', url: 'https://alphahousecalgary.com/donate/' }],
+  },
+  {
+    slug: 'veterans-association-food-bank',
+    name: 'Veterans Association Food Bank',
+    what: 'Food, housing help, employment support and a 24/7 crisis line for veterans.',
+    needs: ['Food and supplies for veterans and their families', 'Clean, gently used household goods, kitchenware, toys, games, books and electronics for the thrift store', 'New or gently used clothing, shoes and accessories for all ages'],
+    rules: 'No soiled, damaged or broken items, and no large items.',
+    dropOffs: [
+      { name: 'Sorting bay at the back of the Veterans Association building (Bay 12)', address: '820 28 Street NE, Calgary', hours: 'Mon to Sat 8 am to 4 pm' },
+      { name: 'Thrift store', address: '#1, 640 28 Street NE, Calgary', hours: 'Mon to Sat 10 am to 5 pm' },
+    ],
+    donateUrl: 'https://veteransassociation.ca/support-the-vafb/',
+    volunteerUrl: 'https://veteransassociation.ca/contact/',
+    source: [{ label: 'Contact and hours', url: 'https://veteransassociation.ca/contact/' }, { label: 'Thrift shop donations', url: 'https://veteransassociation.ca/thrift-shop/' }],
+  },
+  {
+    slug: 'calgary-humane-society',
+    name: 'Calgary Humane Society',
+    what: 'Shelter, medical care and adoption for thousands of animals a year.',
+    needs: ['Unexpired, unopened pet food and treats', 'Cat litter (open or unopened), clean litter pans and scoops', 'Dog harnesses, slip or double-ended leashes, breakaway collars', 'Pet toys and small-animal supplies like chew toys and wood huts'],
+    rules: 'Only items on its list are accepted, because of space and animal health rules. Ask hello@calgaryhumane.ca if unsure.',
+    dropOffs: [{ name: 'Reception desk', address: '4455 110 Avenue SE, Calgary', hours: 'During business hours' }],
+    donateUrl: 'https://www.calgaryhumane.ca/ways-to-give',
+    volunteerUrl: 'https://www.calgaryhumane.ca/getinvolved',
+    source: [{ label: 'Ways to give', url: 'https://www.calgaryhumane.ca/ways-to-give' }],
+  },
 ];
 
 /** CalgaryWatch Network members hosting a drop-off, only once the charity has agreed. */

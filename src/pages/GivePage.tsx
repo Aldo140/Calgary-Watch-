@@ -9,7 +9,7 @@ const mapUrl = (address: string) => `https://www.google.com/maps/search/?api=1&q
 const checked = new Date(`${GIVE_CHECKED_ON}T12:00:00-06:00`).toLocaleDateString('en-CA', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Edmonton' });
 
 /**
- * /give: Calgary Gives. What four Calgary charities ask for this winter, where
+ * /give: Calgary Gives. What seven Calgary charities ask for this winter, where
  * to drop it off and how to give or volunteer, each line from the charity's own
  * page (src/content/give.ts). Network members who host a drop-off appear once
  * the charity agrees.

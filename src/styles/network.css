@@ -69,3 +69,27 @@
   .nw-tabs { display: flex; }
   .nw-tab { flex: 1; padding: 10px 8px; }
 }
+
+/* /give: Calgary Gives */
+.gv-list { display: grid; gap: 22px; }
+.gv-org { padding: clamp(18px, 3vw, 28px); border: 2px solid var(--ink); border-radius: 22px; background: #fff; box-shadow: 6px 6px 0 var(--yellow); }
+.gv-org:nth-child(2n) { box-shadow: 6px 6px 0 var(--cyan); }
+.gv-org header h3 { font: 800 clamp(24px, 2.6vw, 30px)/1.1 var(--display); letter-spacing: -.03em; }
+.gv-org header p { margin-top: 6px !important; font: 400 16px/1.5 Inter, sans-serif; color: var(--muted, #4a4f57); }
+.gv-note { display: flex; align-items: center; gap: 8px; margin-top: 14px !important; padding: 10px 14px; border: 2px solid var(--ink); border-radius: 12px; background: #fff5cc; font: 600 14.5px/1.35 Inter, sans-serif; }
+.gv-cols { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 24px; margin-top: 18px; }
+.gv-cols h4 { margin-bottom: 10px !important; font: 700 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+.gv-needs { display: grid; gap: 8px; }
+.gv-needs li { position: relative; padding-left: 22px; font: 500 15.5px/1.4 Inter, sans-serif; }
+.gv-needs li::before { content: ''; position: absolute; left: 2px; top: .5em; width: 9px; height: 9px; border: 2px solid var(--ink); border-radius: 50%; background: var(--yellow); }
+.gv-rules { margin-top: 12px !important; font: 400 14px/1.45 Inter, sans-serif; color: var(--muted, #4a4f57); }
+.gv-drops { display: grid; gap: 10px; }
+.gv-drops a { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 14px; background: #faf8f3; color: var(--ink); text-decoration: none; }
+.gv-drops a svg { flex: none; margin-top: 2px; }
+.gv-drops strong { display: block; font: 700 15px/1.3 Inter, sans-serif; }
+.gv-drops span { font: 400 14.5px/1.35 Inter, sans-serif; }
+.gv-drops small { display: block; margin: 6px 0 0 2px; font: 500 13.5px/1.3 Inter, sans-serif; color: var(--muted, #4a4f57); }
+.gv-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.gv-src { margin-top: 16px !important; padding-top: 12px; border-top: 2px dashed rgba(21, 21, 21, .2); font: 400 13.5px/1.4 Inter, sans-serif; color: var(--muted, #4a4f57); }
+.gv-fine { margin-top: 28px !important; max-width: 720px; font: 400 14px/1.5 Inter, sans-serif; color: var(--muted, #4a4f57); }
+@media (max-width: 760px) { .gv-cols { grid-template-columns: minmax(0, 1fr); } }

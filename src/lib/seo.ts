@@ -189,6 +189,15 @@ export const ROUTE_SEO: Record<string, SeoConfig> = {
     dateModified: '2026-12-09',
     image: DEFAULT_IMAGE,
   },
+  '/give': {
+    title: 'Where to Help in Calgary This Winter: Donations & Volunteering | CalgaryWatch',
+    description:
+      'What the Calgary Food Bank, The Mustard Seed, Inn from the Cold and the Calgary Drop-In Centre are asking for this winter, where to drop items off, opening hours, and how to give or volunteer. From each charity’s own page.',
+    index: true,
+    pageType: 'WebPage',
+    dateModified: '2026-12-22',
+    image: DEFAULT_IMAGE,
+  },
   '/network': {
     title: 'The CalgaryWatch Network: Free Intros for Calgary Businesses | CalgaryWatch',
     description:

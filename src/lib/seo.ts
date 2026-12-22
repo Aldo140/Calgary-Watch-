@@ -189,6 +189,15 @@ export const ROUTE_SEO: Record<string, SeoConfig> = {
     dateModified: '2026-12-09',
     image: DEFAULT_IMAGE,
   },
+  '/network': {
+    title: 'The CalgaryWatch Network: Free Intros for Calgary Businesses | CalgaryWatch',
+    description:
+      'A free network for Calgary businesses: opt-in introductions to other local businesses and community groups, a member perk swap, neighbourhood features on @calgarydaily and a monthly brief of what Calgarians search for.',
+    index: true,
+    pageType: 'WebPage',
+    dateModified: '2026-12-22',
+    image: DEFAULT_IMAGE,
+  },
   '/partners': {
     title: 'How CalgaryWatch Works With Local Businesses | CalgaryWatch',
     description:

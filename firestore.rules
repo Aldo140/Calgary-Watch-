@@ -515,6 +515,30 @@ service cloud.firestore {
       allow read, update, delete: if isAdmin();
     }
 
+    // CalgaryWatch Network join + intro requests (src/lib/network.ts, /network).
+    // Anyone can send one with the fields below; only admins read them, and
+    // scripts/network/requests.ts emails each to admins with the Admin SDK.
+    match /network_requests/{id} {
+      allow create: if hasOnlyAllowedFields(['mode', 'name', 'business', 'email', 'website', 'kind', 'neighbourhood', 'offer', 'need', 'perk', 'givesBack', 'consent', 'via', 'createdAt', 'status']) &&
+                    request.resource.data.mode in ['join', 'intro'] &&
+                    request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 80 &&
+                    request.resource.data.business is string && request.resource.data.business.size() >= 2 && request.resource.data.business.size() <= 120 &&
+                    request.resource.data.email is string && request.resource.data.email.size() <= 254 && isValidEmail(request.resource.data.email) &&
+                    request.resource.data.website is string && request.resource.data.website.size() <= 200 &&
+                    (request.resource.data.website == '' || request.resource.data.website.matches('^https?://.+')) &&
+                    request.resource.data.kind is string && request.resource.data.kind.size() <= 60 &&
+                    request.resource.data.neighbourhood is string && request.resource.data.neighbourhood.size() <= 60 &&
+                    request.resource.data.offer is string && request.resource.data.offer.size() <= 400 &&
+                    request.resource.data.need is string && request.resource.data.need.size() <= 400 &&
+                    request.resource.data.perk is string && request.resource.data.perk.size() <= 200 &&
+                    request.resource.data.givesBack is bool &&
+                    request.resource.data.consent == 'network-v1' &&
+                    request.resource.data.via is string && request.resource.data.via.size() <= 60 &&
+                    request.resource.data.createdAt is number &&
+                    request.resource.data.status == 'new';
+      allow read, update, delete: if isAdmin();
+    }
+
     // Arctos "Apply to work with us" form (arctos-checklist.vercel.app/apply,
     // a static page that writes through the REST API). Anyone can apply with
     // the fields below; only admins read them. scripts/arctos/applications.ts

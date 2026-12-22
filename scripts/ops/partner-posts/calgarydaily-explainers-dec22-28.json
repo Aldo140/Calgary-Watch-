@@ -15,6 +15,21 @@
     "facts": "Animated explainer x01 (403daily-style format, built in /mnt/project-files/calgarydaily-explainers). Facts: CBC Dec 21 2026 (newsbeep mirror 855673): CPS midnight-4 pm 108 non-injury, 12 injury, 23 hit-and-run; 20+ vehicles stuck SB Crowchild, reopened; YYC 52 cancelled by 2 pm; RCMP QEII tow ban Leduc-Calgary; snow easing Tuesday; City priority roads Glenmore, Crowchild, Anderson, John Laurie. calgary.ca snow page: parking ban not declared."
   },
   {
+    "id": "cd-2026-12-22-explainer-x03-atm",
+    "brand": "calgarydaily",
+    "scheduledFor": "2026-12-22T17:30:00-06:00",
+    "relevantUntil": "2026-12-26T23:00:00-06:00",
+    "image": "https://calgarywatch.ca/images/social/calgarydaily/explainers-dec/x03-atm-cover.jpg",
+    "video": "https://calgarywatch.ca/images/social/calgarydaily/explainers-dec/x03-atm.mp4",
+    "link": "https://calgarywatch.ca/map",
+    "headline": "21 charges after a stolen ATM",
+    "altText": "Animated explainer: Calgary police charged a man with 21 offences after a stolen ATM investigation in northeast Calgary led to a stolen moped.",
+    "caption": "It started with a stolen ATM in northeast Calgary. It ended with 21 charges 🚔\n\n🏧 Oct. 26: police say an ATM was stolen from a lounge on 5 Ave. N.E. A man was arrested, then released on court conditions\n🛵 Nov. 13: investigators say they saw him riding a moped while banned from driving. The moped had been reported stolen\n🚓 Dec. 8: arrested again. Police seized the moped, a curved-blade knife and suspected meth\n📋 Charges include 8 counts of driving while prohibited, no insurance, a concealed weapon and driving on a sidewalk\n\nThe 42-year-old Calgary man is next in court Dec. 22. None of the charges have been proven in court.\n\nWant to know what's happening near you? Our live safety map is at calgarywatch.ca/map 📍\n\nWhat's the wildest thing you've seen stolen in YYC? 👇\n\nFollow @calgarydaily for Calgary, every day.\n\nSource: Calgary Police Service\n\n#yyc #calgary #yycnews #calgarypolice #calgarydaily",
+    "sponsored": false,
+    "template": "slide",
+    "facts": "Animated explainer x03. CPS release Dec 17 2026 'Man charged following investigation into stolen ATM' (newsroom.calgary.ca/man-charged-following-investigation-into-stolen-atm): Oct 26 6:40 am Mocambo Lounge 3016 5 Ave NE ATM stolen; Nov 13 seen on stolen moped in breach; Dec 8 arrested, seized meth, curved-blade knife, moped; 21 offences incl 8 driving while prohibited, 4 no insurance, 4 unregistered, concealed weapon, sidewalk; next court Dec 22. Accused deliberately not named in the reel."
+  },
+  {
     "id": "cd-2026-12-28-explainer-x02-fireworks",
     "brand": "calgarydaily",
     "scheduledFor": "2026-12-28T11:00:00-06:00",

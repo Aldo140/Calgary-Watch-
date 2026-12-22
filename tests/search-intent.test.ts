@@ -94,6 +94,8 @@ test('street lookup forgives a typo and names the community', () => {
   assert.match(decodeURIComponent(urls[0]), /address like '% COPPERSOME CL %'/);
   assert.match(decodeURIComponent(urls[1]), /address like '% COPPERS% CL %'/);
   assert.match(decodeURIComponent(urls[2]), /address like '% COPPERSOME %'/, 'last: the same name with any suffix');
+  assert.match(urls[0], /\$q=COPPERSOME&/, 'exact lookups narrow by full text first (a bare like-scan takes 90 s)');
+  assert.doesNotMatch(urls[1], /\$q=/, 'the typo pass cannot use full text');
   const answer = summarizeStreetRows([
     { address: '12 COPPERSTONE CL SE', comm_name: 'COPPERFIELD' },
     { address: '14 COPPERSTONE CL SE', comm_name: 'COPPERFIELD' },
@@ -146,6 +148,7 @@ test('a lone word with no other answer is tried as a street, exact match only', 
   assert.deepEqual(madigan, { typed: 'Madigan', name: 'MADIGAN', bare: true });
   assert.equal(streetLookupUrls(madigan!).length, 1, 'no typo pass for a bare word');
   assert.match(decodeURIComponent(streetLookupUrls(madigan!)[0]), /address like '% MADIGAN %'/);
+  assert.match(streetLookupUrls(madigan!)[0], /\$q=MADIGAN&/);
   const rows = [
     { address: '5620 MADIGAN DR NE', comm_name: 'MARLBOROUGH PARK' },
     { address: '6103 MADIGAN DR NE', comm_name: 'MARLBOROUGH PARK' },

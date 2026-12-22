@@ -43,6 +43,9 @@ const STOP = new Set(['a', 'an', 'the', 'in', 'on', 'at', 'near', 'by', 'of', 'f
   'thing', 'do', 'stuff', 'go', 'happening', 'on', 'good', 'best', 'fun', 'cool', 'there', 'open', 'now', 'this', 'next', 'neighbourhood', 'neighborhood', 'area',
   // Every listing is "live" and sells tickets: "live music tonight" means music tonight.
   'live', 'ticket', 'tickets']);
+// "Ridge Glow Inc", "ridgeglowinc.com", "QRX Industries": how a business signs its name, not what it's called on the street.
+const SIGN_OFF = new Set(['inc', 'incorporated', 'ltd', 'limited', 'llc', 'corp', 'corporation', 'industries', 'enterprises', 'co', 'www', 'com', 'ca', 'net', 'org']);
+for (const w of SIGN_OFF) STOP.add(w);
 
 const KIND_WORDS: Record<string, EntityKind> = {
   event: 'event', concert: 'event', show: 'event', festival: 'event', festivals: 'event',
@@ -289,6 +292,41 @@ export function namesPlace(title: string, phrase: string): boolean {
   return title.split(' ').filter(w => w.length > 2 && w !== 'the').join(' ') === phrase;
 }
 
+/** A name with the sign-off dropped: "Ridge Glow Inc." and "ridgeglowinc.com" both give "ridge glow" / "ridgeglowinc". */
+export function nameKey(s: string): string {
+  return normalizeWords(s.replace(/^\s*(?:https?:\/\/)?(?:www\.)?([a-z0-9-]+)\.(?:com|ca|net|org)\b\S*$/i, '$1'))
+    .filter(w => w !== 'the' && !SIGN_OFF.has(w)).join(' ');
+}
+/** True when `typed` is the listing's name, spaced or not ("qrx industries" is not "QRX Landscape Supply"). */
+export function sameName(title: string, typed: string): boolean {
+  const t = nameKey(title);
+  return !!t && (t === typed || t.replace(/ /g, '') === typed.replace(/ /g, ''));
+}
+
+/**
+ * Shows and events that already ended but match what was typed ("night owls", "a sailor's life with jo smith"):
+ * people search what they saw on a poster or heard about. Most recent first, within `days`.
+ */
+export function endedListings(entities: readonly DiscoveryEntity[], q: string, now = new Date(), days = 120, max = 3): DiscoveryEntity[] {
+  const typed = new Set(normalizeWords(q).filter(w => !STOP.has(w)).map(stem));
+  if (!typed.size) return [];
+  const since = now.getTime() - days * 86_400_000;
+  const hits: Array<{ e: DiscoveryEntity; end: number }> = [];
+  for (const e of entities) {
+    if (e.kind !== 'event') continue;
+    const end = Date.parse(e.end);
+    if (!(end <= now.getTime() && end >= since)) continue;
+    const title = new Set(normalizeWords(e.title).filter(w => !STOP.has(w) && !/^\d+$/.test(w)).map(stem));
+    if (!title.size) continue;
+    // Every typed word is in the title ("night owls"), or every title word was typed plus a few more ("a sailor's life with jo smith").
+    const all = (a: Set<string>, b: Set<string>) => [...a].every(w => b.has(w) || (SYNONYMS[w] ?? []).some(s => b.has(stem(s))));
+    const typedInTitle = all(typed, title) && (typed.size >= 2 || [...typed][0].length >= 6);
+    const titleInTyped = title.size >= 2 && all(title, typed);
+    if (typedInTitle || titleInTyped) hits.push({ e, end });
+  }
+  return hits.sort((a, b) => b.end - a.end).slice(0, max).map(h => h.e);
+}
+
 export function searchListings(entities: readonly DiscoveryEntity[], occurrences: readonly MarketOccurrence[], q: string, now = new Date()): ListingResults {
   let query = parseListingQuery(q);
   const empty: ListingResults = { groups: {}, total: 0, partial: false };
@@ -306,6 +344,7 @@ export function searchListings(entities: readonly DiscoveryEntity[], occurrences
   }
   // "Panorama Hills" is a place, not two keywords: listings have to name it.
   const placeName = query.words.length > 1 && COMMUNITY_PHRASES.has(phrase) ? phrase : null;
+  const named = nameKey(q);
   // "908 17 ave sw #212": someone looking up the business at that address.
   const address = /^\s*\d/.test(q) ? addressKey(q) : null;
   for (const e of entities) {
@@ -327,6 +366,8 @@ export function searchListings(entities: readonly DiscoveryEntity[], occurrences
     if (query.kinds.includes(e.kind)) score += 6;
     const title = x.fields[0][2];
     if (phrase.length > 2 && title.includes(phrase)) score += title.startsWith(phrase) ? 12 : 8;
+    // Typed the listing's own name ("theatre riverside"): it leads, ahead of a Featured niche owner. The searcher comes first.
+    if (named && sameName(e.title, named)) score += 80;
     // "market mall" → CF Market Mall itself: a place named exactly what was typed (give or take "the" or a short brand prefix) beats listings held there.
     if (e.kind === 'business' && phrase.includes(' ') && namesPlace(title, phrase)) score += 6;
     score += Math.min(3, (e.scores?.featured ?? 0) + (e.scores?.editorial ?? 0));

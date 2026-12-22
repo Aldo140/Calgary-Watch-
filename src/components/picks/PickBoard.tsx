@@ -18,7 +18,7 @@ const one = (s: Shelf) => oneOf(s.service);
  * labelled), then every local company we list, A–Z, one tap from a call. A tap
  * opens one sheet with one optional box: a check-in a week later.
  */
-export function PickBoard({ shelf, via, compact = false, searchQ = '' }: { shelf: Shelf; via: ContactVia; compact?: boolean; searchQ?: string }) {
+export function PickBoard({ shelf, via, compact = false, searchQ = '', unvetted = 0 }: { shelf: Shelf; via: ContactVia; compact?: boolean; searchQ?: string; /** White-pages rows shown under this board on /search. */ unvetted?: number }) {
   const [sheet, setSheetState] = useState<{ c: Contender; kind: ContactKind } | null>(null);
   // From a search, a Call or Website tap also counts toward that search (admin: did searches reach businesses?).
   const setSheet = (next: { c: Contender; kind: ContactKind } | null) => {
@@ -52,7 +52,7 @@ export function PickBoard({ shelf, via, compact = false, searchQ = '' }: { shelf
           </ul>
         </section>
       ) : (
-        <p className="pk-empty">No {noun} listed yet. <Link to={`/local/services#svc-${shelf.service.id}`}>Recommend one you trust</Link> and it goes on the list once we check it.</p>
+        <p className="pk-empty">{unvetted ? <>No vetted {noun} yet. The {unvetted === 1 ? 'one' : unvetted} in the white pages below {unvetted === 1 ? 'is' : 'are'} listed free and not checked by us. </> : <>No {noun} listed yet. </>}<Link to={`/local/services#svc-${shelf.service.id}`}>Recommend one you trust</Link> and it goes on the list once we check it.</p>
       )}
       {!shelf.live ? <PickStatus shelf={shelf} compact={compact} /> : null}
       {compact ? (

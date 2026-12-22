@@ -131,6 +131,8 @@
 .gd .gd-stop-note { max-width: 680px; margin-top: 4px; color: rgba(255, 255, 255, .78); font: 400 15px/1.55 Inter, sans-serif; }
 .gd .gd-stop-tip { max-width: 680px; color: rgba(255, 255, 255, .78); font: 500 14px/1.5 Inter, sans-serif; }
 .gd .gd-stop-tip b { color: var(--green); font-weight: 800; }
+.gd .gd-stop-action { justify-self: start; display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; padding: 8px 14px; border-radius: 999px; background: var(--green); color: #000; font: 800 13px Inter, sans-serif; text-decoration: none; }
+.gd .gd-stop-action:hover { filter: brightness(1.08); }
 .gd .gd-stop-link { justify-self: start; margin-top: 4px; color: var(--cyan); font: 700 13px Inter, sans-serif; }
 .gd .gd-stop-link b { color: #fff; }
 .gd .gd-stop-link:hover { text-decoration: underline; }

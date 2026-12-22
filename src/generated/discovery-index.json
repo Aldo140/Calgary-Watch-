@@ -22005,7 +22005,7 @@
       "status": "published",
       "verification": "source-checked",
       "verifiedAt": "2026-11-14T19:00:00Z",
-      "updatedAt": "2026-11-19T19:00:00Z",
+      "updatedAt": "2026-12-22T12:00:00-06:00",
       "image": {
         "src": "/images/photo/calgary4.webp",
         "alt": "Calgary in winter"
@@ -22132,7 +22132,11 @@
           "entityId": "biz-glam-wigs",
           "mapQuery": "Glam Wigs, 718 17 Ave SW, Calgary, AB",
           "note": "A private wig fitting with Renée. For anyone dealing with hair loss, or who just wants a new look for the holidays. Renée runs private fittings in Calgary and helps you match colour, texture, length and fit on premium 100% human-hair wigs. They also offer medical hair replacement support, customization and virtual consultations.",
-          "tip": "Book a private consultation at glamwigsinc.com."
+          "tip": "Book a private consultation at glamwigsinc.com.",
+          "action": {
+            "label": "Request a private fitting",
+            "url": "https://glamwigsinc.com/pages/contact?consultation=Private%20Calgary%20fitting#gw-consultation-form"
+          }
         },
         {
           "name": "Only Nutrition & Fitness",
@@ -22237,7 +22241,7 @@
       "kind": "guide",
       "slug": "new-year-picks-calgary",
       "title": "New Year picks",
-      "summary": "Thirty-one ways to start something new in Calgary this January, from local studios, gyms, clubs and teachers, with their own intro offers.",
+      "summary": "Thirty-two ways to start something new in Calgary this January, from local studios, gyms, clubs and teachers, with their own intro offers.",
       "description": "CalgaryWatch's New Year 2027 picks: one way in from each local business, from a karate club in Capitol Hill to a ukulele night in Highfield. Every business said yes to being included, and nobody paid to be on the list.",
       "categories": [
         "guides",
@@ -22438,7 +22442,7 @@
       "status": "published",
       "verification": "source-checked",
       "verifiedAt": "2026-12-19T15:00:00Z",
-      "updatedAt": "2026-12-21T09:00:00-06:00",
+      "updatedAt": "2026-12-22T12:00:00-06:00",
       "image": {
         "src": "/images/photo/calgary4.webp",
         "alt": "Calgary in winter"
@@ -22541,6 +22545,10 @@
         {
           "entityId": "biz-triple-threat-yyc",
           "note": "Triple Threat YYC"
+        },
+        {
+          "entityId": "biz-rm-tutoring",
+          "note": "RM Tutoring"
         },
         {
           "entityId": "biz-uke-night",
@@ -22787,6 +22795,18 @@
           "mapQuery": "Meadowlark Park Community Association, 623 58 Ave SW, Calgary, AB",
           "note": "Musical theatre for kids 7+, singing, dancing and acting in the same class, building to School of Rock in June.",
           "tip": "Session 2 runs February 2 to June 13, Tuesday and Thursday evenings."
+        },
+        {
+          "name": "RM Tutoring",
+          "area": "In-home or online",
+          "entityId": "biz-rm-tutoring",
+          "mapQuery": "RM Tutoring, Calgary, AB",
+          "note": "One-on-one tutoring in math, science, English and Social, from kindergarten to Grade 12, at home or online. Every tutor is matched to the exact course, and there are no contracts.",
+          "tip": "Start with a free 30-minute online consult to meet your tutor. In-home sessions from $63.90 an hour.",
+          "action": {
+            "label": "Book a free consult",
+            "url": "https://rmtutoring.ca/contact/"
+          }
         },
         {
           "name": "Uke Night",
@@ -24247,6 +24267,58 @@
           "url": "https://calgarywatch.ca/guides/new-year-picks-calgary",
           "kind": "editorial",
           "retrievedAt": "2026-12-21T09:00:00-06:00"
+        }
+      ]
+    },
+    {
+      "kind": "business",
+      "images": [],
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-22T12:00:00-06:00",
+      "updatedAt": "2026-12-22T12:00:00-06:00",
+      "id": "biz-rm-tutoring",
+      "slug": "rm-tutoring",
+      "name": "RM Tutoring",
+      "title": "RM Tutoring",
+      "summary": "One-on-one math, science, English and Social tutoring in Calgary, in your home or online, from kindergarten to Grade 12 and some university courses. No contracts and a free 30-minute consult.",
+      "description": "RM Tutoring is a Calgary and Edmonton tutoring company that matches each student with a vetted, university-educated tutor for their exact course, using what it calls a tiered confidence system. Tutors cover elementary math through Math 30-1 and 31, calculus, Science 7 to 30, Physics, Chemistry and Biology 20 and 30, plus English Language Arts and Social Studies, all on the Alberta curriculum, and some post-secondary courses. Sessions happen at home or another convenient spot in Calgary, or online over Zoom with screen-sharing, and small duo and group sessions are available too. There are no contracts and booking is flexible: families start with a free 30-minute online consult to meet a tutor, then book a first session. In-home tutoring starts at $63.90 an hour.",
+      "categories": [
+        "learning"
+      ],
+      "tags": [
+        "tutoring",
+        "math tutor",
+        "science tutor",
+        "homework help",
+        "online tutoring",
+        "alberta curriculum",
+        "new year"
+      ],
+      "address": "Calgary, AB",
+      "website": "https://rmtutoring.ca/",
+      "socials": {
+        "website": "https://rmtutoring.ca/",
+        "facebook": "https://www.facebook.com/RMtutoringcanada"
+      },
+      "services": [
+        "In-home tutoring (from $63.90/hr)",
+        "Online tutoring across Alberta",
+        "Duo and small group sessions",
+        "Free 30-minute consult",
+        "Math, science, ELA and Social, K to 12"
+      ],
+      "phone": "825-413-6080",
+      "email": "contact@rmtutoring.ca",
+      "sources": [
+        {
+          "name": "RM Tutoring",
+          "url": "https://rmtutoring.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-22T12:00:00-06:00"
         }
       ]
     },

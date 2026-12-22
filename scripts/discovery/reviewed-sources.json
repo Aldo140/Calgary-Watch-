@@ -7903,6 +7903,44 @@
           "end": "2027-02-06T21:10:00-06:00",
           "endTimeEstimated": true
         }
+      },
+      {
+        "id": "harsh-weather-2027",
+        "input": {
+          "kind": "event",
+          "organizer": "One Yellow Rabbit",
+          "venue": "The Studio at The GRAND",
+          "address": "608 1 St SW, Calgary, AB",
+          "neighbourhood": "Downtown",
+          "pricing": "paid",
+          "categories": [
+            "arts",
+            "theatre"
+          ],
+          "tags": [
+            "festival",
+            "theatre",
+            "dance",
+            "performance art",
+            "High Performance Rodeo"
+          ],
+          "sourceUrl": "https://www.oyr.org/productions/harsh-weather",
+          "title": "Harsh Weather (High Performance Rodeo)",
+          "summary": "Two performers, a 20-foot white tarp and a growing pile of household fans: Coral Maloney and Colleen Arcturus MacIsaac's experimental show about queer climate grief. 60 minutes, $20.",
+          "description": "What if the storm is already here? In Harsh Weather, Coral Maloney and Colleen Arcturus MacIsaac start with simple gestures and quiet movements on a 20-foot white tarp, then add household fans one by one until the stage becomes a noisy, enveloping landscape of wind and fabric. At times comic and at times haunting, it moves between theatre, dance, installation and performance art: red flags wave, the lights go out and flashlights search through the rubble while a muffled soundscape pulls you into your own relationship with the weather we've made.\n\nMovement direction and choreography by Liliona Quarmyne, sound by Jackson Fairfax-Perry, lighting by Matthew Downey. One Yellow Rabbit presents it at the 2027 High Performance Rodeo, in collaboration with The GRAND.\n\nTuesday, January 26 to Friday, January 29, 2027, 6:30 pm nightly in The Studio at The GRAND. 60 minutes. Tickets are $20 through Showpass.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/events/harsh-weather-2027.webp",
+            "alt": "Coral Maloney and Colleen Arcturus MacIsaac stand barefoot on a white tarp beside a box fan in a dark, high-ceilinged studio",
+            "credit": "Photo by Kevin MacCormack"
+          },
+          "priceRange": [
+            20,
+            20
+          ],
+          "tickets": "https://www.oyr.org/productions/harsh-weather",
+          "start": "2027-01-26T18:30:00-06:00",
+          "end": "2027-01-29T19:30:00-06:00"
+        }
       }
     ]
   },
@@ -12658,8 +12696,8 @@
         "input": {
           "kind": "event",
           "title": "Uke Night: Beginner Ukulele Night",
-          "summary": "Learn about a dozen well-known songs on the ukulele in two hours. Ukulele provided, no experience needed, capped at 30 people.",
-          "description": "A relaxed, beginner-friendly night where you learn a few simple chord shapes, practise together and finish by playing about a dozen recognizable songs as a group, from the Beatles and Journey to Taylor Swift. The ukulele is provided and you go home with a free ukulele ebook.\n\n$40 per person, no experience needed, capped at 30 people. Hosted by Uke Night.",
+          "summary": "Sold out. Learn about a dozen well-known songs on the ukulele in two hours. Ukulele provided, no experience needed, capped at 30 people.",
+          "description": "This night is sold out. Newer dates are on Uke Night's public nights page.\n\nA relaxed, beginner-friendly night where you learn a few simple chord shapes, practise together and finish by playing about a dozen recognizable songs as a group, from the Beatles and Journey to Taylor Swift. The ukulele is provided and you go home with a free ukulele ebook.\n\n$40 per person, no experience needed, capped at 30 people. Hosted by Uke Night.",
           "organizer": "Uke Night",
           "venue": "Shedpoint Community Hall",
           "address": "1212 34 Ave SE, Calgary, AB",
@@ -12678,7 +12716,8 @@
           "tickets": "https://ukenight.ca/",
           "sourceUrl": "https://ukenight.ca/",
           "start": "2027-01-21T18:30:00-06:00",
-          "end": "2027-01-21T20:30:00-06:00"
+          "end": "2027-01-21T20:30:00-06:00",
+          "ticketSaleStatus": "not-on-sale"
         }
       },
       {
@@ -12707,6 +12746,90 @@
           "sourceUrl": "https://ukenight.ca/",
           "start": "2027-02-16T18:30:00-06:00",
           "end": "2027-02-16T20:30:00-06:00"
+        }
+      },
+      {
+        "id": "uke-night-2027-02-25",
+        "input": {
+          "kind": "event",
+          "title": "Uke Night: Beginner Ukulele Night",
+          "summary": "Uke Night at JT's Pub in Triwood: learn about a dozen well-known songs on the ukulele in two hours. Ukulele provided, no experience needed, ages 13+.",
+          "description": "A relaxed, beginner-friendly night where you learn a few simple chord shapes, practise together and finish by playing about a dozen recognizable songs as a group, from the Beatles and Journey to Taylor Swift. The ukulele is provided and you go home with a free ukulele ebook.\n\nThis one is at JT's Pub in the Triwood Community Centre, 6 to 8 pm with doors at 5:30. $45, ages 13+. The Triwood Community Association hosts it and sells the tickets, and asks for a free community membership with your ticket.",
+          "organizer": "Uke Night",
+          "venue": "Triwood Community Centre, JT's Pub",
+          "address": "2244 Chicoutimi Dr NW, Calgary, AB",
+          "neighbourhood": "Triwood",
+          "categories": [
+            "music"
+          ],
+          "tags": [
+            "ukulele",
+            "music class",
+            "beginner friendly",
+            "night out",
+            "new year"
+          ],
+          "pricing": "paid",
+          "tickets": "https://ukenight.ca/products/uke-night-triwood-community-centre-jts-pub-february-25-2027",
+          "sourceUrl": "https://ukenight.ca/products/uke-night-triwood-community-centre-jts-pub-february-25-2027",
+          "start": "2027-02-25T18:00:00-06:00",
+          "end": "2027-02-25T20:00:00-06:00"
+        }
+      },
+      {
+        "id": "uke-night-2027-03-03",
+        "input": {
+          "kind": "event",
+          "title": "Uke Night: Beginner Ukulele Night",
+          "summary": "Learn about a dozen well-known songs on the ukulele in two hours. Ukulele provided, no experience needed, capped at 30 people.",
+          "description": "A relaxed, beginner-friendly night where you learn a few simple chord shapes, practise together and finish by playing about a dozen recognizable songs as a group, from the Beatles and Journey to Taylor Swift. The ukulele is provided and you go home with a free ukulele ebook.\n\n$40 per person, no experience needed, capped at 30 people. Hosted by Uke Night.",
+          "organizer": "Uke Night",
+          "venue": "Shedpoint Community Hall",
+          "address": "1212 34 Ave SE, Calgary, AB",
+          "neighbourhood": "Highfield",
+          "categories": [
+            "music"
+          ],
+          "tags": [
+            "ukulele",
+            "music class",
+            "beginner friendly",
+            "night out",
+            "new year"
+          ],
+          "pricing": "paid",
+          "tickets": "https://ukenight.ca/products/public-uke-night-shedpoint-community-hall-march-3-2027",
+          "sourceUrl": "https://ukenight.ca/products/public-uke-night-shedpoint-community-hall-march-3-2027",
+          "start": "2027-03-03T18:30:00-06:00",
+          "end": "2027-03-03T20:30:00-06:00"
+        }
+      },
+      {
+        "id": "uke-night-2027-03-24",
+        "input": {
+          "kind": "event",
+          "title": "Uke Night: Beginner Ukulele Night",
+          "summary": "Learn about a dozen well-known songs on the ukulele in two hours. Ukulele provided, no experience needed, capped at 30 people.",
+          "description": "A relaxed, beginner-friendly night where you learn a few simple chord shapes, practise together and finish by playing about a dozen recognizable songs as a group, from the Beatles and Journey to Taylor Swift. The ukulele is provided and you go home with a free ukulele ebook.\n\n$40 per person, no experience needed, capped at 30 people. Hosted by Uke Night.",
+          "organizer": "Uke Night",
+          "venue": "Shedpoint Community Hall",
+          "address": "1212 34 Ave SE, Calgary, AB",
+          "neighbourhood": "Highfield",
+          "categories": [
+            "music"
+          ],
+          "tags": [
+            "ukulele",
+            "music class",
+            "beginner friendly",
+            "night out",
+            "new year"
+          ],
+          "pricing": "paid",
+          "tickets": "https://ukenight.ca/products/public-uke-night-shedpoint-community-hall-march-24-2027",
+          "sourceUrl": "https://ukenight.ca/products/public-uke-night-shedpoint-community-hall-march-24-2027",
+          "start": "2027-03-24T18:30:00-06:00",
+          "end": "2027-03-24T20:30:00-06:00"
         }
       }
     ]

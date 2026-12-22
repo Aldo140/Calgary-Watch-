@@ -103,7 +103,7 @@ export default function PartnersPage() {
           </section>
 
           <nav className="bp-more" aria-label="More from CalgaryWatch">
-            <Link to="/local"><strong>Local places</strong><span>The independent places we list</span><ArrowUpRight size={18} aria-hidden="true" /></Link>
+            <Link to="/network"><strong>The CalgaryWatch Network</strong><span>Free intros to other Calgary businesses</span><ArrowUpRight size={18} aria-hidden="true" /></Link>
             <Link to="/events"><strong>Events</strong><span>What’s on, day by day</span><ArrowUpRight size={18} aria-hidden="true" /></Link>
             <Link to="/submit"><strong>Add an event or market</strong><span>Free, checked against your page</span><ArrowUpRight size={18} aria-hidden="true" /></Link>
           </nav>

@@ -452,6 +452,11 @@ export function buildStaticRouteBody(pathname: string, now = new Date()): string
       copy: 'Every source behind the CalgaryWatch map: neighbour reports, Calgary Police news releases, City of Calgary 311, traffic and water main breaks, Environment Canada and Alberta Emergency Alerts, ENMAX outages and river levels, with how often each updates. Built for Calgary.',
       links: [['/map', 'View the Calgary-area incident map'], [AIRDRIE_GUIDE_PATH, 'Read the Airdrie crime map guide'], [GUIDE_PATH, 'Read the neighbourhood watch guide']],
     },
+    '/network': {
+      heading: 'The CalgaryWatch Network: Calgary businesses, introduced.',
+      copy: 'A free network for Calgary businesses. Tell CalgaryWatch what you need and what you are good at, and we introduce you to the local business, community group or customer who fits. We ask both sides privately first and share nothing until both say yes. Members also get a perk swap, neighbourhood features on @calgarydaily, a monthly brief of what Calgarians search for, and a place on the map for community causes they host. Intros are never sold.',
+      links: [['/partners', 'How we work with businesses'], ['/local', 'Local places'], ['/submit', 'Add an event']],
+    },
     '/partners': {
       heading: 'How CalgaryWatch works with businesses.',
       copy: 'CalgaryWatch lists Calgary events, markets and local places for free, checked against each business’s own page, and @calgarydaily, our sister Instagram account, posts from the same listings. Our picks are never sold. Featured partner placements, when they open, will always be labelled. We email a listed business only at an address it publishes itself, and a reply of “stop” is permanent.',

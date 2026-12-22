@@ -14,6 +14,7 @@ import { BEST_PATH, bestCategory, bestIndexJsonLd, bestItemListJsonLd, bestPath 
 import { DEFAULT_SHARE_ALT, DEFAULT_SHARE_IMAGE, SHARE_CARD, shareCardFor } from './shareImage';
 import { SAFETY_PATH, SAFETY_TOPICS, SAFETY_UPDATED } from '@/src/content/safetyTopics';
 import { safetyJsonLd, safetyPath } from './safety';
+import { CALGARY, CALGARY_311_DATASET, ORGANIZATION_REF, SAFETY_MENTIONS, WEBSITE_REF, topic } from './entityGraph';
 import { snapshotRankings, SNAPSHOT_UPDATED } from './communitySnapshot';
 import { communityDescription, communityPath, communityTitle, MIN_INDEXED_REPORTS } from './communityPages';
 import { SPOTLIGHTS } from '@/src/content/spotlights';
@@ -474,6 +475,7 @@ export function buildPageJsonLd(pathname: string, origin: string, repository: Di
   const safety = safetyJsonLd(pathname);
   const desk = section === 'picks' && slug && config.index ? shelfFor(slug, repository.list()) : null;
   const spotlight = section === SPOTLIGHT_PATH.slice(1) ? spotlightBySlug(slug) : undefined;
+  const isCommunityRoute = pathname === '/check-your-community' || pathname.startsWith('/check-your-community/');
   const crumbs = ROUTE_BREADCRUMBS[pathname]
     ?? (entity ? listingBreadcrumbs(entity).map(c => ({ name: c.name, item: `${PRODUCTION_ORIGIN}${c.path}` }))
       : hub && !slug ? [ROUTE_BREADCRUMBS['/'][0], { name: hub.label, item: `${PRODUCTION_ORIGIN}${hub.path}` }]
@@ -488,11 +490,8 @@ export function buildPageJsonLd(pathname: string, origin: string, repository: Di
     inLanguage: 'en-CA',
     ...(config.dateModified ? { dateModified: config.dateModified } : {}),
     ...(config.image ? { image: config.image } : {}),
-    isPartOf: {
-      '@type': 'WebSite',
-      name: 'CalgaryWatch',
-      url: `${PRODUCTION_ORIGIN}/`,
-    },
+    isPartOf: WEBSITE_REF,
+    publisher: ORGANIZATION_REF,
     breadcrumb: {
       '@type': 'BreadcrumbList',
       itemListElement: crumbs.map((c, i) => ({
@@ -505,11 +504,14 @@ export function buildPageJsonLd(pathname: string, origin: string, repository: Di
     ...(entity && indexableEntities([entity]).length ? { mainEntity: buildEntityJsonLd(entity, origin, repository.occurrences(), repository.list()) } : {}),
     ...(bestList ? { mainEntity: bestList } : {}),
     ...(spotlight ? { mainEntity: spotlightJsonLd(spotlight, origin, config.image ?? DEFAULT_IMAGE, repository.list()) } : {}),
-    ...(safety ?? {}),
+    ...(safety ? { ...safety, about: safety.about.map(topic), mentions: SAFETY_MENTIONS, spatialCoverage: CALGARY } : {}),
+    ...(isCommunityRoute ? { about: [topic('Calgary 311 service requests by community'), CALGARY], isBasedOn: { ...CALGARY_311_DATASET, description: 'Requests residents make to The City of Calgary through 311, published on Calgary Open Data.' }, spatialCoverage: CALGARY } : {}),
     ...(desk ? deskJsonLd(desk, origin) : {}),
     ...(pathname === COMMUNITY_PATH
       ? {
-          about: ['Calgary crime map', 'Calgary crime watch', 'Community watch', 'Calgary public safety map'],
+          about: ['Calgary crime map', 'Calgary crime watch', 'Community watch', 'Calgary public safety map'].map(topic),
+          mentions: SAFETY_MENTIONS,
+          spatialCoverage: CALGARY,
           mainEntity: COMMUNITY_FAQS.map((faq) => ({
             '@type': 'Question',
             name: faq.question,
@@ -523,7 +525,9 @@ export function buildPageJsonLd(pathname: string, origin: string, repository: Di
             'Calgary crime map',
             'Block Watch Calgary',
             'Calgary police non-emergency reporting',
-          ],
+          ].map(topic),
+          mentions: SAFETY_MENTIONS,
+          spatialCoverage: CALGARY,
           mainEntity: GUIDE_FAQS.map((faq) => ({
             '@type': 'Question',
             name: faq.question,
@@ -540,7 +544,7 @@ export function buildPageJsonLd(pathname: string, origin: string, repository: Di
               'Airdrie community reports',
               'Airdrie RCMP reporting',
               'Airdrie police non-emergency contact',
-            ],
+            ].map(topic),
             mainEntity: AIRDRIE_GUIDE_FAQS.map((faq) => ({
               '@type': 'Question',
               name: faq.question,

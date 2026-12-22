@@ -90,93 +90,106 @@
       content="Discover Calgary events, markets, local places and neighbourhoods alongside live community reports, traffic, weather and outages."
     />
 
-    <!-- Structured Data: WebApplication -->
+    <!--
+      Structured data: one site graph with stable @ids. Every page's own
+      WebPage block (data-ld="page-schema") points back at #website and
+      #organization, so search and AI answer engines read CalgaryWatch as one
+      entity. sameAs lists only accounts CalgaryWatch actually runs.
+    -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "CalgaryWatch",
-      "slogan": "What's happening in Calgary?",
-      "url": "https://calgarywatch.ca/",
-      "description": "Calgary discovery and live community awareness. Find events, markets, local places and source-attributed city reports.",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "Any",
-      "inLanguage": "en-CA",
-      "isAccessibleForFree": true,
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CAD" },
-      "featureList": [
-        "Calgary events and markets",
-        "Neighbourhood and local guides",
-        "Source-attributed city updates",
-        "Live map for community reports, traffic, weather and outages"
-      ],
-      "screenshot": "https://calgarywatch.ca/images/hero/calgarywatch-site-wide.jpg",
-      "author": {
-        "@type": "Organization",
-        "name": "CalgaryWatch",
-        "url": "https://calgarywatch.ca/"
-      }
-    }
-    </script>
-
-    <!-- Structured Data: WebSite — establishes the preferred site name -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "CalgaryWatch",
-      "alternateName": ["Calgary Watch", "calgarywatch.ca"],
-      "url": "https://calgarywatch.ca/",
-      "description": "Calgary discovery and live city awareness, free for residents.",
-      "inLanguage": "en-CA"
-    }
-    </script>
-
-    <!-- Structured Data: Organization -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "CalgaryWatch",
-      "alternateName": "Calgary Watch",
-      "slogan": "What's happening in Calgary?",
-      "url": "https://calgarywatch.ca/",
-      "sameAs": ["https://www.instagram.com/calgarydaily/"],
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://calgarywatch.ca/images/brand/calgarywatch-logo-512.png",
-        "contentUrl": "https://calgarywatch.ca/images/brand/calgarywatch-logo-512.png",
-        "width": 512,
-        "height": 512,
-        "caption": "CalgaryWatch"
-      },
-      "image": [
-        "https://calgarywatch.ca/images/hero/calgarywatch-site-wide.jpg",
-        "https://calgarywatch.ca/images/hero/calgarywatch-site-4x3.jpg",
-        "https://calgarywatch.ca/images/hero/calgarywatch-site-square.jpg"
-      ],
-      "description": "CalgaryWatch brings local discovery and live city awareness together, free for residents.",
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": "Calgary Metropolitan Region",
-        "addressRegion": "AB",
-        "addressCountry": "CA",
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": 51.0447,
-          "longitude": -114.0719
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://calgarywatch.ca/#organization",
+          "name": "CalgaryWatch",
+          "alternateName": ["Calgary Watch", "calgarywatch.ca"],
+          "slogan": "What's happening in Calgary?",
+          "url": "https://calgarywatch.ca/",
+          "sameAs": [
+            "https://www.instagram.com/calgarydaily/",
+            "https://www.facebook.com/profile.php?id=61596979847128"
+          ],
+          "logo": {
+            "@type": "ImageObject",
+            "@id": "https://calgarywatch.ca/#logo",
+            "url": "https://calgarywatch.ca/images/brand/calgarywatch-logo-512.png",
+            "contentUrl": "https://calgarywatch.ca/images/brand/calgarywatch-logo-512.png",
+            "width": 512,
+            "height": 512,
+            "caption": "CalgaryWatch"
+          },
+          "image": [
+            "https://calgarywatch.ca/images/hero/calgarywatch-site-wide.jpg",
+            "https://calgarywatch.ca/images/hero/calgarywatch-site-4x3.jpg",
+            "https://calgarywatch.ca/images/hero/calgarywatch-site-square.jpg"
+          ],
+          "description": "CalgaryWatch is a free, independent Calgary crime and safety map and local guide. It puts neighbour reports next to Calgary Police news releases, City of Calgary 311 and traffic data, weather alerts and power outages, with the source and time on every pin, plus Calgary events, markets and local places checked against their own sites.",
+          "areaServed": {
+            "@type": "City",
+            "@id": "https://www.wikidata.org/wiki/Q36312",
+            "name": "Calgary",
+            "sameAs": ["https://www.wikidata.org/wiki/Q36312", "https://en.wikipedia.org/wiki/Calgary"],
+            "geo": { "@type": "GeoCoordinates", "latitude": 51.0447, "longitude": -114.0719 }
+          },
+          "knowsAbout": [
+            { "@type": "Thing", "name": "Calgary crime map", "sameAs": "https://en.wikipedia.org/wiki/Crime_mapping" },
+            { "@type": "Thing", "name": "Neighbourhood watch in Calgary", "sameAs": "https://en.wikipedia.org/wiki/Neighborhood_watch" },
+            { "@type": "GovernmentOrganization", "name": "Calgary Police Service", "sameAs": "https://en.wikipedia.org/wiki/Calgary_Police_Service" },
+            { "@type": "Thing", "name": "Calgary 311 service requests", "sameAs": "https://en.wikipedia.org/wiki/3-1-1" },
+            "Calgary public safety news",
+            "Calgary events",
+            "Calgary farmers' and makers' markets",
+            "Calgary neighbourhoods",
+            "Calgary home and car services"
+          ],
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer support",
+            "email": "aldo@calgarywatch.ca",
+            "availableLanguage": "English"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://calgarywatch.ca/#website",
+          "name": "CalgaryWatch",
+          "alternateName": ["Calgary Watch", "calgarywatch.ca"],
+          "url": "https://calgarywatch.ca/",
+          "description": "Calgary's free crime and safety map, events, markets and local places.",
+          "inLanguage": "en-CA",
+          "publisher": { "@id": "https://calgarywatch.ca/#organization" },
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": { "@type": "EntryPoint", "urlTemplate": "https://calgarywatch.ca/search?q={search_term_string}" },
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "WebApplication",
+          "@id": "https://calgarywatch.ca/#app",
+          "name": "CalgaryWatch",
+          "slogan": "What's happening in Calgary?",
+          "url": "https://calgarywatch.ca/",
+          "description": "Calgary discovery and live community awareness. Find events, markets, local places and source-attributed city reports.",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "inLanguage": "en-CA",
+          "isAccessibleForFree": true,
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CAD" },
+          "featureList": [
+            "Live Calgary crime and safety map with the source and time on every pin",
+            "Neighbour reports next to Calgary Police news releases and City of Calgary 311 data",
+            "Community-by-community 311 rankings",
+            "Calgary events and markets checked against organizers' own listings",
+            "Traffic, weather alerts and power outages"
+          ],
+          "screenshot": "https://calgarywatch.ca/images/hero/calgarywatch-site-wide.jpg",
+          "publisher": { "@id": "https://calgarywatch.ca/#organization" },
+          "isPartOf": { "@id": "https://calgarywatch.ca/#website" }
         }
-      },
-      "knowsAbout": [
-        "Calgary events", "Calgary markets", "Calgary neighbourhoods",
-        "Local discovery", "Community reports", "Traffic and outage awareness"
-      ],
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "contactType": "customer support",
-        "email": "aldo@calgarywatch.ca",
-        "availableLanguage": "English"
-      }
+      ]
     }
     </script>
 

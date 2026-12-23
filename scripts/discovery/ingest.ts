@@ -1,7 +1,7 @@
 import { isQuotaExhausted } from '../lib/quota';
 import { readFile } from 'node:fs/promises';
 import { inventoryDatabase } from './firebase';
-import { JsonFeedProvider, EditorialFileProvider, TicketmasterProvider, RecurringMarketProvider, IcsFeedProvider, TribeEventsProvider, type InventoryProvider, type SourceConfig, type SourceRecord } from './providers';
+import { JsonFeedProvider, EditorialFileProvider, TicketmasterProvider, RecurringMarketProvider, IcsFeedProvider, TribeEventsProvider, SourceBlockedError, type InventoryProvider, type SourceConfig, type SourceRecord } from './providers';
 import { VisitCalgaryProvider } from './visitCalgary';
 import { SquarespaceEventsProvider } from './squarespace';
 import store from '../../functions/discovery-store.cjs';
@@ -97,6 +97,10 @@ for (const batch of batches) {
     if (isQuotaExhausted(error)) {
       annotate('error', name, 'Firestore quota exhausted during ingest. Stopped remaining providers. Earlier committed records may remain; rerun after midnight Pacific or quota increase.');
       process.exitCode = 1; break;
+    }
+    if (error instanceof SourceBlockedError) {
+      annotate('warning', name, `Skipped: ${error.message}. Its existing listings stay until they expire.`);
+      continue;
     }
     failed++;
     annotate('error', name, error instanceof Error ? error.message : String(error));

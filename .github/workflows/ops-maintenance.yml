@@ -56,7 +56,10 @@ jobs:
 
   fix:
     needs: check
-    if: failure() && needs.check.outputs.report != ''
+    # Off until the ANTHROPIC_API_KEY secret works again: with a rejected key this job
+    # failed every night and sent a second "run failed" email. Set the repository
+    # variable AUTOFIX_ENABLED=true to turn it back on.
+    if: failure() && needs.check.outputs.report != '' && vars.AUTOFIX_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:

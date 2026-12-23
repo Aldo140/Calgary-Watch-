@@ -2,6 +2,12 @@ import { providerFetch } from '../lib/providerFetch';
 import type { EntityImage, InventorySubmissionInput, MarketSubmissionInput } from '../../src/types/discovery';
 import { calgaryDateTimeFormat } from '../../src/lib/calgaryTz.js';
 import { cleanText } from '../../src/lib/cleanText.js';
+/** The site refused our request (bot shield / WAF on GitHub's runner IPs). Not a broken
+ * feed: ingest logs a warning and moves on instead of marking the whole run as failed. */
+export class SourceBlockedError extends Error {}
+export const httpError = (label: string, status: number) =>
+  [401, 403, 429].includes(status) ? new SourceBlockedError(`${label} refused the request (HTTP ${status})`) : Error(`${label} returned HTTP ${status}`);
+
 export interface SourceConfig { id: string; name: string; approved: boolean; hosts: string[]; kind: 'official' | 'editorial'; autoPublish?: boolean; feedUrl?: string; provider?: 'ticketmaster' | 'recurring-market' | 'ics' | 'tribe' | 'visitcalgary' | 'squarespace'; markets?: RecurringMarketDefinition[]; ics?: IcsSourceOptions }
 export interface SourceRecord { id: string; input: InventorySubmissionInput; cancelled?: boolean; supportingSources?: Array<{name: string; url: string; kind: 'editorial'}> }
 export interface InventoryProvider { source: SourceConfig; fetch(): Promise<SourceRecord[]> }
@@ -383,7 +389,7 @@ export class IcsFeedProvider implements InventoryProvider {
     const url = this.source.feedUrl;
     if (!this.source.approved || !url || !url.startsWith('https://') || !this.source.hosts.includes(new URL(url).hostname) || !this.source.ics) throw Error('Unapproved or incomplete iCalendar source');
     const response = await fetch(url, { signal: AbortSignal.timeout(20_000), headers: { Accept: 'text/calendar, */*', 'User-Agent': 'CalgaryWatch/1.0 (event discovery; contact aldo@calgarywatch.ca)' } });
-    if (!response.ok) throw Error(`Calendar returned HTTP ${response.status}`);
+    if (!response.ok) throw httpError('Calendar', response.status);
     if (!this.source.hosts.includes(new URL(response.url).hostname)) throw Error('Calendar redirected to an unapproved host');
     const body = await response.text();
     if (body.length > 5_000_000) throw Error('Calendar exceeds size limit');
@@ -429,7 +435,7 @@ export class TribeEventsProvider implements InventoryProvider {
     let next: string | undefined = url;
     for (let page = 0; next && page < 6; page++) {
       const response = await fetch(next, { signal: AbortSignal.timeout(20_000), headers: { Accept: 'application/json', 'User-Agent': 'CalgaryWatch/1.0 (event discovery; contact aldo@calgarywatch.ca)' } });
-      if (!response.ok) throw Error(`Events API returned HTTP ${response.status}`);
+      if (!response.ok) throw httpError('Events API', response.status);
       const body = await response.json() as { events?: TribeEvent[]; next_rest_url?: string };
       events.push(...(body.events ?? []));
       next = body.next_rest_url && this.source.hosts.includes(new URL(body.next_rest_url).hostname) ? body.next_rest_url : undefined;

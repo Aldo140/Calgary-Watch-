@@ -52,7 +52,38 @@ export function speedScript(a: App): string {
   return lines.join('\n');
 }
 
+/** Quote-tool sign-ups (consent arctos-quote-v1) carry trade + ad source, not the apply-form fields. */
+export const isQuoteLead = (a: App) => a.consent === 'arctos-quote-v1';
+
+export function quoteAlertText(a: App): string {
+  const when = new Date(Number(a.createdAt)).toLocaleString('en-CA', { timeZone: 'America/Edmonton' });
+  const name = first(a.name);
+  const ad = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].map((k) => (a[k] ? `${k.slice(4)}=${a[k]}` : '')).filter(Boolean).join(', ');
+  return [
+    `New instant-quote tool sign-up (${when} Calgary time)`,
+    '',
+    `Name: ${a.name}`,
+    `Business: ${a.business}`,
+    `Trade: ${a.trade}`,
+    `Phone: ${a.phone}`,
+    a.email ? `Email: ${a.email}` : '',
+    a.website ? `Website: ${a.website}` : '',
+    `Demo they saw: https://arctos-instant-quote.vercel.app/${a.trade}/`,
+    `Ad: ${ad || '(no ad tags)'}`,
+    '',
+    'Offer: $79/mo, setup free, no contract. The page promised a text TODAY.',
+    '',
+    'Speed to lead (reply within 5 minutes if you can):',
+    `1. Text ${a.phone}: "Hi ${name}, it's Aldo from Arctos Launchpad. Got your request for an instant price page for ${a.business}. What do you usually charge for a typical job? I'll load your prices and send you your own page to try."`,
+    '2. Build their branded demo (their logo, photos and rates) and text the link the same day.',
+    '3. Book a short call (Wed/Fri any time, other weekdays at noon or after 6 pm) to switch it on.',
+    '',
+    a.email ? 'Reply to this email to answer them (Reply-To is the applicant).' : 'No email given: answer by text.',
+  ].filter((l) => l !== '').join('\n');
+}
+
 export function alertText(a: App): string {
+  if (isQuoteLead(a)) return quoteAlertText(a);
   const when = new Date(Number(a.createdAt)).toLocaleString('en-CA', { timeZone: 'America/Edmonton' });
   return [
     `New Arctos application (${when} Calgary time)`,
@@ -87,7 +118,11 @@ async function run() {
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'content-type': 'application/json', 'Idempotency-Key': `arctos-apply-${d.id}` },
-      body: JSON.stringify({ from: 'Arctos applications <aldo@calgarywatch.ca>', to: admins, reply_to: String(a.email), subject: `New Arctos lead, call now: ${a.business} (${a.revenue})`, text }),
+      body: JSON.stringify({
+        from: 'Arctos applications <aldo@calgarywatch.ca>', to: admins, text,
+        ...(a.email ? { reply_to: String(a.email) } : {}),
+        subject: isQuoteLead(a) ? `New quote-tool lead, text now: ${a.business} (${a.trade})` : `New Arctos lead, call now: ${a.business} (${a.revenue})`,
+      }),
     });
     const body = await res.json().catch(() => ({})) as any;
     if (!res.ok) { log(`${d.id}: Resend ${res.status} ${body.message ?? ''}`); continue; }

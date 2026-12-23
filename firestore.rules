@@ -565,22 +565,49 @@ service cloud.firestore {
     // a static page that writes through the REST API). Anyone can apply with
     // the fields below; only admins read them. scripts/arctos/applications.ts
     // emails each new one to admins and marks it 'sent' with the Admin SDK.
+    //
+    // Second shape: the instant-quote tool sign-up (arctos-instant-quote.vercel.app/start,
+    // from the Meta ads for quote tools). Email and website are optional there;
+    // trade, tool and utm_* say which ad and demo the lead came from.
+    function isQuoteApplication(d) {
+      return hasOnlyAllowedFields(['name', 'business', 'email', 'phone', 'website', 'trade', 'tool', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'source', 'consent', 'createdAt', 'status']) &&
+                    d.keys().hasAll(['name', 'business', 'phone', 'trade', 'tool', 'consent', 'createdAt', 'status']) &&
+                    d.name is string && d.name.size() >= 2 && d.name.size() <= 80 &&
+                    d.business is string && d.business.size() >= 2 && d.business.size() <= 120 &&
+                    d.phone is string && d.phone.size() >= 7 && d.phone.size() <= 40 &&
+                    d.get('email', '') is string && (d.get('email', '') == '' || (d.get('email', '').size() <= 254 && isValidEmail(d.get('email', '')))) &&
+                    d.get('website', '') is string && d.get('website', '').size() <= 200 &&
+                    d.trade is string && d.trade.matches('^[a-z-]{2,40}$') &&
+                    d.tool is string && d.tool.matches('^quote-[a-z-]{2,40}$') &&
+                    d.get('utm_source', '') is string && d.get('utm_source', '').size() <= 100 &&
+                    d.get('utm_medium', '') is string && d.get('utm_medium', '').size() <= 100 &&
+                    d.get('utm_campaign', '') is string && d.get('utm_campaign', '').size() <= 150 &&
+                    d.get('utm_content', '') is string && d.get('utm_content', '').size() <= 150 &&
+                    d.get('utm_term', '') is string && d.get('utm_term', '').size() <= 100 &&
+                    d.get('source', '') is string && d.get('source', '').size() <= 80 &&
+                    d.consent == 'arctos-quote-v1' &&
+                    d.createdAt is int &&
+                    d.status == 'new';
+    }
+    function isApplyApplication(d) {
+      return hasOnlyAllowedFields(['name', 'business', 'email', 'phone', 'website', 'type', 'wants', 'revenue', 'marketing', 'budget', 'source', 'consent', 'createdAt', 'status']) &&
+                    d.name is string && d.name.size() >= 2 && d.name.size() <= 80 &&
+                    d.business is string && d.business.size() >= 2 && d.business.size() <= 120 &&
+                    d.email is string && d.email.size() <= 254 && isValidEmail(d.email) &&
+                    d.phone is string && d.phone.size() <= 40 &&
+                    d.website is string && d.website.size() <= 200 &&
+                    d.type is string && d.type.size() >= 2 && d.type.size() <= 80 &&
+                    d.wants is string && d.wants.size() >= 2 && d.wants.size() <= 60 &&
+                    d.revenue is string && d.revenue.size() >= 2 && d.revenue.size() <= 40 &&
+                    d.marketing is string && d.marketing.size() <= 600 &&
+                    d.budget is string && d.budget.size() >= 2 && d.budget.size() <= 40 &&
+                    d.source is string && d.source.size() <= 80 &&
+                    d.consent == 'arctos-apply-v1' &&
+                    d.createdAt is int &&
+                    d.status == 'new';
+    }
     match /arctos_applications/{id} {
-      allow create: if hasOnlyAllowedFields(['name', 'business', 'email', 'phone', 'website', 'type', 'wants', 'revenue', 'marketing', 'budget', 'source', 'consent', 'createdAt', 'status']) &&
-                    request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 80 &&
-                    request.resource.data.business is string && request.resource.data.business.size() >= 2 && request.resource.data.business.size() <= 120 &&
-                    request.resource.data.email is string && request.resource.data.email.size() <= 254 && isValidEmail(request.resource.data.email) &&
-                    request.resource.data.phone is string && request.resource.data.phone.size() <= 40 &&
-                    request.resource.data.website is string && request.resource.data.website.size() <= 200 &&
-                    request.resource.data.type is string && request.resource.data.type.size() >= 2 && request.resource.data.type.size() <= 80 &&
-                    request.resource.data.wants is string && request.resource.data.wants.size() >= 2 && request.resource.data.wants.size() <= 60 &&
-                    request.resource.data.revenue is string && request.resource.data.revenue.size() >= 2 && request.resource.data.revenue.size() <= 40 &&
-                    request.resource.data.marketing is string && request.resource.data.marketing.size() <= 600 &&
-                    request.resource.data.budget is string && request.resource.data.budget.size() >= 2 && request.resource.data.budget.size() <= 40 &&
-                    request.resource.data.source is string && request.resource.data.source.size() <= 80 &&
-                    request.resource.data.consent == 'arctos-apply-v1' &&
-                    request.resource.data.createdAt is int &&
-                    request.resource.data.status == 'new';
+      allow create: if isQuoteApplication(request.resource.data) || isApplyApplication(request.resource.data);
       allow read, update, delete: if isAdmin();
     }
 

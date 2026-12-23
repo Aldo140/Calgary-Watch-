@@ -24288,14 +24288,20 @@
     },
     {
       "kind": "business",
-      "images": [],
+      "images": [
+        {
+          "src": "/images/orgs/rm-tutoring-logo.webp",
+          "alt": "RM Tutoring logo: three books on a shelf with the words Learning Made Easy",
+          "credit": "RM Tutoring"
+        }
+      ],
       "claimed": false,
       "partner": false,
       "editorialSelection": false,
       "status": "published",
       "verification": "source-checked",
       "verifiedAt": "2026-12-22T12:00:00-06:00",
-      "updatedAt": "2026-12-22T12:00:00-06:00",
+      "updatedAt": "2026-12-23T10:30:00-06:00",
       "id": "biz-rm-tutoring",
       "slug": "rm-tutoring",
       "name": "RM Tutoring",

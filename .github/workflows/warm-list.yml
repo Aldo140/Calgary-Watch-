@@ -1,0 +1,33 @@
+name: Warm list
+
+# Run by hand: lists CalgaryWatch businesses that already engaged with us
+# (approved claims, replied/interested leads) with their profile views since a
+# date. Names, paths and view counts only; no emails (public repo).
+on:
+  workflow_dispatch:
+    inputs:
+      since:
+        description: Start date, YYYY-MM-DD
+        default: '2026-12-01'
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx tsx scripts/ops/warm-list.ts ${SINCE:+--since "$SINCE"}
+        env:
+          SINCE: ${{ inputs.since }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIRESTORE_DATABASE_ID: ${{ secrets.VITE_FIRESTORE_DATABASE_ID }}

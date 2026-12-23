@@ -1,9 +1,10 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowDown, ArrowUpRight, Gift, MapPin, Phone, Ticket } from 'lucide-react';
 import { SiteLayout } from '../components/site/SiteLayout';
 import { discoveryRepository } from '../data/discovery';
 import { entityPath } from '../lib/discovery';
+import { loadMetaPixel } from '../lib/metaPixel';
 import { featureBySlug, trackFeatureLink, upcomingShows } from '../lib/features';
 import NotFoundPage from './NotFoundPage';
 import PubFeature from '../components/feature/PubFeature';
@@ -35,6 +36,8 @@ export default function FeaturePage() {
   const { slug } = useParams();
   const f = featureBySlug(slug);
   const profile = useMemo(() => (f ? discoveryRepository.list().find(e => e.id === f.entityId) : undefined), [f]);
+  // Ad measurement: feature pages are ad landing pages, so they opt in to the Meta Pixel (GPC/DNT skip it).
+  useEffect(() => { if (f) loadMetaPixel(); }, [f]);
   if (!f) return <NotFoundPage />;
   if (f.pub) return <PubFeature f={f} pub={f.pub} profile={profile} />;
 

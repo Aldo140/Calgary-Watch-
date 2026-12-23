@@ -1,10 +1,11 @@
+import { useCityPlan } from './CityPlan';
+import { calgaryDateTimeFormat } from '../../lib/calgaryTz';
 import { hasCompletedPlans } from '../../lib/plansProfile';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, MapPin } from 'lucide-react';
 import { useAuth } from '../FirebaseProvider';
-import { auth as firebaseAuth } from '../../firebase';
 import { homeAreaOf, useMyGoing, usePlansProfile } from '../../lib/plans';
 import { buildEventPicks, nextUp, pickWhenAt } from '../../lib/eventPicks';
 import { emailPlan, nearHome, partOfDay, setupPercent, setupSteps } from '../../lib/memberHome';
@@ -29,11 +30,11 @@ function demoMember() {
 }
 
 export function HomeYours({ pulse }: { pulse?: LivePulse }) {
+  const { area: neighbourhood, day, picks: saved, open } = useCityPlan();
+  const selectedDate = calgaryDateTimeFormat('en-CA', {weekday:'short', month:'short', day:'numeric'}).format(new Date(day + 'T12:00:00-07:00'));
   const auth = useAuth();
   const demo = useMemo(demoMember, []);
   const user = demo?.user ?? auth.user;
-  const { signIn } = auth;
-  const navigate = useNavigate();
   const reduce = useReducedMotion();
   const liveProfile = usePlansProfile(demo ? undefined : user?.uid);
   const profile = demo?.profile ?? liveProfile;
@@ -155,28 +156,18 @@ export function HomeYours({ pulse }: { pulse?: LivePulse }) {
       <div className="h-yours-copy">
         <p className="h-yours-kicker"><span>Your CalgaryWatch</span><span className="h-yours-tag">Free</span></p>
         <h2 id="h-yours-title">Make Calgary <Scribble>yours.</Scribble></h2>
-        <p className="h-yours-lead">Choose your emails and interests. Add a neighbourhood for nearby picks, or explore all of Calgary.</p>
+        <p className="h-yours-lead">Pick a neighbourhood, find a day out and save your favourites in one place.</p>
         <div className="h-yours-actions">
-          <Link to="/plans" className="h-yours-go">Sign up free <ArrowUpRight size={18} aria-hidden="true" /></Link>
-          <button type="button" className="h-yours-signin" onClick={async () => { await signIn({ mode: 'signin' }); if (firebaseAuth?.currentUser) navigate('/plans'); }}>I have an account</button>
+          <button type="button" className="h-yours-go" onClick={() => open("area")}>{neighbourhood || "Choose a neighbourhood"} <ArrowUpRight size={18}/></button>
+          <Link className="h-yours-signin" to="/plans">Sign up or log in</Link>
         </div>
       </div>
       <ul className="h-yours-deck">
         <li className="h-deck h-deck-navy">
-          <RadarArt />
-          <strong>Safety near home</strong>
-          <small>Police, 311 and neighbours</small>
+          <button onClick={() => open("area")}><RadarArt /><strong>My area</strong><small>{neighbourhood || "Pick a spot"}</small></button>
         </li>
-        <li className="h-deck h-deck-cyan">
-          <TicketArt />
-          <strong>Event picks for you</strong>
-          <small>Plus “I’m going” reminders</small>
-        </li>
-        <li className="h-deck h-deck-paper">
-          <BadgeArt />
-          <strong>Badges as you go</strong>
-          <small>For plans, not screen time</small>
-        </li>
+        <li className="h-deck h-deck-cyan"><a href="#week"><TicketArt /><strong>{selectedDate}</strong><small>Plan a day</small></a></li>
+        <li className="h-deck h-deck-paper"><button onClick={() => open("plan")}><BadgeArt /><strong>My plan</strong><small>{saved.length} saved</small></button></li>
       </ul>
     </motion.section>
   );

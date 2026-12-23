@@ -24,18 +24,23 @@ export function LiveNow({ weather, pulse }: { weather: CalgaryWeather; pulse: Li
   const categories = INCIDENT_CATEGORIES.filter(c => reports.byCategory[c.value]);
 
   return (
-    <section className="h-live" aria-labelledby="h-live-title">
+    <section id="watch" className="h-live" aria-labelledby="h-live-title">
       <svg className="h-live-tear" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <path d={TEAR} className="h-tear-paper" />
       </svg>
       <div className="cw-wrap h-live-grid">
         <div className="h-live-lead">
           <p className="h-live-eyebrow"><span className="h-pulse" aria-hidden="true" /> CalgaryWatch Live</p>
-          <h2 id="h-live-title">Right now <span>in Calgary.</span></h2>
-          <p>Public reports, road and weather conditions, outages and river levels, all on one map with the source shown.</p>
+          <h2 id="h-live-title">Before you <span>go.</span></h2>
+          <p>Check traffic, closures and neighbourhood reports along your route.</p>
           <Link className="h-btn h-btn-live" to="/map">Open the live map <ArrowUpRight size={18} /></Link>
+          <Link className="city-check" to="/check-your-community">Check my area <ArrowUpRight size={16}/></Link>
         </div>
 
+        <Link className="city-map" to="/map" aria-label="Open the live map">
+          <img loading="lazy" src="/images/city-home/map-archive.png" alt=""/>
+          <span>Archived map · Dec 18, 2026</span>
+        </Link>
         <dl className="h-facts" aria-live="polite">
           {now && sky ? (
             <div className="h-fact">

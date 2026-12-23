@@ -23,6 +23,8 @@ import '../styles/home.css';
 import '../styles/home-board.css';
 import '../styles/home-v3.css';
 import '../styles/home-calm.css';
+import '../styles/city-home.css';
+import { CityPlan, CityRail } from '../components/home/CityPlan';
 
 /**
  * Development only: `/?demo=live` fills the live pulse with sample pins so the
@@ -60,30 +62,30 @@ export default function DiscoveryHomePage() {
   const spotlight = activeSpotlight();
   const [selected, setSelected] = useState(() => Math.max(0, days.findIndex(d => d.items.length)));
 
-  const pickDay = (index: number) => {
-    setSelected(index);
-    document.getElementById('week')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
+  const areas = entities.filter(e => e.kind === 'neighbourhood').map(e => e.title).sort();
 
   return (
     <SiteLayout>
-      <div className="cw-home2">
-        <HomeHero days={days} weather={weather} onPickDay={pickDay} />
-        <div className="cw-wrap h-yours-wrap"><HomeYours pulse={pulse} /></div>
-        <div className="cw-wrap h-ways-wrap">
-          <WhatsHere days={days} entities={entities} pulse={pulse} />
+      <CityPlan day={days[selected]} areas={areas}>
+        <div className="cw-home2 city-home">
+          <HomeHero entities={entities} weather={weather} />
+          <div className="cw-wrap h-yours-wrap"><HomeYours pulse={pulse} /></div>
+          <CityRail />
+          <div className="cw-wrap h-ways-wrap" id="explore">
+            <WhatsHere days={days} entities={entities} pulse={pulse} />
+          </div>
+          {spotlight ? <div className="cw-wrap h-spot-wrap"><SpotlightCard spotlight={spotlight} at="home" entities={entities} /></div> : null}
+          <div className="cw-wrap h-week-wrap">
+            <WeekPlanner entities={entities} days={days} forecast={weather.daily} selected={selected} onSelect={setSelected} />
+          </div>
+          <LiveNow weather={weather} pulse={pulse} />
+          <div className="cw-wrap h-body">
+            <SlowerPlans entities={entities} />
+            <CalgaryDailyStrip />
+            <MondayDigest />
+          </div>
         </div>
-        {spotlight ? <div className="cw-wrap h-spot-wrap"><SpotlightCard spotlight={spotlight} at="home" entities={entities} /></div> : null}
-        <div className="cw-wrap h-week-wrap">
-          <WeekPlanner days={days} forecast={weather.daily} selected={selected} onSelect={setSelected} />
-        </div>
-        <LiveNow weather={weather} pulse={pulse} />
-        <div className="cw-wrap h-body">
-          <SlowerPlans entities={entities} />
-          <CalgaryDailyStrip />
-          <MondayDigest />
-        </div>
-      </div>
+      </CityPlan>
       <WatchPromo pulse={pulse} />
     </SiteLayout>
   );

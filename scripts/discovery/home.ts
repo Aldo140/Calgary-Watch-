@@ -20,6 +20,6 @@ const entities = [
       || (item.sourceId && spotlightSources.has(item.sourceId) && Date.parse(item.end) > now)))
     || (item.kind === "market" && markets.has(item.id))),
   ...listed.filter(item => item.kind === "guide").slice(0, 3),
-  ...listed.filter(item => item.kind === "business").slice(0, 4),
+  ...listed.filter(item => item.kind === "business" && ["higher-ground-cafe-kensington", "theatre-calgary", "lukes-drug-mart-bridgeland"].includes(item.slug)),
 ];
 await writeFile(new URL('../../src/generated/home-inventory.json', import.meta.url), JSON.stringify({ generatedAt: inventory.generatedAt, entities, occurrences }));

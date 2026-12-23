@@ -1,3 +1,4 @@
+import { useCityPlan } from './CityPlan';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
@@ -14,7 +15,7 @@ const fmt = (opts: Intl.DateTimeFormatOptions) => calgaryDateTimeFormat('en-CA',
 const dayShort = fmt({ weekday: 'short' });
 const dayNum = fmt({ day: 'numeric' });
 const clock = fmt({ hour: 'numeric', minute: '2-digit' });
-const when = fmt({ weekday: 'short', hour: 'numeric', minute: '2-digit' });
+
 
 /** Venue line, unless the title already names it. */
 const placeOf = (item: AgendaItem) => (item.place && !item.title.toLowerCase().includes(item.place.toLowerCase()) ? item.place : '');
@@ -49,21 +50,6 @@ function WatchRadar({ pins, count, featured = false }: { pins: ExampleReport[]; 
 const QUAD_PIN: Record<string, [number, number]> = { NW: [62, 40], NE: [178, 40], SW: [62, 114], SE: [178, 114] };
 const QUAD_RECT: Record<string, [number, number]> = { NW: [0, 0], NE: [120, 0], SW: [0, 75], SE: [120, 75] };
 
-function Card({ to, n, title, desc, className, children }: { to: string; n: string; title: string; desc: string; className: string; children: ReactNode }) {
-  return (
-    <li className={`h-way ${className}`}>
-      <Link to={to}>
-        <span className="h-way-head">
-          <small>{n}</small>
-          <strong>{title}</strong>
-          <span className="h-way-go" aria-hidden="true"><ArrowUpRight size={18} /></span>
-        </span>
-        <span className="h-way-desc">{desc}</span>
-        {children}
-      </Link>
-    </li>
-  );
-}
 
 function QuadrantMap({ quadrant }: { quadrant?: string }) {
   const q = quadrant?.toUpperCase();
@@ -89,7 +75,7 @@ function QuadrantMap({ quadrant }: { quadrant?: string }) {
   );
 }
 
-function Envelope() {
+export function Envelope({ day = "MON" }: { day?: string }) {
   return (
     <svg className="h-envelope" viewBox="0 0 220 140" aria-hidden="true" focusable="false">
       <rect x="8" y="16" width="204" height="116" rx="10" className="h-env-body" />
@@ -101,7 +87,7 @@ function Envelope() {
         <circle cx="150" cy="66" r="31" className="h-env-ring-outer" />
         <circle cx="150" cy="66" r="21" />
         <circle cx="150" cy="66" r="11" className="h-env-ring-home" />
-        <text x="150" y="69.5" textAnchor="middle">MON</text>
+        <text x="150" y="69.5" textAnchor="middle">{day}</text>
         <path className="h-env-cancel" d="M30,52q10,-6 20,0t20,0t20,0t20,0M30,64q10,-6 20,0t20,0t20,0t20,0M30,76q10,-6 20,0t20,0t20,0t20,0" />
       </g>
     </svg>
@@ -137,13 +123,13 @@ function MiniTicket({ day, num }: { day?: string; num?: string }) {
   );
 }
 
-function Strip({ to, n, name, what, className, art, children }: { to: string; n: string; name: string; what: string; className: string; art: ReactNode; children: ReactNode }) {
+function Strip({ to, n, name, className, art, children }: { to: string; n: string; name: string; className: string; art: ReactNode; children: ReactNode }) {
   return (
     <li className={`h-strip ${className}`}>
       <Link to={to}>
-        <span className="h-strip-art">{art}<b>{n}</b></span>
+        <span className="h-strip-art">{art}</span>
         <span className="h-strip-text">
-          <small><strong>{name}</strong> {what}</small>
+          <small><strong>{n}　{name}</strong></small>
           {children}
         </span>
         <span className="h-strip-go" aria-hidden="true"><ArrowUpRight size={16} /></span>
@@ -163,97 +149,39 @@ export function WhatsHere({ days, entities, pulse }: { days: AgendaDay[]; entiti
   const weekendMarket = firstOf(weekend, 'market');
   const market = weekendMarket ?? firstOf(days, 'market');
   const event = firstOf(days, 'event');
+  const eventDate = event ? new Date(Math.max(Date.now(), Date.parse(event.start))) : undefined;
   const hoods = entities.filter((e): e is Neighbourhood => e.kind === 'neighbourhood');
-  const hood = hoods.length ? hoods[new Date().getDate() % hoods.length] : undefined;
+  const { area } = useCityPlan();
+  const chosen = hoods.find(h => h.title === area);
+  const hood = chosen ?? hoods[Number(days[0].date.slice(-2)) % hoods.length];
   const { example: report, status, total, capped, checkedAt } = pulse.reports;
   const liveCount = status === 'ready' && total ? `${total}${capped ? '+' : ''} report${total === 1 ? '' : 's'} · 24 h` : null;
 
   return (
     <section className="h-ways" aria-labelledby="h-ways-title">
       <div className="h-ways-head">
+        <div className="city-line"><span>Discover Calgary</span><Link to="/search">Search <ArrowUpRight size={15}/></Link></div>
         <h2 id="h-ways-title">One city, <span>five ways in.</span></h2>
-        <p>What’s on, what’s open and what’s going on near you. Every example below is real and current.</p>
         <span className="h-ways-swipe" aria-hidden="true">Swipe →</span>
       </div>
 
-      <ul className="h-ways-grid">
-        <Card to={market ? market.to : '/markets'} n="01" title="Markets" desc="Farmers’ and makers’ markets, with the next real date." className="h-way-market">
-          <span className="h-awning" aria-hidden="true" />
-          {market ? (
-            <span className="h-pricetag">
-              <small>{weekendMarket ? 'On this weekend' : 'Coming up'}</small>
-              <b>{market.title}</b>
-              <em>{when.format(new Date(market.start))}{placeOf(market) ? ` · ${placeOf(market)}` : ''}</em>
-            </span>
-          ) : <span className="h-pricetag"><b>Browse every market</b></span>}
-        </Card>
-
-        <Card to={event ? event.to : '/events'} n="02" title="Events" desc="Shows, talks and workshops, checked against the organizer." className="h-way-event">
-          {event ? (
-            <span className="h-ticket">
-              <span className="h-ticket-stub">
-                <small>{dayShort.format(new Date(event.start))}</small>
-                <b>{dayNum.format(new Date(event.start))}</b>
-                <small>{startClock(event.start, clock)}</small>
-              </span>
-              <span className="h-ticket-main">
-                <small>Next on the calendar</small>
-                <b>{event.title}</b>
-                {placeOf(event) ? <em>{placeOf(event)}</em> : null}
-              </span>
-            </span>
-          ) : <span className="h-ticket"><span className="h-ticket-main"><b>See what’s listed</b></span></span>}
-        </Card>
-
-        <Card to="/community" n="03" title="Community Watch" desc="Know what’s happening on your street. Break-ins, stolen bikes, closures and outages near you, from neighbours, Calgary Police and the City, with the source on every pin. Free." className="h-way-live">
-          <WatchRadar pins={pulse.reports.recent ?? []} count={liveCount} />
-          <span className="h-dispatch" aria-live="polite">
-            {report ? (
-              <>
-                <small><span className="h-pulse" aria-hidden="true" /> Latest{report.neighborhood && !report.title.includes(report.neighborhood) ? ` · ${report.neighborhood}` : ''} · {timeAgo(report.timestamp, checkedAt ?? report.timestamp)}</small>
-                <b>{report.title}</b>
-              </>
-            ) : status === 'ready' ? <b>Nothing reported in the last 24 hours</b>
-              : status === 'error' ? <b>Open the live map</b>
-              : <span className="h-dispatch-skeleton" />}
-            {status === 'ready' && total ? <em>{total}{capped ? '+' : ''} public report{total === 1 ? '' : 's'} in the last 24 hours</em> : null}
-          </span>
-          <span className="h-way-more">See how Community Watch works</span>
-        </Card>
-
-        <Card to={hood ? entityPath(hood) : '/neighbourhoods'} n="04" title="Neighbourhoods" desc="Guides to the city’s pockets, quadrant by quadrant." className="h-way-hood">
-          <QuadrantMap quadrant={hood?.quadrant} />
-          <span className="h-way-pick">
-            <small>Today’s pick{hood ? ` · ${hood.quadrant}` : ''}</small>
-            <b>{hood ? hood.title : 'Explore by quadrant'}</b>
-          </span>
-        </Card>
-
-        <Card to="/plans?email=monday#emails" n="05" title="Monday digest" desc="What was reported near home, in your inbox every Monday." className="h-way-mail">
-          <Envelope />
-          <span className="h-way-pick">
-            <small>Your rings</small>
-            <b>15-min walk · 3 km · 10 km</b>
-          </span>
-        </Card>
-      </ul>
 
       <ol className="h-strips">
-        <Strip to={market ? market.to : '/markets'} n="01" name="Markets" what="· farmers’ & makers’" className="h-strip-market"
+        <Strip to={market ? market.to : '/markets'} n="01" name="Markets" className="h-strip-market"
           art={<MiniMarket day={market ? dayShort.format(new Date(market.start)) : undefined} time={market ? clock.format(new Date(market.start)) : undefined} />}>
           {market ? <><b>{market.title}</b><em>{weekendMarket ? 'This weekend' : 'Next up'}{placeOf(market) ? ` · ${placeOf(market)}` : ''}</em></> : <b>Browse every market</b>}
         </Strip>
-        <Strip to={event ? event.to : '/events'} n="02" name="Events" what="· shows, talks, workshops" className="h-strip-event"
-          art={<MiniTicket day={event ? dayShort.format(new Date(event.start)) : undefined} num={event ? dayNum.format(new Date(event.start)) : undefined} />}>
-          {event ? <><b>{event.title}</b><em>{startClock(event.start, clock)}{placeOf(event) ? ` · ${placeOf(event)}` : ''}</em></> : <b>See what’s listed</b>}
+        <Strip to={event ? event.to : '/events'} n="02" name="Events" className="h-strip-event"
+          art={<MiniTicket day={eventDate ? dayShort.format(eventDate) : undefined} num={eventDate ? dayNum.format(eventDate) : undefined} />}>
+          {event ? <><b>{event.title}</b><em>{Date.parse(event.start) < Date.now() ? "This week" : startClock(event.start, clock)}{placeOf(event) ? ` · ${placeOf(event)}` : ''}</em></> : <b>See what’s listed</b>}
         </Strip>
         <li className="h-street">
           <Link to="/community">
             <WatchRadar pins={pulse.reports.recent ?? []} count={liveCount} featured />
             <span className="h-street-text">
               <small><b className="h-street-n">03</b> <strong>Community Watch</strong> <span className="h-street-free">Free</span></small>
-              <b className="h-street-title">Know what’s happening on <span>your street.</span></b>
-              <span className="h-street-say">Break-ins, stolen bikes, closures and outages near you, from neighbours, Calgary Police and the City. Free, and every pin shows its source.</span>
+              <b className="h-street-title">What’s happening on <span>your street?</span></b>
+              <span className="h-street-say">Check road closures, outages and reports from neighbours and city sources.</span>
               {report ? (
                 <span className="h-street-latest">
                   <small><span className="h-pulse" aria-hidden="true" /> Latest{report.neighborhood && !report.title.includes(report.neighborhood) ? ` · ${report.neighborhood}` : ''} · {timeAgo(report.timestamp, checkedAt ?? report.timestamp)}</small>
@@ -264,11 +192,11 @@ export function WhatsHere({ days, entities, pulse }: { days: AgendaDay[]; entiti
             </span>
           </Link>
         </li>
-        <Strip to={hood ? entityPath(hood) : '/neighbourhoods'} n="04" name="Neighbourhoods" what="· guides by quadrant" className="h-strip-hood" art={<QuadrantMap quadrant={hood?.quadrant} />}>
+        <Strip to={hood ? entityPath(hood) : '/neighbourhoods'} n="04" name="Neighbourhoods" className="h-strip-hood" art={<QuadrantMap quadrant={hood?.quadrant} />}>
           <b>{hood ? hood.title : 'Explore by quadrant'}</b>
-          <em>{hood ? `Today’s pick · ${hood.quadrant}` : 'NW · NE · SW · SE'}</em>
+          <em>{hood ? `${chosen ? 'Your area' : 'Today’s pick'} · ${hood.quadrant}` : 'NW · NE · SW · SE'}</em>
         </Strip>
-        <Strip to="/plans?email=monday#emails" n="05" name="Monday digest" what="· your area’s week" className="h-strip-mail" art={<Envelope />}>
+        <Strip to="/plans?email=monday#emails" n="05" name="Monday digest" className="h-strip-mail" art={<Envelope />}>
           <b>What was reported near home</b>
           <em>15-min walk · 3 km · 10 km</em>
         </Strip>

@@ -1,8 +1,11 @@
+import type { DiscoveryEntity } from '../../types/discovery';
+import { SavePick } from './CityPlan';
+import { TicketArt } from './HomeYours';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Cloud, CloudDrizzle, CloudFog, CloudLightning, CloudRain, CloudSnow, CloudSun, Moon, Sun, Umbrella } from 'lucide-react';
 import type { AgendaDay, AgendaItem } from '../../lib/discoveryCalendar';
-import { startClock } from '../../lib/discovery';
+import { startClock, entityPath } from '../../lib/discovery';
 import type { DailyForecast } from '../../hooks/useCalgaryWeather';
 import { describeSky, type SkyIcon } from '../../lib/weatherCodes';
 import { isWeekend } from '../../lib/homeClaims';
@@ -52,7 +55,8 @@ function usePhone(): boolean {
   return phone;
 }
 
-export function WeekPlanner({ days, forecast, selected, onSelect }: {
+export function WeekPlanner({ entities, days, forecast, selected, onSelect }: {
+  entities: readonly DiscoveryEntity[];
   days: AgendaDay[];
   forecast: Record<string, DailyForecast>;
   selected: number;
@@ -64,8 +68,16 @@ export function WeekPlanner({ days, forecast, selected, onSelect }: {
   const wet = wetDay(f);
   const [showAll, setShowAll] = useState(false);
   // Phones get a shorter first look at the day; the rest is one tap away.
-  const limit = usePhone() ? 3 : 5;
-  const visible = showAll ? day.items : day.items.slice(0, limit);
+  const limit = usePhone() ? 3 : 4;
+  const images = new Map(entities.filter(e => e.image).map(e => [entityPath(e), e.image]));
+  const feature = day.items.find(i => images.has(i.to.split('?')[0])) ?? day.items[0];
+  const image = feature && images.get(feature.to.split('?')[0]);
+  const rest = day.items.filter(item => item !== feature);
+  const visible = showAll ? rest : rest.slice(0, limit);
+  const pick = (item: AgendaItem) => ({
+    title: item.title, to: item.to, end: item.end, key: item.key,
+    note: [monthDay.format(noon(day.date)), timeLabel(item, day.date), item.place].filter(Boolean).join(' · '),
+  });
 
   const onKey = (event: KeyboardEvent) => {
     const moves: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1, Home: -selected, End: days.length - 1 - selected };
@@ -160,6 +172,19 @@ export function WeekPlanner({ days, forecast, selected, onSelect }: {
           ) : null}
         </div>
 
+        {feature && <article className="city-ticket" key={feature.key}>
+          <Link to={feature.to}>
+            <div className="ticket-art">
+              {image && <img src={image.src.replace(/^https:\/\/calgarywatch\.ca\/images\//, '/images/')} alt={image.alt} loading="lazy" onError={e => e.currentTarget.hidden = true}/>}
+              <TicketArt/>
+              <span>{feature.kind === 'market' ? 'Market' : feature.free ? 'Free event' : 'Event'}</span>
+            </div>
+            <strong>{feature.title}</strong>
+            <small>{[timeLabel(feature, day.date), feature.place].filter(Boolean).join(' · ')}</small>
+          </Link>
+          <SavePick item={pick(feature)}/>
+        </article>}
+        <div className="city-agenda">
         {day.items.length ? (
           <ol className="h-agenda">
             {visible.map(item => {
@@ -180,8 +205,9 @@ export function WeekPlanner({ days, forecast, selected, onSelect }: {
                       {wet && item.indoor ? <span className="h-tag h-tag-indoor">Indoor</span> : null}
                       {wet && item.outdoor ? <span className="h-tag h-tag-outdoor">Outdoors</span> : null}
                     </span>
-                    <span className="h-agenda-go" aria-hidden="true"><ArrowUpRight size={18} /></span>
+
                   </Link>
+                  <SavePick item={pick(item)} />
                 </li>
               );
             })}
@@ -196,14 +222,16 @@ export function WeekPlanner({ days, forecast, selected, onSelect }: {
           </div>
         )}
 
-        {day.items.length > limit && !showAll ? (
-          <button className="h-more" type="button" onClick={() => setShowAll(true)}>Show {day.items.length - limit} more</button>
+        {rest.length > limit && !showAll ? (
+          <button className="h-more" type="button" onClick={() => setShowAll(true)}>Show {rest.length - limit} more</button>
         ) : null}
 
         <p className="h-day-panel-foot">
+          <Link to="/date-night" className="h-pill">Date night <ArrowUpRight size={16} /></Link>
           <Link to="/events" className="h-pill">All events <ArrowUpRight size={16} /></Link>
           <Link to="/markets" className="h-pill">All markets <ArrowUpRight size={16} /></Link>
         </p>
+        </div>
       </div>
     </div>
   );

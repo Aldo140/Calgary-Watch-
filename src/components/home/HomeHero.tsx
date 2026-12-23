@@ -1,35 +1,16 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import type { DiscoveryEntity } from '../../types/discovery';
+import { entityPath, normalizeSearch } from '../../lib/discovery';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { GlobalSearch } from '../site/GlobalSearch';
-import { TRENDING, popularHref } from '../../lib/searchTrends';
-import type { AgendaDay } from '../../lib/discoveryCalendar';
 import type { CalgaryWeather } from '../../hooks/useCalgaryWeather';
 import { describeSky, type SkyIcon } from '../../lib/weatherCodes';
 import { moonPhase, skyPalette, sunPosition } from '../../lib/sky';
-import { isWeekend, summarize } from '../../lib/homeClaims';
 import { CalgarySky, type SkyVariant } from './CalgarySky';
 import { SkyGlyph } from './WeekPlanner';
 import { calgaryDateTimeFormat } from '../../lib/calgaryTz';
-import { giftGuideState } from '../../lib/giftGuide';
+import { Ticket, Store, MapPin, Pause, Play } from 'lucide-react';
 
-const INTENTS: Array<{ label: string; to: string; live?: boolean }> = [
-  { label: 'Tonight', to: '/events/today?time=tonight' },
-  { label: 'Date night', to: '/date-night' },
-  { label: 'Community Watch', to: '/community', live: true },
-  { label: 'Report something', to: '/map?action=report' },
-  { label: 'This weekend', to: '/events/this-weekend' },
-  { label: 'Getaways', to: '/getaways' },
-  { label: 'Markets', to: '/markets' },
-  { label: 'Neighbourhoods', to: '/neighbourhoods' },
-];
-
-/** Gift guide chip, only while the guide is live (Dec 12 to Christmas Eve). */
-const GIFT_INTENT = { label: 'Gift guide', to: '/gift-guide' };
-
-/** Up to three places Calgary searched for most lately, by their own names (searchTrends.ts). */
-const POPULAR = TRENDING.slice(0, 3);
-
-const dateline = calgaryDateTimeFormat('en-CA', { timeZone: 'America/Edmonton', weekday: 'long', month: 'long', day: 'numeric' });
 const shortDate = calgaryDateTimeFormat('en-CA', { timeZone: 'America/Edmonton', weekday: 'short', month: 'short', day: 'numeric' });
 const clock = calgaryDateTimeFormat('en-CA', { timeZone: 'America/Edmonton', hour: 'numeric', minute: '2-digit' });
 
@@ -44,7 +25,7 @@ export const TEAR = (() => {
 })();
 
 function variantFor(width: number): SkyVariant {
-  return width <= 720 ? 'mobile' : width <= 1024 ? 'tablet' : 'desktop';
+  return width < 1000 ? 'mobile' : 'desktop';
 }
 
 /** Dev-server-only overrides (?sky=ISO time, ?wx=rain|snow|storm|fog, ?cc=0-100) for
@@ -85,7 +66,7 @@ function TowBanner() {
   );
 }
 
-export function HomeHero({ days, weather, onPickDay }: { days: AgendaDay[]; weather: CalgaryWeather; onPickDay: (index: number) => void }) {
+export function HomeHero({ weather, entities }: { weather: CalgaryWeather; entities: readonly DiscoveryEntity[] }) {
   const ref = useRef<HTMLElement>(null);
   const dev = useMemo(devOverrides, []);
   const [now, setNow] = useState(() => dev.at ?? Date.now());
@@ -94,7 +75,7 @@ export function HomeHero({ days, weather, onPickDay }: { days: AgendaDay[]; weat
   useEffect(() => {
     const onResize = () => setVariant(variantFor(window.innerWidth));
     window.addEventListener('resize', onResize);
-    const tick = dev.at ? undefined : window.setInterval(() => setNow(Date.now()), 5 * 60 * 1000);
+    const tick = dev.at ? undefined : window.setInterval(() => setNow(Date.now()), 60 * 1000);
     return () => { window.removeEventListener('resize', onResize); if (tick) clearInterval(tick); };
   }, [dev.at]);
 
@@ -112,10 +93,11 @@ export function HomeHero({ days, weather, onPickDay }: { days: AgendaDay[]; weat
     return () => site?.removeAttribute('data-sky-tone');
   }, [palette.tone]);
 
-  const firstWeekend = days.findIndex(d => isWeekend(d.date));
+  const suggestions = useMemo(() => entities.map(e => ({ label: e.title, note: e.kind, to: entityPath(e) })), [entities]);
+  const [paused, setPaused] = useState(false);
 
   return (
-    <section className="h-hero" data-tone={palette.tone} ref={ref} style={{ background: palette.top }} aria-labelledby="h-hero-title">
+    <section className="h-hero" data-paused={paused} data-tone={palette.tone} ref={ref} style={{ background: palette.top }} aria-labelledby="h-hero-title">
       <CalgarySky
         palette={palette}
         sun={sun}
@@ -130,12 +112,8 @@ export function HomeHero({ days, weather, onPickDay }: { days: AgendaDay[]; weat
       <div className="cw-wrap h-hero-inner">
         <p className="h-dateline">
           <span className="h-dateline-live" title={`Live sky: the sun’s real position${current ? ' and current Calgary weather' : ''}`}>
-            <span className="h-pulse" aria-hidden="true" />Live sky · {clock.format(new Date(now))}
+            <span className="h-pulse" aria-hidden="true" />{shortDate.format(new Date(now))} · {clock.format(new Date(now))}
           </span>
-          <span className="h-date-long">{dateline.format(new Date(now))}</span>
-          <span className="h-date-short">{shortDate.format(new Date(now))}</span>
-          <span className="h-date-city" aria-hidden="true">·</span>
-          <span className="h-date-city">Calgary</span>
           {current && sky ? (
             <Link to="/map" className="h-dateline-wx" title="Current conditions: open the live map">
               <SkyGlyph icon={sky.icon} size={15} /> {Math.round(current.temp)}° {sky.label.toLowerCase()}
@@ -148,21 +126,16 @@ export function HomeHero({ days, weather, onPickDay }: { days: AgendaDay[]; weat
             <img className="h-hero-mark" src="/images/brand/calgarywatch-city-spark-v2.webp" width="160" height="160" alt="" />
           </span>
         </h1>
-        <p className="h-summary">
-          {summarize(days)}{' '}
-          {firstWeekend > 0 ? <button type="button" onClick={() => onPickDay(firstWeekend)}>See the weekend</button> : null}
-        </p>
-        <GlobalSearch />
-        <nav className="h-intents" aria-label="Jump to">
-          {(giftGuideState() === 'live' ? [GIFT_INTENT, ...INTENTS] : INTENTS).map((i: { label: string; to: string; live?: boolean }) => <Link key={i.label} to={i.to} className={i.live ? 'h-intent-live' : undefined}>{i.live ? <span className="h-intent-dot" aria-hidden="true" /> : null}{i.label}</Link>)}
+        <p className="h-summary">Find a show, a Saturday market or a new favourite spot in your neighbourhood.</p>
+        <GlobalSearch placeholder="Search CalgaryWatch" popular={suggestions.filter(s => s.note === "business").slice(0, 3)}
+          suggest={q => suggestions.filter(s => normalizeSearch(s.label).includes(normalizeSearch(q))).slice(0, 6)} />
+        <nav className="city-shortcuts" aria-label="Jump to">
+          <a href="#week"><Ticket size={17}/> Events</a>
+          <Link to="/markets"><Store size={17}/> Markets</Link>
+          <a href="#local"><MapPin size={17}/> Local</a>
         </nav>
-        {POPULAR.length ? (
-          <p className="h-popular">
-            <span>Calgary’s searching</span>
-            {POPULAR.map((t, i) => <Fragment key={t.to}>{i ? <span aria-hidden="true"> · </span> : null}<Link to={popularHref(t.to)}>{t.label}</Link></Fragment>)}
-          </p>
-        ) : null}
       </div>
+      <button className="sky-motion" aria-label={paused ? "Resume sky motion" : "Pause sky motion"} onClick={() => setPaused(!paused)}>{paused ? <Play size={15}/> : <Pause size={15}/>}</button>
       <TowBanner />
       <svg className="h-tear" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <path d={TEAR} transform="translate(0 -5)" className="h-tear-shade" />

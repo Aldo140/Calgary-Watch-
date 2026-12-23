@@ -267,4 +267,19 @@ export const GIFT_PICKS: GiftPick[] = [
     ready: true,
     added: '2026-12-15',
   },
+  {
+    id: 'locker-dozen',
+    shop: 'Locker Dozen',
+    gift: 'A mystery box of 12 wrapped finds, with a gift certificate to print tonight',
+    price: '$99 shipped · $84 picked up in Calgary',
+    kind: 'Toys & hobbies',
+    line: 'Twelve second-hand surprises from an abandoned storage locker, each one wrapped, with rules for a family game. Print the certificate for under the tree; the box arrives by February 26. They bid on the locker January 26, once 15 boxes sell. No locker by February 2 means a full refund.',
+    url: 'https://lockerdozen.com/family?utm_source=calgarywatch&utm_medium=referral&utm_campaign=gift-guide',
+    where: 'Order online at lockerdozen.com, tax included',
+    image: { src: '/images/gift-guide/locker-dozen.webp', alt: 'Printable Locker Dozen gift certificate that says twelve wrapped surprises are on their way to you' },
+    // CalgaryWatch client; partnership approved by Aldo Dec 23, so it carries the partner label.
+    editorsPick: true,
+    ready: true,
+    added: '2026-12-23',
+  },
 ];

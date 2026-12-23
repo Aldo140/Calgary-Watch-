@@ -22241,7 +22241,7 @@
       "kind": "guide",
       "slug": "new-year-picks-calgary",
       "title": "New Year picks",
-      "summary": "Thirty-two ways to start something new in Calgary this January, from local studios, gyms, clubs and teachers, with their own intro offers.",
+      "summary": "Thirty-three ways to start something new in Calgary this January, from local studios, gyms, clubs and teachers, with their own intro offers.",
       "description": "CalgaryWatch's New Year 2027 picks: one way in from each local business, from a karate club in Capitol Hill to a ukulele night in Highfield. Every business said yes to being included, and nobody paid to be on the list.",
       "categories": [
         "guides",
@@ -22442,7 +22442,7 @@
       "status": "published",
       "verification": "source-checked",
       "verifiedAt": "2026-12-19T15:00:00Z",
-      "updatedAt": "2026-12-22T12:00:00-06:00",
+      "updatedAt": "2026-12-23T09:30:00-06:00",
       "image": {
         "src": "/images/photo/calgary4.webp",
         "alt": "Calgary in winter"
@@ -22553,6 +22553,10 @@
         {
           "entityId": "biz-uke-night",
           "note": "Uke Night"
+        },
+        {
+          "entityId": "biz-calgary-crescendo-choir",
+          "note": "Calgary Crescendo Choir"
         },
         {
           "entityId": "biz-dots-and-lines",
@@ -22815,6 +22819,18 @@
           "mapQuery": "Shedpoint Community Hall, 1212 34 Ave SE, Calgary, AB",
           "note": "A two-hour night out where people with no musical experience play about a dozen well-known songs together. The ukulele is provided.",
           "tip": "Next public nights: January 21 and February 16, $40, capped at 30 people."
+        },
+        {
+          "name": "Calgary Crescendo Choir",
+          "area": "Bridgeland",
+          "entityId": "biz-calgary-crescendo-choir",
+          "mapQuery": "Calgary Italian Cultural Centre, 416 1 Ave NE, Calgary, AB",
+          "note": "A friendly adult choir singing Italian and English songs since 1997. No audition, and no need to read music or speak Italian.",
+          "tip": "Tuesdays 7 to 8:30 pm at the Italian Cultural Centre. Come to a rehearsal first; membership is $60 a year.",
+          "action": {
+            "label": "Ask to join a rehearsal",
+            "url": "https://calgarycrescendochoir.com/join-the-choir"
+          }
         },
         {
           "name": "Dots & Lines",
@@ -24319,6 +24335,184 @@
           "url": "https://rmtutoring.ca/",
           "kind": "official",
           "retrievedAt": "2026-12-22T12:00:00-06:00"
+        }
+      ]
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-23T09:30:00-06:00",
+      "updatedAt": "2026-12-23T09:30:00-06:00",
+      "id": "biz-calgary-crescendo-choir",
+      "slug": "calgary-crescendo-choir",
+      "name": "Calgary Crescendo Choir",
+      "title": "Calgary Crescendo Choir",
+      "summary": "A non-auditioned adult community choir singing Italian and English music since 1997. Tuesday rehearsals at the Calgary Italian Cultural Centre, no need to read music or speak Italian.",
+      "description": "Calgary Crescendo Choir is a self-funded adult community choir founded in 1997 that celebrates Italian choral music alongside well-loved English songs: folk, popular, classical and seasonal pieces. It is open to everyone, Italian or not, and there is no audition: you don't need to read music or speak Italian.\n\nRehearsals are Tuesdays from 7:00 to 8:30 pm at the Calgary Italian Cultural Centre (416 1 Ave NE), with professional music direction, from September to June with a break over the holidays. The annual membership is $60 and covers sheet music and rehearsal materials. To join, contact the choir, come to a rehearsal to meet everyone, and decide if it's a fit. The choir performs Christmas and spring concerts, at festivals, community centres and seniors' residences.",
+      "categories": [
+        "arts",
+        "music"
+      ],
+      "tags": [
+        "choir",
+        "community choir",
+        "singing",
+        "italian",
+        "beginner friendly",
+        "new year"
+      ],
+      "address": "416 1 Ave NE, Calgary, AB",
+      "website": "https://calgarycrescendochoir.com/",
+      "email": "info@calgarycrescendochoir.com",
+      "socials": {
+        "website": "https://calgarycrescendochoir.com/"
+      },
+      "services": [
+        "Non-auditioned adult choir",
+        "Tuesday rehearsals, 7 to 8:30 pm",
+        "Italian and English repertoire",
+        "$60 a year membership",
+        "Performances for events"
+      ],
+      "images": [
+        {
+          "src": "/images/orgs/calgary-crescendo-choir-concert.webp",
+          "alt": "Calgary Crescendo Choir singers in black and gold holding their music folders during a concert, with their director in front",
+          "credit": "Calgary Crescendo Choir"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Calgary Crescendo Choir",
+          "url": "https://calgarycrescendochoir.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-23T09:30:00-06:00"
+        },
+        {
+          "name": "Calgary Crescendo Choir: Join the Choir",
+          "url": "https://calgarycrescendochoir.com/join-the-choir",
+          "kind": "official",
+          "retrievedAt": "2026-12-23T09:30:00-06:00"
+        }
+      ]
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-23T09:30:00-06:00",
+      "updatedAt": "2026-12-23T09:30:00-06:00",
+      "id": "biz-grafix-media",
+      "slug": "grafix-media",
+      "name": "Grafix Media",
+      "title": "Grafix Media",
+      "summary": "A Calgary print shop in NE Calgary: business cards, signs, banners, flags, race bibs, books and direct mail, plus laser engraving and graphic design. Prices online, a proof before anything prints, 3 to 5 day turnaround.",
+      "description": "Grafix Media is a print shop at 312 Meridian Road NE that prints for businesses, events and organizations: business cards, flyers and menus, lawn signs, aluminum signs, banners and sandwich boards, feather flags and tents, race bibs and bike plates, perfect-bound and stapled books, canvas and art prints, and Canada Post neighbourhood mailers. They also do laser engraving and graphic design.\n\nMost of their 80+ products show prices online. Every file gets a preflight check by their designers and an electronic proof, and nothing prints until you approve it. Most jobs are ready 3 to 5 business days after approval, for pickup in NE Calgary or courier shipping across Canada and the US. Open Monday to Friday, 9 am to 4 pm.",
+      "categories": [
+        "services"
+      ],
+      "tags": [
+        "print shop",
+        "printing",
+        "signs",
+        "banners",
+        "business cards",
+        "race bibs",
+        "direct mail",
+        "laser engraving"
+      ],
+      "address": "312 Meridian Rd NE, Calgary, AB",
+      "website": "https://grafix-media.ca/",
+      "phone": "587-329-4304",
+      "email": "estimator@grafix-media.ca",
+      "socials": {
+        "website": "https://grafix-media.ca/",
+        "instagram": "https://www.instagram.com/grafix_media_canada/",
+        "facebook": "https://www.facebook.com/profile.php?id=61592074533749"
+      },
+      "services": [
+        "Business cards and flyers",
+        "Signs, banners and flags",
+        "Race bibs and bike plates",
+        "Books and binding",
+        "Direct mail (Canada Post)",
+        "Laser engraving",
+        "Graphic design"
+      ],
+      "images": [
+        {
+          "src": "/images/orgs/grafix-media-print-samples.webp",
+          "alt": "Grafix Media print samples: a 2027 wall calendar, a black business card with a Google review QR card, and a laser-engraved bottle",
+          "credit": "Grafix Media"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Grafix Media",
+          "url": "https://grafix-media.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-23T09:30:00-06:00"
+        }
+      ]
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-23T09:30:00-06:00",
+      "updatedAt": "2026-12-23T09:30:00-06:00",
+      "id": "biz-arzoo-jewellers",
+      "slug": "arzoo-jewellers",
+      "name": "Arzoo Jewellers",
+      "title": "Arzoo Jewellers",
+      "summary": "A Calgary NE jewellery store on Red Embers Way: 22K gold, natural and lab-grown diamonds, engagement rings, wedding bands, Indian bridal sets and watches, with a Valentine's collection.",
+      "description": "Arzoo Jewellers is a fine jewellery showroom on Red Embers Way NE in Redstone. They carry 22K gold, natural and lab-grown diamond pieces, engagement rings and wedding bands, Indian bridal jewellery and sets, earrings, necklaces, pendants and bracelets, plus watches, with collections for engagements, anniversaries, weddings and Valentine's Day. They are a Canadian Jewellers Association member, and their pieces are certified. They also offer an in-store old gold exchange. Check the website for current pieces, offers and hours before you visit.",
+      "categories": [
+        "shopping"
+      ],
+      "tags": [
+        "jewellery",
+        "jeweller",
+        "gold",
+        "diamonds",
+        "engagement rings",
+        "valentines gifts"
+      ],
+      "address": "235 Red Embers Way NE #1125, Calgary, AB",
+      "neighbourhood": "Redstone",
+      "website": "https://www.arzoojewellers.ca/",
+      "phone": "825-863-1974",
+      "email": "arzoojewellersca@gmail.com",
+      "socials": {
+        "website": "https://www.arzoojewellers.ca/",
+        "instagram": "https://www.instagram.com/arzoojewellersca/",
+        "facebook": "https://www.facebook.com/profile.php?id=61588946106837"
+      },
+      "services": [
+        "22K gold jewellery",
+        "Natural and lab-grown diamonds",
+        "Engagement rings and wedding bands",
+        "Indian bridal sets",
+        "Old gold exchange",
+        "Watches"
+      ],
+      "images": [],
+      "sources": [
+        {
+          "name": "Arzoo Jewellers",
+          "url": "https://www.arzoojewellers.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-23T09:30:00-06:00"
         }
       ]
     },

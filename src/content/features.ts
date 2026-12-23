@@ -334,7 +334,7 @@ export const CLUB_GRUPETTO: Feature = {
     perkIcons: ['users', 'trophy', 'gauge', 'shield', 'heart', 'sun'],
     perks: [
       { title: 'Every level, one room', detail: 'Beginners and advanced riders train together in the same class, each working to their own power numbers.' },
-      { title: 'Coaches who race', detail: 'Tom Kemp holds a USA Cycling Expert coach’s licence, Anthony Killick has an MSc in Biomechanics, and Dave Duttchen rides 4,000 to 5,000 km a year.' },
+      { title: 'Coaches who race', detail: 'Tom Kemp holds a USA Cycling Expert coach’s licence, and Anthony Killick has an MSc in Biomechanics.' },
       { title: 'Know your FTP', detail: 'Two FTP tests a season measure the power you can hold for 20 minutes, so your progress is a number, not a feeling.' },
       { title: 'Lockers, showers, steam', detail: 'The 4-month and annual options include the Performance Training Centre’s lockers, showers and steam room.' },
       { title: 'Profits go to athletes', detail: 'A not-for-profit club: year-end surplus supports athletes, with part donated to WinSport for amateur athletes training there.' },
@@ -350,7 +350,6 @@ export const CLUB_GRUPETTO: Feature = {
     gallery: [
       { src: `${CG_IMG}/tom-kemp.webp`, alt: 'Coach Tom Kemp in cycling kit and helmet', caption: 'Tom Kemp' },
       { src: `${CG_IMG}/anthony-killick.webp`, alt: 'Coach Anthony Killick smiling on a mountain ride', caption: 'Anthony Killick' },
-      { src: `${CG_IMG}/dave-duttchen.webp`, alt: 'Coach Dave Duttchen on a ride above a mountain lake', caption: 'Dave Duttchen' },
       { src: `${CG_IMG}/studio-bikes.webp`, alt: 'The Club Grupetto studio at Canada Olympic Park: rows of PowerWatts bikes facing big screens, a Santa hat on the coat rack', caption: 'The studio' },
       { src: `${CG_IMG}/studio-screens.webp`, alt: 'Three studio screens showing each rider’s live power, targets and course progress during a PowerWatts class', caption: 'Live numbers' },
       { src: `${CG_IMG}/bike-row.webp`, alt: 'A row of PowerWatts bikes with red wheels and yellow bar tape, set up and ready for class', caption: 'Your bike, set up' },

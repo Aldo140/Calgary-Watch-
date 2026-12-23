@@ -3,7 +3,8 @@ name: Ads webinar emails
 # Free ads webinar (src/lib/adsWebinar.ts, scripts/webinar/send-emails.ts):
 # confirms each new sign-up, schedules its reminders and follow-up in Resend,
 # and emails admins the new sign-ups. Two small queries when idle.
-# Also emails admins new Arctos applications (scripts/arctos/applications.ts).
+# Also emails admins new Arctos applications (scripts/arctos/applications.ts)
+# and delivers opt-in Feature leads to businesses (scripts/features/leads.ts).
 on:
   schedule:
     # Every 10 minutes so new Arctos applications reach Aldo fast (speed to lead).
@@ -69,3 +70,12 @@ jobs:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           ADMIN_ALERT_TO: ${{ vars.WEBINAR_ALERT_TO || 'aldo@calgarywatch.ca,jorti104@mtroyal.ca' }}
           NETWORK_DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+      - run: npx tsx scripts/features/leads.ts
+        if: ${{ always() && !inputs.sample_to && !inputs.reschedule }}
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIRESTORE_DATABASE_ID: ${{ secrets.VITE_FIRESTORE_DATABASE_ID }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ADMIN_ALERT_TO: ${{ vars.FEATURE_LEADS_BCC || 'aldo@calgarywatch.ca' }}
+          FEATURE_LEADS_DRY_RUN: ${{ inputs.dry_run && '1' || '' }}

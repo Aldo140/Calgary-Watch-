@@ -61,6 +61,27 @@ export interface PubFeature {
   perkIcons?: ('car' | 'target' | 'circle' | 'trophy' | 'moon' | 'smile' | 'wine' | 'gift' | 'users' | 'utensils' | 'beer' | 'sun' | 'shield' | 'flame' | 'heart' | 'bike' | 'gauge')[];
 }
 
+/** An opt-in lead form on the feature's main call to action (src/lib/featureLeads.ts). */
+export interface FeatureLeads {
+  /** Where leads are emailed: the address on the business's own site. */
+  to: string;
+  /** What the reader is asking about, read as "contact me about ___". */
+  purpose: string;
+  /** Form heading and submit button. */
+  title: string;
+  button: string;
+  /** Optional note field label; leave out to hide the field. */
+  noteLabel?: string;
+  notePlaceholder?: string;
+  /** "Hi ___," in the business email; defaults to the feature name. */
+  greeting?: string;
+  subjectLead?: string;
+  /** Shown to the reader after sending, e.g. "usually within a day". */
+  replyTime?: string;
+  /** Where the reader can carry on after sending (the business's own page). */
+  then?: { label: string; url: string };
+}
+
 export interface FeatureOffer { title: string; price: string; detail: string; url: string; cta: string }
 
 export interface Feature {
@@ -90,6 +111,8 @@ export interface Feature {
   /** A neighbourhood pub/restaurant feature (weekly deals, nights, menu) instead of a show lineup. */
   pub?: PubFeature;
   offers: FeatureOffer[];
+  /** Turn the main call to action into an opt-in lead form emailed to the business. */
+  leads?: FeatureLeads;
   visit: { address: string; area: string; phone: string; mapQuery: string; hours: string };
   links: { id: string; label: string; url: string }[];
   sources: FeatureSource[];
@@ -357,6 +380,18 @@ export const CLUB_GRUPETTO: Feature = {
     order: { label: 'Request a free trial', url: CG_JOIN },
   },
   offers: [],
+  leads: {
+    to: 'clubgrupettoyyc@gmail.com',
+    purpose: 'a free trial class',
+    title: 'Ride your first class free',
+    button: 'Request my free trial',
+    noteLabel: 'Anything the coaches should know?',
+    notePlaceholder: 'e.g. Brand new to indoor cycling, mornings work best',
+    greeting: 'Club Grupetto team',
+    subjectLead: 'Free trial request',
+    replyTime: 'usually within a day or two',
+    then: { label: 'see membership options and the class schedule', url: CG_JOIN },
+  },
   visit: {
     address: '151 Canada Olympic Rd SW',
     area: 'WinSport’s Canada Olympic Park, Calgary',

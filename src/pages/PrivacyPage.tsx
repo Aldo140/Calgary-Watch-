@@ -15,7 +15,7 @@ import { SiteLayout } from '../components/site/SiteLayout';
 import { PageHero } from '../components/site/PageHero';
 import '../styles/privacy.css';
 
-const UPDATED = '28 August 2026';
+const UPDATED = '23 December 2026';
 const CONTACT = 'aldo@calgarywatch.ca';
 
 const TOC = [
@@ -24,6 +24,7 @@ const TOC = [
   ['anonymous', 'What “anonymous” means'],
   ['others', 'Reporting about other people'],
   ['visitors', 'If you only look'],
+  ['feature-leads', 'When you ask a Featured business'],
   ['traffic-flow', 'Traffic flow and cameras'],
   ['third-parties', 'Who else is involved'],
   ['rights', 'Your rights'],
@@ -185,6 +186,27 @@ export default function PrivacyPage() {
             <p>
               If you allow location access, your position is used in your browser to centre the map
               and sort reports by distance. It is never sent to us or stored.
+            </p>
+          </Section>
+
+          <Section id="feature-leads" title="When you ask a Featured business for something">
+            <p>
+              Some Featured partner pages (paid placements, always labelled) have a short form, for
+              example to request a free trial class. It is only sent if you fill it in, tick the box
+              that names the business, and press send. Nothing is collected from you otherwise.
+            </p>
+            <DataTable
+              caption="Feature requests"
+              rows={[
+                { what: 'Your name, email, and phone and note if you add them', why: 'Emailed to the business you named so they can answer your request', kept: 'Our copy is deleted after 12 months, or sooner if you ask' },
+                { what: 'The consent wording you agreed to and the time', why: 'A record of what you agreed to', kept: 'With the request' },
+              ]}
+            />
+            <p>
+              We also send you a one-time receipt. We do not add you to any mailing list, and we do
+              not sell or share your details with anyone else. The business may use them only to
+              answer your request. To have our copy deleted, reply to the receipt or email
+              aldo@calgarywatch.ca; to have the business delete theirs, ask them directly.
             </p>
           </Section>
 

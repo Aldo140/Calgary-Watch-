@@ -1,3 +1,4 @@
+import { useState, type MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowUpRight, Beer, Car, Clock, Flame, Gift, Heart, MapPin, Shield, Mic2, Moon, Phone, Smile, Sun, Target, Trophy, Truck, Users, UtensilsCrossed, Circle, Wine, Bike, Gauge, Mail } from 'lucide-react';
 import { SiteLayout } from '../site/SiteLayout';
@@ -5,6 +6,7 @@ import { entityPath } from '../../lib/discovery';
 import { trackFeatureLink } from '../../lib/features';
 import type { Feature, PubFeature as PubData } from '../../content/features';
 import type { DiscoveryEntity } from '../../types/discovery';
+import LeadSheet from './LeadSheet';
 import '../../styles/feature-pub.css';
 
 const PERK_ICONS = [Car, Target, Circle, Trophy, Moon, Smile];
@@ -26,6 +28,12 @@ export default function PubFeature({ f, pub, profile }: { f: Feature; pub: PubDa
   const NightIcon = c.nightIcon === 'glass' ? Wine : c.nightIcon === 'flame' ? Flame : c.nightIcon === 'bike' ? Bike : Mic2;
   const phone = f.visit.phone.replace(/\D/g, '');
   const email = f.links.find(l => l.id === 'email');
+  // With a lead form, the main call to action opens it instead of leaving the page.
+  const [leadAt, setLeadAt] = useState<string | null>(null);
+  const order = (id: string) => (e: MouseEvent) => {
+    if (f.leads) { e.preventDefault(); setLeadAt(id); }
+    trackFeatureLink(f, id);
+  };
 
   return (
     <SiteLayout>
@@ -40,7 +48,7 @@ export default function PubFeature({ f, pub, profile }: { f: Feature; pub: PubDa
             <p className="cp-dek">{f.dek}</p>
             <div className="cp-ctas">
               <a className="cp-btn is-hot" href="#deals">{c.dealsCta ?? 'This week’s deals'} <ArrowDown size={18} aria-hidden="true" /></a>
-              <a className="cp-btn" href={pub.order.url} target="_blank" rel="noopener noreferrer" onClick={out('hero-order')}>{pub.theme === 'ride' ? <Bike size={18} aria-hidden="true" /> : <UtensilsCrossed size={18} aria-hidden="true" />} {pub.order.label}</a>
+              <a className="cp-btn" href={pub.order.url} target="_blank" rel="noopener noreferrer" onClick={order('hero-order')}>{pub.theme === 'ride' ? <Bike size={18} aria-hidden="true" /> : <UtensilsCrossed size={18} aria-hidden="true" />} {pub.order.label}</a>
             </div>
             <ul className="cp-facts" aria-label={`About ${f.name}`}>
               {pub.facts.map(x => <li key={x.small}><b>{x.big}</b><span>{x.small}</span></li>)}
@@ -153,7 +161,7 @@ export default function PubFeature({ f, pub, profile }: { f: Feature; pub: PubDa
                 <ul aria-label="Neighbourhoods the pub delivers to">{pub.delivery.map(n => <li key={n}>{n}</li>)}</ul>
               </div>
             ) : null}
-            <a className="cp-btn is-hot" href={pub.order.url} target="_blank" rel="noopener noreferrer" onClick={out('menu-order')}>{pub.order.label} <ArrowUpRight size={18} aria-hidden="true" /></a>
+            <a className="cp-btn is-hot" href={pub.order.url} target="_blank" rel="noopener noreferrer" onClick={order('menu-order')}>{pub.order.label} <ArrowUpRight size={18} aria-hidden="true" /></a>
           </div>
         </section>
 
@@ -168,7 +176,7 @@ export default function PubFeature({ f, pub, profile }: { f: Feature; pub: PubDa
                 {phone ? <a href={`tel:${phone}`} onClick={out('phone')}><Phone size={17} aria-hidden="true" /> {f.visit.phone}</a> : null}
               </p>
               <ul className="cp-links">
-                {f.links.map(l => <li key={l.id}><a href={l.url} target="_blank" rel="noopener noreferrer" onClick={out(l.id)}>{l.label} <ArrowUpRight size={15} aria-hidden="true" /></a></li>)}
+                {f.links.map(l => <li key={l.id}><a href={l.url} target="_blank" rel="noopener noreferrer" onClick={l.id === 'tickets' ? order(l.id) : out(l.id)}>{l.label} <ArrowUpRight size={15} aria-hidden="true" /></a></li>)}
               </ul>
             </div>
             <img className="cp-badge" src={f.brand.badge} alt="" width={260} height={260} loading="lazy" />
@@ -184,11 +192,12 @@ export default function PubFeature({ f, pub, profile }: { f: Feature; pub: PubDa
           </div>
         </section>
         <nav className="cp-dock" aria-label={`Quick actions for ${f.name}`}>
-          <a href={pub.order.url} target="_blank" rel="noopener noreferrer" onClick={out('dock-order')}>{pub.theme === 'ride' ? <Bike size={18} aria-hidden="true" /> : <UtensilsCrossed size={18} aria-hidden="true" />} {c.dockOrder ?? 'Order'}</a>
+          <a href={pub.order.url} target="_blank" rel="noopener noreferrer" onClick={order('dock-order')}>{pub.theme === 'ride' ? <Bike size={18} aria-hidden="true" /> : <UtensilsCrossed size={18} aria-hidden="true" />} {c.dockOrder ?? 'Order'}</a>
           {phone ? <a href={`tel:${phone}`} onClick={out('dock-phone')}><Phone size={18} aria-hidden="true" /> Call</a>
             : email ? <a href={email.url} onClick={out('dock-email')}><Mail size={18} aria-hidden="true" /> Email</a> : null}
           <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f.visit.mapQuery)}`} target="_blank" rel="noopener noreferrer" onClick={out('dock-directions')}><MapPin size={18} aria-hidden="true" /> Directions</a>
         </nav>
+        {f.leads ? <LeadSheet f={f} open={leadAt !== null} at={leadAt ?? ''} onClose={() => setLeadAt(null)} /> : null}
       </article>
     </SiteLayout>
   );

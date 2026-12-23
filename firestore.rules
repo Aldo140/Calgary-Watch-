@@ -539,6 +539,28 @@ service cloud.firestore {
       allow read, update, delete: if isAdmin();
     }
 
+    // Opt-in leads from paid Feature pages (src/lib/featureLeads.ts). The
+    // reader types their own details and ticks a consent box naming the
+    // business; only admins read them. scripts/features/leads.ts emails each
+    // new one to the business, sends the reader a receipt and marks it 'sent'.
+    match /feature_leads/{id} {
+      allow create: if hasOnlyAllowedFields(['feature', 'business', 'name', 'email', 'phone', 'note', 'consent', 'consentText', 'at', 'createdAt', 'status']) &&
+                    request.resource.data.feature is string && request.resource.data.feature.matches('^[a-z0-9-]{2,60}$') &&
+                    request.resource.data.business is string && request.resource.data.business.size() >= 2 && request.resource.data.business.size() <= 120 &&
+                    request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 80 &&
+                    request.resource.data.email is string && request.resource.data.email.size() <= 254 && isValidEmail(request.resource.data.email) &&
+                    request.resource.data.phone is string && request.resource.data.phone.size() <= 30 &&
+                    request.resource.data.note is string && request.resource.data.note.size() <= 400 &&
+                    request.resource.data.consent == 'feature-lead-v1' &&
+                    request.resource.data.consentText is string && request.resource.data.consentText.size() >= 40 && request.resource.data.consentText.size() <= 400 &&
+                    request.resource.data.at is string && request.resource.data.at.size() <= 32 &&
+                    request.resource.data.createdAt is int &&
+                    request.resource.data.createdAt > request.time.toMillis() - 600000 &&
+                    request.resource.data.createdAt < request.time.toMillis() + 600000 &&
+                    request.resource.data.status == 'new';
+      allow read, update, delete: if isAdmin();
+    }
+
     // Arctos "Apply to work with us" form (arctos-checklist.vercel.app/apply,
     // a static page that writes through the REST API). Anyone can apply with
     // the fields below; only admins read them. scripts/arctos/applications.ts

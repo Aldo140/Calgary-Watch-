@@ -565,8 +565,32 @@ service cloud.firestore {
     // a static page that writes through the REST API). Anyone can apply with
     // the fields below; only admins read them. scripts/arctos/applications.ts
     // emails each new one to admins and marks it 'sent' with the Admin SDK.
+    //
+    // Second shape: the instant-quote tool sign-up (arctos-instant-quote.vercel.app/start,
+    // from the Meta ads for quote tools). Email and website are optional there;
+    // trade, tool and utm_* say which ad and demo the lead came from.
     match /arctos_applications/{id} {
-      allow create: if hasOnlyAllowedFields(['name', 'business', 'email', 'phone', 'website', 'type', 'wants', 'revenue', 'marketing', 'budget', 'source', 'consent', 'createdAt', 'status']) &&
+      allow create: if (
+                    hasOnlyAllowedFields(['name', 'business', 'email', 'phone', 'website', 'trade', 'tool', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'source', 'consent', 'createdAt', 'status']) &&
+                    request.resource.data.keys().hasAll(['name', 'business', 'phone', 'trade', 'tool', 'consent', 'createdAt', 'status']) &&
+                    request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 80 &&
+                    request.resource.data.business is string && request.resource.data.business.size() >= 2 && request.resource.data.business.size() <= 120 &&
+                    request.resource.data.phone is string && request.resource.data.phone.size() >= 7 && request.resource.data.phone.size() <= 40 &&
+                    request.resource.data.get('email', '') is string && (request.resource.data.get('email', '') == '' || (request.resource.data.get('email', '').size() <= 254 && isValidEmail(request.resource.data.get('email', '')))) &&
+                    request.resource.data.get('website', '') is string && request.resource.data.get('website', '').size() <= 200 &&
+                    request.resource.data.trade is string && request.resource.data.trade.matches('^[a-z-]{2,40}$') &&
+                    request.resource.data.tool is string && request.resource.data.tool.matches('^quote-[a-z-]{2,40}$') &&
+                    request.resource.data.get('utm_source', '') is string && request.resource.data.get('utm_source', '').size() <= 100 &&
+                    request.resource.data.get('utm_medium', '') is string && request.resource.data.get('utm_medium', '').size() <= 100 &&
+                    request.resource.data.get('utm_campaign', '') is string && request.resource.data.get('utm_campaign', '').size() <= 150 &&
+                    request.resource.data.get('utm_content', '') is string && request.resource.data.get('utm_content', '').size() <= 150 &&
+                    request.resource.data.get('utm_term', '') is string && request.resource.data.get('utm_term', '').size() <= 100 &&
+                    request.resource.data.get('source', '') is string && request.resource.data.get('source', '').size() <= 80 &&
+                    request.resource.data.consent == 'arctos-quote-v1' &&
+                    request.resource.data.createdAt is int &&
+                    request.resource.data.status == 'new'
+                  ) || (
+                    hasOnlyAllowedFields(['name', 'business', 'email', 'phone', 'website', 'type', 'wants', 'revenue', 'marketing', 'budget', 'source', 'consent', 'createdAt', 'status']) &&
                     request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 80 &&
                     request.resource.data.business is string && request.resource.data.business.size() >= 2 && request.resource.data.business.size() <= 120 &&
                     request.resource.data.email is string && request.resource.data.email.size() <= 254 && isValidEmail(request.resource.data.email) &&
@@ -580,7 +604,8 @@ service cloud.firestore {
                     request.resource.data.source is string && request.resource.data.source.size() <= 80 &&
                     request.resource.data.consent == 'arctos-apply-v1' &&
                     request.resource.data.createdAt is int &&
-                    request.resource.data.status == 'new';
+                    request.resource.data.status == 'new'
+                  );
       allow read, update, delete: if isAdmin();
     }
 

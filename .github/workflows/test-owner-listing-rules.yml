@@ -37,3 +37,5 @@ jobs:
       - run: npm ci
       - name: Validate ownership and atomic seven-day limits against Firestore
         run: npx --yes firebase-tools@14.22.0 emulators:exec --only firestore --project demo-calgary-owner-edits "node --import tsx --test tests/emulator/owner-listing-edits.test.ts"
+      - name: Arctos applications (apply form + quote-tool sign-up) against Firestore
+        run: npx --yes firebase-tools@14.22.0 emulators:exec --only firestore --project demo-arctos-apply "node --import tsx --test tests/emulator/arctos-applications.test.ts"

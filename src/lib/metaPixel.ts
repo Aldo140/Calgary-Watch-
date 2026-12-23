@@ -1,5 +1,5 @@
 /**
- * Meta Pixel for ad landing pages only (today: /ads-webinar).
+ * Meta Pixel for ad landing pages only (today: /ads-webinar and /feature/* partner pages).
  *
  * The rest of CalgaryWatch stays pixel-free: residents browsing the safety map are never
  * tracked by Meta. A page opts in by calling loadMetaPixel(); visitors who send

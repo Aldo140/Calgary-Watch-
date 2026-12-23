@@ -167,7 +167,8 @@ export default function PrivacyPage() {
           <Section id="visitors" title="If you only look at the map">
             <p>
               We record a small analytics event per page view. It carries no name, no account and
-              no advertising identifier, and it is not shared with anyone.
+              no advertising identifier, and it is not shared with anyone. The map, reports and
+              safety pages never load advertising trackers.
             </p>
             <DataTable
               caption="Analytics"
@@ -210,6 +211,22 @@ export default function PrivacyPage() {
             </p>
           </Section>
 
+          <Section id="ad-measurement" title="Ad measurement on Featured partner and ad pages">
+            <p>
+              A few pages that we promote with ads on Facebook and Instagram load the Meta Pixel:
+              Featured partner pages (paid placements, always labelled, under /feature/) and the
+              ads webinar page. It lets Meta tell us, as counts, how many people an ad brought and
+              how many then tapped a business’s tickets, booking, phone or directions link. We pass
+              no name, email or report data to Meta. Meta may link the visit to your own Meta
+              account under its own privacy policy.
+            </p>
+            <p>
+              If your browser sends Global Privacy Control or Do Not Track, the pixel is not loaded
+              at all. You can also manage this in your Meta ad settings or by blocking third-party
+              cookies.
+            </p>
+          </Section>
+
           <Section id="traffic-flow" title="Traffic flow and public cameras">
             <p>
               The traffic-flow layer is designed around roads, not people. When a live aggregate
@@ -243,6 +260,7 @@ export default function PrivacyPage() {
               <li>OpenStreetMap and CARTO — map tiles</li>
               <li>Nominatim — address search</li>
               <li>EmailJS — sends volunteer and city-request emails</li>
+              <li>Meta Platforms — the Meta Pixel, only on the pages listed under ad measurement</li>
               <li>Resend — sends weekly emails and, when you reply, receives that response for the private administrator inbox</li>
             </ul>
             <p>

@@ -1,6 +1,7 @@
 import { FEATURES, type Feature, type FeatureShow } from '../content/features';
 import type { DiscoveryEntity } from '../types/discovery';
 import { logProductEvent } from './productEvents';
+import { trackPixel } from './metaPixel';
 
 export const FEATURE_PATH = '/feature';
 export const featurePath = (f: Pick<Feature, 'slug'>) => `${FEATURE_PATH}/${f.slug}`;
@@ -29,6 +30,8 @@ function sessionId(): string | undefined {
 }
 export function trackFeatureLink(f: Feature, link: string, at: FeaturePlacement = 'page'): void {
   logProductEvent('feature_link_click', { feature: f.slug, link: link.slice(0, 32), at, sid: sessionId() });
+  // Only the feature page itself loads the pixel; trackPixel is a no-op everywhere else.
+  if (at === 'page') trackPixel('Contact', { content_name: f.slug, content_category: link.slice(0, 32) });
 }
 export function trackFeatureCard(f: Feature, at: Exclude<FeaturePlacement, 'page'>): void {
   logProductEvent('feature_card_click', { feature: f.slug, at, sid: sessionId() });

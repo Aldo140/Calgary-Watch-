@@ -404,3 +404,25 @@
   .cp-climb-stats b { font-size: 1.7rem; }
   .cp-profile text { font-size: 54px; }
 }
+
+/* Opt-in lead form (LeadSheet.tsx). Inherits the theme's colours. */
+.cp-lead { position: fixed; inset: 0; margin: auto; height: fit-content; width: min(480px, calc(100vw - 1.5rem)); max-height: calc(100svh - 1.5rem); padding: 0; border: 0; border-radius: 18px; background: var(--cp-ink); color: var(--cp-cream); box-shadow: 0 30px 80px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.12); overflow: auto; }
+.cp-lead::backdrop { background: rgba(6,8,10,.72); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.cp-lead-in { position: relative; padding: 1.4rem 1.3rem 1.2rem; }
+@media (max-width: 480px) { .cp-lead-in { padding: 1.1rem 1rem 1rem; } .cp-lead h2 { font-size: 1.7rem; } .cp .cp-lead-f input, .cp .cp-lead-f textarea { min-height: 42px; } }
+.cp-lead h2 { font-size: clamp(1.8rem, 6vw, 2.4rem); margin: .2rem 0 .4rem; }
+.cp-lead-logo { width: 52px; height: 52px; object-fit: contain; border-radius: 12px; background: #fff; padding: .35rem; }
+.cp .cp-lead-p { margin: 0 0 1.1rem; opacity: .88; line-height: 1.45; }
+.cp-lead-x { position: absolute; top: .7rem; right: .7rem; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 999px; border: 0; background: rgba(255,255,255,.1); color: inherit; cursor: pointer; }
+.cp .cp-lead-f { display: grid; gap: .3rem; margin: 0 0 .75rem; font: 600 .9rem/1.2 Inter, system-ui, sans-serif; }
+.cp-lead-f small { font-weight: 400; opacity: .7; }
+.cp-lead-f input, .cp-lead-f textarea { width: 100%; min-height: 46px; padding: .65rem .8rem; border-radius: 10px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.06); color: inherit; font: 400 1rem/1.3 Inter, system-ui, sans-serif; }
+.cp-lead-f input:focus, .cp-lead-f textarea:focus { outline: 2px solid var(--cp-red); outline-offset: 1px; }
+.cp-lead-consent { display: grid; grid-template-columns: auto 1fr; gap: .6rem; align-items: start; margin: .3rem 0 .9rem; font: 400 .85rem/1.45 Inter, system-ui, sans-serif; opacity: .92; }
+.cp-lead-consent input { width: 20px; height: 20px; margin-top: .1rem; accent-color: var(--cp-red); }
+.cp-lead-consent a, .cp-lead-skip a { color: inherit; text-decoration: underline; }
+.cp-lead-err { color: #ffb4a8; font-size: .9rem; margin: 0 0 .7rem; }
+.cp-lead-go { width: 100%; justify-content: center; }
+.cp-lead-go:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.cp-lead-skip { margin: .8rem 0 0; text-align: center; font-size: .85rem; opacity: .75; }
+.cp-lead-ok { display: inline-flex; align-items: center; gap: .4rem; margin: 0; font: 700 .85rem/1 Inter, system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--cp-red); }

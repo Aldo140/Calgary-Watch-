@@ -22805,7 +22805,7 @@
           "area": "In-home or online",
           "entityId": "biz-rm-tutoring",
           "mapQuery": "RM Tutoring, Calgary, AB",
-          "note": "One-on-one tutoring in math, science, English and Social, from kindergarten to Grade 12, at home or online. Every tutor is matched to the exact course, and there are no contracts.",
+          "note": "One-on-one tutoring in Math, Science, English and Social, from kindergarten to Grade 12, at home or online. Every tutor is matched to the exact course, and there are no contracts.",
           "tip": "Start with a free 30-minute online consult to meet your tutor. In-home sessions from $63.90 an hour.",
           "action": {
             "label": "Book a free consult",
@@ -24290,7 +24290,7 @@
       "kind": "business",
       "images": [
         {
-          "src": "/images/orgs/rm-tutoring-logo.webp",
+          "src": "/images/orgs/rm-tutoring-logo-v2.webp",
           "alt": "RM Tutoring logo: three books on a shelf with the words Learning Made Easy",
           "credit": "RM Tutoring"
         }
@@ -24306,7 +24306,7 @@
       "slug": "rm-tutoring",
       "name": "RM Tutoring",
       "title": "RM Tutoring",
-      "summary": "One-on-one math, science, English and Social tutoring in Calgary, in your home or online, from kindergarten to Grade 12 and some university courses. No contracts and a free 30-minute consult.",
+      "summary": "One-on-one Math, Science, English and Social tutoring in Calgary, in your home or online, from kindergarten to Grade 12 and some university courses. No contracts and a free 30-minute consult.",
       "description": "RM Tutoring is a Calgary and Edmonton tutoring company that matches each student with a vetted, university-educated tutor for their exact course, using what it calls a tiered confidence system. Tutors cover elementary math through Math 30-1 and 31, calculus, Science 7 to 30, Physics, Chemistry and Biology 20 and 30, plus English Language Arts and Social Studies, all on the Alberta curriculum, and some post-secondary courses. Sessions happen at home or another convenient spot in Calgary, or online over Zoom with screen-sharing, and small duo and group sessions are available too. There are no contracts and booking is flexible: families start with a free 30-minute online consult to meet a tutor, then book a first session. In-home tutoring starts at $63.90 an hour.",
       "categories": [
         "learning"

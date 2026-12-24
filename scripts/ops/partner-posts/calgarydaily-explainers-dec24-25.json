@@ -1,0 +1,32 @@
+[
+  {
+    "id": "cd-2026-12-24-explainer-x08-copper",
+    "brand": "calgarydaily",
+    "scheduledFor": "2026-12-24T17:00:00-06:00",
+    "relevantUntil": "2027-01-15T00:00:00-06:00",
+    "image": "https://calgarywatch.ca/images/social/calgarydaily/explainers-dec/x08-copper-cover.jpg",
+    "video": "https://calgarywatch.ca/images/social/calgarydaily/explainers-dec/x08-copper.mp4",
+    "link": "https://newsroom.calgary.ca/police-lay-charges-in-copper-wire-theft-from-lrt-stations/",
+    "headline": "$25K in copper cut from CTrain stations",
+    "altText": "Animated explainer: Calgary Police say copper bonding cables were cut from four LRT stations six times between Oct. 31 and Nov. 27, worth nearly $25,000 with damage. A man is charged with 24 offences. None proven in court.",
+    "caption": "Police say someone dressed as a construction worker cut copper from Calgary CTrain stations 🚆✂️\n\n💰 Nearly $25,000 in copper and damage, police estimate\n📍 6 times at 4 LRT stations, Oct. 31 to Nov. 27\n🦺 Police believe he wore a construction vest, cut copper bonding cables with tools and sold the copper to a metal recycler\n🔎 A northeast Calgary home and a vehicle were searched Dec. 18. A vest and bolt cutters were seized\n⚖️ One man faces 24 charges, including 6 counts of interfering with critical infrastructure\n\nNone of the charges have been proven in court.\n\nKnow something? Police ask you to call 403-266-1234.\n\nSend this to someone who rides the CTrain 👇\nDo you notice crews working at your station?\n\nSource: Calgary Police Service, Dec. 22. See what's happening near you at calgarywatch.ca/map\n\n#yyc #calgary #ctrain #yycnews #calgarylife",
+    "sponsored": false,
+    "template": "slide",
+    "facts": "Daily explainer x08. CPS release Dec 22 2026 'Police lay charges in copper wire theft from LRT stations'. Accused not named in reel/caption."
+  },
+  {
+    "id": "cd-2026-12-25-explainer-x09-ponds",
+    "brand": "calgarydaily",
+    "scheduledFor": "2026-12-25T08:00:00-06:00",
+    "relevantUntil": "2027-02-28T00:00:00-06:00",
+    "image": "https://calgarywatch.ca/images/social/calgarydaily/explainers-dec/x09-ponds-cover.jpg",
+    "video": "https://calgarywatch.ca/images/social/calgarydaily/explainers-dec/x09-ponds.mp4",
+    "link": "https://newsroom.calgary.ca/stay-safe-this-winter-stay-off-storm-ponds/",
+    "headline": "350+ ponds you shouldn't skate on",
+    "altText": "Animated explainer: Calgary has more than 350 storm ponds and the City says stay off all of them. Moving water, air gaps and road salt make the ice unpredictable. Use City rinks, and what to do if someone falls through.",
+    "caption": "Got new skates? Don't take them to a storm pond ⛸️⚠️\n\n💧 Calgary has more than 350 storm ponds, and the City says stay off every one\n🌀 Water keeps moving between inlet and outlet pipes, changing levels and leaving air gaps under the ice\n🧂 Road salt and runoff thin the ice. The City says thickness is unpredictable, even after a long cold stretch\n🏒 Skate at a City rink instead. Their ice is checked regularly: calgary.ca/rinks\n🚨 Someone falls through? Call 911 and don't go in. Tell them to kick, pull onto the ice and roll. Reach with a hockey stick or rope from shore\n\nTip: see people on a storm pond? Call 311 so the City knows where to focus.\n\nSend this to a parent 👇\nWhere's your favourite place to skate in Calgary?\n\nSource: The City of Calgary, Dec. 17. More at calgary.ca/stormpondsafety\n\n#yyc #calgary #skating #winter #yycnews",
+    "sponsored": false,
+    "template": "slide",
+    "facts": "Daily explainer x09. City of Calgary release Dec 17 2026 'Stay safe this winter, stay off storm ponds'."
+  }
+]

@@ -1,6 +1,7 @@
 import { providerFetch } from '../lib/providerFetch';
 import type { EntityImage, InventorySubmissionInput, MarketSubmissionInput } from '../../src/types/discovery';
 import { calgaryDateTimeFormat } from '../../src/lib/calgaryTz.js';
+import { isMarketSourceClosed } from '../../src/lib/marketClosures.js';
 import { cleanText } from '../../src/lib/cleanText.js';
 /** The site refused our request (bot shield / WAF on GitHub's runner IPs). Not a broken
  * feed: ingest logs a warning and moves on instead of marking the whole run as failed. */
@@ -219,7 +220,7 @@ function nextOccurrenceSlots(market: RecurringMarketDefinition, now: Date) {
   for (let i = 0; i < 400 && slots.length < count; i++) {
     const parts = Object.fromEntries(calgaryDateTimeFormat('en-CA', { timeZone: 'America/Edmonton', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short' }).formatToParts(cursor).map(part => [part.type, part.value]));
     const dateStr = `${parts.year}-${parts.month}-${parts.day}`;
-    if ((!market.seasonStart || dateStr >= market.seasonStart) && (!market.seasonEnd || dateStr <= market.seasonEnd)) {
+    if (!isMarketSourceClosed(market.id, dateStr) && (!market.seasonStart || dateStr >= market.seasonStart) && (!market.seasonEnd || dateStr <= market.seasonEnd)) {
       for (const schedule of schedules) {
         if (WEEKDAY_ABBR.indexOf(parts.weekday) === schedule.dayOfWeek && slots.length < count) slots.push({ date: dateStr, startTime: schedule.startTime, endTime: schedule.endTime });
       }

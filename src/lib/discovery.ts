@@ -2,6 +2,7 @@ import { cleanBlock, cleanText } from './cleanText';
 import { publishedInventory } from './discoveryPublication';
 import type { DiscoveryEntity, EntityKind, MarketOccurrence } from '../types/discovery';
 import { calgaryDateTimeFormat } from './calgaryTz';
+import { isMarketOccurrenceClosed, withMarketClosureNotice } from './marketClosures';
 import { withFeaturedExpiry } from './featured';
 
 export const DISCOVERY_SECTIONS = [
@@ -87,9 +88,9 @@ function cleanEntity<T extends DiscoveryEntity>(e: T): T {
 export const awaitingOwner = (e: DiscoveryEntity) => Boolean(e.awaitingClaim && !e.ownerVerifiedAt);
 
 export function createDiscoveryRepository(entities: DiscoveryEntity[], occurrences: MarketOccurrence[] = [], development = false): DiscoveryRepository {
-  const ready = entities.filter(e => validateEntity(e) && e.status === 'published' && (development || publishedInventory(e))).map(cleanEntity).map(e => withFeaturedExpiry(e));
+  const ready = entities.filter(e => validateEntity(e) && e.status === 'published' && (development || publishedInventory(e))).map(cleanEntity).map(e => withMarketClosureNotice(withFeaturedExpiry(e)));
   const visible = ready.filter(e => !awaitingOwner(e));
-  return { list: () => visible, claimable: () => ready, occurrences: () => occurrences.filter(o => visible.some(e => e.id === o.marketId)), find: (kind, slug) => visible.find(e => e.kind === kind && e.slug === slug) };
+  return { list: () => visible, claimable: () => ready, occurrences: () => occurrences.filter(o => !isMarketOccurrenceClosed(o) && visible.some(e => e.id === o.marketId)), find: (kind, slug) => visible.find(e => e.kind === kind && e.slug === slug) };
 }
 
 const calgaryHm = calgaryDateTimeFormat('en-CA', { timeZone: 'America/Edmonton', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });

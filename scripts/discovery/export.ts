@@ -9,6 +9,8 @@ import domain from '../../functions/discovery-domain.cjs';
 import { collectSources, editorialEntities } from './feeds';
 import { isCampusOnly } from '../../src/lib/eventRank';
 import { applyOwnerVerification, ownerVerification, type ClaimRecord, type VerifiedMarkRecord } from '../../src/lib/verified';
+import { isMarketOccurrenceClosed } from '../../src/lib/marketClosures';
+import type { MarketOccurrence } from '../../src/types/discovery';
 import { isReviewedReplacement } from '../../src/lib/reviewedSource';
 
 /**
@@ -144,7 +146,8 @@ if(process.env.FIREBASE_SERVICE_ACCOUNT){
   entities=applyOwnerVerification(entities,verified);
   log(`Organization submissions: ${live.size} live records merged, including removals`);
 }
-const index = { ...snapshot, entities };
+// Filter after all stored, owner, and organization dates have been merged.
+const index = { ...snapshot, entities, occurrences: snapshot.occurrences.filter((o: MarketOccurrence) => !isMarketOccurrenceClosed(o)) };
 const stamped = entities.filter(e => e.ownerVerifiedAt).length;
 if (stamped) log(`Marked ${stamped} listings verified`);
 

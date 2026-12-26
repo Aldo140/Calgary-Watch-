@@ -47,7 +47,7 @@ export const corridorPath = (c: Pick<Corridor, 'id'>) => `${HIGHWAYS_PATH}/${c.i
 export const HIGHWAYS_COLLECTION = 'live_data';
 export const HIGHWAYS_DOC_ID = 'highways';
 export const HIGHWAYS_REFRESH_MS = 10 * 60 * 1000;
-/** The ingest runs every 30 minutes; older than this, say the data is late. */
+/** The snapshot job runs about every 15 minutes; older than this, say the data is late. */
 export const HIGHWAYS_STALE_MS = 2 * 60 * 60 * 1000;
 export const ALBERTA_511_MAP = 'https://511.alberta.ca/';
 export const ALBERTA_511_CAMERAS = 'https://511.alberta.ca/cctv';

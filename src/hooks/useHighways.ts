@@ -9,7 +9,7 @@ export type HighwaysState =
   | { status: 'unavailable' };
 
 /**
- * The highway snapshot published every 30 minutes by scripts/ingest/highways.ts
+ * The highway snapshot published about every 15 minutes (.github/workflows/ingest-highways.yml) by scripts/ingest/highways.ts
  * (live_data/highways, public read). One small document for every visitor; the
  * browser never calls 511 Alberta.
  */

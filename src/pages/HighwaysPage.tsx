@@ -24,7 +24,7 @@ function Freshness({ state }: { state: HighwaysState }) {
   const age = snapshotAge(state);
   if (state.status === 'loading') return <p className="hw-fresh">Checking 511 Alberta…</p>;
   if (!age) return <p className="hw-fresh hw-late">Live conditions aren’t loading right now. The <a href={ALBERTA_511_MAP} target="_blank" rel="noopener noreferrer">511 Alberta map</a> has them.</p>;
-  return <p className={`hw-fresh${age.stale ? ' hw-late' : ''}`}>{age.stale ? 'These may be out of date. ' : ''}From {age.text}. We check every 30 minutes.</p>;
+  return <p className={`hw-fresh${age.stale ? ' hw-late' : ''}`}>{age.stale ? 'These may be out of date. ' : ''}From {age.text}. We check about every 15 minutes.</p>;
 }
 
 function BeforeYouGo({ corridor }: { corridor?: Corridor }) {

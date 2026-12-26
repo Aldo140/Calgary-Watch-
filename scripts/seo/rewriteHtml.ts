@@ -430,7 +430,7 @@ export function buildStaticRouteBody(pathname: string, now = new Date()): string
     },
     [HIGHWAYS_PATH]: {
       heading: 'Highways out of Calgary.',
-      copy: 'Live road conditions, closures and road temperatures from 511 Alberta, checked every 30 minutes, for the drives Calgarians make most: Calgary to Edmonton on the QEII (Highway 2), Banff and Lake Louise on the Trans-Canada (Highway 1), Lethbridge, Medicine Hat, Drumheller, Cochrane, Kananaskis (Highway 40) and the Icefields Parkway to Jasper.',
+      copy: 'Live road conditions, closures and road temperatures from 511 Alberta, checked about every 15 minutes, for the drives Calgarians make most: Calgary to Edmonton on the QEII (Highway 2), Banff and Lake Louise on the Trans-Canada (Highway 1), Lethbridge, Medicine Hat, Drumheller, Cochrane, Kananaskis (Highway 40) and the Icefields Parkway to Jasper.',
       links: [...CORRIDORS.map(c => [corridorPath(c), `${c.title} road conditions`] as [string, string]), ['/getaways', 'Getaways from Calgary']],
     },
     ...Object.fromEntries(CORRIDORS.map(c => [corridorPath(c), {

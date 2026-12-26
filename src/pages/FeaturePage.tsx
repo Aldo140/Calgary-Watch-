@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowDown, ArrowUpRight, Gift, MapPin, Phone, Ticket } from 'lucide-react';
 import { SiteLayout } from '../components/site/SiteLayout';
@@ -8,6 +8,7 @@ import { loadMetaPixel } from '../lib/metaPixel';
 import { featureBySlug, trackFeatureLink, upcomingShows } from '../lib/features';
 import NotFoundPage from './NotFoundPage';
 import PubFeature from '../components/feature/PubFeature';
+import LeadSheet from '../components/feature/LeadSheet';
 import '../styles/feature-cave.css';
 
 /** Little bulbs around a marquee sign. Purely decorative. */
@@ -38,6 +39,8 @@ export default function FeaturePage() {
   const profile = useMemo(() => (f ? discoveryRepository.list().find(e => e.id === f.entityId) : undefined), [f]);
   // Ad measurement: feature pages are ad landing pages, so they opt in to the Meta Pixel (GPC/DNT skip it).
   useEffect(() => { if (f) loadMetaPixel(); }, [f]);
+  // An offer marked `lead` (group bookings) opens the opt-in form; tickets always stay direct.
+  const [leadAt, setLeadAt] = useState<string | null>(null);
   if (!f) return <NotFoundPage />;
   if (f.pub) return <PubFeature f={f} pub={f.pub} profile={profile} />;
 
@@ -156,7 +159,9 @@ export default function FeaturePage() {
                   <p className="cc-offer-price">{o.price}</p>
                   <h3>{o.title}</h3>
                   <p>{o.detail}</p>
-                  <a href={o.url} target="_blank" rel="noopener noreferrer" onClick={out(`offer-${i}`)}>{o.cta} <ArrowUpRight size={16} aria-hidden="true" /></a>
+                  {o.lead && f.leads
+                    ? <button type="button" onClick={() => { trackFeatureLink(f, `offer-${i}`); setLeadAt(`offer-${i}`); }}>{o.cta} <ArrowUpRight size={16} aria-hidden="true" /></button>
+                    : <a href={o.url} target="_blank" rel="noopener noreferrer" onClick={out(`offer-${i}`)}>{o.cta} <ArrowUpRight size={16} aria-hidden="true" /></a>}
                 </li>
               ))}
             </ul>
@@ -189,6 +194,8 @@ export default function FeaturePage() {
             </nav>
           </div>
         </section>
+        {/* The form's styles live under .cp (feature-pub.css); display: contents keeps this wrapper out of the layout. */}
+        {f.leads ? <div className="cp" style={{ display: 'contents' }}><LeadSheet f={f} open={leadAt !== null} at={leadAt ?? ''} onClose={() => setLeadAt(null)} /></div> : null}
       </article>
     </SiteLayout>
   );

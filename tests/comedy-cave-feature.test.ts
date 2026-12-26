@@ -41,3 +41,10 @@ describe('Comedy Cave holiday push (paid, Dec 7 to Jan 1)', () => {
     assert.deepEqual(upcomingShows(COMEDY_CAVE, new Date('2026-12-15T12:00:00-06:00')).map(s => s.act), ['Nick Viagas', 'Local Showcase']);
   });
 });
+
+describe('Comedy Cave lead form', () => {
+  it('only the group booking offer opens the form; tickets and gifts stay direct', () => {
+    assert.equal(COMEDY_CAVE.leads?.to, 'thecomedycave@gmail.com');
+    assert.deepEqual(COMEDY_CAVE.offers.filter(o => o.lead).map(o => o.title), ['Group nights & parties']);
+  });
+});

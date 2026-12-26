@@ -160,7 +160,7 @@
 .cc-offers li.is-lead .cc-offer-price { color: var(--cc-gold); font-size: 2.8rem; }
 .cc-offers h3 { font: 800 1.15rem/1.2 Inter, sans-serif; }
 .cc-offers li > p:not(.cc-offer-price) { margin: 0; font: 500 .92rem/1.45 Inter, sans-serif; opacity: .85; }
-.cc-offers a { display: inline-flex; align-items: center; gap: .25rem; margin-top: .4rem; font: 800 .92rem/1 Inter, sans-serif; color: var(--cc-red); text-decoration: none; min-height: 32px; }
+.cc-offers a, .cc-offers button { display: inline-flex; justify-self: start; padding: 0; border: 0; background: none; cursor: pointer; align-items: center; gap: .25rem; margin-top: .4rem; font: 800 .92rem/1 Inter, sans-serif; color: var(--cc-red); text-decoration: none; min-height: 32px; }
 .cc-offers li.is-lead a { color: var(--cc-gold); }
 
 /* ── Visit + fine print ──────────────────────────────────────────── */

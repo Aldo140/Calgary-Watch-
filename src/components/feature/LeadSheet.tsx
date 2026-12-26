@@ -6,6 +6,7 @@ import { db } from '../../firebase';
 import type { Feature } from '../../content/features';
 import { FEATURE_LEADS, buildFeatureLead, featureLeadProblem, isLeadEmail, leadConsentText } from '../../lib/featureLeads';
 import { trackFeatureLink } from '../../lib/features';
+import '../../styles/feature-pub.css';
 
 /**
  * The opt-in lead form for a paid Feature (src/lib/featureLeads.ts). A native

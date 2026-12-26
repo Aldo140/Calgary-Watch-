@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import { HighwaySearchAnswer } from '../highways/HighwaySearchAnswer';
+import type { HighwayAnswer } from '../../lib/highways';
 import { ArrowRight, ArrowUpRight, CalendarDays, Car, Compass, Map as MapIcon, MapPin, ShieldAlert, Sparkles, Store, TrendingUp, Zap, Clock3, Heart, Mountain, BookOpen, Trophy, ShieldCheck, BadgeCheck, ExternalLink, ChevronLeft, ChevronRight, History } from 'lucide-react';
 import { useRef, useState, type ReactNode } from 'react';
 import { GlobalSearch, type Suggestion } from './GlobalSearch';
@@ -30,6 +32,7 @@ const BROWSE: Array<{ to: string; label: string; note: string; icon: ReactNode }
   { to: '/markets', label: 'Markets', note: 'Farmers’ and makers’', icon: <Store size={20} /> },
   { to: '/date-night', label: 'Date night', note: 'Our picks for two', icon: <Heart size={20} /> },
   { to: '/getaways', label: 'Getaways', note: 'Winter trips from Calgary', icon: <Mountain size={20} /> },
+  { to: '/highways', label: 'Highways', note: 'Live road conditions out of Calgary', icon: <Car size={20} /> },
   { to: '/neighbourhoods', label: 'Neighbourhoods', note: 'Quadrant by quadrant', icon: <Compass size={20} /> },
   { to: '/guides', label: 'Guides', note: 'Self-guided days out', icon: <BookOpen size={20} /> },
   { to: '/local', label: 'Local', note: 'Places worth knowing', icon: <MapPin size={20} /> },
@@ -80,7 +83,7 @@ export function collapseRepeats(entities: DiscoveryEntity[]): Array<{ e: Discove
  * the questions people actually bring here and every section to browse; after
  * one it leads with the ready-made answer, then listings grouped by kind.
  */
-export function SearchBoard({ q, intent, now, groups, resultCount, answers, partial = false, didYouMean, suggest, popular = [], nearby, best, bestLists = [], safety, pickShelf, directory = [], offers = [] }: {
+export function SearchBoard({ q, intent, now, groups, resultCount, answers, partial = false, didYouMean, suggest, popular = [], nearby, best, bestLists = [], safety, pickShelf, directory = [], offers = [], highway }: {
   q: string; intent: SearchIntent; now: number; groups: Record<string, DiscoveryEntity[]>;
   resultCount: number; answers: number;
   partial?: boolean; didYouMean?: string; suggest?: (q: string) => Suggestion[];
@@ -99,6 +102,7 @@ export function SearchBoard({ q, intent, now, groups, resultCount, answers, part
   pickShelf?: Shelf | null;
   /** Best of Calgary lists the search asks for ("pho", "junk removal"). */
   bestLists?: Array<{ to: string; label: string; note: string; tag?: string }>;
+  highway?: HighwayAnswer | null;
   /** Safety topic pages and recent headlines for "car theft", "police news Bowness". */
   safety?: { topics: Array<{ to: string; label: string; note: string }>; headlines: SafetyHeadline[] };
 }) {
@@ -119,7 +123,7 @@ export function SearchBoard({ q, intent, now, groups, resultCount, answers, part
   const top = !partial && !intent.best && kinds.length ? collapsed[kinds[0]][0] : undefined;
   const shown = tab === 'all' ? kinds : kinds.filter(k => k === tab);
   const listings = <><b>{distinct}</b> {partial ? 'close ' : ''}{distinct === 1 ? 'listing' : 'listings'}</>;
-  const answerTotal = answers + (safety?.topics.length ?? 0) + (nearby?.items.length ? 1 : 0);
+  const answerTotal = answers + (highway ? 1 : 0) + (safety?.topics.length ?? 0) + (nearby?.items.length ? 1 : 0);
   const ready = <><b>{answerTotal}</b> {answerTotal === 1 ? 'answer' : 'answers'}</>;
   return (
     <div className={`bp sx${q ? ' sx-has-q' : ''}`} data-cw-q={q || undefined}>
@@ -174,6 +178,7 @@ export function SearchBoard({ q, intent, now, groups, resultCount, answers, part
             </div>
             {didYouMean ? <p className="sx-dym">Did you mean <Link to={`/search?q=${encodeURIComponent(didYouMean)}`}>{didYouMean}</Link>?</p> : null}
             <div key={tab} className="sx-results-enter">
+            {highway && tab === 'all' ? <HighwaySearchAnswer answer={highway} /> : null}
             {tab === 'all' ? <SearchAnswers intent={intent} now={now} best={best} /> : null}
             {pickShelf && tab === 'all' ? (
               <section className="bp-section sx-group" aria-labelledby="sx-pick">

@@ -13,6 +13,7 @@ import { answerCount, bareStreetGuess, normalizeWords, parseSearchIntent, quadra
 import { useStreetLookup } from '../hooks/useStreetLookup';
 import { recordSearch } from '../lib/searchDemand';
 import { sectionsFor } from '../lib/searchSections';
+import { highwayAnswerFor } from '../lib/highways';
 import { offersForSearch } from '../lib/communityOffers';
 import { POPULAR_VIA, TRENDING, popularHref, primeByDemand } from '../lib/searchTrends';
 import { BEST_CATEGORIES, type BestCategory } from '../content/bestOf';
@@ -28,6 +29,7 @@ const SHORTCUTS: Suggestion[] = [
   ...DISCOVERY_SECTIONS.map(s => ({ label: s.label, note: 'Section', to: s.path })),
   { label: 'Date night', note: 'Section', to: '/date-night' },
   { label: 'Getaways from Calgary', note: 'Section', to: '/getaways' },
+  { label: 'Highway conditions', note: 'Section', to: '/highways' },
   { label: 'Live map', note: 'Section', to: '/map' },
   { label: 'Check your community', note: 'Section', to: '/check-your-community' },
   { label: 'Best of Calgary', note: 'Section', to: '/best' },
@@ -79,7 +81,13 @@ export default function SearchPage() {
     const found = searchListings(discoveryRepository.claimable().filter(awaitingOwner), [], q, new Date(now));
     return found.partial ? [] : Object.values(found.groups).flat().filter((e): e is NonNullable<typeof e> => Boolean(e)).slice(0, 24);
   }, [q, now, all]);
-  const intentRaw = useMemo(() => parseSearchIntent(q, now), [q, now]);
+  // "edmonton to calgary highway", "trans canada": live 511 conditions answer it, not word matches,
+  // and not a guessed City street ("Edmonton Highway").
+  const highway = useMemo(() => highwayAnswerFor(q), [q]);
+  const intentRaw = useMemo(() => {
+    const p = parseSearchIntent(q, now);
+    return highway ? { ...p, street: null } : p;
+  }, [q, now, highway]);
   // An exact white-pages hit ("908 17 ave sw #212") beats listings that only match some of the words.
   // So does a street or postal code: "5732 18 ave ne" half-matching "Bridgeland-Riverside" on "ave" is noise.
   // So does a white-pages business typed by name ("ridge glow inc"): a listing that only shares a word with it is noise.
@@ -89,7 +97,7 @@ export default function SearchPage() {
   }, [q, directory, ranked.groups]);
   // A show that already ran ("night owls"): say so, with who put it on, instead of guessing from single words.
   const ended = useMemo(() => q && (!ranked.total || ranked.partial) && !intentRaw.communities.length && !intentRaw.street && !intentRaw.topics.length ? endedListings(all, q, new Date(now)) : [], [q, ranked.total, ranked.partial, intentRaw, all, now]);
-  const results = useMemo(() => (ranked.partial && (directory.length || ended.length || intentRaw.street || intentRaw.postal)) || namedInDirectory ? { ...ranked, groups: {}, total: 0, partial: false } : ranked, [ranked, directory.length, ended.length, intentRaw, namedInDirectory]);
+  const results = useMemo(() => (ranked.partial && (directory.length || ended.length || intentRaw.street || intentRaw.postal || highway)) || namedInDirectory ? { ...ranked, groups: {}, total: 0, partial: false } : ranked, [ranked, directory.length, ended.length, intentRaw, namedInDirectory, highway]);
   const parsed = useMemo(() => {
     const p = intentRaw;
     // "plumber", "mechanic", "snow removal" with no listing of our own: answer it like
@@ -150,7 +158,7 @@ export default function SearchPage() {
 
   const answers = q ? answerCount(intent) + (best?.picks.length ? 1 : 0) : 0;
   // Nearby listings are real answers too, so a community search isn't logged as "1 result" when there's more to show.
-  const resultCount = results.total + directory.length + answers + (pickShelf ? 1 : 0) + bestLists.length + (safety?.topics.length ?? 0) + (nearby?.items.length ? 1 : 0);
+  const resultCount = results.total + directory.length + answers + (highway ? 1 : 0) + (pickShelf ? 1 : 0) + bestLists.length + (safety?.topics.length ?? 0) + (nearby?.items.length ? 1 : 0);
 
   // Record what people look for (anonymously), once the result count settles.
   const pending = useRef<{ q: string; n: number } | null>(null);
@@ -207,7 +215,7 @@ export default function SearchPage() {
     <SiteLayout>
       <SearchBoard key={q} q={q} best={best} pickShelf={pickShelf} bestLists={bestLists} safety={safety} intent={intent} now={now} groups={results.groups as Record<string, typeof all[number][]>}
         resultCount={resultCount} answers={answers}
-        partial={results.partial} didYouMean={results.didYouMean} suggest={suggest} popular={POPULAR} nearby={nearby} directory={directory} offers={offers} />
+        partial={results.partial} didYouMean={results.didYouMean} suggest={suggest} popular={POPULAR} nearby={nearby} directory={directory} offers={offers} highway={highway} />
     </SiteLayout>
   );
 }

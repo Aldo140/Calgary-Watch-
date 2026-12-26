@@ -25,6 +25,7 @@ import { columnPath } from './columns';
 import { spotlightBySlug, spotlightJsonLd, spotlightPath, SPOTLIGHT_PATH } from './spotlights';
 import { LOCAL_SERVICES } from '../data/localServices';
 import { allShelves, shelfFor } from './cwPicks';
+import { CORRIDORS, HIGHWAYS_PATH, corridorPath } from './highways';
 import { deskDescription, deskIndexable, deskJsonLd, deskTitle, deskUpdated } from './pickSeo';
 
 /**
@@ -180,6 +181,22 @@ export const ROUTE_SEO: Record<string, SeoConfig> = {
     dateModified: '2026-12-08',
     image: DEFAULT_IMAGE,
   },
+  [HIGHWAYS_PATH]: {
+    title: 'Highway Conditions Out of Calgary: QEII, Trans-Canada, Highway 2 Live | CalgaryWatch',
+    description: 'Live road conditions, closures and road temperatures from 511 Alberta on the drives out of Calgary: Calgary to Edmonton (QEII), Banff and Lake Louise (Trans-Canada), Lethbridge, Medicine Hat, Drumheller, Kananaskis and the Icefields Parkway.',
+    index: true,
+    pageType: 'CollectionPage',
+    dateModified: '2026-12-26',
+    image: DEFAULT_IMAGE,
+  },
+  ...Object.fromEntries(CORRIDORS.map(c => [corridorPath(c), {
+    title: `${c.title} Highway Conditions Today: Road Report and Closures | CalgaryWatch`,
+    description: `Live ${c.title} road conditions from 511 Alberta: stretch-by-stretch winter driving reports, closures, collisions and road temperatures on ${c.route}. ${c.km} km, about ${Math.round(c.minutes / 60 * 10) / 10} hours in good conditions.`,
+    index: true,
+    pageType: 'WebPage' as const,
+    dateModified: '2026-12-26',
+    image: DEFAULT_IMAGE,
+  }])),
   '/gift-guide': {
     title: 'Last-Minute Gift Guide: Gifts From Calgary Shops | CalgaryWatch',
     description:

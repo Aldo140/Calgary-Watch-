@@ -7941,6 +7941,206 @@
           "start": "2027-01-26T18:30:00-06:00",
           "end": "2027-01-29T19:30:00-06:00"
         }
+      },
+      {
+        "id": "spy-music-2027",
+        "input": {
+          "kind": "event",
+          "organizer": "One Yellow Rabbit",
+          "venue": "Big Secret Theatre, Werklund Centre",
+          "address": "225 8 Avenue SE, Calgary, AB",
+          "neighbourhood": "Downtown",
+          "pricing": "paid",
+          "categories": [
+            "arts",
+            "theatre"
+          ],
+          "tags": [
+            "festival",
+            "theatre",
+            "music",
+            "world premiere",
+            "High Performance Rodeo"
+          ],
+          "sourceUrl": "https://www.oyr.org/productions/spy-music",
+          "title": "Spy Music (High Performance Rodeo)",
+          "summary": "One Yellow Rabbit's new ensemble creation about spies, villains and the songs that tell you who to trust. World premiere January 15; $49, $25 students and arts workers.",
+          "description": "What can a song tell you about who to trust? Spy Music is an all-new creation from Calgary's own One Yellow Rabbit Ensemble, taking audiences into the glamorous, dangerous and deliciously suspicious world of espionage: smooth spies, cunning super villains and a civilization on the brink, served on ice with a twist. It features Denise Clarke, Andy Curtis, Kris Demeanor and Shaun Smyth, directed by Blake Brooker.\n\nJanuary 13 to 23, 2027 (world premiere January 15), 7:30 pm, at the Big Secret Theatre in the Werklund Centre. No shows Sunday or Monday. Tickets are $49 for adults and $25 for students and arts workers, sold through the Werklund Centre.",
+          "priceRange": [
+            25,
+            49
+          ],
+          "tickets": "https://www.oyr.org/productions/spy-music",
+          "start": "2027-01-13T19:30:00-06:00",
+          "end": "2027-01-23T21:00:00-06:00",
+          "endTimeEstimated": true
+        }
+      },
+      {
+        "id": "ten-minute-play-festival-2027",
+        "input": {
+          "kind": "event",
+          "organizer": "One Yellow Rabbit",
+          "venue": "Martha Cohen Theatre, Werklund Centre",
+          "address": "225 8 Avenue SE, Calgary, AB",
+          "neighbourhood": "Downtown",
+          "pricing": "paid",
+          "categories": [
+            "arts",
+            "theatre"
+          ],
+          "tags": [
+            "festival",
+            "theatre",
+            "one night only",
+            "High Performance Rodeo"
+          ],
+          "sourceUrl": "https://www.oyr.org/productions/ten-minute-play-festival-2027",
+          "title": "Ten Minute Play Festival (High Performance Rodeo)",
+          "summary": "The Rodeo's opening spark: six companies get one prop and 24 hours to make a brand new ten-minute play. One night only, Saturday January 16.",
+          "description": "How much can happen in ten minutes? Six groups of artists are given one prop and 24 hours to create a brand new play, then perform them back to back in a rapid-fire night of bold ideas and theatrical experiments. Curated by Kelly Reay, with Artis Theatre, Batrabbit Collective, Cowtown Brass Band, Flying Tree Theatre, Major Matt Mason Collective and Reckless Pink Sunflower. Not sure where to start at the Rodeo? Start here. The Opening Weekend Party follows in the Laycraft Lounge and Centre Court.\n\nSaturday, January 16, 2027, 7:30 pm at the Martha Cohen Theatre, Werklund Centre. About 2 hours. Tickets are $49 for adults and $25 for students and arts workers.",
+          "priceRange": [
+            25,
+            49
+          ],
+          "tickets": "https://www.oyr.org/productions/ten-minute-play-festival-2027",
+          "start": "2027-01-16T19:30:00-06:00",
+          "end": "2027-01-16T21:30:00-06:00"
+        }
+      },
+      {
+        "id": "daisy-theatre-back-in-bloom-2027",
+        "input": {
+          "kind": "event",
+          "organizer": "One Yellow Rabbit",
+          "venue": "The GRAND, Flanagan Theatre",
+          "address": "608 1 St SW, Calgary, AB",
+          "neighbourhood": "Downtown",
+          "pricing": "paid",
+          "categories": [
+            "arts",
+            "theatre"
+          ],
+          "tags": [
+            "festival",
+            "theatre",
+            "puppetry",
+            "cabaret",
+            "High Performance Rodeo"
+          ],
+          "sourceUrl": "https://www.oyr.org/productions/the-daisy-theatre-back-in-bloom",
+          "title": "The Daisy Theatre: Back in Bloom (High Performance Rodeo)",
+          "summary": "Ronnie Burkett's beloved puppet cabaret returns to Calgary for its 40th year: Schnitzel, Edna Rural, Esme Massengill and new faces. 16+, from $59.",
+          "description": "For 40 years, Ronnie Burkett has been creating characters with lives of their own. In The Daisy Theatre: Back in Bloom, Canada's favourite puppet cabaret returns with familiar faces and a few new ones: Schnitzel, Edna Rural and Esme Massengill are back alongside classic acts and fresh characters, all brought to life by Burkett's marionettes. Expect songs, stories, sharp observations and plenty of surprises; no two nights are the same.\n\nJanuary 26 to 31, 2027 at The GRAND's Flanagan Theatre: 7:30 pm Tuesday to Saturday and 2 pm Sunday. 90 to 120 minutes. 16+ only. Tickets from $59 through Showpass. Harsh Weather plays the same week in The Studio at The GRAND, so it makes an easy double feature.",
+          "priceRange": [
+            59,
+            59
+          ],
+          "tickets": "https://www.oyr.org/productions/the-daisy-theatre-back-in-bloom",
+          "start": "2027-01-26T19:30:00-06:00",
+          "end": "2027-01-31T16:00:00-06:00",
+          "endTimeEstimated": true
+        }
+      },
+      {
+        "id": "my-name-is-karen-2027",
+        "input": {
+          "kind": "event",
+          "organizer": "One Yellow Rabbit",
+          "venue": "Big Secret Theatre, Werklund Centre",
+          "address": "225 8 Avenue SE, Calgary, AB",
+          "neighbourhood": "Downtown",
+          "pricing": "paid",
+          "categories": [
+            "arts",
+            "theatre",
+            "comedy"
+          ],
+          "tags": [
+            "festival",
+            "theatre",
+            "comedy",
+            "satire",
+            "High Performance Rodeo"
+          ],
+          "sourceUrl": "https://www.oyr.org/productions/my-name-is-karen-2027",
+          "title": "My Name Is Karen (High Performance Rodeo)",
+          "summary": "Karen Hines' razor-sharp satire about the meme, the insult and the woman behind the name. Jan. 27 to 31, $49, $25 students and arts workers.",
+          "description": "When did \"Karen\" stop being a name? Once upon a time, Karen was just someone's mom. Now she's a meme, an insult and the internet's favourite punchline. Written and performed by Karen Hines and directed by Blake Brooker, My Name Is Karen takes that cultural shorthand and gleefully tears it apart, skewering outrage, entitlement and our obsession with deciding who's right, who's wrong and who's about to go viral.\n\nJanuary 27 to 31, 2027 at the Big Secret Theatre, Werklund Centre: 7:30 pm Wednesday to Saturday and 2 pm Sunday. 70 minutes. Tickets from $49 for adults and $25 for students and arts workers, through the Werklund Centre.",
+          "priceRange": [
+            25,
+            49
+          ],
+          "tickets": "https://www.oyr.org/productions/my-name-is-karen-2027",
+          "start": "2027-01-27T19:30:00-06:00",
+          "end": "2027-01-31T15:10:00-06:00"
+        }
+      },
+      {
+        "id": "spirited-soundtracks-studio-ghibli-2027",
+        "input": {
+          "kind": "event",
+          "organizer": "One Yellow Rabbit",
+          "venue": "Jack Singer Concert Hall, Werklund Centre",
+          "address": "225 8 Avenue SE, Calgary, AB",
+          "neighbourhood": "Downtown",
+          "pricing": "paid",
+          "categories": [
+            "arts",
+            "music"
+          ],
+          "tags": [
+            "festival",
+            "concert",
+            "orchestra",
+            "film music",
+            "date night",
+            "High Performance Rodeo"
+          ],
+          "sourceUrl": "https://www.oyr.org/productions/spirited-soundtracks-the-music-of-studio-ghibli",
+          "title": "Spirited Soundtracks: The Music of Studio Ghibli",
+          "summary": "The Calgary Philharmonic plays Joe Hisaishi's scores from My Neighbor Totoro, Spirited Away and Kiki's Delivery Service. One night only, Saturday January 30, from $79.",
+          "description": "Some melodies don't just bring back memories, they open doors. Conductor Juliane Gallant and the Calgary Philharmonic Orchestra play the music of Studio Ghibli composer Joe Hisaishi, from the gentle wonder of My Neighbor Totoro to the soaring imagination of Spirited Away and the adventurous spirit of Kiki's Delivery Service. Co-presented by One Yellow Rabbit and the CPO as part of the 2027 High Performance Rodeo.\n\nSaturday, January 30, 2027, 7:30 pm at the Jack Singer Concert Hall, Werklund Centre. About 2 hours 20 minutes with a 20-minute intermission. Tickets from $79 through the Werklund Centre.",
+          "priceRange": [
+            79,
+            79
+          ],
+          "tickets": "https://www.oyr.org/productions/spirited-soundtracks-the-music-of-studio-ghibli",
+          "start": "2027-01-30T19:30:00-06:00",
+          "end": "2027-01-30T21:50:00-06:00"
+        }
+      },
+      {
+        "id": "rheostatics-great-lakes-suite-2027",
+        "input": {
+          "kind": "event",
+          "organizer": "One Yellow Rabbit",
+          "venue": "The GRAND, Flanagan Theatre",
+          "address": "608 1 St SW, Calgary, AB",
+          "neighbourhood": "Downtown",
+          "pricing": "paid",
+          "categories": [
+            "arts",
+            "music"
+          ],
+          "tags": [
+            "festival",
+            "concert",
+            "indie rock",
+            "High Performance Rodeo"
+          ],
+          "sourceUrl": "https://www.oyr.org/productions/the-great-lakes-suite",
+          "title": "Rheostatics: The Great Lakes Suite (High Performance Rodeo)",
+          "summary": "The legendary Canadian indie-rock band plays its multimedia Great Lakes Suite with filmed visuals behind them. Feb. 5 and 6, from $59, $35 students and arts workers.",
+          "description": "Can water tell a story? The Great Lakes Suite is a sweeping multimedia concert from legendary Canadian indie-rock band Rheostatics, blending original music, spoken-word poetry and filmed visuals projected behind the band in a celebration of the world's largest freshwater ecosystem. Part concert, part cinematic journey, and each show is different. Co-presented by One Yellow Rabbit, Tooth Blackner and The GRAND to close out the 2027 High Performance Rodeo; the Festival Closing Night Party follows on Saturday.\n\nFriday, February 5 and Saturday, February 6, 2027, 8 pm at The GRAND's Flanagan Theatre. 90 minutes. Tickets from $59 for adults and $35 for students and arts workers, through Showpass.",
+          "priceRange": [
+            35,
+            59
+          ],
+          "tickets": "https://www.oyr.org/productions/the-great-lakes-suite",
+          "start": "2027-02-05T20:00:00-06:00",
+          "end": "2027-02-06T21:30:00-06:00"
+        }
       }
     ]
   },

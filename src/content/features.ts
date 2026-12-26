@@ -82,7 +82,11 @@ export interface FeatureLeads {
   then?: { label: string; url: string };
 }
 
-export interface FeatureOffer { title: string; price: string; detail: string; url: string; cta: string }
+export interface FeatureOffer {
+  title: string; price: string; detail: string; url: string; cta: string;
+  /** Opens the feature's lead form instead of linking out: for asks the business answers (a group booking), never for a sale. */
+  lead?: boolean;
+}
 
 export interface Feature {
   slug: string;
@@ -161,9 +165,21 @@ export const COMEDY_CAVE: Feature = {
   offers: [
     { title: 'Laugh Your Pass Off', price: '$45', detail: 'One membership for the rest of 2026 and all of 2027: a new headliner every week, six nights a week.', url: 'https://comedycave.com/laugh-pass/', cta: 'Gift a Laugh Pass' },
     { title: 'Dinner & Show', price: '$39.99 for 2', detail: 'Ribs, fries and coleslaw, then the show. $59.99 for four. Monday to Saturday, dinner 6:30, show 7:30.', url: 'https://comedycave.com/experience/', cta: 'Pre-order a night' },
-    { title: 'Christmas parties', price: 'From $40 a person', detail: 'Dinner and live comedy for 8 to 110 guests, booking to January 16. Call 403-287-1120.', url: 'https://comedycave.com/christmas-party/', cta: 'Plan the party' },
+    { title: 'Group nights & parties', price: 'From $40 a person', detail: 'Christmas parties, team nights, stags and stagettes: dinner and live comedy for 8 to 110 guests. Christmas parties book to January 16. Or call 403-287-1120.', url: 'https://comedycave.com/group-specials/', cta: 'Ask about a group night', lead: true },
     { title: 'Digital gift cards', price: 'Any amount', detail: 'Let them pick the night. The easy stocking stuffer.', url: 'https://comedycave.com/digital-gift-card/', cta: 'Buy a gift card' },
   ],
+  // Group and party requests only. Show tickets, the NYE shows, the Laugh Pass and gift cards stay direct links: nothing stands between a reader and a sale.
+  leads: {
+    to: 'thecomedycave@gmail.com',
+    purpose: 'a group booking or private party',
+    title: 'Bring the group to the Cave',
+    button: 'Send my request',
+    noteLabel: 'Date, group size and what you have in mind',
+    notePlaceholder: 'e.g. Team of 20, a Friday in January, dinner and the show',
+    greeting: 'Comedy Cave team',
+    subjectLead: 'Group booking request',
+    then: { label: 'see group specials and private events', url: 'https://comedycave.com/group-specials/' },
+  },
   visit: {
     address: '1020 8 Avenue SW, Calgary',
     area: 'West Downtown Entertainment District',
@@ -183,6 +199,7 @@ export const COMEDY_CAVE: Feature = {
     { id: 'pass', label: 'Laugh Your Pass Off 2027', url: 'https://comedycave.com/laugh-pass/', publisher: 'Comedy Cave' },
     { id: 'experience', label: 'Dinner & Show Experience', url: 'https://comedycave.com/experience/', publisher: 'Comedy Cave' },
     { id: 'party', label: 'Christmas Party Venue', url: 'https://comedycave.com/christmas-party/', publisher: 'Comedy Cave' },
+    { id: 'groups', label: 'Group Specials', url: 'https://comedycave.com/group-specials/', publisher: 'Comedy Cave' },
   ],
 };
 

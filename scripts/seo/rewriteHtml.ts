@@ -51,6 +51,7 @@ import { SERVICE_GROUPS, type ServiceGroup } from '../../src/data/localServices.
 import { SPOTLIGHT_PATH, spotlightBySlug } from '../../src/lib/spotlights.js';
 import { FEATURE_PATH, featureBySlug } from '../../src/lib/features.js';
 import { COLUMN_PATH, columnBySlug } from '../../src/lib/columns.js';
+import { CORRIDORS, HIGHWAYS_PATH, corridorPath } from '../../src/lib/highways.js';
 import { BEST_PATH, bestCategory, bestPath, publishersOf, rankPlaces, sourceOf, sourcesFor } from '../../src/lib/bestOf.js';
 import { SAFETY_CONTACTS, SAFETY_FAQS, SAFETY_PATH, SAFETY_TOPICS } from '../../src/content/safetyTopics.js';
 import { NEWS_FEEDS } from '../../src/content/newsFeeds.js';
@@ -427,6 +428,16 @@ export function buildStaticRouteBody(pathname: string, now = new Date()): string
       copy: 'Winter trips within a day’s drive of Calgary, checked with each place: Canmore Nordic Centre and Yora Nordic Spa Kananaskis, the Banff Upper Hot Springs and SnowDays, Ice Magic at Lake Louise, the Royal Tyrrell Museum in Drumheller, the Nikka Yuko Winter Light Festival in Lethbridge, the Radium hot pools, and ski days at Kicking Horse, Fernie and Kimberley. With rough drive times, park passes and BC winter tire rules. The trips are CalgaryWatch’s own and never paid for.',
       links: [['/events/this-weekend', 'This weekend in Calgary'], ['/date-night', 'Date night ideas'], ['/guides', 'Calgary guides'], ['/partners', 'How we work with businesses']],
     },
+    [HIGHWAYS_PATH]: {
+      heading: 'Highways out of Calgary.',
+      copy: 'Live road conditions, closures and road temperatures from 511 Alberta, checked every 30 minutes, for the drives Calgarians make most: Calgary to Edmonton on the QEII (Highway 2), Banff and Lake Louise on the Trans-Canada (Highway 1), Lethbridge, Medicine Hat, Drumheller, Cochrane, Kananaskis (Highway 40) and the Icefields Parkway to Jasper.',
+      links: [...CORRIDORS.map(c => [corridorPath(c), `${c.title} road conditions`] as [string, string]), ['/getaways', 'Getaways from Calgary']],
+    },
+    ...Object.fromEntries(CORRIDORS.map(c => [corridorPath(c), {
+      heading: `${c.title}: highway conditions.`,
+      copy: `Live 511 Alberta road conditions for ${c.title}, ${c.km} km on ${c.route}: each stretch as road crews report it (bare, wet, snow or ice covered, travel not recommended), closures and collisions, and road weather station temperatures.${c.tip ? ` ${c.tip}` : ''}${c.bc ? ` ${c.bc.note}` : ''}`,
+      links: [[HIGHWAYS_PATH, 'All highways out of Calgary'], ...CORRIDORS.filter(x => x.id !== c.id).slice(0, 4).map(x => [corridorPath(x), `${x.title} road conditions`] as [string, string]), ['/getaways', 'Getaways from Calgary']],
+    }])),
     '/gift-guide': {
       heading: 'Last-Minute Gift Guide: gifts from Calgary shops.',
       copy: 'One gift from each independent Calgary business, picked and priced by the business: Goodbake brownie party packs, Bridgeland Distillery whisky gift packs at Crowfoot Wine & Spirits, Righteous Gelato tours and Gelato Academy, and more. Free to be in; Editor’s Picks are labelled as paid.',

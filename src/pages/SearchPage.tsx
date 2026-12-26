@@ -9,7 +9,7 @@ import { discoveryRepository } from '../data/discovery';
 import { CALGARY_COMMUNITIES } from '../data/calgaryCommunities';
 import { DISCOVERY_SECTIONS, awaitingOwner, entityPath, normalizeSearch } from '../lib/discovery';
 import { bestPicks, endedListings, nameKey, nearbyListings, sameName, searchListings, serviceFor } from '../lib/listingSearch';
-import { answerCount, bareStreetGuess, normalizeWords, parseSearchIntent, quadrantOnly } from '../lib/searchIntent';
+import { answerCount, bareStreetGuess, communityByName, normalizeWords, parseSearchIntent, quadrantOnly } from '../lib/searchIntent';
 import { useStreetLookup } from '../hooks/useStreetLookup';
 import { recordSearch } from '../lib/searchDemand';
 import { sectionsFor } from '../lib/searchSections';
@@ -141,7 +141,11 @@ export default function SearchPage() {
     [q, results.total, parsed, bestLists.length, safety]);
   const bareLookup = useStreetLookup(bare);
   const intent = useMemo(() => bare && bareLookup.status === 'ready' ? { ...parsed, street: bare } : parsed, [parsed, bare, bareLookup.status]);
-  const place = intent.communities[0]?.community;
+  // "auburn bay ln" is a street in Auburn Bay: what's close to it is what's close to Auburn Bay.
+  // The register's answer (shared with the street card, so no second read) beats the name guess.
+  const streetLookup = useStreetLookup(intent.street && !intent.postal ? intent.street : null);
+  const streetHood = streetLookup.answer ? communityByName(streetLookup.answer.community)?.community : undefined;
+  const place = intent.communities[0]?.community ?? (intent.street && !intent.postal ? streetHood ?? intent.street.likely?.community : undefined);
   const quadrant = quadrantOnly(intent);
   const nearby = useMemo(() => {
     // "north east": what's on across the quadrant.
@@ -150,10 +154,11 @@ export default function SearchPage() {
       return items.length ? { title: <>On in the <span>{quadrant}.</span></>, note: 'Events, markets and places in this quadrant, soonest first.', items } : undefined;
     }
     // A community with one or two listings of its own ("west hillhurst") still gets what's close by.
-    if (results.total >= 3 || !place || place.quadrant === 'Centre') return undefined;
+    if (results.total >= 3 || !place) return undefined;
     const own = new Set(Object.values(results.groups).flat().map(e => e?.id));
-    const items = nearbyListings(all, occurrences, place.quadrant, new Date(now), 8).filter(e => !own.has(e.id)).slice(0, 6);
-    return items.length ? { title: <>Near {place.name}, <span>in the {place.quadrant}.</span></>, note: results.total ? `Also close to ${place.name}, soonest first.` : 'Nothing listed in this community yet, so here’s what’s closest.', items } : undefined;
+    const items = nearbyListings(all, occurrences, place.quadrant, new Date(now), 8, place.name).filter(e => !own.has(e.id)).slice(0, 6);
+    const area = place.quadrant === 'Centre' ? 'in the city centre' : `in the ${place.quadrant}`;
+    return items.length ? { title: <>Near {place.name}, <span>{area}.</span></>, note: results.total ? `Also close to ${place.name}, closest first.` : 'Nothing listed in this community yet, so here’s what’s closest.', items } : undefined;
   }, [results.total, results.groups, place, quadrant, all, occurrences, now]);
 
   const answers = q ? answerCount(intent) + (best?.picks.length ? 1 : 0) : 0;

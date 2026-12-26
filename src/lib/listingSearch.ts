@@ -6,6 +6,7 @@ import { CALGARY_COMMUNITIES } from '../data/calgaryCommunities';
 import { verifiedBoost } from './verified';
 import { featuredActive, ownsSearch } from './featured';
 import { LOCAL_SERVICES, type LocalService } from '../data/localServices';
+import { communityCentre, kmBetween } from './communityDistance';
 
 /**
  * Listing search for /search: what people type, not what a database wants.
@@ -106,9 +107,17 @@ const TIME_PHRASES: Array<[ListingWhen, string[][]]> = [
 ];
 const WEEKDAYS: ListingWhen[] = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
 
+/** American spellings people type for the Canadian ones listings use (and back). */
+const SPELLING: Record<string, string> = {
+  center: 'centre', centers: 'centres', theater: 'theatre', theaters: 'theatres', jewelry: 'jewellery', color: 'colour', colors: 'colours',
+  neighbor: 'neighbour', neighbors: 'neighbours', favorite: 'favourite', favorites: 'favourites',
+};
+
 /** Plural and possessive forms down to one stem, so "markets" finds "Market". */
 export function stem(w: string): string {
   if (w.length <= 3 || /\d/.test(w)) return w;
+  // "arts center" finds "… Arts Centre": US and Canadian spellings are one word.
+  w = SPELLING[w] ?? w;
   if (w.endsWith('ies') && w.length > 4) return `${w.slice(0, -3)}y`;
   if (/(ches|shes|sses|xes)$/.test(w)) return w.slice(0, -2);
   if (w.endsWith('s') && !w.endsWith('ss') && !w.endsWith('us')) return w.slice(0, -1);
@@ -158,7 +167,8 @@ function index(e: DiscoveryEntity): Indexed {
   return {
     e,
     fields: [
-      [FIELD.title, tokens(e.title), normalizeWords(e.title).join(' ')],
+      // "NYE Countdown Show" is a New Year's Eve show to someone who typed it out (and the query side spells "nye" out too).
+      [FIELD.title, tokens(expandAbbreviations(e.title)), normalizeWords(expandAbbreviations(e.title)).join(' ')],
       [FIELD.place, tokens(place), ''],
       [FIELD.tag, tokens([...e.categories, ...e.tags, e.kind === 'business' ? e.services.join(' ') : '', siteName(e)].join(' ')), ''],
       [FIELD.summary, tokens(e.summary), ''],
@@ -443,8 +453,35 @@ export function correctQuery(q: string, entities: readonly DiscoveryEntity[]): s
 /**
  * Listings in the same quadrant, soonest first, for a community search that
  * found no listing of its own ("Seton" → what's on in the SE).
+ *
+ * With `from` (a community name) they're ranked by how close they really are,
+ * centre to centre, with an event two weeks out counting as a couple of km
+ * farther than one this weekend. Listings in the searched community itself
+ * come first. Quadrant order is the fallback when a community has no centre.
  */
-export function nearbyListings(entities: readonly DiscoveryEntity[], occurrences: readonly MarketOccurrence[], quadrant: string, now = new Date(), max = 6): DiscoveryEntity[] {
+export function nearbyListings(entities: readonly DiscoveryEntity[], occurrences: readonly MarketOccurrence[], quadrant: string, now = new Date(), max = 6, from?: string): DiscoveryEntity[] {
+  const origin = communityCentre(from);
+  if (origin) {
+    const hits: Array<{ e: DiscoveryEntity; rank: number }> = [];
+    for (const e of entities) {
+      if (e.developmentOnly || e.kind === 'guide' || e.kind === 'neighbourhood' || !e.neighbourhood) continue;
+      const where = communityByName(e.neighbourhood)?.community.name ?? e.neighbourhood;
+      const centre = communityCentre(where);
+      if (!centre) continue;
+      const km = kmBetween(origin, centre);
+      if (km > NEAR_KM) continue;
+      const at = nextTime(e, occurrences, undefined, now);
+      if (at === null) continue;
+      // Events more than six weeks out aren't "what's near you"; a place you can go any day sits mid-pack.
+      const days = at === Infinity ? 5 : Math.max(0, (at - now.getTime()) / 86_400_000);
+      if (days > 42) continue;
+      hits.push({ e, rank: km + days / 7 });
+    }
+    const out = hits.sort((a, b) => a.rank - b.rank || a.e.title.localeCompare(b.e.title))
+      .filter((h, i, all) => all.findIndex(o => o.e.title === h.e.title) === i)
+      .slice(0, max).map(h => h.e);
+    if (out.length >= 3) return out;
+  }
   const quadrantOf = (e: DiscoveryEntity) => e.kind === 'neighbourhood' ? e.quadrant : e.neighbourhood ? communityByName(e.neighbourhood)?.community.quadrant : undefined;
   return entities
     .filter(e => !e.developmentOnly && e.kind !== 'guide' && quadrantOf(e) === quadrant)
@@ -454,6 +491,8 @@ export function nearbyListings(entities: readonly DiscoveryEntity[], occurrences
     .filter((h, i, all) => all.findIndex(o => o.e.title === h.e.title) === i)
     .slice(0, max).map(h => h.e);
 }
+/** How far "near" reaches, centre to centre: a short drive in Calgary. */
+const NEAR_KM = 9;
 
 // ─── "Best …" ──────────────────────────────────────────────────────────────
 

@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, it } from 'node:test';
 
 import type { OpsPost, PartnerLead } from '../src/types/ops';
-import { autoPublishable } from '../scripts/ops/jobs/posts';
+import { autoPublishable, listingChanges } from '../scripts/ops/jobs/posts';
 import { BRANDS, brandKit, outreachConfig } from '../scripts/ops/lib/brand';
 import { cdnUrl } from '../scripts/ops/lib/firebase';
 import { bestCaptions, computePerformance } from '../scripts/ops/jobs/insights';
@@ -442,5 +442,22 @@ describe('date night', () => {
     assert.equal(draft.imageText.headline, 'Date night this weekend');
     // Other days of the week get no date-night post.
     assert.ok(!selectCandidates(index, cd, calgaryToEpoch('2026-10-14', '06:30'), new Set()).some(x => x.fingerprint.includes('date-night')));
+  });
+});
+
+describe('automatic corrections', () => {
+  const now = calgaryToEpoch('2026-10-09', '12:00');
+  const post = (starts: Record<string, string>): OpsPost => ({
+    id: 'p', brand: 'calgarydaily', template: 'roundup', status: 'published', fingerprint: 'calgarydaily|tonight|2026-10-09', entityIds: Object.keys(starts), entityStarts: starts,
+    sourceUrls: [], facts: '', caption: 'x', altText: 'x', link: '', imageText: { eyebrow: '', headline: 'Tonight in Calgary', details: [], footer: '' }, imageUrl: 'x', imagePath: null,
+    warnings: [], sponsored: false, relevantUntil: now + 86_400_000, suggestedFor: null, scheduledFor: null, draftedBy: 'template', createdAt: 0, updatedAt: 0,
+  });
+  const at = (t: string) => new Date(`2026-10-09T${t}:00-06:00`).toISOString();
+  it('spots a cancelled listing and a moved time, and nothing else', () => {
+    const idx: DiscoveryIndex = { entities: [
+      event('same', at('19:00')), event('moved', at('20:00')), event('off', at('19:30'), { cancelled: true }),
+    ], occurrences: [] };
+    const changes = listingChanges(post({ same: at('19:00'), moved: at('19:30'), off: at('19:30'), gone: at('21:00'), past: at('09:00') }), idx, new Map(happenings(idx).map(h => [h.entity.id, [h.start]])), now);
+    assert.deepEqual(changes.map(c => [c.id, c.to ? 'moved' : 'cancelled']), [['moved', 'moved'], ['off', 'cancelled']]);
   });
 });

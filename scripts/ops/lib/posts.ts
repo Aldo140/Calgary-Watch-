@@ -404,19 +404,46 @@ export function cleanPlace(v: string): string {
 const place = (e: Entity) => cleanPlace(e.venue ?? e.neighbourhood ?? '');
 const isFree = (e: Entity) => e.pricing === 'free';
 
+/** Up to five "Name|time · place · free" lines for a roundup image. */
+function lineup(shows: ReturnType<typeof mergeShowings>, withDay: boolean): string[] {
+  return shows.slice(0, 5).map(s => {
+    const e = s.first.entity;
+    const meta = [`${withDay ? `${dayName(s.first.start).slice(0, 3)} ` : ''}${joinTimes(s.times)}`, place(e) !== s.name ? place(e) : '', isFree(e) ? 'free' : ''].filter(Boolean).join(' · ');
+    return `${tidyWords(s.name, 38)}|${tidyWords(meta, 52)}`;
+  });
+}
+
+/** Openly licensed Calgary photos (brand/photos/CREDITS.md) for roundups whose listings have none. */
+const CITY_PHOTOS: NonNullable<PostImageText['photo']>[] = [
+  { file: 'brand/photos/skyline-stopa-1.jpg', credit: 'Photo: Colby Stopa, CC BY 2.0' },
+  { file: 'brand/photos/skyline-northwest.jpg', credit: 'Photo: Ethan Sahagun, CC BY 4.0' },
+  { file: 'brand/photos/skyline-stopa-2.jpg', credit: 'Photo: Colby Stopa, CC BY 2.0' },
+];
+
+/** A roundup's header photo: the first listing that has its own, else a credited Calgary skyline (rotates by day). */
+function roundupPhoto(shows: ReturnType<typeof mergeShowings>, items: Happening[]): NonNullable<PostImageText['photo']> {
+  for (const s of shows) {
+    const p = listingPhoto(s.first.entity, s.first.sourceName);
+    if (p) return p;
+  }
+  const day = items.length ? Number(calgaryDate(items[0].start).replace(/-/g, '')) : 0;
+  return CITY_PHOTOS[day % CITY_PHOTOS.length];
+}
+
 /** A weekend Reel: a cover, one slide per plan (facts from the listing only), and a follow card. */
 /** Reel slides: a cover, one slide per plan, and a follow card. Weekend Reels label each plan's day; Tonight labels its time. */
 export function reelSlides(c: Pick<Candidate, 'items' | 'fingerprint'>): Array<PostImageText & { template: PostTemplate }> {
   const shows = mergeShowings(c.items);
   const tonight = c.fingerprint.includes('|tonight|');
   return [
-    { template: 'roundup', eyebrow: roundupEyebrow(c), headline: tonight ? 'Tonight in Calgary' : 'This weekend', blurb: tonight ? `${shows.length} things on tonight.` : `${shows.length} plans worth saving.`, details: [], footer: 'Times checked with each organizer' },
+    // The cover carries the whole lineup, so the first frame (and the grid tile) already says what's on.
+    { template: 'roundup', eyebrow: roundupEyebrow(c), headline: tonight ? 'Tonight in Calgary' : 'This weekend', blurb: tonight ? `${shows.length} things on tonight.` : `${shows.length} plans worth saving.`, details: lineup(shows, !tonight), footer: 'Full list on calgarywatch.ca', photo: roundupPhoto(shows, c.items) },
     ...shows.map(s => ({
       template: 'event' as const,
-      eyebrow: `${tonight ? joinTimes(s.times) : dayName(s.first.start)}${isFree(s.first.entity) ? ' · Free' : ''}`,
+      eyebrow: `${tonight ? 'Tonight' : dayName(s.first.start)}${isFree(s.first.entity) ? ' · Free' : ''}`,
       headline: tidyWords(s.name, 56),
       blurb: null,
-      details: (tonight ? [place(s.first.entity)] : [joinTimes(s.times), place(s.first.entity)]).filter(Boolean).map(x => tidyWords(x, 44)),
+      details: [tonight ? joinTimes(s.times) : `${shortDay(s.first.start)} · ${joinTimes(s.times)}`, place(s.first.entity)].filter(Boolean).map(x => tidyWords(x, 44)),
       footer: tidyWords(`Listed by ${s.first.entity.organizer ?? s.first.sourceName}`, 48),
       photo: listingPhoto(s.first.entity, s.first.sourceName),
     })),
@@ -466,12 +493,9 @@ export function templateDraft(c: Candidate, kit: BrandKit): Draft {
         eyebrow: roundupEyebrow(c),
         headline,
         blurb: hook,
-        details: shows.slice(0, 5).map(s => {
-          const e = s.first.entity;
-          const meta = [`${weekend ? `${dayName(s.first.start).slice(0, 3)} ` : ''}${joinTimes(s.times)}`, place(e) !== s.name ? place(e) : '', isFree(e) ? 'free' : ''].filter(Boolean).join(' · ');
-          return `${tidyWords(s.name, 38)}|${tidyWords(meta, 52)}`;
-        }),
+        details: lineup(shows, weekend),
         footer: 'Full list on calgarywatch.ca',
+        photo: roundupPhoto(shows, c.items),
       },
     };
   }

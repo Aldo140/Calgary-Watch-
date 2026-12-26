@@ -74,6 +74,12 @@ export async function refreshInstagramToken(token: string): Promise<{ token: str
   return { token: r.access_token, expiresAt: Date.now() + Number(r.expires_in ?? 0) * 1000 };
 }
 
+/** A comment from the account on one of its own posts (used for automatic corrections). Returns the comment id. */
+export async function commentOnMedia(token: string, mediaId: string, message: string): Promise<string> {
+  const r = await graph(`${mediaId}/comments`, token, { method: 'POST', params: { message } });
+  return String(r.id ?? '');
+}
+
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 
 /** Followers and post count for the account behind this token. */

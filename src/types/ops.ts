@@ -74,6 +74,8 @@ export interface OpsPost {
   igMediaId?: string | null;
   permalink?: string | null;
   correction?: string | null;
+  /** Corrections the program made on its own (listing cancelled or moved): what changed and how it was handled. */
+  corrections?: Array<{ at: number; key: string; note: string; commentId?: string | null; error?: string | null }>;
   error?: string | null;
   attempts?: number;
   /** Set while a publish is in flight so an overlapping run can't post twice. */

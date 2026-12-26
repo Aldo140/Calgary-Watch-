@@ -29858,7 +29858,7 @@
       "kind": "guide",
       "slug": "new-year-picks-calgary",
       "title": "New Year picks",
-      "summary": "Thirty-three ways to start something new in Calgary this January, from local studios, gyms, clubs and teachers, with their own intro offers.",
+      "summary": "Thirty-four ways to start something new in Calgary this January, from local studios, gyms, clubs and teachers, with their own intro offers.",
       "description": "CalgaryWatch's New Year 2027 picks: one way in from each local business, from a karate club in Capitol Hill to a ukulele night in Highfield. Every business said yes to being included, and nobody paid to be on the list.",
       "categories": [
         "guides",
@@ -30054,12 +30054,18 @@
           "url": "https://www.niceon.ca/",
           "kind": "official",
           "retrievedAt": "2026-12-19T15:00:00Z"
+        },
+        {
+          "name": "Made for Everyone",
+          "url": "https://madeforeveryone.ca/workshops",
+          "kind": "official",
+          "retrievedAt": "2026-12-26T12:30:00-06:00"
         }
       ],
       "status": "published",
       "verification": "source-checked",
       "verifiedAt": "2026-12-19T15:00:00Z",
-      "updatedAt": "2026-12-23T09:30:00-06:00",
+      "updatedAt": "2026-12-26T12:30:00-06:00",
       "image": {
         "src": "/images/photo/calgary4.webp",
         "alt": "Calgary in winter"
@@ -30198,6 +30204,10 @@
         {
           "entityId": "biz-nice-on-indoor-golf",
           "note": "Nice On Indoor Golf"
+        },
+        {
+          "entityId": "biz-made-for-everyone",
+          "note": "Made for Everyone"
         }
       ],
       "relatedGuideIds": [
@@ -30496,6 +30506,18 @@
           "mapQuery": "Nice On Indoor Golf, 10206 Macleod Trail SE, Calgary, AB",
           "note": "Five private TrackMan bays open 24/7, a putting green and lessons with certified coaches, a few minutes from Southcentre.",
           "tip": "Book online and walk in, any hour of the year."
+        },
+        {
+          "name": "Made for Everyone",
+          "area": "Comes to you, across Calgary",
+          "entityId": "biz-made-for-everyone",
+          "mapQuery": "Calgary, AB",
+          "note": "A candle-making night with friends: blend your own scent, pour it into a concrete vessel, add dried florals or crystals and name the candle yourself.",
+          "tip": "Book a private group workshop at your place or theirs; public dates go up on their website.",
+          "action": {
+            "label": "Book a private workshop",
+            "url": "https://madeforeveryone.ca/workshops"
+          }
         }
       ]
     },
@@ -45789,6 +45811,203 @@
         "Online ordering"
       ],
       "email": "contact@chaispice.ca"
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-26T12:30:00-06:00",
+      "updatedAt": "2026-12-26T12:30:00-06:00",
+      "id": "biz-modern-diamond-brokers",
+      "slug": "modern-diamond-brokers",
+      "name": "Modern Diamond Brokers",
+      "title": "Modern Diamond Brokers",
+      "summary": "A locally owned Calgary jeweller with a private showroom in southeast Calgary: natural and lab-grown diamond engagement rings, custom designs with 3D renderings, wedding bands and fine jewellery, by one-on-one consultation.",
+      "description": "Modern Diamond Brokers is a proudly locally owned Calgary jeweller specializing in diamond engagement rings, custom jewellery, wedding bands and fine diamond jewellery. Their mission is a personalized, luxury jewellery experience without the traditional retail markups.\n\nThe private showroom at Glenmore Court SE is relaxed and pressure-free, with one-on-one attention and more than 80 engagement ring prototypes to try on, so you can explore diamond shapes, settings and styles. They work with both natural and lab-grown diamonds, explain the options openly, and price transparently; most engagement rings fall between about $2,800 and $6,900, with options from around $1,800. Custom designs come with detailed 3D renderings before production begins.\n\nCollections also include men's and women's wedding bands, anniversary rings, diamond stud earrings and pendants, and they offer repairs, resizing, cleaning, rhodium plating and appraisals. Book a private consultation through their website.",
+      "categories": [
+        "shopping"
+      ],
+      "tags": [
+        "jewellery",
+        "jeweller",
+        "engagement rings",
+        "lab-grown diamonds",
+        "custom jewellery",
+        "wedding bands",
+        "valentines gifts"
+      ],
+      "address": "125-4000 Glenmore Ct SE, Calgary, AB",
+      "website": "https://www.moderndiamondbrokers.com/",
+      "phone": "403-427-7663",
+      "email": "info@moderndiamondbrokers.com",
+      "socials": {
+        "website": "https://www.moderndiamondbrokers.com/"
+      },
+      "services": [
+        "Private one-on-one consultations",
+        "Natural and lab-grown diamonds",
+        "Custom engagement rings with 3D renderings",
+        "Wedding and anniversary bands",
+        "Diamond studs and pendants",
+        "Repairs, resizing, cleaning and appraisals"
+      ],
+      "images": [
+        {
+          "src": "/images/orgs/modern-diamond-brokers-showroom.webp",
+          "alt": "Modern Diamond Brokers' private showroom: a black and gold feature wall with the diamond logo, grey armchairs and a display table of ring boxes",
+          "credit": "Modern Diamond Brokers"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Modern Diamond Brokers",
+          "url": "https://www.moderndiamondbrokers.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-26T12:30:00-06:00"
+        },
+        {
+          "name": "Modern Diamond Brokers (owner-supplied description, Dec 26 2026)",
+          "url": "https://www.moderndiamondbrokers.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-26T12:30:00-06:00"
+        }
+      ]
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-26T12:30:00-06:00",
+      "updatedAt": "2026-12-26T12:30:00-06:00",
+      "id": "biz-made-for-everyone",
+      "slug": "made-for-everyone",
+      "name": "Made for Everyone",
+      "title": "Made for Everyone",
+      "summary": "Calgary's mobile candle, diffuser and perfume experience bar: hands-on candle-making workshops where you blend your own scent, pour a concrete candle and name it, for friends, showers, birthdays and teams.",
+      "description": "Made for Everyone, the events side of The ME Project Collective, runs luxury mobile scent carts and hands-on workshops across Calgary, Banff, Canmore and Edmonton. In the candle-making workshop you blend your own fragrance, pour the wax into a concrete vessel, add dried florals or crystals and give your candle its own name, then take it home. They also run reed diffuser and custom perfume workshops.\n\nWorkshops are mobile: they come to your space or event, or host at a partner location, and suit friends' nights, birthdays, showers and corporate wellness. Public workshop dates are announced on their website and Instagram; private group bookings are open now. They also offer mobile candle and perfume bars for weddings and events, a video guestbook and styled rentals.",
+      "categories": [
+        "arts",
+        "shopping"
+      ],
+      "tags": [
+        "candle making",
+        "workshop",
+        "perfume making",
+        "friends night",
+        "bridal shower",
+        "team building",
+        "new year"
+      ],
+      "address": "Calgary, AB",
+      "website": "https://madeforeveryone.ca/",
+      "phone": "587-782-5878",
+      "email": "hello@madeforeveryone.ca",
+      "socials": {
+        "website": "https://madeforeveryone.ca/",
+        "instagram": "https://www.instagram.com/madeforeveryone.ca/"
+      },
+      "services": [
+        "Candle-making workshops",
+        "Reed diffuser workshops",
+        "Perfume-making workshops",
+        "Private group bookings",
+        "Mobile candle and perfume bars for events",
+        "Video guestbook"
+      ],
+      "images": [
+        {
+          "src": "/images/orgs/made-for-everyone-candle-workshop.webp",
+          "alt": "A table set for a Made for Everyone candle workshop: friends smelling fragrance strips over wax pouring jugs, oils and bowls of crystals",
+          "credit": "Made for Everyone"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Made for Everyone",
+          "url": "https://madeforeveryone.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-26T12:30:00-06:00"
+        },
+        {
+          "name": "Made for Everyone: Workshops",
+          "url": "https://madeforeveryone.ca/workshops",
+          "kind": "official",
+          "retrievedAt": "2026-12-26T12:30:00-06:00"
+        }
+      ]
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "archived",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-26T12:30:00-06:00",
+      "updatedAt": "2026-12-26T12:30:00-06:00",
+      "id": "biz-olivia-hostland-fine-art",
+      "slug": "olivia-hostland-fine-art",
+      "name": "Olivia Hostland Fine Art",
+      "title": "Olivia Hostland Fine Art",
+      "summary": "A young Alberta painter taking commissions: hand-painted house portraits and landscapes in loose, light-filled colour, a one-of-a-kind gift for a home, a couple or a special place.",
+      "description": "Olivia Hostland is an Alberta painter whose work focuses on natural forms and landscapes, catching a fleeting impression of a changing scene through light and colour. She paints commissions: portraits of a family home, a cottage or a favourite view, made from your photos, which makes a personal gift for anniversaries, a first home or Valentine's Day.\n\nIn 2026 she earned a perfect score of 5 on the AP Drawing Portfolio and won the David MacWhirter Award, her school's most distinguished art award, and in 2025 she won the Calgary Police Service Crime Prevention Poster contest. To start a commission, fill in the form on her website or email her; she replies within three business days.",
+      "categories": [
+        "arts",
+        "shopping"
+      ],
+      "tags": [
+        "artist",
+        "painter",
+        "commissions",
+        "house portrait",
+        "landscape painting",
+        "gifts",
+        "valentines gifts"
+      ],
+      "address": "Calgary, AB",
+      "website": "https://oliviahostlandfineart.com/",
+      "email": "inquire@oliviahostlandfineart.com",
+      "socials": {
+        "website": "https://oliviahostlandfineart.com/"
+      },
+      "services": [
+        "Commissioned house portraits",
+        "Commissioned landscapes",
+        "Original paintings",
+        "Gift commissions"
+      ],
+      "images": [
+        {
+          "src": "/images/orgs/olivia-hostland-house-portrait-commission.webp",
+          "alt": "Olivia Hostland's commissioned painting of a cream house with a blue roof and a backyard patio framed by trees, on a wooden easel",
+          "credit": "Olivia Hostland"
+        },
+        {
+          "src": "/images/orgs/olivia-hostland-landscape-commission.webp",
+          "alt": "Olivia Hostland's painting of a pond at sunset with pink clouds reflected in the water and a dark tree at the edge",
+          "credit": "Olivia Hostland"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Olivia Hostland Fine Art",
+          "url": "https://oliviahostlandfineart.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-26T12:30:00-06:00"
+        },
+        {
+          "name": "Olivia Hostland Fine Art: About",
+          "url": "https://oliviahostlandfineart.com/about",
+          "kind": "official",
+          "retrievedAt": "2026-12-26T12:30:00-06:00"
+        }
+      ]
     }
   ]
 }

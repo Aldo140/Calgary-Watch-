@@ -83,7 +83,8 @@ function CommunityCard({ match, intent, reports, boundaries, now }: { match: Com
         </div>
       </div>
       <ReportList title={`${answer.widened && answer.reports.length ? 'Latest' : answer.window.label}: ${topicNote} in ${community.name}`} answer={answer} reports={reports} now={now}
-        empty={`Nothing has been posted about ${community.name}${reports.oldest ? ` since ${day.format(reports.oldest)}` : ''}. Quiet is good news.`}
+        empty={intent.time?.key === 'date' ? `Nothing was posted about ${community.name} ${lowerFirst(answer.window.label)}. Quiet is good news.`
+          : `Nothing has been posted about ${community.name}${reports.oldest ? ` since ${day.format(reports.oldest)}` : ''}. Quiet is good news.`}
         widenedNote={`Nothing ${lowerFirst(answer.window.label)}. The latest from ${community.name}:`} />
     </section>
   );

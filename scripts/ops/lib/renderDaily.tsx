@@ -12,10 +12,10 @@ import type { PostImageText, PostTemplate } from '../../../src/types/ops';
 import { ROOT } from './brand';
 import { photoData } from './photos';
 
-/** Bump when the look changes: queued posts in an older design are re-rendered before they publish.
- *  Left at 4 on purpose for the Dec 2026 rebrand: a bump would re-render queued partner posts whose
- *  images were approved by the client. New drafts pick up the new look as they are drafted. */
-export const DAILY_DESIGN_VERSION = 4;
+/** Bump when the look changes: queued program-drafted posts in an older design are redrawn before they
+ *  publish. Hand-built, partner and custom posts (fingerprint partner|, custom| or |draft|) are never
+ *  re-rendered, so client-approved images stay exactly as approved. 5 = Dec 26 2026 listing redesign. */
+export const DAILY_DESIGN_VERSION = 5;
 
 export const DAILY = {
   black: '#0D0D0D',
@@ -51,20 +51,12 @@ function Mark({ size = 84, color = DAILY.yellow, ground = DAILY.black as string 
   return <img src={svgUri(markSvg(color, ground))} width={size} height={size} style={{ borderRadius: size }} />;
 }
 
-/** The series label: small, yellow, square-cornered, always top left. */
-function Chip({ text, bg = DAILY.yellow, ink = DAILY.black }: { text: string; bg?: string; ink?: string }) {
-  return text ? (
-    <div style={{ display: 'flex', fontFamily: 'Inter', fontWeight: 800, fontSize: 26, letterSpacing: 2.5, textTransform: 'uppercase', color: ink, background: bg, padding: '10px 18px', borderRadius: 6 }}>
-      {text}
-    </div>
-  ) : <div style={{ display: 'flex' }} />;
-}
-
-function Top({ tag, chipBg, chipInk, markColor, markGround }: { tag: string; chipBg?: string; chipInk?: string; markColor?: string; markGround?: string }) {
+function Top({ tag, chipBg, chipInk, markColor }: { tag: string; chipBg?: string; chipInk?: string; markColor?: string; markGround?: string }) {
+  // Same corner layout as every other post: the lockup top left, the series chip top right.
   return (
-    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '56px 64px 0' }}>
-      <Chip text={tag} bg={chipBg} ink={chipInk} />
-      <Mark color={markColor} ground={markGround} />
+    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '48px 52px 0' }}>
+      <Lockup ink={markColor === DAILY.black ? DAILY.black : DAILY.white} />
+      <YChip text={tag} bg={chipBg} ink={chipInk} />
     </div>
   );
 }
@@ -197,10 +189,12 @@ function PhotoCard({ text }: { text: PostImageText }) {
   );
 }
 
-// ── Listing posts: "a local's notes" ──────────────────────────────────────────
-// The same black ground, a numbered list, sentence case, the event's own name and
-// one plain line of context. Tonight and the weekend look the same on purpose:
-// the chip says which is which.
+// ── Listing posts (Dec 26 2026 redesign) ──────────────────────────────────────
+// The automatic posts now share the look of the hand-built @calgarydaily series
+// (Dec 15 headline system): the C + tower lockup with the wordmark top left, a
+// solid yellow chip top right, condensed caps headlines with one yellow word,
+// a real photo wherever there is one, and the solid yellow band at the foot that
+// says where to go next. No thin rules, no mono labels, no empty black squares.
 
 /** "Name|meta" lines; older queued posts use "time · name". */
 function splitLine(line: string): [string, string] {
@@ -209,60 +203,211 @@ function splitLine(line: string): [string, string] {
   return rest.length ? [rest.join(' · '), when] : [line, ''];
 }
 
-/** "SAT, SEP 26" → "Sat, Sep 26". */
-function titleCaseDate(s: string): string {
-  return s.toLowerCase().replace(/\b([a-z])/g, c => c.toUpperCase());
-}
+const COND = 'BricolageCondensed';
 
-const notesHeadlineSize = (t: string) => (t.length <= 14 ? 124 : t.length <= 24 ? 104 : t.length <= 40 ? 86 : 72);
-
-function Blurb({ text, size = 38 }: { text?: string | null; size?: number }) {
-  return text ? <div style={{ display: 'flex', marginTop: 22, fontFamily: 'Inter', fontWeight: 400, fontSize: size, lineHeight: 1.32, color: '#CFCFCF', maxWidth: 900 }}>{text}</div> : null;
-}
-
-function NotesRoundup({ text }: { text: PostImageText }) {
-  const lines = text.details.map(splitLine);
+/** The C + tower mark with the two-line wordmark beside it. */
+export function Lockup({ ink = DAILY.white, size = 74 }: { ink?: string; size?: number }) {
   return (
-    <Card tag={titleCaseDate(text.eyebrow)} footer={text.footer || 'Full list on calgarywatch.ca'} center={!lines.length}>
-      <Headline text={text.headline} size={notesHeadlineSize(text.headline)} />
-      <Blurb text={text.blurb} />
-      <div style={{ display: 'flex', flexDirection: 'column', marginTop: lines.length ? 44 : 0 }}>
-        {lines.map(([name, meta], i) => (
-          <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 26, padding: '20px 0', borderTop: `2px solid ${DAILY.rule}` }}>
-            <div style={{ display: 'flex', width: 52, flexShrink: 0, fontFamily: 'Bricolage', fontWeight: 800, fontSize: 48, lineHeight: 1, color: DAILY.yellow }}>{String(i + 1)}</div>
-            <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
-              <div style={{ display: 'flex', fontFamily: 'Inter', fontWeight: 800, fontSize: lines.length > 4 ? 34 : 38, lineHeight: 1.15, color: DAILY.white }}>{name}</div>
-              {meta ? <div style={{ display: 'flex', marginTop: 6, fontFamily: 'Inter', fontWeight: 400, fontSize: 28, color: DAILY.muted }}>{meta}</div> : null}
-            </div>
-          </div>
-        ))}
+    <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+      <img src={svgUri(markSvg())} width={size} height={size} style={{ borderRadius: Math.round(size / 4) }} />
+      <div style={{ display: 'flex', flexDirection: 'column', fontFamily: COND, fontWeight: 800, fontSize: Math.round(size * 0.54), lineHeight: 0.88, textShadow: '0 2px 12px rgba(0,0,0,0.55)' }}>
+        <span style={{ color: ink }}>CALGARY</span>
+        <span style={{ color: DAILY.yellow }}>DAILY</span>
       </div>
-    </Card>
+    </div>
   );
 }
 
-function NotesSpotlight({ text }: { text: PostImageText }) {
+/** Solid yellow series chip, top right; the square bottom-left corner points at the story. */
+function YChip({ text, bg = DAILY.yellow, ink = DAILY.black }: { text: string; bg?: string; ink?: string }) {
+  return text ? (
+    <div style={{ display: 'flex', fontFamily: COND, fontWeight: 800, fontSize: 36, lineHeight: 1, textTransform: 'uppercase', color: ink, background: bg, padding: '14px 22px 12px', borderRadius: '12px 12px 12px 0' }}>{text}</div>
+  ) : <div style={{ display: 'flex' }} />;
+}
+
+function TopBar({ chip }: { chip: string }) {
   return (
-    <Card tag={text.eyebrow} footer={text.footer || 'Details on calgarywatch.ca'}>
-      <Headline text={text.headline} size={notesHeadlineSize(text.headline)} />
-      <Blurb text={text.blurb} size={36} />
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 40 }}>
-        {text.details.map((d, i) => (
-          <div key={i} style={{ display: 'flex', fontFamily: 'Inter', fontWeight: i === 0 ? 800 : 600, fontSize: i === 0 ? 38 : 34, color: i === 0 ? DAILY.yellow : DAILY.white }}>{d}</div>
-        ))}
+    <div style={{ display: 'flex', position: 'absolute', left: 52, right: 52, top: 48, justifyContent: 'space-between', alignItems: 'center' }}>
+      <Lockup />
+      <YChip text={chip} />
+    </div>
+  );
+}
+
+const ARROW = `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40"><path d="M20 7 V31 M10 22 L20 32 L30 22" stroke="${DAILY.yellow}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+/** The solid yellow band: where to go next on the left, who listed it on the right. */
+function Band({ title, sub, label, value }: { title: string; sub: string; label?: string; value?: string }) {
+  return (
+    <div style={{ display: 'flex', position: 'absolute', left: 0, right: 0, bottom: 0, height: 136, background: DAILY.yellow, alignItems: 'center', justifyContent: 'space-between', padding: '0 52px', gap: 24 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
+        <div style={{ display: 'flex', width: 76, height: 76, borderRadius: 76, background: DAILY.black, alignItems: 'center', justifyContent: 'center' }}>
+          <img src={svgUri(ARROW)} width={40} height={40} />
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
+          <div style={{ display: 'flex', fontFamily: COND, fontWeight: 800, fontSize: 44, lineHeight: 0.92, color: DAILY.black, textTransform: 'uppercase' }}>{title}</div>
+          <div style={{ display: 'flex', marginTop: 6, fontFamily: 'Inter', fontWeight: 600, fontSize: 21, color: '#0D0D0DB8' }}>{sub}</div>
+        </div>
       </div>
-    </Card>
+      {value ? (
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', maxWidth: 380 }}>
+          {label ? <div style={{ display: 'flex', fontFamily: 'Inter', fontWeight: 600, fontSize: 19, color: '#0D0D0D9E' }}>{label}</div> : null}
+          <div style={{ display: 'flex', marginTop: 4, fontFamily: COND, fontWeight: 800, fontSize: 30, lineHeight: 1.02, color: DAILY.black, textTransform: 'uppercase', textAlign: 'right' }}>{value}</div>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+/** Condensed caps headline; the words in `accent` (or the first word when accent is true) go yellow. */
+function CapsHeadline({ text, size, accent = false, color = DAILY.white }: { text: string; size: number; accent?: boolean | string; color?: string }) {
+  const words = text.toUpperCase().split(/\s+/).filter(Boolean);
+  const hit = typeof accent === 'string' ? new Set(accent.toUpperCase().split(/\s+/)) : null;
+  return (
+    <div style={{ display: 'flex', flexWrap: 'wrap', fontFamily: COND, fontWeight: 800, fontSize: size, lineHeight: 0.9, color }}>
+      {words.map((w, i) => (
+        <span key={i} style={{ color: (accent === true && i === 0) || hit?.has(w) ? DAILY.yellow : color, marginRight: i < words.length - 1 ? size * 0.22 : 0 }}>{w}</span>
+      ))}
+    </div>
+  );
+}
+
+const capsSize = (t: string, big = 128) => (t.length <= 14 ? big : t.length <= 22 ? Math.round(big * 0.86) : t.length <= 34 ? Math.round(big * 0.74) : t.length <= 48 ? Math.round(big * 0.64) : Math.round(big * 0.56));
+
+/** A credited photo with the house fade: dark at the top for the lockup, black at the foot for the type. */
+function PhotoLayer({ p, height }: { p: NonNullable<PostImageText['photo']>; height: number }) {
+  return (
+    <div style={{ display: 'flex', position: 'absolute', left: 0, top: 0, width: 1080, height }}>
+      <img src={photo(p)} width={1080} height={height} style={{ position: 'absolute', left: 0, top: 0, objectFit: 'cover', objectPosition: p.focus ?? 'center' }} />
+      <div style={{ display: 'flex', position: 'absolute', left: 0, top: 0, width: 1080, height: height + 2, backgroundImage: 'linear-gradient(180deg, #000000B8 0%, #00000000 24%, #00000000 46%, #0D0D0DD1 78%, #0D0D0D 100%)' }} />
+    </div>
+  );
+}
+
+function Credit({ text, bottom }: { text?: string; bottom: number }) {
+  return text ? <div style={{ display: 'flex', position: 'absolute', right: 52, bottom, fontFamily: 'Inter', fontWeight: 600, fontSize: 16, color: '#FFFFFF80' }}>{text}</div> : null;
+}
+
+/** "7:30 pm · Southern Alberta Jubilee · free" → ["7:30 PM", "Southern Alberta Jubilee · free"]. */
+function whenAndWhere(meta: string): [string, string] {
+  const [first, ...rest] = meta.split(' · ');
+  return /\d|today|tonight|mon|tue|wed|thu|fri|sat|sun|all day/i.test(first) ? [first, rest.join(' · ')] : ['', meta];
+}
+
+/** The listing roundup (Today, Tonight, This weekend, Date night): a photo header and a clean timetable. */
+function NotesRoundup({ text }: { text: PostImageText }) {
+  const lines = text.details.map(splitLine).slice(0, 5);
+  const many = lines.length > 4;
+  const headerH = lines.length ? (many ? 520 : 600) : 1214;
+  const rowName = many ? 34 : 38;
+  return (
+    <div style={{ width: '100%', height: '100%', display: 'flex', position: 'relative', background: DAILY.black }}>
+      {text.photo ? <PhotoLayer p={text.photo} height={headerH} /> : null}
+      <TopBar chip={text.eyebrow} />
+      <div style={{ display: 'flex', flexDirection: 'column', position: 'absolute', left: 52, right: 52, top: lines.length ? headerH - (many ? 150 : 170) : 760 }}>
+        <CapsHeadline text={text.headline} size={capsSize(text.headline, lines.length ? (many ? 128 : 140) : 170)} accent />
+        {!lines.length && text.blurb ? <div style={{ display: 'flex', marginTop: 24, fontFamily: 'Inter', fontWeight: 600, fontSize: 40, color: '#E6E6E6' }}>{text.blurb}</div> : null}
+      </div>
+      {lines.length ? (
+        <div style={{ display: 'flex', flexDirection: 'column', position: 'absolute', left: 52, right: 52, top: headerH + 26, gap: many ? 16 : 22 }}>
+          {lines.map(([name, meta], i) => {
+            const [when, where] = whenAndWhere(meta);
+            return (
+              <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 26, background: '#171717', borderRadius: 18, padding: many ? '14px 24px' : '18px 26px' }}>
+                <div style={{ display: 'flex', width: 200, flexShrink: 0, fontFamily: COND, fontWeight: 800, fontSize: when.length > 11 ? 32 : when.length > 8 ? 40 : 50, lineHeight: 0.95, color: DAILY.yellow, textTransform: 'uppercase' }}>{when || String(i + 1)}</div>
+                <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
+                  <div style={{ display: 'flex', fontFamily: 'Inter', fontWeight: 800, fontSize: rowName, lineHeight: 1.12, color: DAILY.white }}>{name}</div>
+                  {where ? <div style={{ display: 'flex', marginTop: 4, fontFamily: 'Inter', fontWeight: 600, fontSize: 25, color: DAILY.muted }}>{where}</div> : null}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      ) : null}
+      {text.photo ? <Credit text={text.photo.credit} bottom={lines.length ? 1350 - headerH + 18 : 156} /> : null}
+      <Band title={text.footer && /calgarywatch/i.test(text.footer) ? 'Full list on CalgaryWatch' : 'Full list on CalgaryWatch'} sub="Link in bio · times checked with each organizer" value="@calgarydaily" />
+    </div>
+  );
+}
+
+const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+/** "Fri, Dec 11 · 7 pm" → { day: "11", month: "DEC" }, when the first detail carries a date. */
+function dateOf(line: string | undefined): { day: string; month: string } | null {
+  const m = line?.match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})\b/i);
+  if (!m) return null;
+  const month = MONTHS.find(x => m[1].toUpperCase().startsWith(x)) ?? m[1].toUpperCase();
+  return { day: m[2], month };
+}
+
+/** "7:30 pm" → { day: "7:30", month: "PM" }: Tonight slides carry a time, not a date. */
+function timeOf(line: string | undefined): { day: string; month: string } | null {
+  const m = line?.match(/\b(\d{1,2}(?::\d{2})?)\s*(am|pm)\b/i);
+  return m ? { day: m[1], month: m[2].toUpperCase() } : null;
+}
+
+/** The logo's open C as a big ring (opening on the right, tower in the gap), for a date or a number. */
+function RingBadge({ big, small, size = 360 }: { big: string; small: string; size?: number }) {
+  const ring = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="${DAILY.black}"/><path d="M80 26 A40 40 0 1 0 80 74" stroke="${DAILY.yellow}" stroke-width="9" fill="none"/><path d="M88.6 62 L89.2 46 L90.4 46 L91 62 Z" fill="${DAILY.yellow}"/><path d="M86.8 43.5 Q89.8 42 92.8 43.5 L92.2 46 L87.4 46 Z" fill="${DAILY.yellow}"/><rect x="89.6" y="38.5" width="0.6" height="3.2" fill="${DAILY.yellow}"/></svg>`;
+  return (
+    <div style={{ display: 'flex', position: 'relative', width: size, height: size }}>
+      <img src={svgUri(ring)} width={size} height={size} style={{ position: 'absolute', left: 0, top: 0 }} />
+      <div style={{ display: 'flex', flexDirection: 'column', position: 'absolute', left: 0, top: 0, width: size * 0.92, height: size, alignItems: 'center', justifyContent: 'center' }}>
+        <div style={{ display: 'flex', fontFamily: COND, fontWeight: 800, fontSize: size * (big.length > 3 ? 0.28 : 0.42), lineHeight: 0.9, color: DAILY.yellow }}>{big}</div>
+        <div style={{ display: 'flex', marginTop: 6, fontFamily: COND, fontWeight: 800, fontSize: size * 0.12, color: DAILY.white }}>{small}</div>
+      </div>
+    </div>
+  );
+}
+
+/** One listing: full-bleed photo when it has one, otherwise the date in the logo's ring. */
+function NotesSpotlight({ text }: { text: PostImageText }) {
+  const [when, ...rest] = text.details;
+  const date = dateOf(when) ?? timeOf(when);
+  const listedBy = text.footer?.replace(/^Listed by\s*/i, '');
+  const hasPhoto = Boolean(text.photo);
+  const size = capsSize(text.headline, hasPhoto ? 124 : 132);
+  return (
+    <div style={{ width: '100%', height: '100%', display: 'flex', position: 'relative', background: DAILY.black }}>
+      {hasPhoto ? <PhotoLayer p={text.photo!} height={1214} /> : null}
+      {!hasPhoto && date ? <div style={{ display: 'flex', position: 'absolute', right: 30, top: 200 }}><RingBadge big={date.day} small={date.month} size={470} /></div> : null}
+      <TopBar chip={text.eyebrow} />
+      <div style={{ display: 'flex', flexDirection: 'column', position: 'absolute', left: 52, right: 52, bottom: 186 }}>
+        <CapsHeadline text={text.headline} size={size} />
+        {!hasPhoto && text.blurb ? <div style={{ display: 'flex', marginTop: 22, fontFamily: 'Inter', fontWeight: 400, fontSize: 32, lineHeight: 1.3, color: '#D6D6D6', maxWidth: 940 }}>{text.blurb}</div> : null}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 26 }}>
+          {when ? <div style={{ display: 'flex', fontFamily: COND, fontWeight: 800, fontSize: 52, lineHeight: 1, color: DAILY.yellow, textTransform: 'uppercase' }}>{when}</div> : null}
+          {rest.map((d, i) => <div key={i} style={{ display: 'flex', fontFamily: 'Inter', fontWeight: 600, fontSize: 32, color: DAILY.white }}>{d}</div>)}
+        </div>
+      </div>
+      {hasPhoto ? <Credit text={text.photo!.credit} bottom={152} /> : null}
+      <Band title="Details on CalgaryWatch" sub="Link in bio" label={listedBy ? 'Listed by' : undefined} value={listedBy ? (listedBy.length > 30 ? `${listedBy.slice(0, 29)}…` : listedBy) : '@calgarydaily'} />
+    </div>
+  );
+}
+
+/** The Reel's last card: yellow ground, the mark, one line, the handle. */
+function FollowCard({ text }: { text: PostImageText }) {
+  return (
+    <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', background: DAILY.yellow, padding: '0 72px', justifyContent: 'center' }}>
+      <img src={svgUri(markSvg(DAILY.yellow, DAILY.black))} width={200} height={200} style={{ borderRadius: 50 }} />
+      <div style={{ display: 'flex', marginTop: 56 }}><CapsHeadline text={text.headline} size={150} color={DAILY.black} /></div>
+      {text.details[0] ? <div style={{ display: 'flex', marginTop: 30, fontFamily: 'Inter', fontWeight: 600, fontSize: 38, lineHeight: 1.3, color: '#0D0D0DCC', maxWidth: 900 }}>{text.details[0]}</div> : null}
+      <div style={{ display: 'flex', marginTop: 56 }}>
+        <div style={{ display: 'flex', fontFamily: COND, fontWeight: 800, fontSize: 52, color: DAILY.yellow, background: DAILY.black, padding: '18px 34px 14px', borderRadius: '16px 16px 16px 0' }}>FOLLOW @CALGARYDAILY</div>
+      </div>
+    </div>
   );
 }
 
 export function DailyPost({ template, text }: { template: PostTemplate; text: PostImageText }) {
+  if (template === 'roundup') return <NotesRoundup text={text} />;
+  if (template === 'event') return <NotesSpotlight text={text} />;
+  if (template === 'slide' && text.eyebrow === 'FOLLOW') return <FollowCard text={text} />;
   if (text.photo) return <PhotoCard text={text} />;
   switch (template) {
-    case 'roundup': return <NotesRoundup text={text} />;
     case 'news': return <NewsCard text={text} />;
     case 'slide': return <SlideCard text={text} />;
     case 'take': return <TakeCard text={text} />;
-    case 'event': return <NotesSpotlight text={text} />;
     default: return <EventCard text={text} />;
   }
 }

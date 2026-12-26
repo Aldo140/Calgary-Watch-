@@ -102,6 +102,11 @@ function PostCard({ post }: { post: OpsPost }) {
           <span className="text-xs" style={{ color: T.muted }}>updated <TimeAgo ts={post.updatedAt} /></span>
         </div>
 
+        {(post.corrections ?? []).slice(-3).map((c, i) => (
+          <p key={`c${i}`} className="flex gap-1.5 text-xs leading-snug rounded-lg px-2.5 py-2" style={{ color: T.ok, background: `${T.ok}10` }}>
+            Fixed automatically: {c.note}{c.commentId ? ' (update comment posted on Instagram)' : c.error ? ` (comment not posted: ${c.error})` : ''}
+          </p>
+        ))}
         {[...(post.warnings ?? []), ...(post.error ? [post.error] : []), ...(post.correction ? [post.correction] : [])].map((w, i) => (
           <p key={i} className="flex gap-1.5 text-xs leading-snug rounded-lg px-2.5 py-2" style={{ color: w === post.error || w === post.correction ? T.critical : T.attention, background: `${w === post.error || w === post.correction ? T.critical : T.attention}10` }}>
             <AlertTriangle size={14} className="shrink-0 mt-px" /> {w}

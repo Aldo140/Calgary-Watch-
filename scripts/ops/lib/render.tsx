@@ -22,6 +22,8 @@ function loadFonts() {
   fonts = [
     { name: 'Bricolage', data: f('bricolage-800.ttf'), weight: 800, style: 'normal' },
     { name: 'Bricolage', data: f('bricolage-600.ttf'), weight: 600, style: 'normal' },
+    // Bricolage Grotesque at 75% width (static instance of the variable font): the @calgarydaily headline face.
+    { name: 'BricolageCondensed', data: f('bricolage-condensed-800.ttf'), weight: 800, style: 'normal' },
     { name: 'Inter', data: f('inter-400.ttf'), weight: 400, style: 'normal' },
     { name: 'Inter', data: f('inter-600.ttf'), weight: 600, style: 'normal' },
     { name: 'Inter', data: f('inter-800.ttf'), weight: 800, style: 'normal' },

@@ -4,22 +4,22 @@
 import { createHash } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import type { Firestore } from 'firebase-admin/firestore';
+import type { DocumentReference, Firestore } from 'firebase-admin/firestore';
 import type { BrandId, OpsPost, PostTemplate } from '../../../src/types/ops';
 import { BRANDS, ROOT, brandKit, playbook, type BrandKit } from '../lib/brand';
-import { claudeConfigured, extractBrief, writePost } from '../lib/claude';
+import { claudeConfigured, extractBrief, isClaudeUnavailable, writePost } from '../lib/claude';
 import { COLLECTIONS, uploadImage, uploadVideo } from '../lib/firebase';
-import { publishCarousel, publishImage, publishReel } from '../lib/instagram';
+import { commentOnMedia, publishCarousel, publishImage, publishReel } from '../lib/instagram';
 import { facebookPage, publishFacebookReel, publishFacebookPhotos } from '../lib/facebook';
 import { currentToken } from './igTokens';
 import { bestCaptions } from './insights';
 import { featuredListings, type CoordinatorDoc } from './coordinator';
 import { IG_NOTES_DOC, notesForPrompt, type IgNote } from '../lib/igNotes';
-import { checkDraft, happenings, roundupHeadline, selectCandidates, templateDraft, reelSlides, type Candidate, type DiscoveryIndex, type Draft } from '../lib/posts';
+import { checkDraft, cleanTitle, factsFor, happenings, roundupHeadline, selectCandidates, templateDraft, reelSlides, type Candidate, type DiscoveryIndex, type Draft, type Happening } from '../lib/posts';
 import { makeReel } from '../lib/reel';
 import { renderPost, renderReelBackdrop } from '../lib/render';
 import { DAILY_DESIGN_VERSION } from '../lib/renderDaily';
-import { calgaryDate, nextSlot } from '../lib/time';
+import { calgaryDate, clock, nextSlot } from '../lib/time';
 import { calgaryDateTimeFormat } from '../../../src/lib/calgaryTz.js';
 
 type Log = (m: string) => void;
@@ -48,6 +48,9 @@ async function writeDraft(c: Pick<Candidate, 'template' | 'title' | 'facts' | 'l
     return { draft, warnings: [], by: 'claude' };
   } catch (e) {
     log(`  Claude unavailable (${e instanceof Error ? e.message : e}); using the template draft.`);
+    // A dead key or empty balance is an account problem the daily health email reports once;
+    // it is not something to read on every post card.
+    if (isClaudeUnavailable(e)) return { draft: base, warnings: checkDraft(base, kit), by: 'template' };
     return { draft: base, warnings: [`Drafted from the template because Claude failed: ${e instanceof Error ? e.message : e}`], by: 'template' };
   }
 }
@@ -222,7 +225,7 @@ export async function monitorPosts(db: Firestore, index: DiscoveryIndex, now: nu
     }
     // Automatic listing posts written in an older look and voice are cleared, so the drafting step
     // (which runs next) writes them again. Hand-written and hand-approved posts are left alone.
-    const auto = !String(d.get('fingerprint') ?? '').includes('|draft|') && !d.get('videoUrl') && (d.get('status') === 'drafted' || String(d.get('reviewedByEmail') ?? '').startsWith('auto'));
+    const auto = programMade(String(d.get('fingerprint') ?? '')) && (d.get('status') === 'drafted' || String(d.get('reviewedByEmail') ?? '').startsWith('auto'));
     if (auto && d.get('brand') === 'calgarydaily' && (d.get('designVersion') ?? 1) < DAILY_DESIGN_VERSION) {
       await d.ref.delete();
       log(`cleared ${d.id} to redraft in the current voice and design`);
@@ -231,24 +234,123 @@ export async function monitorPosts(db: Firestore, index: DiscoveryIndex, now: nu
     const until = d.get('relevantUntil');
     if (until && until < now) { await d.ref.update({ status: 'expired', updatedAt: now }); log(`expired ${d.id}`); }
   }
+  await correctPosts(db, index, now, log);
+}
+
+/** Posts the program drafted from listings (not hand-built, partner or custom posts). */
+const programMade = (fingerprint: string) => !!fingerprint && !fingerprint.includes('|draft|') && !/^(partner|custom)\|/.test(fingerprint);
+
+interface ListingChange { id: string; key: string; name: string; to: number | null }
+
+/**
+ * What changed for the listings a post names. Only real changes count: the listing
+ * marked cancelled, or its time moved. A listing that simply isn't in today's index
+ * (a feed hiccup, or it already started) is not a correction.
+ */
+export function listingChanges(p: OpsPost, index: DiscoveryIndex, current: Map<string, number[]>, now: number): ListingChange[] {
+  const byId = new Map(index.entities.map(e => [e.id, e]));
+  const out: ListingChange[] = [];
+  for (const [id, start] of Object.entries(p.entityStarts ?? {})) {
+    const was = Date.parse(start);
+    if (!Number.isFinite(was) || was < now) continue; // already started or over: nothing left to correct
+    const e = byId.get(id);
+    const name = e ? cleanTitle(e.title) : 'One of the listings';
+    const starts = current.get(id);
+    if (starts?.includes(was)) continue;
+    const sameDay = starts?.find(t => calgaryDate(t) === calgaryDate(was));
+    if (sameDay) { out.push({ id, key: `${id}|moved|${sameDay}`, name, to: sameDay }); continue; }
+    const cancelled = e?.cancelled || (index.occurrences ?? []).some(o => o.marketId === id && o.cancelled && Date.parse(o.start) === was)
+      || (!!starts && starts.length > 0); // still listed, just not on this date any more
+    if (cancelled) out.push({ id, key: `${id}|cancelled|${was}`, name, to: null });
+  }
+  return out;
+}
+
+const changeNote = (c: ListingChange) => (c.to ? `${c.name} now starts at ${clock(c.to)}.` : `${c.name} is cancelled.`);
+
+/**
+ * Keeps posts true when a listing changes, with nobody in the loop:
+ *  - queued posts (drafted or approved) the program made are rebuilt from the current listings,
+ *    image and caption, or withdrawn when too little is left;
+ *  - published posts get a short "Update:" comment from the account (Instagram doesn't let an app
+ *    edit a caption), logged on the post;
+ *  - old "needs-correction" flags are closed (the old flow waited for a person).
+ */
+export async function correctPosts(db: Firestore, index: DiscoveryIndex, now: number, log: Log): Promise<void> {
+  const hs = happenings(index);
   const current = new Map<string, number[]>();
-  for (const h of happenings(index)) current.set(h.entity.id, [...(current.get(h.entity.id) ?? []), h.start]);
-  const published = (await db.collection(COLLECTIONS.posts).where('status', '==', 'published').get()).docs.filter(d => (d.get('relevantUntil') ?? 0) > now);
-  for (const d of published) {
+  for (const h of hs) current.set(h.entity.id, [...(current.get(h.entity.id) ?? []), h.start]);
+  const live = await db.collection(COLLECTIONS.posts).where('relevantUntil', '>', now).get();
+  const flagged = await db.collection(COLLECTIONS.posts).where('status', '==', 'needs-correction').get();
+  const docs = new Map([...live.docs, ...flagged.docs].map(d => [d.id, d]));
+
+  for (const d of docs.values()) {
     const p = d.data() as OpsPost;
-    const problems: string[] = [];
-    for (const [id, start] of Object.entries(p.entityStarts ?? {})) {
-      const starts = current.get(id);
-      if (!starts) problems.push(`A listing in this post was removed or cancelled (${id}).`);
-      else if (!starts.includes(Date.parse(start))) problems.push(`A listing's time changed from ${start}.`);
+    if (!BRANDS.includes(p.brand)) continue;
+    const changes = listingChanges(p, index, current, now);
+    const done = new Set((p.corrections ?? []).map(c => c.key));
+    const fresh = changes.filter(c => !done.has(c.key));
+
+    if (p.status === 'drafted' || p.status === 'approved' || p.status === 'redraft') {
+      if (!fresh.length || !programMade(p.fingerprint)) continue;
+      await rebuildQueued(d.ref, p, fresh, hs, now, log);
+      continue;
     }
-    if (problems.length) {
-      await d.ref.update({ status: 'needs-correction', correction: problems.join(' '), updatedAt: now });
-      log(`needs correction: ${d.id} — ${problems.join(' ')}`);
+    if (p.status !== 'published' && p.status !== 'needs-correction') continue;
+
+    const log2 = [...(p.corrections ?? [])];
+    if (fresh.length && (p.relevantUntil ?? 0) > now && p.igMediaId) {
+      const token = await currentToken(db, p.brand);
+      const message = `Update: ${fresh.map(changeNote).join(' ')} Details on CalgaryWatch, link in bio.`;
+      let commentId: string | null = null, error: string | null = null;
+      if (token) {
+        try { commentId = await commentOnMedia(token, p.igMediaId, message); } catch (e) { error = e instanceof Error ? e.message : String(e); }
+      } else error = 'No Instagram token';
+      for (const c of fresh) log2.push({ at: now, key: c.key, note: changeNote(c), commentId, error });
+      log(`corrected ${p.id}: ${message}${error ? ` (comment failed: ${error})` : ''}`);
+    }
+    if (p.status === 'needs-correction' || log2.length !== (p.corrections ?? []).length) {
+      if (p.status === 'needs-correction' && log2.length === (p.corrections ?? []).length) {
+        log2.push({ at: now, key: `closed|${now}`, note: (p.relevantUntil ?? 0) <= now ? 'Old flag closed automatically: the post\'s day has passed.' : 'Old flag closed automatically: the listings are as posted now.' });
+      }
+      await d.ref.update({ status: 'published', correction: null, corrections: log2, updatedAt: now });
     }
   }
 }
 
+/** Rebuilds a queued program post from the current listings, or withdraws it when too little is left. */
+async function rebuildQueued(ref: DocumentReference, p: OpsPost, changes: ListingChange[], hs: Happening[], now: number, log: Log): Promise<void> {
+  const kit = brandKit(p.brand);
+  const all = new Map<string, Happening>();
+  for (const id of p.entityIds ?? []) {
+    const was = Date.parse(p.entityStarts?.[id] ?? '');
+    const moved = changes.find(c => c.id === id);
+    if (moved && !moved.to) continue; // cancelled: drop it
+    const at = moved?.to ?? was;
+    const h = hs.find(x => x.entity.id === id && x.start === at);
+    if (h) all.set(id, h);
+  }
+  const items = [...all.values()].sort((a, b) => a.start - b.start);
+  const notes = changes.map(changeNote);
+  const record = changes.map(c => ({ at: now, key: c.key, note: changeNote(c) }));
+  if (items.length < (p.template === 'roundup' ? 2 : 1)) {
+    await ref.update({ status: 'rejected', note: `Withdrawn automatically: ${notes.join(' ')}`, corrections: [...(p.corrections ?? []), ...record], updatedAt: now });
+    log(`withdrew queued ${p.id}: ${notes.join(' ')}`);
+    return;
+  }
+  const c: Candidate = {
+    brand: p.brand, template: p.template, fingerprint: p.fingerprint, items, title: p.imageText.headline, facts: factsFor(items),
+    link: p.link, relevantUntil: p.relevantUntil ?? items[items.length - 1].start, suggestedFor: p.scheduledFor ?? p.suggestedFor ?? now,
+  };
+  const draft = templateDraft(c, kit);
+  const image = await renderAndStore(p.id, kit, p.template, draft, null);
+  await ref.update({
+    caption: draft.caption, altText: draft.altText, imageText: draft.imageText, ...image, videoUrl: null,
+    facts: c.facts, entityIds: items.map(i => i.entity.id), entityStarts: entityStarts(c), sourceUrls: [...new Set(items.map(i => i.sourceUrl))],
+    draftedBy: 'template', designVersion: DAILY_DESIGN_VERSION, corrections: [...(p.corrections ?? []), ...record], updatedAt: now,
+  });
+  log(`rebuilt queued ${p.id}: ${notes.join(' ')}`);
+}
 export async function publishDue(db: Firestore, now: number, log: Log): Promise<void> {
   // A manual run can publish approved posts before their slot (OPS_PUBLISH_NOW, ops-hourly.yml input).
   const force = process.env.OPS_PUBLISH_NOW === '1';
@@ -279,7 +381,7 @@ export async function publishDue(db: Firestore, now: number, log: Log): Promise<
       await doc.ref.update({ imageText: p.imageText, imageUrl: p.imageUrl });
     }
     // Single-image CalgaryDaily posts drafted in an older look go out in the current one.
-    if (p.brand === 'calgarydaily' && (p.designVersion ?? 1) < DAILY_DESIGN_VERSION && !(p.imageUrls?.length) && !p.videoUrl) {
+    if (p.brand === 'calgarydaily' && programMade(p.fingerprint) && (p.designVersion ?? 1) < DAILY_DESIGN_VERSION && !(p.imageUrls?.length) && !p.videoUrl) {
       const stored = await renderAndStore(p.id, kit, p.template, { caption: p.caption, altText: p.altText, imageText: p.imageText }, null);
       if (stored.imageUrl) p.imageUrl = stored.imageUrl;
       await doc.ref.update({ imageUrl: p.imageUrl, designVersion: DAILY_DESIGN_VERSION });

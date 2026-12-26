@@ -7,7 +7,7 @@ import { ROOT } from './lib/brand';
 import { hasFirebase, opsDb } from './lib/firebase';
 import type { DiscoveryIndex } from './lib/posts';
 import { queueDrafts } from './jobs/drafts';
-import { resolveDoubleBookings, autoApprove, crosspostFacebook, publishDue, redraftAndBriefs } from './jobs/posts';
+import { resolveDoubleBookings, autoApprove, correctPosts, crosspostFacebook, publishDue, redraftAndBriefs } from './jobs/posts';
 import { sendApproved, syncReplies } from './jobs/outreach';
 import { isClaudeUnavailable } from './lib/claude';
 import { isOutlookBusy } from './lib/outlook';
@@ -35,8 +35,12 @@ async function step(name: string, run: () => Promise<unknown>) {
   }
 }
 
+// The listings: corrections below check posts against them; suggested replies only offer a claim for a real, unclaimed one.
+const index = await readFile(join(ROOT, 'src', 'generated', 'discovery-index.json'), 'utf8').then(t => JSON.parse(t) as DiscoveryIndex).catch(() => undefined);
 // Before anything publishes: posts the backup sent while the quota was out are marked published.
 await step('publish backup check', () => reconcileBackup(db, now, log));
+// A listing that was cancelled or moved fixes its posts on its own: queued ones are rebuilt, live ones get an update comment.
+if (index) await step('corrections', () => correctPosts(db, index, now, log));
 await step('queue drafts', () => queueDrafts(db, now, log));
 await step('auto-approve', () => autoApprove(db, now, log));
 await step('one post per slot', () => resolveDoubleBookings(db, now, log));
@@ -44,8 +48,6 @@ await step('publish', () => publishDue(db, now, log));
 await step('facebook', () => crosspostFacebook(db, now, log));
 await step('publish backup', () => saveBackup(db, now, log));
 await step('redrafts and briefs', () => redraftAndBriefs(db, now, log));
-// The listings, so suggested replies only offer a claim for a real, unclaimed one.
-const index = await readFile(join(ROOT, 'src', 'generated', 'discovery-index.json'), 'utf8').then(t => JSON.parse(t) as DiscoveryIndex).catch(() => undefined);
 await step('replies', () => syncReplies(db, now, log, index));
 await step('send', () => sendApproved(db, now, log));
 // Firestore's free quota is gone for the day: publish what is due from the copy in HQ.

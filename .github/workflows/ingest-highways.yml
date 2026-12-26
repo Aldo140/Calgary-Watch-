@@ -5,6 +5,14 @@ on:
     # Its own schedule: the main ingest is often delayed for hours by GitHub's
     # scheduler, and a road report that old is no use. Offset from :00/:30.
     - cron: '7,22,37,52 * * * *'
+  # A merge that changes the matching runs it at once (and starts the snapshot
+  # on a fresh deploy) instead of waiting for GitHub to pick up the schedule.
+  push:
+    branches: [main]
+    paths:
+      - 'src/lib/highways.ts'
+      - 'scripts/ingest/highways*.ts'
+      - '.github/workflows/ingest-highways.yml'
   workflow_dispatch:
 
 concurrency:

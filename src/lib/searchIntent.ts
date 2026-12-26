@@ -26,7 +26,7 @@ export interface CommunityMatch {
   via: 'name' | 'alias' | 'typo';
 }
 
-export type TimeKey = 'now' | 'tonight' | 'last-night' | 'today' | 'yesterday' | 'week';
+export type TimeKey = 'now' | 'tonight' | 'last-night' | 'today' | 'yesterday' | 'week' | 'date';
 export interface TimeWindow { key: TimeKey; label: string; from: number; to: number }
 
 export type Topic = 'police' | 'helicopter' | 'lockdown' | 'crime' | 'fire' | 'traffic' | 'outage' | 'weather' | 'news';
@@ -43,6 +43,8 @@ export interface StreetGuess {
   likely?: CommunityMatch;
   /** A lone word with nothing else to go on ("madigan"): only shown when the register finds it. */
   bare?: boolean;
+  /** "9 ave and 2 st se": the numbered street crossing this one, and the quadrant when typed. */
+  cross?: { name: string; suffix: string; quadrant?: string };
 }
 
 /** A named place that isn't a community: "westside" is the Westside Recreation Centre. */
@@ -110,6 +112,9 @@ const TIME_WORDS: Array<[TimeKey, string[]]> = [
 const FILLER = new Set(['why', 'what', 'whats', 'is', 'are', 'was', 'there', 'so', 'much', 'many', 'a', 'an', 'the', 'in', 'on', 'at', 'near', 'by', 'of', 'for', 'to', 'and', 'or', 'calgary', 'yyc', 'my', 'area', 'neighbourhood', 'neighborhood', 'community', 'all', 'lot', 'lots', 'going', 'happened', 'did', 'does', 'any', 'some', 'around', 'it', 'i', 'me', 'us', 'ab', 'alberta', 'over', 'up', 'just', 'still', 'again']);
 
 const QUADRANTS = new Set(['nw', 'ne', 'sw', 'se']);
+/** First words of community names that are everyday words or other places too ("chinook" is the mall). */
+const COMMON_FIRST_WORDS = new Set(['crescent', 'valley', 'silver', 'diamond', 'hidden', 'signal', 'victoria', 'albert', 'winston', 'chinook', 'canyon',
+  'cougar', 'willow', 'spruce', 'alpine', 'quarry', 'discovery', 'christie', 'lincoln', 'windsor', 'highland', 'country', 'royal', 'mount', 'north', 'west', 'south', 'east', 'lower', 'upper']);
 
 /**
  * Places people search by name that aren't communities. Only facts checked
@@ -234,7 +239,47 @@ export function timeWindow(key: TimeKey, now: number): TimeWindow {
     case 'today': return { key, label: 'Today', from: midnight, to: now };
     case 'yesterday': return { key, label: 'Yesterday', from: midnight - 24 * HOUR, to: midnight };
     case 'week': return { key, label: 'In the last 7 days', from: now - 168 * HOUR, to: now };
+    // A calendar day is built where it's typed (parseSearchIntent); asked for bare, it's today.
+    case 'date': return { key, label: 'Today', from: midnight, to: now };
   }
+}
+
+const MONTHS: Record<string, number> = {
+  jan: 1, january: 1, feb: 2, february: 2, mar: 3, march: 3, apr: 4, april: 4, may: 5, jun: 6, june: 6, jul: 7, july: 7,
+  aug: 8, august: 8, sep: 9, sept: 9, september: 9, oct: 10, october: 10, nov: 11, november: 11, dec: 12, december: 12,
+};
+const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+export interface MonthDay {
+  /** Where the two words sit in normalizeWords(q). */
+  at: number;
+  month: number; day: number;
+  /** The Calgary calendar day it names, in the direction asked: the latest one so far, or the next one coming. */
+  date: string;
+  label: string;
+}
+
+/**
+ * "mar 3", "march 3rd", "3 mar": a calendar day typed in a search.
+ * `ahead` picks the next such day (events); otherwise the most recent one (reports).
+ * Today counts both ways.
+ */
+export function monthDayIn(words: string[], now: number, ahead = false): MonthDay | null {
+  for (let i = 0; i + 1 < words.length; i++) {
+    const [a, b] = [words[i], words[i + 1]];
+    const month = MONTHS[a] ?? MONTHS[b];
+    const dayWord = MONTHS[a] ? b : MONTHS[b] ? a : '';
+    if (!month || !/^\d{1,2}$/.test(dayWord)) continue;
+    const day = Number(dayWord);
+    if (day < 1 || day > 31) continue;
+    const today = new Date(calgaryMidnight(now) + 12 * HOUR).toISOString().slice(0, 10);
+    const year = Number(today.slice(0, 4));
+    const iso = (y: number) => `${y}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    const date = ahead ? (iso(year) >= today ? iso(year) : iso(year + 1)) : (iso(year) <= today ? iso(year) : iso(year - 1));
+    const yearNote = Number(date.slice(0, 4)) !== year ? `, ${date.slice(0, 4)}` : '';
+    return { at: i, month, day, date, label: `${MONTH_NAMES[month - 1]} ${day}${yearNote}` };
+  }
+  return null;
 }
 
 // ─── Parse ──────────────────────────────────────────────────────────────────
@@ -271,6 +316,13 @@ export function parseSearchIntent(q: string, now = Date.now()): SearchIntent {
   let time: TimeWindow | null = null;
   for (const [key, phrases] of TIME_WORDS) {
     if (phrases.some(claim) && !time) time = timeWindow(key, now);
+  }
+  // "seton mar 3": what was reported there that day (the most recent Dec 16, never one still to come).
+  const onDay = time ? null : monthDayIn(words, now);
+  if (onDay) {
+    used[onDay.at] = used[onDay.at + 1] = true;
+    const from = calgaryMidnight(Date.parse(`${onDay.date}T18:00:00Z`));
+    time = { key: 'date', label: `On ${onDay.label}`, from, to: Math.min(now, from + 24 * HOUR) };
   }
   // "best pho places in calgary": the thing is everything after "best" up to "in"/"near".
   let best: BestAsk | undefined;
@@ -334,7 +386,15 @@ export function parseSearchIntent(q: string, now = Date.now()): SearchIntent {
   const rest = words.map((w, i) => (used[i] ? null : w));
   let street: StreetGuess | null = null;
   const left = rest.filter((w): w is string => !!w);
-  if (left.length && left.length <= 5) {
+  // "9th avenue 2nd street se", "12 ave & 6 st": an intersection on the numbered grid, one avenue and one street.
+  const cross = left.length === 4 && /^\d{1,3}$/.test(left[0]) && /^\d{1,3}$/.test(left[2]) ? [STREET_SUFFIX[left[1]], STREET_SUFFIX[left[3]]] : null;
+  if (cross && ((cross[0] === 'AV' && cross[1] === 'ST') || (cross[0] === 'ST' && cross[1] === 'AV'))) {
+    const q = quadrantWord?.toUpperCase();
+    street = {
+      typed: `${left[0]} ${cross[0] === 'AV' ? 'Avenue' : 'Street'} & ${left[2]} ${cross[1] === 'AV' ? 'Avenue' : 'Street'}${q ? ` ${q}` : ''}`,
+      name: left[0], suffix: cross[0], cross: { name: left[2], suffix: cross[1], ...(q ? { quadrant: q } : {}) },
+    };
+  } else if (left.length && left.length <= 5) {
     const houseNumber = /^\d+$/.test(left[0]) && left.length > 1 ? left[0] : undefined;
     const body = houseNumber ? left.slice(1) : left;
     const last = body[body.length - 1];
@@ -344,11 +404,18 @@ export function parseSearchIntent(q: string, now = Date.now()): SearchIntent {
     const likely = nameWords.length && !/^\d/.test(nameWords[0]) ? communityByStreetPrefix(nameWords[0]) : undefined;
     // Only treat leftovers as a street when something says so; "zoo" isn't one.
     // "apple expert" isn't a street in Applewood: without a suffix or house number, only one word can be a street name.
-    if (name && (suffix || houseNumber || (likely && nameWords.length === 1))) {
+    // "huntington", "coventry": the first word of a community's name, said on its own, is the community
+    // (Huntington Hills), not one of its same-name streets. Not for words that mean something else too.
+    const firstWordOf = likely && !suffix && !houseNumber && nameWords.length === 1 && !communities.length && !COMMON_FIRST_WORDS.has(name)
+      && normalizeWords(likely.community.name)[0] === name && normalizeWords(likely.community.name).length > 1;
+    if (firstWordOf && likely) communities.push({ ...likely, via: 'alias' });
+    else if (name && (suffix || houseNumber || (likely && nameWords.length === 1))) {
       street = { typed: title(body.join(' ')), name: name.toUpperCase(), ...(suffix ? { suffix } : {}), ...(houseNumber ? { houseNumber } : {}), ...(likely ? { likely } : {}) };
     }
   }
 
+  // A bare date ("some show jan 9") is about what's on, not a citywide report history: only a place or a topic makes it a report window.
+  if (time?.key === 'date' && !communities.length && !topics.length && !landmark) time = null;
   return { communities: communities.slice(0, 3), ...(quadrant ? { quadrant } : {}), time, topics, street, question, ...(landmark ? { landmark } : {}), ...(best ? { best } : {}), ...(town ? { town } : {}), ...(checkstop ? { checkstop } : {}) };
 }
 
@@ -476,6 +543,19 @@ const ASSESSMENTS = 'https://data.calgary.ca/resource/4ur7-wsgc.json';
  */
 export function streetLookupUrls(street: StreetGuess): string[] {
   const safe = (s: string) => s.replace(/'/g, "''").replace(/[%_]/g, '');
+  // An intersection: every address on both streets (a few hundred each), matched up by block in summarizeCrossRows.
+  if (street.cross) {
+    const q = street.cross.quadrant ?? '__';
+    // Only the blocks next to the crossing street: the 0 to 400 blocks of 9 Ave for 2 St. A whole-street scan can take the register 40 s.
+    const blocks = (n: string) => [-2, -1, 0, 1, 2].map(k => Number(n) + k).filter(k => k >= 0).flatMap(k => (k === 0 ? ['_', '__'] : [`${k}__`]));
+    const on = (name: string, sfx: string, near: string) => {
+      const tail = `${safe(name)} ${sfx} ${q}`;
+      const any = blocks(near).flatMap(b => [`address like '${b} ${tail}'`, `address like '% ${b} ${tail}'`]).join(' or ');
+      // No $group: grouping makes the register scan every row (about 50 s); plain rows stop at the limit in about 2 s.
+      return `${ASSESSMENTS}?$select=address,comm_name&$limit=1000&$where=${encodeURIComponent(`address like '% ${tail}' and (${any})`)}`;
+    };
+    return [on(street.name, street.suffix ?? 'AV', street.cross.name), on(street.cross.name, street.cross.suffix, street.name)];
+  }
   const sfx = street.suffix ? ` ${street.suffix} ` : ' ';
   const name = safe(street.name);
   const head = street.houseNumber ? `${street.houseNumber} ` : '% ';
@@ -497,6 +577,8 @@ export interface StreetAnswer {
   street: string; community: string; quadrant?: string; addresses: number;
   /** The typed street isn't on the register, but streets with the same name and another suffix are (all in this community). */
   sameNameOnly?: boolean;
+  /** Two crossing streets: the community of the nearest addresses, not one street's. */
+  intersection?: boolean;
 }
 
 /** "CL" → "Close": the register abbreviates, people don't. */
@@ -544,6 +626,38 @@ export function summarizeStreetRows(rows: Array<{ address?: string; comm_name?: 
   const sameNameOnly = Boolean(street.suffix && distance(name) === 0 && suffixOf(parts) !== street.suffix);
   if (sameNameOnly && new Set(ranked.filter(([n]) => distance(n) === 0).flatMap(([, r]) => [...r.comm.keys()])).size > 1) return null;
   return { street: titleRegistry(name), community: titleRegistry(community), ...(quadrant && QUADRANTS.has(quadrant.toLowerCase()) ? { quadrant } : {}), addresses: row.n, ...(sameNameOnly ? { sameNameOnly } : {}) };
+}
+
+/**
+ * Where "9 Ave & 2 St SE" is: Calgary's grid numbers an avenue's addresses by
+ * the street they're near (the 200 block of 9 Ave is at 2 St), so the
+ * community of the closest addresses on either street, within two blocks, is
+ * the crossing's. Rows are [rows on the first street, rows on the cross street].
+ */
+export function summarizeCrossRows(sets: Array<Array<{ address?: string; comm_name?: string }>>, street: StreetGuess): StreetAnswer | null {
+  if (!street.cross) return null;
+  const targets = [Number(street.cross.name) * 100, Number(street.name) * 100];
+  const near: Array<{ d: number; comm: string; quadrant?: string }> = [];
+  sets.forEach((rows, k) => {
+    for (const r of rows) {
+      if (!r.address || !r.comm_name) continue;
+      const parts = r.address.trim().split(/\s+/);
+      const n = Number(parts[parts.length - 4]);
+      if (!Number.isFinite(n)) continue;
+      const d = Math.abs(n - targets[k]);
+      if (d <= 250) near.push({ d, comm: r.comm_name, quadrant: parts[parts.length - 1] });
+    }
+  });
+  if (!near.length) return null;
+  near.sort((a, b) => a.d - b.d);
+  const close = near.filter(x => x.d <= near[0].d + 50);
+  const count = new Map<string, number>();
+  for (const x of close) count.set(x.comm, (count.get(x.comm) ?? 0) + 1);
+  const community = [...count.entries()].sort((a, b) => b[1] - a[1])[0][0];
+  const quadrant = street.cross.quadrant ?? close.find(x => x.comm === community)?.quadrant;
+  const label = (n: string, sfx: string) => `${n} ${sfx === 'AV' ? 'Avenue' : 'Street'}`;
+  return { street: `${label(street.name, street.suffix ?? 'AV')} & ${label(street.cross.name, street.cross.suffix)}${quadrant && QUADRANTS.has(quadrant.toLowerCase()) ? ` ${quadrant}` : ''}`,
+    community: titleRegistry(community), ...(quadrant && QUADRANTS.has(quadrant.toLowerCase()) ? { quadrant } : {}), addresses: close.length, intersection: true };
 }
 
 /** The bundled community for a registry name, when it's one we know. */

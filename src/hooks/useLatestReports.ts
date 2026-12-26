@@ -51,3 +51,48 @@ export function useLatestReports(enabled: boolean): LatestReports {
 function oldestOf(list: Incident[]): number | null {
   return list.length ? Math.min(...list.map(i => i.timestamp)) : null;
 }
+
+const dayCache = new Map<string, Promise<Incident[]>>();
+
+/**
+ * Public reports inside one window ("seton mar 3"), for a day older than the
+ * newest 200 reach. Same query shape as the map (visibility == 'public',
+ * newest first), narrowed by timestamp, so the existing index covers it.
+ */
+function loadBetween(from: number, to: number): Promise<Incident[]> {
+  const key = `${from}-${to}`;
+  let hit = dayCache.get(key);
+  if (!hit) {
+    hit = Promise.all([import('firebase/firestore'), import('../firebase')])
+      .then(async ([{ collection, getDocs, limit, orderBy, query, where }, { db }]) => {
+        if (!db) return [];
+        const snap = await getDocs(query(collection(db, 'incidents'), where('visibility', '==', 'public'), where('timestamp', '>=', from), where('timestamp', '<=', to), orderBy('timestamp', 'desc'), limit(LATEST_LIMIT)));
+        return snap.docs
+          .map(d => { const x = d.data(); return { id: d.id, ...x, lat: Number(x.lat), lng: Number(x.lng) } as Incident; })
+          .filter(i => isPubliclyVisible(i));
+      })
+      .catch(() => { dayCache.delete(key); return [] as Incident[]; });
+    dayCache.set(key, hit);
+  }
+  return hit;
+}
+
+/** The latest reports, plus every report in `range` when the search named a day the latest don't reach. */
+export function useReportsFor(enabled: boolean, range: { from: number; to: number } | null): LatestReports {
+  const latest = useLatestReports(enabled);
+  const [extra, setExtra] = useState<{ key: string; incidents: Incident[] } | null>(null);
+  const key = range ? `${range.from}-${range.to}` : '';
+  const needed = Boolean(range && enabled && latest.status === 'ready' && (latest.oldest === null || range.from < latest.oldest));
+  useEffect(() => {
+    if (!needed || !range) return;
+    let live = true;
+    loadBetween(range.from, range.to).then(incidents => { if (live) setExtra({ key, incidents }); });
+    return () => { live = false; };
+    // `key` stands in for the range object.
+  }, [needed, key]);
+  if (!needed) return latest;
+  if (extra?.key !== key) return { ...latest, status: 'loading' };
+  const seen = new Set(latest.incidents.map(i => i.id));
+  const incidents = [...latest.incidents, ...extra.incidents.filter(i => !seen.has(i.id))];
+  return { status: 'ready', incidents, oldest: oldestOf(incidents) };
+}

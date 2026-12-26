@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Bell, Building2, Compass, FlaskConical, Lightbulb, Mailbox, MapPin, Phone, Signpost, Siren, Star } from 'lucide-react';
 import { INCIDENT_CATEGORIES } from '../../constants';
-import { useLatestReports, type LatestReports } from '../../hooks/useLatestReports';
+import { useReportsFor, type LatestReports } from '../../hooks/useLatestReports';
 import { useStreetLookup } from '../../hooks/useStreetLookup';
 import { fetchCommunityBoundaries, type CommunityBoundary } from '../../lib/communityLookup';
 import { calgaryDateTimeFormat } from '../../lib/calgaryTz';
@@ -28,11 +28,14 @@ import '../../styles/search.css';
 
 const CPS_NEWS = 'https://newsroom.calgary.ca/police-news-releases/';
 const day = calgaryDateTimeFormat('en-CA', { timeZone: 'America/Edmonton', month: 'short', day: 'numeric' });
+/** "In the last 7 days" → "in the last 7 days", but "On Dec 16" keeps its month. */
+const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 const categoryLabel = (c: string) => INCIDENT_CATEGORIES.find(x => x.value === c)?.label ?? c;
 const categoryColor = (c: string) => INCIDENT_CATEGORIES.find(x => x.value === c)?.color ?? '#00c2e0';
 
 export function SearchAnswers({ intent, now, best }: { intent: SearchIntent; now: number; best?: BestAnswer }) {
-  const reports = useLatestReports(wantsReports(intent) || !!intent.street || !!intent.landmark);
+  // "seton mar 3": a named day older than the latest reports gets its own read.
+  const reports = useReportsFor(wantsReports(intent) || !!intent.street || !!intent.landmark, intent.time?.key === 'date' ? intent.time : null);
   const boundaries = useBoundaries(intent.communities.length > 0 || !!intent.landmark);
   const quad = quadrantOnly(intent);
   if (!intent.communities.length && !intent.street && !intent.landmark && !best && !showsCitywide(intent) && !intent.postal && !intent.town && !quad) return null;
@@ -81,7 +84,7 @@ function CommunityCard({ match, intent, reports, boundaries, now }: { match: Com
       </div>
       <ReportList title={`${answer.widened && answer.reports.length ? 'Latest' : answer.window.label}: ${topicNote} in ${community.name}`} answer={answer} reports={reports} now={now}
         empty={`Nothing has been posted about ${community.name}${reports.oldest ? ` since ${day.format(reports.oldest)}` : ''}. Quiet is good news.`}
-        widenedNote={`Nothing ${answer.window.label.toLowerCase()}. The latest from ${community.name}:`} />
+        widenedNote={`Nothing ${lowerFirst(answer.window.label)}. The latest from ${community.name}:`} />
     </section>
   );
 }
@@ -262,6 +265,8 @@ function StreetCard({ street, reports, now }: { street: StreetGuess; reports: La
         <p className="cw-answer-lead" aria-live="polite">
           {status === 'loading' ? <>Looking it up in the City’s address register…</>
             : answer?.sameNameOnly ? <>{title(street.name)} streets are in <b>{name}</b>{answer.quadrant ? ` (${answer.quadrant})` : ''}. The City’s register doesn’t list {street.typed} itself yet, which is common on newer streets.</>
+            : answer?.intersection ? <>is in <b>{name}</b>{answer.quadrant ? ` (${answer.quadrant})` : ''}, going by the City’s register addresses closest to the corner.</>
+            : street.cross ? <>We couldn’t place that corner on the City’s address register. Try one of the two streets, or the neighbourhood name.</>
             : answer ? <>is in <b>{name}</b>{answer.quadrant ? ` (${answer.quadrant})` : ''}, {answer.addresses} {answer.addresses === 1 ? 'address' : 'addresses'} on the City’s register.</>
             : name ? <>Streets named like this are in <b>{name}</b>. We couldn’t confirm the exact street, so check the spelling.</>
             : <>We couldn’t find that street on the City’s address register. Check the spelling, or try the neighbourhood name.</>}
@@ -315,7 +320,7 @@ function CitywideCard({ intent, reports, now }: { intent: SearchIntent; reports:
       </div>
       <ReportList title={answer.widened && answer.reports.length ? 'Latest' : answer.window.label} answer={answer} reports={reports} now={now}
         empty={`Nothing like this has been posted${reports.oldest ? ` since ${day.format(reports.oldest)}` : ''}.`}
-        widenedNote={`Nothing posted ${answer.window.label.toLowerCase()}. The most recent:`} />
+        widenedNote={`Nothing posted ${lowerFirst(answer.window.label)}. The most recent:`} />
     </section>
   );
 }

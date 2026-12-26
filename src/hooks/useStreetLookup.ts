@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { streetLookupUrls, summarizeStreetRows, type StreetAnswer, type StreetGuess } from '../lib/searchIntent';
+import { streetLookupUrls, summarizeCrossRows, summarizeStreetRows, type StreetAnswer, type StreetGuess } from '../lib/searchIntent';
 
 export type StreetState = { status: 'idle' | 'loading' | 'ready' | 'none'; answer?: StreetAnswer };
 
@@ -12,6 +12,17 @@ export function lookupStreet(street: StreetGuess): Promise<StreetAnswer | null> 
   let hit = cache.get(key);
   if (!hit) {
     hit = (async () => {
+      if (street.cross) {
+        // The register sometimes takes a minute on one of the two streets: give each 25 s and place the corner from whatever came back.
+        const sets = await Promise.all(streetLookupUrls(street).map(async url => {
+          try {
+            const res = await fetch(url, { signal: AbortSignal.timeout(25_000) });
+            const rows = res.ok ? await res.json() : [];
+            return Array.isArray(rows) ? rows : [];
+          } catch { return []; }
+        }));
+        return summarizeCrossRows(sets, street);
+      }
       for (const url of streetLookupUrls(street)) {
         const res = await fetch(url);
         const rows = res.ok ? await res.json() : [];

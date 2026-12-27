@@ -1,0 +1,32 @@
+[
+  {
+    "id": "cd-2026-12-28-explainer-x14-co",
+    "brand": "calgarydaily",
+    "scheduledFor": "2026-12-28T08:00:00-06:00",
+    "relevantUntil": "2027-03-31T00:00:00-06:00",
+    "image": "https://calgarywatch.ca/images/social/calgarydaily/explainers-dec/x14-co-cover.jpg",
+    "video": "https://calgarywatch.ca/images/social/calgarydaily/explainers-dec/x14-co.mp4",
+    "link": "https://newsroom.calgary.ca/calgary-fire-responds-to-early-morning-carbon-monoxide-incident/",
+    "headline": "A CO alarm got 62 Calgarians out at 5 a.m.",
+    "altText": "Animated explainer: Calgary Fire says a carbon monoxide alarm in a SE Calgary building led to 62 people being evacuated onto two Calgary Transit buses. Crews measured over 150 ppm; above 50 is dangerous. Tips: CO alarms on every level near bedrooms, furnace checks, never idle a car in a garage.",
+    "caption": "A CO alarm at 5 a.m. got 62 people out of a SE Calgary building 🚨🏢\n\n📟 A resident called 9-1-1 when their unit's carbon monoxide alarm went off, Calgary Fire says\n📈 Crews measured over 150 ppm. Anything above 50 ppm is considered dangerous\n🚌 Calgary Transit sent two buses so evacuated residents could wait somewhere warm. No one was hurt\n🔧 The source was a rooftop ventilation unit\n🏠 At home, the most common source is the furnace. Gas appliances, propane and fireplaces can be sources too\n🚗 Never idle a vehicle in a garage or near a building's air intake\n🔊 4 beeps, repeating = CO detected. Get out and call 9-1-1\n\nPut a CO alarm on every level, close to where people sleep.\n\nSend this to someone you love 👇\nWhen did you last test your CO alarm?\n\nSource: Calgary Fire Department. More at calgary.ca/fire\n\n#yyc #calgary #yycfire #homesafety #calgarylife",
+    "sponsored": false,
+    "template": "slide",
+    "facts": "Daily explainer x14 (evergreen winter safety). Calgary Fire release Oct 2026 'Calgary Fire Responds to Early Morning Carbon Monoxide Incident' (2700 block 12 Ave SE, 62 evacuated, 150 ppm, >50 dangerous, rooftop ventilation unit, 4-beep pattern, alarms every level near bedrooms)."
+  },
+  {
+    "id": "cd-2026-12-28-explainer-x15-cat",
+    "brand": "calgarydaily",
+    "scheduledFor": "2026-12-28T17:00:00-06:00",
+    "relevantUntil": "2027-02-28T00:00:00-06:00",
+    "image": "https://calgarywatch.ca/images/social/calgarydaily/explainers-dec/x15-cat-cover.jpg",
+    "video": "https://calgarywatch.ca/images/social/calgarydaily/explainers-dec/x15-cat.mp4",
+    "link": "https://newsroom.calgary.ca/a-long-journey-home-why-updated-pet-licence-information-and-microchips-matter/",
+    "headline": "An 18-year-old cat came home after 4 months",
+    "altText": "Animated explainer: the City of Calgary shares how Cfor, an 18-year-old cat with no teeth, went missing after a hailstorm and was found more than four months later in Vista Heights, several kilometres from home, and reunited through the Animal Services Centre. Tips on pet licences and microchips.",
+    "caption": "An 18-year-old Calgary cat with no teeth was missing for more than 4 months. Then the phone rang 🐱📞\n\n🌩️ Cfor (\"C for cat\") disappeared from her balcony right after a bad hailstorm\n📄 Her owner Jennifer searched with neighbours and put up reward posters for weeks\n📍 More than four months later she was found in Vista Heights, several kilometres from home, and brought to the City's Animal Services Centre\n💛 \"I was ecstatic,\" Jennifer said. Cfor is home, getting stronger and a little extra spoiled\n\nThe City's reminder:\n🪪 A current pet licence is how Animal Services connects a found pet with its owner\n📱 Moved or changed your number? Update the licence\n🔖 Microchip your pet and keep the registration current. A collar can come off\n\nSend this to a pet owner 👇\nHow long has your pet been with you?\n\nSource: The City of Calgary, Animal Services\n\n#yyc #calgary #yycpets #calgarycats #calgarylife",
+    "sponsored": false,
+    "template": "slide",
+    "facts": "Daily explainer x15. City of Calgary newsroom Nov 2026 'A long journey home: Why updated pet licence information and microchips matter' (Cfor, 18, no teeth, missing after hailstorm, 4+ months, found Vista Heights, Animal Services Centre, owner Jennifer quoted)."
+  }
+]

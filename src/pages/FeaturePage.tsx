@@ -41,6 +41,7 @@ export default function FeaturePage() {
   useEffect(() => { if (f) loadMetaPixel(); }, [f]);
   // An offer marked `lead` (group bookings) opens the opt-in form; tickets always stay direct.
   const [leadAt, setLeadAt] = useState<string | null>(null);
+  const leadOffer = leadAt?.startsWith('offer-') ? f?.offers[Number(leadAt.slice(6))] : undefined;
   if (!f) return <NotFoundPage />;
   if (f.pub) return <PubFeature f={f} pub={f.pub} profile={profile} />;
 
@@ -194,8 +195,7 @@ export default function FeaturePage() {
             </nav>
           </div>
         </section>
-        {/* The form's styles live under .cp (feature-pub.css); display: contents keeps this wrapper out of the layout. */}
-        {f.leads ? <div className="cp" style={{ display: 'contents' }}><LeadSheet f={f} open={leadAt !== null} at={leadAt ?? ''} onClose={() => setLeadAt(null)} /></div> : null}
+        {f.leads ? <LeadSheet f={f} open={leadAt !== null} at={leadAt ?? ''} onClose={() => setLeadAt(null)} context={leadOffer ? { title: leadOffer.title, price: leadOffer.price } : undefined} /> : null}
       </article>
     </SiteLayout>
   );

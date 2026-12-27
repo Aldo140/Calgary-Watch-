@@ -78,6 +78,10 @@ export interface FeatureLeads {
   subjectLead?: string;
   /** Shown to the reader after sending, e.g. "usually within a day". */
   replyTime?: string;
+  /** Line under the form heading; defaults to "Tell <name> what you have in mind…". */
+  lede?: string;
+  /** Photo across the top of the form (one of the feature's own images). */
+  image?: string;
   /** Where the reader can carry on after sending (the business's own page). */
   then?: { label: string; url: string };
 }
@@ -400,6 +404,8 @@ export const CLUB_GRUPETTO: Feature = {
   leads: {
     to: 'clubgrupettoyyc@gmail.com',
     purpose: 'a free trial class',
+    image: `${CG_IMG}/riders-studio.webp`,
+    lede: 'Leave your details and a coach will get back to you to set up your first ride.',
     title: 'Ride your first class free',
     button: 'Request my free trial',
     noteLabel: 'Anything the coaches should know?',

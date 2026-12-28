@@ -35323,8 +35323,8 @@
       "name": "Chinook Blast",
       "website": "https://www.chinookblast.ca/",
       "address": "Eau Claire Plaza, Calgary, AB",
-      "summary": "Calgary's free winter festival of lights, music and outdoor fun returns in February 2027. Dates TBD.",
-      "description": "Chinook Blast is Calgary's free winter festival, with light installations, live music, skating and outdoor activities downtown. It moved to a new home at Eau Claire Plaza for 2026. The 2027 festival is set for February, with exact dates to be announced (dates TBD). We'll list each day here as soon as the organizers publish the schedule.",
+      "summary": "Calgary's free winter festival at Eau Claire Plaza: January 29 to February 15, 2027.",
+      "description": "Chinook Blast is Calgary's free winter festival, with lagoon skating, light installations and art, live music, DJs, markets and outdoor fun downtown. The 2027 festival runs January 29 to February 15, 2027 at Eau Claire Plaza and the Prince's Island lagoon, through the Family Day long weekend. Admission is free.",
       "categories": [
         "festival",
         "outdoor",
@@ -35333,7 +35333,7 @@
       "tags": [
         "organizer",
         "festival",
-        "dates tbd"
+        "2027"
       ],
       "sources": [
         {
@@ -35356,7 +35356,7 @@
       "editorialSelection": false,
       "status": "published",
       "verification": "source-checked",
-      "updatedAt": "2026-11-21T19:15:00Z",
+      "updatedAt": "2026-12-28T14:00:00-06:00",
       "neighbourhood": "Downtown"
     },
     {
@@ -35367,8 +35367,8 @@
       "name": "Block Heater",
       "website": "https://calgaryfolkfest.com/block-heater/info",
       "address": "Calgary, AB",
-      "summary": "The Calgary Folk Music Festival's winter music festival returns in February 2027. Dates TBD.",
-      "description": "Block Heater is the Calgary Folk Music Festival's winter festival: a weekend of folk, roots and indie concerts in venues around Inglewood and East Village. The 2027 edition is set for February, with exact dates to be announced (dates TBD). Shows and tickets will be listed here once the festival publishes its lineup.",
+      "summary": "The Calgary Folk Music Festival's winter festival: February 4 to 6, 2027 at The Confluence.",
+      "description": "Block Heater is the Calgary Folk Music Festival's winter music festival. The 12th edition runs February 4 to 6, 2027 at The Confluence, where the Bow and Elbow rivers meet, with Bedouin Soundclash, k-os, Kid Koala and more, plus food vendors, kids programming and firepits.",
       "categories": [
         "music",
         "festival"
@@ -35376,7 +35376,7 @@
       "tags": [
         "organizer",
         "festival",
-        "dates tbd"
+        "2027"
       ],
       "sources": [
         {
@@ -35398,7 +35398,7 @@
       "editorialSelection": false,
       "status": "published",
       "verification": "source-checked",
-      "updatedAt": "2026-11-21T19:15:00Z"
+      "updatedAt": "2026-12-28T14:00:00-06:00"
     },
     {
       "id": "biz-calgary-expo",
@@ -35408,8 +35408,8 @@
       "name": "Calgary Expo",
       "website": "https://www.calgaryexpo.com/",
       "address": "Stampede Park, Calgary, AB",
-      "summary": "Calgary Comics & Entertainment Expo, the city's biggest fan convention at Stampede Park. 2027 dates TBD.",
-      "description": "Calgary Expo is the Calgary Comics & Entertainment Expo: celebrity guests, comics, gaming, cosplay and an exhibitor floor at Stampede Park, usually in April. The 2026 show ran April 23 to 26. Dates for 2027 have not been announced yet (dates TBD); we'll list them here as soon as they are.",
+      "summary": "Calgary Comics & Entertainment Expo, the city's biggest fan convention: April 22 to 25, 2027 at Stampede Park.",
+      "description": "Calgary Expo is the Calgary Comics & Entertainment Expo: celebrity guests, comics, anime, gaming, cosplay, the Parade of Wonders and a huge exhibitor floor at Stampede Park. The 2027 show runs April 22 to 25, 2027, opening Thursday evening.",
       "categories": [
         "festival",
         "arts"
@@ -35417,12 +35417,17 @@
       "tags": [
         "organizer",
         "festival",
-        "dates tbd"
+        "2027"
       ],
       "sources": [
         {
           "name": "Calgary Expo — official site",
           "url": "https://www.calgaryexpo.com/",
+          "kind": "official"
+        },
+        {
+          "name": "Calgary Expo — 2027 dates",
+          "url": "https://fanexpohq.com/calgaryexpo/",
           "kind": "official"
         }
       ],
@@ -35440,7 +35445,7 @@
       "editorialSelection": false,
       "status": "published",
       "verification": "source-checked",
-      "updatedAt": "2026-11-21T19:15:00Z",
+      "updatedAt": "2026-12-28T14:00:00-06:00",
       "neighbourhood": "Beltline"
     },
     {

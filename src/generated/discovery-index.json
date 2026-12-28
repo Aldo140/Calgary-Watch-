@@ -36118,6 +36118,1361 @@
       ],
       "images": [],
       "offer": "Know a High River business that works hard for its town? Highwood is giving one a free after-hours clean. Comment on the giveaway post on Highwood's Facebook page with the business name and why they deserve it. Nominations close January 15, 2027."
+    },
+    {
+      "id": "7f5631381c08bdef79eca06551c8",
+      "kind": "event",
+      "slug": "festival-of-crafts-2027-7f5631",
+      "title": "Festival of Crafts 2027",
+      "summary": "Calgary's big handmade show returns to the BMO Centre, October 28 to 31, 2027: Canadian artisans, gifts, décor and gourmet food.",
+      "description": "Signatures Shows brings the Festival of Crafts back to the BMO Centre at Stampede Park, October 28 to 31, 2027, with handmade gifts, jewellery, home décor and gourmet foods from Canadian makers. It's an early start on holiday shopping.\n\nDaily hours and tickets are posted on the Signatures site closer to the show.",
+      "categories": [
+        "markets",
+        "arts",
+        "shopping",
+        "holiday"
+      ],
+      "tags": [
+        "craft show",
+        "handmade",
+        "christmas shopping",
+        "artisans"
+      ],
+      "sources": [
+        {
+          "name": "Signatures Shows",
+          "url": "https://signatures.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T20:00:00.000Z"
+        }
+      ],
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T20:00:00.000Z",
+      "fetchedAt": "2026-12-28T20:00:00.000Z",
+      "updatedAt": "2026-12-28T20:00:00.000Z",
+      "sourceId": "scouted-signatures-shows-2026",
+      "sourceRecordId": "festival-of-crafts-2027",
+      "address": "20 Roundup Way SE, Calgary, AB T2G 2W1",
+      "venue": "BMO Centre, Stampede Park",
+      "start": "2027-10-28T00:00:00-06:00",
+      "end": "2027-11-01T00:00:00-06:00",
+      "schedulePrecision": "date",
+      "timezone": "America/Edmonton",
+      "pricing": "paid",
+      "organizer": "Signatures Shows",
+      "cancelled": false,
+      "organizerEntityId": "biz-signatures-shows"
+    },
+    {
+      "id": "d8785e060bde3c736d77c8be916a",
+      "kind": "event",
+      "slug": "24th-calgary-underground-film-festival-d8785e",
+      "title": "24th Calgary Underground Film Festival",
+      "summary": "Eleven days of boundary-breaking independent film, April 15 to 25, 2027.",
+      "description": "The 24th Calgary Underground Film Festival runs April 15 to 25, 2027, with local and international independent films, genre picks and artist showcases. The program and passes are announced on calgaryundergroundfilm.org.\n\nThis listing covers the festival dates; screening times are on the official program.",
+      "categories": [
+        "film",
+        "arts",
+        "festival"
+      ],
+      "tags": [
+        "cuff",
+        "film festival",
+        "independent film",
+        "horror"
+      ],
+      "sources": [
+        {
+          "name": "Calgary Underground Film Festival",
+          "url": "https://www.calgaryundergroundfilm.org/",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T20:00:00.000Z"
+        }
+      ],
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T20:00:00.000Z",
+      "fetchedAt": "2026-12-28T20:00:00.000Z",
+      "updatedAt": "2026-12-28T20:00:00.000Z",
+      "sourceId": "calgary-underground-film-festival",
+      "sourceRecordId": "cuff-2027",
+      "address": "Calgary, AB",
+      "venue": "Calgary cinemas",
+      "start": "2027-04-15T00:00:00-06:00",
+      "end": "2027-04-26T00:00:00-06:00",
+      "schedulePrecision": "date",
+      "timezone": "America/Edmonton",
+      "pricing": "paid",
+      "organizer": "Calgary Underground Film Festival",
+      "cancelled": false,
+      "organizerEntityId": "biz-calgary-underground-film-festival"
+    },
+    {
+      "id": "33c0f45bb8373a0558c3f420c740",
+      "kind": "event",
+      "slug": "15th-cuff-docs-documentary-film-festival-33c0f4",
+      "title": "15th CUFF.Docs Documentary Film Festival",
+      "summary": "CUFF's documentary festival returns November 17 to 21, 2027.",
+      "description": "CUFF.Docs, the Calgary Underground Film Festival's documentary festival, returns November 17 to 21, 2027. The festival brings non-fiction features and shorts from across a range of subjects and styles.\n\nThe program is announced on calgaryundergroundfilm.org closer to the dates.",
+      "categories": [
+        "film",
+        "arts",
+        "festival"
+      ],
+      "tags": [
+        "cuff.docs",
+        "documentary",
+        "film festival"
+      ],
+      "sources": [
+        {
+          "name": "Calgary Underground Film Festival",
+          "url": "https://www.calgaryundergroundfilm.org/",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T20:00:00.000Z"
+        }
+      ],
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T20:00:00.000Z",
+      "fetchedAt": "2026-12-28T20:00:00.000Z",
+      "updatedAt": "2026-12-28T20:00:00.000Z",
+      "sourceId": "calgary-underground-film-festival",
+      "sourceRecordId": "cuff-docs-2027",
+      "address": "Calgary, AB",
+      "venue": "Calgary cinemas",
+      "start": "2027-11-17T00:00:00-06:00",
+      "end": "2027-11-22T00:00:00-06:00",
+      "schedulePrecision": "date",
+      "timezone": "America/Edmonton",
+      "pricing": "paid",
+      "organizer": "Calgary Underground Film Festival",
+      "cancelled": false,
+      "organizerEntityId": "biz-calgary-underground-film-festival"
+    },
+    {
+      "id": "49a969d5faa945a719f1f8e36571",
+      "kind": "event",
+      "slug": "chinook-blast-2027-49a969",
+      "title": "Chinook Blast 2027",
+      "summary": "Calgary's free winter festival returns to Eau Claire Plaza and the Prince's Island lagoon, January 29 to February 15, 2027.",
+      "description": "Chinook Blast, Calgary's signature winter festival, runs January 29 to February 15, 2027 at Eau Claire Plaza and the Prince's Island lagoon. Admission is free.\n\nThe festival lists lagoon ice skating, live music, DJs, light displays and art installations, a dome, roving performers, a beer tent, firepits and weekend markets. New 2027 installations announced so far include Horizon, a 3D LED wave matrix, LightScape, an eight-foot interactive light board, and Luminous Flow, which turns the lagoon's pedestrian bridge into a river of animated light. The weekend program (Drag on Ice, the ImaginAsian Showcase, the MOVE dance party and more) is posted on chinookblast.ca.",
+      "categories": [
+        "festival",
+        "outdoor",
+        "family",
+        "music",
+        "arts"
+      ],
+      "tags": [
+        "chinook blast",
+        "winter festival",
+        "free",
+        "skating",
+        "light installations",
+        "family day"
+      ],
+      "sources": [
+        {
+          "name": "Chinook Blast",
+          "url": "https://www.chinookblast.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T20:00:00.000Z"
+        }
+      ],
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T20:00:00.000Z",
+      "fetchedAt": "2026-12-28T20:00:00.000Z",
+      "updatedAt": "2026-12-28T20:00:00.000Z",
+      "sourceId": "chinook-blast-2027",
+      "sourceRecordId": "chinook-blast-2027",
+      "neighbourhood": "Eau Claire",
+      "address": "Eau Claire Plaza, Calgary, AB",
+      "venue": "Eau Claire Plaza and Prince's Island lagoon",
+      "start": "2027-01-29T00:00:00-06:00",
+      "end": "2027-02-16T00:00:00-06:00",
+      "schedulePrecision": "date",
+      "timezone": "America/Edmonton",
+      "pricing": "free",
+      "organizer": "Chinook Blast",
+      "cancelled": false,
+      "organizerEntityId": "biz-chinook-blast"
+    },
+    {
+      "id": "38d049221a9aba7575906d42b1d6",
+      "kind": "market",
+      "slug": "chinook-blast-weekend-market-by-market-collective-38d049",
+      "title": "Chinook Blast Weekend Market by Market Collective",
+      "summary": "Market Collective and Authentically Curated team up for a free three-day Chinook Blast market of artists, makers and Indigenous creators at the Calgary Chinese Cultural Centre.",
+      "description": "Market Collective and Authentically Curated are joining forces for a Chinook Blast weekend market with a curated lineup of artists, makers and Indigenous creators. Free admission.\n\nJanuary 29 to 31, 2027 at the Calgary Chinese Cultural Centre, 197 1 Street SW, a short walk from the Chinook Blast site at Eau Claire. Hours: Friday 4 to 9:30 p.m., Saturday 1 to 9:30 p.m., Sunday 1 to 4 p.m.",
+      "categories": [
+        "markets",
+        "shopping",
+        "arts"
+      ],
+      "tags": [
+        "market collective",
+        "chinook blast",
+        "local makers",
+        "indigenous artists",
+        "free"
+      ],
+      "sources": [
+        {
+          "name": "Market Collective",
+          "url": "https://marketcollective.ca/events/chinook-blast-weekend-market",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T20:00:00.000Z"
+        }
+      ],
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T20:00:00.000Z",
+      "fetchedAt": "2026-12-28T20:00:00.000Z",
+      "updatedAt": "2026-12-28T20:00:00.000Z",
+      "sourceId": "market-collective",
+      "sourceRecordId": "mc-chinook-blast-weekend-market-2027",
+      "neighbourhood": "Chinatown",
+      "address": "197 1 Street SW, Calgary, AB T2P 4M4",
+      "venue": "Calgary Chinese Cultural Centre",
+      "organizer": "Market Collective",
+      "amenities": [
+        "Indoor market",
+        "Free admission"
+      ],
+      "vendorIds": [],
+      "images": []
+    },
+    {
+      "id": "5ea39cb428035446595db260622c",
+      "kind": "event",
+      "slug": "block-heater-2027-5ea39c",
+      "title": "Block Heater 2027",
+      "summary": "The Calgary Folk Music Festival's winter festival lands at The Confluence, February 4 to 6, 2027, with Bedouin Soundclash, k-os and Kid Koala.",
+      "description": "Block Heater, the Calgary Folk Music Festival's 12th winter celebration, runs February 4 to 6, 2027 at The Confluence, where the Bow and Elbow rivers meet. The festival promises a winter site with local food vendors, kids programming and firepits alongside the concerts.\n\nAnnounced artists include Bedouin Soundclash, k-os, Kid Koala, Ada Lea, Beyries, Courtney Marie Andrews, Frazey Ford, Harpoonist & The Axe Murderer, Jim Bryson, Le Ren, Nick Shoulders, Shub, Montuno West, Melafrique and Wyatt C. Louis. The schedule and tickets are on the festival's Block Heater page.",
+      "categories": [
+        "music",
+        "festival"
+      ],
+      "tags": [
+        "block heater",
+        "folk music",
+        "winter festival",
+        "live music",
+        "family"
+      ],
+      "sources": [
+        {
+          "name": "Calgary Folk Music Festival — Block Heater",
+          "url": "https://www.calgaryfolkfest.com/block-heater/info",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T20:00:00.000Z"
+        }
+      ],
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T20:00:00.000Z",
+      "fetchedAt": "2026-12-28T20:00:00.000Z",
+      "updatedAt": "2026-12-28T20:00:00.000Z",
+      "sourceId": "block-heater-2027",
+      "sourceRecordId": "block-heater-2027",
+      "neighbourhood": "Inglewood",
+      "address": "750 9 Avenue SE, Calgary, AB",
+      "venue": "The Confluence Historic Site & Parkland",
+      "start": "2027-02-04T00:00:00-06:00",
+      "end": "2027-02-07T00:00:00-06:00",
+      "schedulePrecision": "date",
+      "timezone": "America/Edmonton",
+      "pricing": "paid",
+      "organizer": "Block Heater",
+      "cancelled": false,
+      "organizerEntityId": "biz-block-heater"
+    },
+    {
+      "id": "b5afb49e5bc26482e1f756c603ea",
+      "kind": "event",
+      "slug": "chinese-new-year-festival-2027-year-of-the-goat-b5afb4",
+      "title": "Chinese New Year Festival 2027: Year of the Goat",
+      "summary": "Free three-day Lunar New Year festival at the Calgary Chinese Cultural Centre, February 5 to 7, 2027, with dragon and lion dances, food, a festive market and live shows.",
+      "description": "The Calgary Chinese Cultural Centre welcomes the Year of the Goat with its Chinese New Year Festival 2027: dragon and lion dances, live performances, delicious food, a festive market and family activities. Admission is free.\n\nHours: Friday, February 5, 2 to 9 p.m.; Saturday and Sunday, February 6 and 7, 11 a.m. to 6 p.m. Calgary Chinese Cultural Centre, 197 1 Street SW in Chinatown. The Centre notes there is no on-site parking, so plan on transit or nearby lots.",
+      "categories": [
+        "festival",
+        "family",
+        "food",
+        "arts"
+      ],
+      "tags": [
+        "lunar new year",
+        "chinese new year",
+        "lion dance",
+        "free",
+        "family",
+        "year of the goat"
+      ],
+      "sources": [
+        {
+          "name": "Calgary Chinese Cultural Centre",
+          "url": "https://www.culturalcentre.ca/chinesenewyear2027",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T20:00:00.000Z"
+        }
+      ],
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T20:00:00.000Z",
+      "fetchedAt": "2026-12-28T20:00:00.000Z",
+      "updatedAt": "2026-12-28T20:00:00.000Z",
+      "sourceId": "calgary-chinese-cultural-centre",
+      "sourceRecordId": "cccc-chinese-new-year-2027",
+      "neighbourhood": "Chinatown",
+      "address": "197 1 Street SW, Calgary, AB T2P 4M4",
+      "venue": "Calgary Chinese Cultural Centre",
+      "start": "2027-02-05T00:00:00-06:00",
+      "end": "2027-02-08T00:00:00-06:00",
+      "schedulePrecision": "date",
+      "timezone": "America/Edmonton",
+      "pricing": "free",
+      "organizer": "Calgary Chinese Cultural Centre",
+      "cancelled": false,
+      "organizerEntityId": "biz-calgary-chinese-cultural-centre"
+    },
+    {
+      "id": "2e836a6c117391d826a4fecf9f70",
+      "kind": "event",
+      "slug": "yyc-hot-chocolate-fest-2027-2e836a",
+      "title": "YYC Hot Chocolate Fest 2027",
+      "summary": "All February, cafés, restaurants and chocolatiers across Calgary pour one-off hot chocolates for Calgary Meals on Wheels.",
+      "description": "YYC Hot Chocolate Fest runs February 1 to 28, 2027. Cafés, restaurants, bakeries and chocolatiers across Calgary create a special hot chocolate for the month and compete for YYC's best, with part of every cup sold going to Calgary Meals on Wheels.\n\nThe festival is organized by Calgary Meals on Wheels. The participating-location map for 2027 is posted on yychotchocolate.com before the festival starts.",
+      "categories": [
+        "food",
+        "festival"
+      ],
+      "tags": [
+        "hot chocolate",
+        "food festival",
+        "charity",
+        "cafes",
+        "february",
+        "date night"
+      ],
+      "sources": [
+        {
+          "name": "YYC Hot Chocolate Fest (Calgary Meals on Wheels)",
+          "url": "https://yychotchocolate.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T20:00:00.000Z"
+        }
+      ],
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T20:00:00.000Z",
+      "fetchedAt": "2026-12-28T20:00:00.000Z",
+      "updatedAt": "2026-12-28T20:00:00.000Z",
+      "sourceId": "yyc-hot-chocolate-fest",
+      "sourceRecordId": "yyc-hot-chocolate-fest-2027",
+      "address": "Calgary, AB",
+      "venue": "Participating cafés and restaurants across Calgary",
+      "start": "2027-02-01T00:00:00-06:00",
+      "end": "2027-03-01T00:00:00-06:00",
+      "schedulePrecision": "date",
+      "timezone": "America/Edmonton",
+      "pricing": "paid",
+      "organizer": "Calgary Meals on Wheels",
+      "cancelled": false
+    },
+    {
+      "id": "324513f699977243b427fc43bea0",
+      "kind": "event",
+      "slug": "the-wedding-fair-calgary-2027-324513",
+      "title": "The Wedding Fair Calgary 2027",
+      "summary": "Alberta's long-running bridal show takes over the BMO Centre on Sunday, January 31, 2027, with vendors, planning advice and two fashion shows.",
+      "description": "The Wedding Fair, billed as Alberta's largest wedding expo for over 30 years, returns to the BMO Centre at Stampede Park on Sunday, January 31, 2027. Meet a curated selection of wedding vendors, see the season's trends and get planning advice in one day.\n\nShow hours are 10 a.m. to 5 p.m., with fashion shows at noon and 3 p.m. Tickets are sold on the fair's Calgary page.",
+      "categories": [
+        "shopping",
+        "community"
+      ],
+      "tags": [
+        "wedding",
+        "bridal show",
+        "expo",
+        "engaged couples"
+      ],
+      "sources": [
+        {
+          "name": "The Wedding Fair",
+          "url": "https://theweddingfair.ca/calgary/what-is-the-weddingfair",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T20:00:00.000Z"
+        }
+      ],
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T20:00:00.000Z",
+      "fetchedAt": "2026-12-28T20:00:00.000Z",
+      "updatedAt": "2026-12-28T20:00:00.000Z",
+      "sourceId": "the-wedding-fair",
+      "sourceRecordId": "wedding-fair-calgary-2027",
+      "neighbourhood": "Beltline",
+      "address": "20 Roundup Way SE, Calgary, AB T2G 2W1",
+      "venue": "BMO Centre, Stampede Park",
+      "start": "2027-01-31T10:00:00-06:00",
+      "end": "2027-01-31T17:00:00-06:00",
+      "timezone": "America/Edmonton",
+      "pricing": "paid",
+      "tickets": "https://www.theweddingfair.ca/calgary/tickets",
+      "organizer": "The Wedding Fair",
+      "cancelled": false
+    },
+    {
+      "id": "39e69384bf399719b89743c54f0e",
+      "kind": "event",
+      "slug": "mecha-mayhem-2027-robotics-competition-39e693",
+      "title": "Mecha Mayhem 2027 Robotics Competition",
+      "summary": "Canada's largest VEX robotics event fills the BMO Centre, February 12 to 14, 2027: student teams from around the world battle robots over Family Day weekend.",
+      "description": "Mecha Mayhem, Canada's largest VEX Robotics signature event, returns to the BMO Centre at Stampede Park from February 12 to 14, 2027. Student teams from across Canada and abroad compete in fast-paced robot matches, with livestreams and results posted by the organizers.\n\nIt falls on the Family Day long weekend, so it's a good drop-in for families with kids into science and engineering. Check mechamayhem.ca for the schedule and spectator details.",
+      "categories": [
+        "family",
+        "education"
+      ],
+      "tags": [
+        "robotics",
+        "stem",
+        "family day",
+        "kids",
+        "competition"
+      ],
+      "sources": [
+        {
+          "name": "Mecha Mayhem (Western Mechatronics)",
+          "url": "https://www.mechamayhem.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T20:00:00.000Z"
+        }
+      ],
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T20:00:00.000Z",
+      "fetchedAt": "2026-12-28T20:00:00.000Z",
+      "updatedAt": "2026-12-28T20:00:00.000Z",
+      "sourceId": "mecha-mayhem",
+      "sourceRecordId": "mecha-mayhem-2027",
+      "neighbourhood": "Beltline",
+      "address": "20 Roundup Way SE, Calgary, AB T2G 2W1",
+      "venue": "BMO Centre, Stampede Park",
+      "start": "2027-02-12T00:00:00-06:00",
+      "end": "2027-02-15T00:00:00-06:00",
+      "schedulePrecision": "date",
+      "timezone": "America/Edmonton",
+      "pricing": "unknown",
+      "organizer": "Western Mechatronics",
+      "cancelled": false
+    },
+    {
+      "id": "b9b31835637f24c8d6197357ec90",
+      "kind": "event",
+      "slug": "moonpay-x-games-calgary-2027-b9b318",
+      "title": "MoonPay X Games Calgary 2027",
+      "summary": "Canada's first X Games: the world's top skiers and snowboarders compete at WinSport's Canada Olympic Park, February 19 to 21, 2027, with Steve Aoki and Levity on stage.",
+      "description": "X Games comes to Canada for the first time. MoonPay X Games Calgary 2027 runs February 19 to 21 at WinSport's Canada Olympic Park, with three days of ski and snowboard competition in Superpipe, Big Air, Slopestyle and Knuckle Huck as part of the new X Games League winter season.\n\nThe weekend also has live music and a festival village: Levity performs Friday night and Steve Aoki takes the stage Saturday night. The venue is cashless. Tickets and the full FAQ are on xgames.com and winsport.ca.",
+      "categories": [
+        "sports",
+        "outdoor",
+        "music",
+        "festival"
+      ],
+      "tags": [
+        "x games",
+        "snowboarding",
+        "skiing",
+        "winsport",
+        "steve aoki",
+        "big air"
+      ],
+      "sources": [
+        {
+          "name": "WinSport — X Games Calgary",
+          "url": "https://www.winsport.ca/upcoming-events/events/2027-x-games-calgary/",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T20:00:00.000Z"
+        }
+      ],
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T20:00:00.000Z",
+      "fetchedAt": "2026-12-28T20:00:00.000Z",
+      "updatedAt": "2026-12-28T20:00:00.000Z",
+      "sourceId": "winsport-x-games-2027",
+      "sourceRecordId": "x-games-calgary-2027",
+      "neighbourhood": "Canada Olympic Park",
+      "address": "88 Canada Olympic Road SW, Calgary, AB",
+      "venue": "WinSport's Canada Olympic Park",
+      "start": "2027-02-19T00:00:00-06:00",
+      "end": "2027-02-22T00:00:00-06:00",
+      "schedulePrecision": "date",
+      "timezone": "America/Edmonton",
+      "pricing": "paid",
+      "organizer": "X Games",
+      "cancelled": false
+    },
+    {
+      "id": "651e5122b89f236edc6c0bc34613",
+      "kind": "event",
+      "slug": "calgary-boat-outdoors-show-2027-651e51",
+      "title": "Calgary Boat & Outdoors Show 2027",
+      "summary": "Boats, hunting, fishing and powersports under one roof at the BMO Centre, February 19 to 21, 2027.",
+      "description": "The Calgary Boat & Outdoors Show returns to the BMO Centre at Stampede Park, February 19 to 21, 2027, with boats and marine gear, hunting, fishing, camping and powersports exhibitors and show specials.\n\nHours: Friday noon to 8 p.m., Saturday 10 a.m. to 6 p.m., Sunday 10 a.m. to 4 p.m. General admission is $14 online in advance or $16 at the box office, seniors $11 online, and children 12 and under get in free. The show also lists free-admission days for educators, veterans, military and frontline workers with ID; check the show page for details.",
+      "categories": [
+        "outdoor",
+        "shopping",
+        "family"
+      ],
+      "tags": [
+        "boat show",
+        "fishing",
+        "hunting",
+        "camping",
+        "powersports",
+        "expo"
+      ],
+      "sources": [
+        {
+          "name": "Calgary Boat & Outdoors Show",
+          "url": "https://www.calgaryboatandoutdoorshow.ca/attendee-info/show-info",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T20:00:00.000Z"
+        }
+      ],
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T20:00:00.000Z",
+      "fetchedAt": "2026-12-28T20:00:00.000Z",
+      "updatedAt": "2026-12-28T20:00:00.000Z",
+      "sourceId": "calgary-boat-outdoors-show",
+      "sourceRecordId": "calgary-boat-outdoors-show-2027",
+      "neighbourhood": "Beltline",
+      "address": "20 Roundup Way SE, Calgary, AB T2G 2W1",
+      "venue": "BMO Centre, Stampede Park",
+      "start": "2027-02-19T00:00:00-06:00",
+      "end": "2027-02-22T00:00:00-06:00",
+      "schedulePrecision": "date",
+      "timezone": "America/Edmonton",
+      "pricing": "paid",
+      "priceRange": [
+        0,
+        16
+      ],
+      "organizer": "Calgary Boat & Outdoors Show",
+      "cancelled": false
+    },
+    {
+      "id": "31caea33badbcba3727601f5da25",
+      "kind": "event",
+      "slug": "calgary-home-garden-show-2027-31caea",
+      "title": "Calgary Home + Garden Show 2027",
+      "summary": "Meet hundreds of home improvement and garden pros at the BMO Centre, February 25 to 28, 2027, with stage talks and show specials.",
+      "description": "The Calgary Home + Garden Show returns to the BMO Centre at Stampede Park, February 25 to 28, 2027. Compare kitchen, bath, renovation, landscaping and garden companies face to face, catch the Home + Garden Stage talks and shop show specials.\n\nHours: Thursday and Friday noon to 8 p.m., Saturday 10 a.m. to 8 p.m., Sunday 10 a.m. to 6 p.m. Online early-bird tickets are discounted until February 24 (seniors 60+ $9), children 12 and under are free, and every ticket is good for any one day. Use the Hall E entrance for the box office.",
+      "categories": [
+        "shopping",
+        "community"
+      ],
+      "tags": [
+        "home show",
+        "renovation",
+        "garden",
+        "expo",
+        "spring"
+      ],
+      "sources": [
+        {
+          "name": "Calgary Home + Garden Show",
+          "url": "https://www.calgaryhgs.com/show-info/",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T20:00:00.000Z"
+        }
+      ],
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T20:00:00.000Z",
+      "fetchedAt": "2026-12-28T20:00:00.000Z",
+      "updatedAt": "2026-12-28T20:00:00.000Z",
+      "sourceId": "calgary-home-garden-show",
+      "sourceRecordId": "calgary-home-garden-show-2027",
+      "neighbourhood": "Beltline",
+      "address": "20 Roundup Way SE, Calgary, AB T2G 2W1",
+      "venue": "BMO Centre, Stampede Park",
+      "start": "2027-02-25T00:00:00-06:00",
+      "end": "2027-03-01T00:00:00-06:00",
+      "schedulePrecision": "date",
+      "timezone": "America/Edmonton",
+      "pricing": "paid",
+      "organizer": "Calgary Home + Garden Show",
+      "cancelled": false
+    },
+    {
+      "id": "7e4d321913cacbec0ae495984869",
+      "kind": "event",
+      "slug": "skijordue-2027-7e4d32",
+      "title": "SkijorDue 2027",
+      "summary": "Horses, skiers and cheese: Skijor Canada's two-day skijoring show and fromage fest at The Confluence, February 27 and 28, 2027.",
+      "description": "SkijorDue 2027, billed by Skijor Canada as the Greatest Show On Snow, is a two-day skijoring show and fromage fest in downtown Calgary at The Confluence Historic Site & Parkland on February 27 and 28, 2027. Riders on horseback tow skiers through a jump course at speed, with trick riding, stunt sliding, performances and cheese.\n\nTickets are on Showpass; check Skijor Canada's event page for the day's schedule.",
+      "categories": [
+        "sports",
+        "outdoor",
+        "food",
+        "festival"
+      ],
+      "tags": [
+        "skijoring",
+        "horses",
+        "winter",
+        "cheese",
+        "western"
+      ],
+      "sources": [
+        {
+          "name": "Skijor Canada",
+          "url": "https://www.skijorcanada.com/events/skijordue-27/",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T20:00:00.000Z"
+        }
+      ],
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T20:00:00.000Z",
+      "fetchedAt": "2026-12-28T20:00:00.000Z",
+      "updatedAt": "2026-12-28T20:00:00.000Z",
+      "sourceId": "skijor-canada",
+      "sourceRecordId": "skijordue-2027",
+      "neighbourhood": "Inglewood",
+      "address": "750 9 Avenue SE, Calgary, AB",
+      "venue": "The Confluence Historic Site & Parkland",
+      "start": "2027-02-27T00:00:00-06:00",
+      "end": "2027-03-01T00:00:00-06:00",
+      "schedulePrecision": "date",
+      "timezone": "America/Edmonton",
+      "pricing": "paid",
+      "tickets": "https://www.showpass.com/skijordue-2027-2/",
+      "organizer": "Skijor Canada",
+      "cancelled": false
+    },
+    {
+      "id": "4463685c77ece168efd42766e2b7",
+      "kind": "event",
+      "slug": "calgary-international-auto-and-truck-show-2027-446368",
+      "title": "Calgary International Auto and Truck Show 2027",
+      "summary": "The new 2027 cars, trucks and EVs fill the BMO Centre, March 11 to 14, 2027.",
+      "description": "The Calgary International Auto and Truck Show returns to the BMO Centre at Stampede Park, March 11 to 14, 2027. Domestic, import and exotic cars and trucks fill the show floor, with the show's EV Ride and Drive, special events and giveaways.\n\nOpening day, Thursday March 11, runs 10 a.m. to 9 p.m.; hours for the rest of the weekend and tickets are on autoshowcalgary.com.",
+      "categories": [
+        "shopping",
+        "family"
+      ],
+      "tags": [
+        "auto show",
+        "cars",
+        "trucks",
+        "electric vehicles",
+        "expo"
+      ],
+      "sources": [
+        {
+          "name": "Calgary International Auto and Truck Show",
+          "url": "https://autoshowcalgary.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T20:00:00.000Z"
+        }
+      ],
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T20:00:00.000Z",
+      "fetchedAt": "2026-12-28T20:00:00.000Z",
+      "updatedAt": "2026-12-28T20:00:00.000Z",
+      "sourceId": "calgary-auto-show",
+      "sourceRecordId": "calgary-auto-show-2027",
+      "neighbourhood": "Beltline",
+      "address": "20 Roundup Way SE, Calgary, AB T2G 2W1",
+      "venue": "BMO Centre, Stampede Park",
+      "start": "2027-03-11T00:00:00-06:00",
+      "end": "2027-03-15T00:00:00-06:00",
+      "schedulePrecision": "date",
+      "timezone": "America/Edmonton",
+      "pricing": "paid",
+      "organizer": "Calgary International Auto and Truck Show",
+      "cancelled": false
+    },
+    {
+      "id": "742124ca35bb26424d2349ef6e3f",
+      "kind": "event",
+      "slug": "yyc-food-drink-experience-2027-742124",
+      "title": "YYC Food & Drink Experience 2027",
+      "summary": "Calgary's 17-day restaurant festival: prix fixe menus at chef-led restaurants plus signature events, March 12 to 28, 2027.",
+      "description": "YYC Food & Drink Experience, Calgary's premier culinary festival, runs March 12 to 28, 2027. Dozens of chef-led restaurants offer value multi-course prix fixe menus, alongside curated signature events with chefs, sommeliers, bartenders and local producers.\n\nParticipating restaurants, menus and event tickets are posted on yycexp.com closer to the festival.",
+      "categories": [
+        "food",
+        "festival"
+      ],
+      "tags": [
+        "restaurant week",
+        "prix fixe",
+        "food festival",
+        "date night"
+      ],
+      "sources": [
+        {
+          "name": "Tourism Calgary — festival guide",
+          "url": "https://www.visitcalgary.com/things-to-do/arts-and-culture/yyc-food-drink-experience",
+          "kind": "editorial",
+          "retrievedAt": "2026-12-28T20:00:00.000Z"
+        }
+      ],
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T20:00:00.000Z",
+      "fetchedAt": "2026-12-28T20:00:00.000Z",
+      "updatedAt": "2026-12-28T20:00:00.000Z",
+      "sourceId": "visit-calgary-festivals-2027",
+      "sourceRecordId": "yyc-food-drink-experience-2027",
+      "address": "Calgary, AB",
+      "venue": "Restaurants across Calgary",
+      "start": "2027-03-12T00:00:00-06:00",
+      "end": "2027-03-29T00:00:00-06:00",
+      "schedulePrecision": "date",
+      "timezone": "America/Edmonton",
+      "pricing": "paid",
+      "tickets": "https://www.yycexp.com/",
+      "organizer": "YYC Food & Drink Experience",
+      "cancelled": false
+    },
+    {
+      "id": "9ec697d0e45def25108bc4e8816c",
+      "kind": "event",
+      "slug": "calgary-international-salsa-congress-2027-9ec697",
+      "title": "Calgary International Salsa Congress 2027",
+      "summary": "Five days of salsa, bachata and kizomba workshops, showcases and late-night socials with world-class dancers, April 1 to 5, 2027.",
+      "description": "The Calgary International Salsa Congress welcomes top salsa and bachata performers from around the world, April 1 to 5, 2027, for workshops, competitions, theatre-style performances and social dancing to salsa, bachata and kizomba.\n\nIt kicks off Thursday, April 1 with a warm-up party at the Hyatt Regency Calgary (Thomsons Restaurant, 9 p.m. to 2 a.m., $20, not included in passes). Passes and the full schedule are on the congress site; beginners can join the social nights.",
+      "categories": [
+        "arts",
+        "music",
+        "nightlife"
+      ],
+      "tags": [
+        "salsa",
+        "bachata",
+        "latin dance",
+        "dance festival",
+        "date night"
+      ],
+      "sources": [
+        {
+          "name": "Calgary International Salsa Congress (Alberta Dancesport Events)",
+          "url": "https://danceevent.ca/cisc/home",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T20:00:00.000Z"
+        }
+      ],
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T20:00:00.000Z",
+      "fetchedAt": "2026-12-28T20:00:00.000Z",
+      "updatedAt": "2026-12-28T20:00:00.000Z",
+      "sourceId": "calgary-salsa-congress",
+      "sourceRecordId": "calgary-salsa-congress-2027",
+      "neighbourhood": "Downtown",
+      "address": "700 Centre Street SE, Calgary, AB",
+      "venue": "Hyatt Regency Calgary",
+      "start": "2027-04-01T00:00:00-06:00",
+      "end": "2027-04-06T00:00:00-06:00",
+      "schedulePrecision": "date",
+      "timezone": "America/Edmonton",
+      "pricing": "paid",
+      "organizer": "Alberta Dancesport Events",
+      "cancelled": false
+    },
+    {
+      "id": "db95de77abe9ee4eca07ef0776d3",
+      "kind": "event",
+      "slug": "calgary-outdoor-adventure-travel-show-2027-db95de",
+      "title": "Calgary Outdoor Adventure & Travel Show 2027",
+      "summary": "Over 200 exhibitors of camping, paddling and outdoor gear plus adventure travel, with 40+ talks, at the BMO Centre April 3 and 4, 2027.",
+      "description": "The Outdoor Adventure & Travel Show, billed as Alberta's largest showcase of outdoor gear and adventure travel, comes to the BMO Centre (Halls E and F) at Stampede Park on April 3 and 4, 2027.\n\nExpect over 200 exhibitors with camping gear, paddle sports, outdoor clothing, scuba and adventure travel destinations, plus more than 40 presentations to help plan your next trip. Tickets are on Showpass.",
+      "categories": [
+        "outdoor",
+        "shopping"
+      ],
+      "tags": [
+        "outdoor show",
+        "camping",
+        "travel",
+        "paddling",
+        "expo"
+      ],
+      "sources": [
+        {
+          "name": "The Outdoor Adventure & Travel Show — Calgary",
+          "url": "https://outdooradventureshow.ca/calgary-visitor",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T20:00:00.000Z"
+        }
+      ],
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T20:00:00.000Z",
+      "fetchedAt": "2026-12-28T20:00:00.000Z",
+      "updatedAt": "2026-12-28T20:00:00.000Z",
+      "sourceId": "outdoor-adventure-show-calgary",
+      "sourceRecordId": "outdoor-adventure-show-2027",
+      "neighbourhood": "Beltline",
+      "address": "20 Roundup Way SE, Calgary, AB T2G 2W1",
+      "venue": "BMO Centre, Stampede Park (Halls E & F)",
+      "start": "2027-04-03T00:00:00-06:00",
+      "end": "2027-04-05T00:00:00-06:00",
+      "schedulePrecision": "date",
+      "timezone": "America/Edmonton",
+      "pricing": "paid",
+      "tickets": "https://www.showpass.com/calgary-outdoor-adventure-and-travel-show-2027/",
+      "organizer": "The Outdoor Adventure & Travel Show",
+      "cancelled": false
+    },
+    {
+      "id": "b2062b6635a2bccb572ef885584f",
+      "kind": "event",
+      "slug": "calgary-expo-2027-b2062b",
+      "title": "Calgary Expo 2027",
+      "summary": "Calgary's biggest pop culture convention: celebrity guests, comics, anime, gaming and cosplay at Stampede Park, April 22 to 25, 2027.",
+      "description": "Calgary Comics & Entertainment Expo returns to Stampede Park, April 22 to 25, 2027, with celebrity guests, photo ops and autographs, comic creators, anime, gaming, cosplay and a huge exhibitor floor, plus the Parade of Wonders, billed as Canada's largest cosplay parade.\n\nOpening night is Thursday, April 22, 4 to 9 p.m.; the rest of the schedule, guests and tickets are on calgaryexpo.com.",
+      "categories": [
+        "festival",
+        "arts",
+        "family"
+      ],
+      "tags": [
+        "calgary expo",
+        "comic con",
+        "cosplay",
+        "anime",
+        "gaming"
+      ],
+      "sources": [
+        {
+          "name": "Calgary Expo (Fan Expo HQ)",
+          "url": "https://www.calgaryexpo.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T20:00:00.000Z"
+        }
+      ],
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T20:00:00.000Z",
+      "fetchedAt": "2026-12-28T20:00:00.000Z",
+      "updatedAt": "2026-12-28T20:00:00.000Z",
+      "sourceId": "calgary-expo-2027",
+      "sourceRecordId": "calgary-expo-2027",
+      "neighbourhood": "Beltline",
+      "address": "20 Roundup Way SE, Calgary, AB T2G 2W1",
+      "venue": "BMO Centre, Stampede Park",
+      "start": "2027-04-22T00:00:00-06:00",
+      "end": "2027-04-26T00:00:00-06:00",
+      "schedulePrecision": "date",
+      "timezone": "America/Edmonton",
+      "pricing": "paid",
+      "organizer": "Calgary Expo",
+      "cancelled": false,
+      "organizerEntityId": "biz-calgary-expo"
+    },
+    {
+      "id": "3fab1550d69a282ab2ba854a3350",
+      "kind": "event",
+      "slug": "calgary-international-beerfest-2027-3fab15",
+      "title": "Calgary International Beerfest 2027",
+      "summary": "Canada's largest beer festival returns to the BMO Centre, May 7 and 8, 2027. 18+.",
+      "description": "Calgary International Beerfest, billed as Canada's largest beer festival, takes over the BMO Centre at Stampede Park on May 7 and 8, 2027, with hundreds of beers, ciders and spirits, food vendors, seminars and a Saturday after-party.\n\nFriday VIP doors open at 5 p.m. and general admission at 5:30 p.m. The vendor list and full schedule are posted on calgarybeerfest.com. This is an 18+ event.",
+      "categories": [
+        "food",
+        "festival",
+        "nightlife"
+      ],
+      "tags": [
+        "beer",
+        "craft beer",
+        "18+",
+        "tasting"
+      ],
+      "sources": [
+        {
+          "name": "Calgary International Beerfest",
+          "url": "https://calgarybeerfest.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T20:00:00.000Z"
+        }
+      ],
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T20:00:00.000Z",
+      "fetchedAt": "2026-12-28T20:00:00.000Z",
+      "updatedAt": "2026-12-28T20:00:00.000Z",
+      "sourceId": "calgary-beerfest",
+      "sourceRecordId": "calgary-beerfest-2027",
+      "neighbourhood": "Beltline",
+      "address": "20 Roundup Way SE, Calgary, AB T2G 2W1",
+      "venue": "BMO Centre, Stampede Park",
+      "start": "2027-05-07T00:00:00-06:00",
+      "end": "2027-05-09T00:00:00-06:00",
+      "schedulePrecision": "date",
+      "timezone": "America/Edmonton",
+      "pricing": "paid",
+      "organizer": "Calgary International Beerfest",
+      "cancelled": false
+    },
+    {
+      "id": "7afaf3a37d7ffe83a5a82b13363b",
+      "kind": "event",
+      "slug": "inglewood-night-market-x-taste-of-calgary-food-truck-edition-7afaf3",
+      "title": "Inglewood Night Market x Taste of Calgary: Food Truck Edition",
+      "summary": "Food trucks plus the Inglewood Night Market's makers in the Crossroads Market parking lot, Saturday May 22, 2027, 2 to 9 p.m.",
+      "description": "Two summer favourites team up again: on Saturday, May 22, 2027, from 2 to 9 p.m., Taste of Calgary takes over the Crossroads Market parking lot with a lineup of food trucks, alongside Inglewood Night Market vendors.\n\nThe Inglewood Night Market's six 2027 outdoor markets in Inglewood are on Fridays May 7, June 11, July 9, August 13, September 3 and September 10.",
+      "categories": [
+        "food",
+        "markets"
+      ],
+      "tags": [
+        "food trucks",
+        "night market",
+        "taste of calgary",
+        "local makers"
+      ],
+      "sources": [
+        {
+          "name": "Inglewood Night Market",
+          "url": "https://www.inglewoodnightmarket.ca/pages/2027-inglewood-night-markets",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T20:00:00.000Z"
+        }
+      ],
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T20:00:00.000Z",
+      "fetchedAt": "2026-12-28T20:00:00.000Z",
+      "updatedAt": "2026-12-28T20:00:00.000Z",
+      "sourceId": "inglewood-night-market-2027",
+      "sourceRecordId": "inglewood-night-market-taste-food-truck-2027",
+      "neighbourhood": "Ogden",
+      "address": "1235 26 Avenue SE, Calgary, AB T2G 1R7",
+      "venue": "Crossroads Market parking lot",
+      "start": "2027-05-22T14:00:00-06:00",
+      "end": "2027-05-22T21:00:00-06:00",
+      "timezone": "America/Edmonton",
+      "pricing": "unknown",
+      "organizer": "Inglewood Night Market",
+      "cancelled": false,
+      "organizerEntityId": "biz-inglewood-night-market"
+    },
+    {
+      "id": "414422875873a56161237753a947",
+      "kind": "event",
+      "slug": "beneva-calgary-marathon-race-weekend-2027-414422",
+      "title": "Beneva Calgary Marathon Race Weekend 2027",
+      "summary": "Calgary's big race weekend: 5K and 10K on Saturday May 29, marathon and half marathon on Sunday May 30, 2027.",
+      "description": "The Beneva Calgary Marathon race weekend runs May 29 and 30, 2027 and welcomes first-timers, long-time runners, walkers and adaptive athletes. The 10K starts Saturday, May 29 at 6:45 a.m. along with the Saturday short races; the 42.2 km marathon and 21.1 km half marathon start Sunday, May 30 at 6:45 a.m.\n\nRegistration, course maps and start-line details are on calgarymarathon.com. Spectators: expect road closures along the course on race mornings.",
+      "categories": [
+        "sports",
+        "outdoor",
+        "community"
+      ],
+      "tags": [
+        "marathon",
+        "running",
+        "half marathon",
+        "10k",
+        "road closures"
+      ],
+      "sources": [
+        {
+          "name": "Beneva Calgary Marathon",
+          "url": "https://calgarymarathon.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T20:00:00.000Z"
+        }
+      ],
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T20:00:00.000Z",
+      "fetchedAt": "2026-12-28T20:00:00.000Z",
+      "updatedAt": "2026-12-28T20:00:00.000Z",
+      "sourceId": "calgary-marathon",
+      "sourceRecordId": "calgary-marathon-2027",
+      "address": "Calgary, AB",
+      "venue": "Calgary Marathon course",
+      "start": "2027-05-29T00:00:00-06:00",
+      "end": "2027-05-31T00:00:00-06:00",
+      "schedulePrecision": "date",
+      "timezone": "America/Edmonton",
+      "pricing": "paid",
+      "organizer": "Beneva Calgary Marathon",
+      "cancelled": false
+    },
+    {
+      "id": "a09d373f734173b0f0deb8082125",
+      "kind": "event",
+      "slug": "4th-street-lilac-festival-2027-a09d37",
+      "title": "4th Street Lilac Festival 2027",
+      "summary": "Calgary's biggest free street party kicks off summer on Sunday, June 6, 2027, along 4th Street SW.",
+      "description": "The 4th Street Lilac Festival, the start of Calgary's festival season, takes over 4th Street SW from 12th Avenue to Elbow Drive on Sunday, June 6, 2027, 10 a.m. to 6 p.m. It's free and all ages.\n\nThe festival society describes sixteen blocks of music on six stages with over 70 performances, plus food, makers and patios, drawing 100,000+ Calgarians. Expect 4th Street to be closed to traffic for the day.",
+      "categories": [
+        "festival",
+        "music",
+        "family",
+        "outdoor"
+      ],
+      "tags": [
+        "lilac festival",
+        "street festival",
+        "free",
+        "mission",
+        "live music"
+      ],
+      "sources": [
+        {
+          "name": "4th Street Lilac Festival",
+          "url": "https://lilacfestival.net/",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T20:00:00.000Z"
+        }
+      ],
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T20:00:00.000Z",
+      "fetchedAt": "2026-12-28T20:00:00.000Z",
+      "updatedAt": "2026-12-28T20:00:00.000Z",
+      "sourceId": "lilac-festival",
+      "sourceRecordId": "lilac-festival-2027",
+      "neighbourhood": "Mission",
+      "address": "4 Street SW, Calgary, AB",
+      "venue": "4th Street SW (12 Avenue to Elbow Drive)",
+      "start": "2027-06-06T10:00:00-06:00",
+      "end": "2027-06-06T18:00:00-06:00",
+      "timezone": "America/Edmonton",
+      "pricing": "free",
+      "organizer": "4th Street Festival Society",
+      "cancelled": false
+    },
+    {
+      "id": "48f7f8142c58867b1deafc57d688",
+      "kind": "event",
+      "slug": "calgary-stampede-2027-48f7f8",
+      "title": "Calgary Stampede 2027",
+      "summary": "The Greatest Outdoor Show on Earth runs July 9 to 18, 2027 at Stampede Park, with Mumford & Sons, Greta Van Fleet and Megan Moroney in the concert series.",
+      "description": "The 2027 Calgary Stampede runs July 9 to 18 at Stampede Park: the rodeo, chuckwagon races, the midway, Indigenous culture at Elbow River Camp, agriculture showcases, the Evening Show and live music all over the grounds.\n\nThe 2027 Stampede Concert Series at the Scotiabank Saddledome already lists Greta Van Fleet (Thursday, July 8), Mumford & Sons (Monday, July 12) and Megan Moroney (Tuesday, July 13). Rodeo, Evening Show and park tickets are on calgarystampede.com.",
+      "categories": [
+        "festival",
+        "family",
+        "music",
+        "sports"
+      ],
+      "tags": [
+        "stampede",
+        "rodeo",
+        "chuckwagon",
+        "midway",
+        "concerts"
+      ],
+      "sources": [
+        {
+          "name": "Calgary Stampede",
+          "url": "https://www.calgarystampede.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T20:00:00.000Z"
+        }
+      ],
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T20:00:00.000Z",
+      "fetchedAt": "2026-12-28T20:00:00.000Z",
+      "updatedAt": "2026-12-28T20:00:00.000Z",
+      "sourceId": "calgary-stampede",
+      "sourceRecordId": "calgary-stampede-2027",
+      "neighbourhood": "Beltline",
+      "address": "1410 Olympic Way SE, Calgary, AB",
+      "venue": "Stampede Park",
+      "start": "2027-07-09T00:00:00-06:00",
+      "end": "2027-07-19T00:00:00-06:00",
+      "schedulePrecision": "date",
+      "timezone": "America/Edmonton",
+      "pricing": "paid",
+      "organizer": "Calgary Stampede",
+      "cancelled": false
+    },
+    {
+      "id": "514e1432af8a5a4ae20800328d15",
+      "kind": "event",
+      "slug": "cowboys-music-festival-2027-514e14",
+      "title": "Cowboys Music Festival 2027",
+      "summary": "Cowboys' 11-day Stampede-time music festival runs July 8 to 18, 2027. Tickets and VIP suites are on sale.",
+      "description": "Cowboys Music Festival, billed as Canada's most legendary 11-day music festival, runs July 8 to 18, 2027 during the Calgary Stampede, at Cowboys Park beside Stampede Park.\n\nTickets and VIP suites are on sale now; the lineup is announced on cowboysmusicfestival.com. 18+.",
+      "categories": [
+        "music",
+        "festival",
+        "nightlife"
+      ],
+      "tags": [
+        "cowboys",
+        "stampede",
+        "country music",
+        "edm",
+        "18+"
+      ],
+      "sources": [
+        {
+          "name": "Cowboys Music Festival",
+          "url": "https://www.cowboysmusicfestival.com/home/",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T20:00:00.000Z"
+        }
+      ],
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T20:00:00.000Z",
+      "fetchedAt": "2026-12-28T20:00:00.000Z",
+      "updatedAt": "2026-12-28T20:00:00.000Z",
+      "sourceId": "cowboys-music-festival",
+      "sourceRecordId": "cowboys-music-festival-2027",
+      "address": "1220 9 Avenue SW, Calgary, AB",
+      "venue": "Cowboys Park",
+      "start": "2027-07-08T00:00:00-06:00",
+      "end": "2027-07-19T00:00:00-06:00",
+      "schedulePrecision": "date",
+      "timezone": "America/Edmonton",
+      "pricing": "paid",
+      "organizer": "Cowboys Music Festival",
+      "cancelled": false
+    },
+    {
+      "id": "5aee9af689ebb0a968124b24096d",
+      "kind": "event",
+      "slug": "taste-of-calgary-2027-5aee9a",
+      "title": "Taste of Calgary 2027",
+      "summary": "Calgary's summer food festival: sample-size dishes from local restaurants for $1 tickets, July 29 to August 2, 2027 at Cowboys Park.",
+      "description": "Taste of Calgary returns July 29 to August 2, 2027, with sample-size dishes from a mix of local restaurants and beverage companies, plus music. Admission is free; sample tickets are $1 each, with dishes from 2 to 8 tickets.\n\nHours are 11 a.m. to 10 p.m. daily, except the holiday Monday (August 2), 11 a.m. to 8 p.m. The festival is at Cowboys Park (formerly Shaw Millennium Park), 1220 9 Avenue SW. Leashed pets are allowed.",
+      "categories": [
+        "food",
+        "festival",
+        "outdoor",
+        "family"
+      ],
+      "tags": [
+        "food festival",
+        "summer",
+        "free admission",
+        "restaurants",
+        "heritage day"
+      ],
+      "sources": [
+        {
+          "name": "Taste of Calgary",
+          "url": "https://tasteofcalgary.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T20:00:00.000Z"
+        }
+      ],
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T20:00:00.000Z",
+      "fetchedAt": "2026-12-28T20:00:00.000Z",
+      "updatedAt": "2026-12-28T20:00:00.000Z",
+      "sourceId": "taste-of-calgary",
+      "sourceRecordId": "taste-of-calgary-2027",
+      "address": "1220 9 Avenue SW, Calgary, AB",
+      "venue": "Cowboys Park",
+      "start": "2027-07-29T00:00:00-06:00",
+      "end": "2027-08-03T00:00:00-06:00",
+      "schedulePrecision": "date",
+      "timezone": "America/Edmonton",
+      "pricing": "free",
+      "organizer": "Taste of Calgary",
+      "cancelled": false,
+      "organizerEntityId": "biz-taste-of-calgary"
+    },
+    {
+      "id": "9e151d92493b3fc6e48a8b1eabb3",
+      "kind": "event",
+      "slug": "brewery-the-beast-calgary-2027-9e151d",
+      "title": "Brewery & the Beast Calgary 2027",
+      "summary": "Fire-kissed meats from top Alberta chefs, craft drinks and live music at The Confluence, Sunday August 22, 2027.",
+      "description": "Brewery & the Beast brings chefs and restaurants from Calgary, Banff, Edmonton and beyond together for a grazing-style festival of responsibly sourced meats, craft beer, cocktails, wine and live music at The Confluence on Sunday, August 22, 2027.\n\nMain event 2 to 5 p.m.; VIP experience 1 to 5 p.m. 2027 tickets are announced through the festival newsletter and Showpass. The festival funds SAIT student scholarships.",
+      "categories": [
+        "food",
+        "festival",
+        "outdoor"
+      ],
+      "tags": [
+        "food festival",
+        "bbq",
+        "craft beer",
+        "chefs",
+        "18+"
+      ],
+      "sources": [
+        {
+          "name": "Brewery & the Beast",
+          "url": "https://www.breweryandthebeast.com/calgary",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T20:00:00.000Z"
+        }
+      ],
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T20:00:00.000Z",
+      "fetchedAt": "2026-12-28T20:00:00.000Z",
+      "updatedAt": "2026-12-28T20:00:00.000Z",
+      "sourceId": "brewery-and-the-beast",
+      "sourceRecordId": "brewery-and-the-beast-calgary-2027",
+      "neighbourhood": "Inglewood",
+      "address": "750 9 Avenue SE, Calgary, AB",
+      "venue": "The Confluence Historic Site & Parkland",
+      "start": "2027-08-22T14:00:00-06:00",
+      "end": "2027-08-22T17:00:00-06:00",
+      "timezone": "America/Edmonton",
+      "pricing": "paid",
+      "tickets": "https://www.showpass.com/brewery-the-beast-calgary-2027-main-event/",
+      "organizer": "Brewery & the Beast",
+      "cancelled": false
+    },
+    {
+      "id": "bc9f7f9cdefdfc68ab6192da0d23",
+      "kind": "event",
+      "slug": "globalfest-2027-25th-anniversary-bc9f7f",
+      "title": "GlobalFest 2027: 25th Anniversary",
+      "summary": "Four nights of world culture, food, music, fireworks and Alberta's largest drone show at Spruce Meadows, August 26 to 29, 2027. $25 for 25 years.",
+      "description": "GlobalFest celebrates 25 years with four nights of culture, global flavours, live music, fireworks and Alberta's largest drone show at Spruce Meadows, August 26 to 29, 2027.\n\nFor the anniversary, tickets are $25 plus GST and the festival says they are extremely limited. Tickets are sold through globalfest.ca (Showpass).",
+      "categories": [
+        "festival",
+        "family",
+        "music"
+      ],
+      "tags": [
+        "fireworks",
+        "drone show",
+        "multicultural",
+        "spruce meadows"
+      ],
+      "sources": [
+        {
+          "name": "GlobalFest",
+          "url": "https://www.globalfest.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T20:00:00.000Z"
+        }
+      ],
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T20:00:00.000Z",
+      "fetchedAt": "2026-12-28T20:00:00.000Z",
+      "updatedAt": "2026-12-28T20:00:00.000Z",
+      "sourceId": "globalfest",
+      "sourceRecordId": "globalfest-2027",
+      "address": "18011 Spruce Meadows Way SW, Calgary, AB",
+      "venue": "Spruce Meadows",
+      "start": "2027-08-26T00:00:00-06:00",
+      "end": "2027-08-30T00:00:00-06:00",
+      "schedulePrecision": "date",
+      "timezone": "America/Edmonton",
+      "pricing": "paid",
+      "priceRange": [
+        25,
+        25
+      ],
+      "organizer": "GlobalFest",
+      "cancelled": false
+    },
+    {
+      "id": "0228b21d13543d5019448554ec19",
+      "kind": "event",
+      "slug": "great-outdoors-comedy-festival-2027-0228b2",
+      "title": "Great Outdoors Comedy Festival 2027",
+      "summary": "Big-name stand-up under the open sky at Prince's Island Park, August 27 to 29, 2027. Weekend passes on sale.",
+      "description": "The Great Outdoors Comedy Festival returns to Prince's Island Park for a weekend of outdoor stand-up with big-name comics and food trucks, Friday August 27 to Sunday August 29, 2027.\n\nWeekend passes are on sale on Tixr; the nightly lineups are marked coming soon. Age restrictions apply; check the ticket page.",
+      "categories": [
+        "comedy",
+        "festival",
+        "outdoor",
+        "nightlife"
+      ],
+      "tags": [
+        "stand-up",
+        "comedy",
+        "outdoor",
+        "prince's island"
+      ],
+      "sources": [
+        {
+          "name": "Great Outdoors Comedy Festival",
+          "url": "https://www.tixr.com/groups/gocf/events/great-outdoors-comedy-festival-2027-calgary-203221",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T20:00:00.000Z"
+        }
+      ],
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T20:00:00.000Z",
+      "fetchedAt": "2026-12-28T20:00:00.000Z",
+      "updatedAt": "2026-12-28T20:00:00.000Z",
+      "sourceId": "great-outdoors-comedy-festival",
+      "sourceRecordId": "great-outdoors-comedy-festival-2027",
+      "neighbourhood": "Eau Claire",
+      "address": "698 Eau Claire Avenue SW, Calgary, AB",
+      "venue": "Prince's Island Park",
+      "start": "2027-08-27T00:00:00-06:00",
+      "end": "2027-08-30T00:00:00-06:00",
+      "schedulePrecision": "date",
+      "timezone": "America/Edmonton",
+      "pricing": "paid",
+      "organizer": "Great Outdoors Comedy Festival",
+      "cancelled": false
+    },
+    {
+      "id": "4b5047be18d37a4de45989e62f69",
+      "kind": "market",
+      "slug": "yyc-flea-at-crossroads-2027-4b5047",
+      "title": "YYC Flea at Crossroads 2027",
+      "summary": "Calgary's indoor Sunday flea: vintage, upcycled, handmade and one-of-a-kind finds in the Quonset at Crossroads, twice a month through May 2027. Free admission.",
+      "description": "YYC Flea fills The Quonset at Crossroads with vintage, upcycled goods, handmade finds and one-of-a-kind treasures, 10 a.m. to 5 p.m., with free admission.\n\n2027 Sundays: January 10 and 24, February 7 and 21, March 7 and 21, April 4, and May 16 and 30. Anyone can sell, not just businesses: vendor registration is open on yycflea.ca.",
+      "categories": [
+        "markets",
+        "shopping"
+      ],
+      "tags": [
+        "flea market",
+        "vintage",
+        "thrift",
+        "upcycled",
+        "free",
+        "sunday"
+      ],
+      "sources": [
+        {
+          "name": "YYC Flea",
+          "url": "https://www.yycflea.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T20:00:00.000Z"
+        }
+      ],
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T20:00:00.000Z",
+      "fetchedAt": "2026-12-28T20:00:00.000Z",
+      "updatedAt": "2026-12-28T20:00:00.000Z",
+      "sourceId": "yyc-flea",
+      "sourceRecordId": "yyc-flea-2027",
+      "neighbourhood": "Ogden",
+      "address": "1235 26 Avenue SE, Calgary, AB T2G 1R7",
+      "venue": "The Quonset at Crossroads Market",
+      "organizer": "YYC Flea",
+      "amenities": [
+        "Indoor market",
+        "Free admission"
+      ],
+      "vendorIds": [],
+      "images": []
     }
   ],
   "occurrences": [
@@ -41069,6 +42424,186 @@
         "url": "https://thelbca.ca/events/christmas-craft-fair/",
         "kind": "official",
         "retrievedAt": "2026-10-28T07:30:00Z"
+      }
+    },
+    {
+      "id": "8d0555dafc1f67b29c1b412e1fdd",
+      "marketId": "38d049221a9aba7575906d42b1d6",
+      "sourceRecordId": "2027-01-29",
+      "start": "2027-01-29T16:00:00-06:00",
+      "end": "2027-01-29T21:30:00-06:00",
+      "timezone": "America/Edmonton",
+      "cancelled": false,
+      "source": {
+        "name": "Market Collective",
+        "url": "https://marketcollective.ca/events/chinook-blast-weekend-market",
+        "kind": "official",
+        "retrievedAt": "2026-12-28T20:00:00.000Z"
+      }
+    },
+    {
+      "id": "131709e4dce5b313edf96c311297",
+      "marketId": "38d049221a9aba7575906d42b1d6",
+      "sourceRecordId": "2027-01-30",
+      "start": "2027-01-30T13:00:00-06:00",
+      "end": "2027-01-30T21:30:00-06:00",
+      "timezone": "America/Edmonton",
+      "cancelled": false,
+      "source": {
+        "name": "Market Collective",
+        "url": "https://marketcollective.ca/events/chinook-blast-weekend-market",
+        "kind": "official",
+        "retrievedAt": "2026-12-28T20:00:00.000Z"
+      }
+    },
+    {
+      "id": "c6d0774e73d982f20e8801c7de48",
+      "marketId": "38d049221a9aba7575906d42b1d6",
+      "sourceRecordId": "2027-01-31",
+      "start": "2027-01-31T13:00:00-06:00",
+      "end": "2027-01-31T16:00:00-06:00",
+      "timezone": "America/Edmonton",
+      "cancelled": false,
+      "source": {
+        "name": "Market Collective",
+        "url": "https://marketcollective.ca/events/chinook-blast-weekend-market",
+        "kind": "official",
+        "retrievedAt": "2026-12-28T20:00:00.000Z"
+      }
+    },
+    {
+      "id": "8e79f90bb7e4e62bd3422f44db47",
+      "marketId": "4b5047be18d37a4de45989e62f69",
+      "sourceRecordId": "2027-01-10",
+      "start": "2027-01-10T10:00:00-06:00",
+      "end": "2027-01-10T17:00:00-06:00",
+      "timezone": "America/Edmonton",
+      "cancelled": false,
+      "source": {
+        "name": "YYC Flea",
+        "url": "https://www.yycflea.ca/",
+        "kind": "official",
+        "retrievedAt": "2026-12-28T20:00:00.000Z"
+      }
+    },
+    {
+      "id": "30438ecf25e05557c124766ba9e2",
+      "marketId": "4b5047be18d37a4de45989e62f69",
+      "sourceRecordId": "2027-01-24",
+      "start": "2027-01-24T10:00:00-06:00",
+      "end": "2027-01-24T17:00:00-06:00",
+      "timezone": "America/Edmonton",
+      "cancelled": false,
+      "source": {
+        "name": "YYC Flea",
+        "url": "https://www.yycflea.ca/",
+        "kind": "official",
+        "retrievedAt": "2026-12-28T20:00:00.000Z"
+      }
+    },
+    {
+      "id": "c33a4984aa4e60ddd8af77f340db",
+      "marketId": "4b5047be18d37a4de45989e62f69",
+      "sourceRecordId": "2027-02-07",
+      "start": "2027-02-07T10:00:00-06:00",
+      "end": "2027-02-07T17:00:00-06:00",
+      "timezone": "America/Edmonton",
+      "cancelled": false,
+      "source": {
+        "name": "YYC Flea",
+        "url": "https://www.yycflea.ca/",
+        "kind": "official",
+        "retrievedAt": "2026-12-28T20:00:00.000Z"
+      }
+    },
+    {
+      "id": "a6a27e9d03224f085d42d43ffa03",
+      "marketId": "4b5047be18d37a4de45989e62f69",
+      "sourceRecordId": "2027-02-21",
+      "start": "2027-02-21T10:00:00-06:00",
+      "end": "2027-02-21T17:00:00-06:00",
+      "timezone": "America/Edmonton",
+      "cancelled": false,
+      "source": {
+        "name": "YYC Flea",
+        "url": "https://www.yycflea.ca/",
+        "kind": "official",
+        "retrievedAt": "2026-12-28T20:00:00.000Z"
+      }
+    },
+    {
+      "id": "906ce48a8ec03e95fe74f1a8baef",
+      "marketId": "4b5047be18d37a4de45989e62f69",
+      "sourceRecordId": "2027-03-07",
+      "start": "2027-03-07T10:00:00-06:00",
+      "end": "2027-03-07T17:00:00-06:00",
+      "timezone": "America/Edmonton",
+      "cancelled": false,
+      "source": {
+        "name": "YYC Flea",
+        "url": "https://www.yycflea.ca/",
+        "kind": "official",
+        "retrievedAt": "2026-12-28T20:00:00.000Z"
+      }
+    },
+    {
+      "id": "d971112646dedbf1ad68033600e3",
+      "marketId": "4b5047be18d37a4de45989e62f69",
+      "sourceRecordId": "2027-03-21",
+      "start": "2027-03-21T10:00:00-06:00",
+      "end": "2027-03-21T17:00:00-06:00",
+      "timezone": "America/Edmonton",
+      "cancelled": false,
+      "source": {
+        "name": "YYC Flea",
+        "url": "https://www.yycflea.ca/",
+        "kind": "official",
+        "retrievedAt": "2026-12-28T20:00:00.000Z"
+      }
+    },
+    {
+      "id": "70b16c2520594e4a1fd44273a475",
+      "marketId": "4b5047be18d37a4de45989e62f69",
+      "sourceRecordId": "2027-04-04",
+      "start": "2027-04-04T10:00:00-06:00",
+      "end": "2027-04-04T17:00:00-06:00",
+      "timezone": "America/Edmonton",
+      "cancelled": false,
+      "source": {
+        "name": "YYC Flea",
+        "url": "https://www.yycflea.ca/",
+        "kind": "official",
+        "retrievedAt": "2026-12-28T20:00:00.000Z"
+      }
+    },
+    {
+      "id": "00522bdc49ac7b885c94c825a5cb",
+      "marketId": "4b5047be18d37a4de45989e62f69",
+      "sourceRecordId": "2027-05-16",
+      "start": "2027-05-16T10:00:00-06:00",
+      "end": "2027-05-16T17:00:00-06:00",
+      "timezone": "America/Edmonton",
+      "cancelled": false,
+      "source": {
+        "name": "YYC Flea",
+        "url": "https://www.yycflea.ca/",
+        "kind": "official",
+        "retrievedAt": "2026-12-28T20:00:00.000Z"
+      }
+    },
+    {
+      "id": "fb2aa4ceddadfa230366e280e3c0",
+      "marketId": "4b5047be18d37a4de45989e62f69",
+      "sourceRecordId": "2027-05-30",
+      "start": "2027-05-30T10:00:00-06:00",
+      "end": "2027-05-30T17:00:00-06:00",
+      "timezone": "America/Edmonton",
+      "cancelled": false,
+      "source": {
+        "name": "YYC Flea",
+        "url": "https://www.yycflea.ca/",
+        "kind": "official",
+        "retrievedAt": "2026-12-28T20:00:00.000Z"
       }
     }
   ]

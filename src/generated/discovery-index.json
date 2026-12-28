@@ -36069,6 +36069,55 @@
           "retrievedAt": "2026-12-26T12:30:00-06:00"
         }
       ]
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T18:23:31+00:00",
+      "updatedAt": "2026-12-28T18:23:31+00:00",
+      "id": "biz-highwood-cleaning-co",
+      "slug": "highwood-cleaning-co",
+      "name": "Highwood Cleaning Co.",
+      "title": "Highwood Cleaning Co. (High River)",
+      "summary": "After-hours cleaning for offices, clinics, shops and restaurants in High River.",
+      "description": "Highwood is a new, locally owned company that cleans businesses in High River and Foothills County after they close. To get a price, book a 20-minute walkthrough. You'll have it in writing within 48 hours.\n\nDisclosure: Highwood is run by the family of CalgaryWatch's founder.",
+      "categories": [
+        "services"
+      ],
+      "tags": [
+        "cleaning",
+        "commercial cleaning",
+        "office cleaning",
+        "after-hours cleaning",
+        "high river"
+      ],
+      "address": "High River, AB",
+      "phone": "+1 587-229-0648",
+      "website": "https://highwoodcleaning.netlify.app/",
+      "sources": [
+        {
+          "name": "Highwood Cleaning Co.",
+          "url": "https://highwoodcleaning.netlify.app/",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T18:23:31+00:00"
+        }
+      ],
+      "socials": {
+        "website": "https://highwoodcleaning.netlify.app/",
+        "facebook": "https://www.facebook.com/profile.php?id=61598363811841"
+      },
+      "services": [
+        "Office cleaning",
+        "Clinic cleaning",
+        "Shop cleaning",
+        "Restaurant and bar cleaning"
+      ],
+      "images": [],
+      "offer": "Know a High River business that works hard for its town? Highwood is giving one a free after-hours clean. Comment on the giveaway post on Highwood's Facebook page with the business name and why they deserve it. Nominations close January 15, 2027."
     }
   ],
   "occurrences": [

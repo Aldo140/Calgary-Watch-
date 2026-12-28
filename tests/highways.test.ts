@@ -170,3 +170,9 @@ test('real 511 shorthand and side roads (Dec 27 2026 feed)', () => {
   assert.equal(snap.kananaskis.events.length, 0);
   assert.equal(snap['icefields-parkway'].events.length, 0);
 });
+
+test('headline names what made the stretch a caution', () => {
+  const c = corridorById('calgary-edmonton')!;
+  const seg = (id: string, at: number) => ({ id, road: 'Hwy 2', where: '', condition: 'Bare Dry', secondary: ['Shoulder Ice/snow', 'Icy Sections'], level: 1 as const, at, updatedAt: 0 });
+  assert.equal(corridorHeadline(c, { level: 1, segments: [seg('a', 0.05), seg('b', 0.06)], events: [], weather: [] }), 'Icy Sections near Airdrie');
+});

@@ -45952,10 +45952,10 @@
       "claimed": false,
       "partner": false,
       "editorialSelection": false,
-      "status": "archived",
+      "status": "published",
       "verification": "source-checked",
       "verifiedAt": "2026-12-26T12:30:00-06:00",
-      "updatedAt": "2026-12-26T12:30:00-06:00",
+      "updatedAt": "2026-12-28T14:30:00-06:00",
       "id": "biz-olivia-hostland-fine-art",
       "slug": "olivia-hostland-fine-art",
       "name": "Olivia Hostland Fine Art",
@@ -46062,6 +46062,129 @@
       ],
       "images": [],
       "offer": "Know a High River business that works hard for its town? Highwood is giving one a free after-hours clean. Comment on the giveaway post on Highwood's Facebook page with the business name and why they deserve it. Nominations close January 15, 2027."
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T14:30:00-06:00",
+      "updatedAt": "2026-12-28T14:30:00-06:00",
+      "id": "biz-mah-chiropractic-clinic",
+      "slug": "mah-chiropractic-clinic",
+      "name": "Mah Chiropractic Clinic",
+      "title": "Mah Chiropractic Clinic",
+      "summary": "Edgemont chiropractic clinic inside the Edgemont Athletic Club: Dr. Ritchie Mah combines chiropractic, Active Release Technique and acupuncture to fix muscle imbalances and joint restrictions.",
+      "description": "Mah Chiropractic Clinic is run by Dr. B. Ritchie Mah, DC, a native Calgarian who has practised chiropractic since 1996. He is certified in Active Release Technique (ART) and acupuncture, and blends both into chiropractic care, working on muscular imbalances before addressing joint restrictions to help people recover from injury and stay healthy. The clinic offers direct billing.\n\nThe clinic is inside the Edgemont Athletic Club at 7222 Edgemont Blvd NW (sign in at the club front desk with ID). Book online, or call for same-day appointments; new patients and those returning after three or more years should call or email to book. Parking is in front of and behind the club, and Calgary Transit routes 54, 77 and 429 from Dalhousie station stop out front.",
+      "categories": [
+        "wellness",
+        "services"
+      ],
+      "tags": [
+        "chiropractor",
+        "active release technique",
+        "acupuncture",
+        "sports injuries",
+        "direct billing",
+        "Edgemont"
+      ],
+      "address": "7222 Edgemont Blvd NW, Calgary, AB T3A 2X7",
+      "neighbourhood": "Edgemont",
+      "website": "https://mahchiropractic.com/",
+      "phone": "403-241-1886",
+      "email": "office@mahchiropractic.com",
+      "socials": {
+        "website": "https://mahchiropractic.com/"
+      },
+      "services": [
+        "Chiropractic care",
+        "Active Release Technique (ART)",
+        "Acupuncture and acupressure",
+        "Injury recovery",
+        "Direct billing"
+      ],
+      "sources": [
+        {
+          "name": "Mah Chiropractic Clinic",
+          "url": "https://mahchiropractic.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T14:30:00-06:00"
+        },
+        {
+          "name": "Mah Chiropractic: About us",
+          "url": "https://mahchiropractic.com/?page_id=13",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T14:30:00-06:00"
+        },
+        {
+          "name": "Mah Chiropractic: Contact",
+          "url": "https://mahchiropractic.com/?page_id=64",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T14:30:00-06:00"
+        }
+      ]
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T14:30:00-06:00",
+      "updatedAt": "2026-12-28T14:30:00-06:00",
+      "id": "biz-laughing-sparrow",
+      "slug": "laughing-sparrow",
+      "name": "Laughing Sparrow",
+      "title": "Laughing Sparrow",
+      "summary": "Handmade jewellery by Calgary goldsmith Rachael Hatala: simple sterling silver and gold pieces, engagement rings, and 14K gold permanent bracelets welded on by appointment at her Inglewood studio.",
+      "description": "Laughing Sparrow is the jewellery studio of designer and goldsmith Rachael Hatala, who hand makes every piece from sustainably sourced sterling silver and gold in her studio in Inglewood. Her style is about the beauty of simplicity: everyday pieces, custom orders and engagement rings.\n\nThe studio is closed to walk-ins, but you can book an appointment online, including for 14K gold permanent bracelets fitted and welded on the spot, a popular gift for couples, friends and Valentine's Day. Laughing Sparrow also sells online with free Canadian shipping on orders over $50, at artisan markets across Canada and through boutiques and stockists.",
+      "categories": [
+        "shopping",
+        "gifts",
+        "arts"
+      ],
+      "tags": [
+        "jewellery",
+        "handmade",
+        "goldsmith",
+        "permanent bracelets",
+        "engagement rings",
+        "Inglewood",
+        "valentines gifts"
+      ],
+      "address": "Inglewood, Calgary, AB",
+      "neighbourhood": "Inglewood",
+      "website": "https://www.laughingsparrow.ca/",
+      "email": "laughingsparrow.info@gmail.com",
+      "socials": {
+        "website": "https://www.laughingsparrow.ca/",
+        "instagram": "https://www.instagram.com/laughingsparrow/",
+        "facebook": "https://www.facebook.com/LaughingSparrow/"
+      },
+      "services": [
+        "14K gold permanent bracelets (by appointment)",
+        "Handmade silver and gold jewellery",
+        "Custom orders",
+        "Engagement rings",
+        "Online shop"
+      ],
+      "sources": [
+        {
+          "name": "Laughing Sparrow: About",
+          "url": "https://www.laughingsparrow.ca/pages/about",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T14:30:00-06:00"
+        },
+        {
+          "name": "Laughing Sparrow: Studio",
+          "url": "https://www.laughingsparrow.ca/pages/studio-1",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T14:30:00-06:00"
+        }
+      ]
     }
   ]
 }

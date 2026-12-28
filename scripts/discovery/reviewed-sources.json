@@ -9681,6 +9681,437 @@
           "start": "2026-12-12T12:00:00-06:00",
           "end": "2026-12-12T15:00:00-06:00"
         }
+      },
+      {
+        "id": "calgary-miyake-intro-workshop-2027-02-06",
+        "input": {
+          "kind": "event",
+          "organizer": "Calgary Miyake Renshu Kai",
+          "venue": "Calgary Japanese Community Association",
+          "address": "2236 29 Street SW, Calgary, AB T3E 2K2",
+          "neighbourhood": "Killarney",
+          "pricing": "paid",
+          "sourceUrl": "https://www.calgarymiyake.com/register",
+          "categories": [
+            "learning",
+            "music",
+            "indoor",
+            "fitness"
+          ],
+          "tags": [
+            "taiko",
+            "drumming",
+            "workshop",
+            "beginner friendly",
+            "Japanese culture"
+          ],
+          "title": "Introduction to Miyake Taiko Workshop",
+          "summary": "A three-hour beginner workshop in Miyake-style Japanese taiko drumming, no experience needed.",
+          "description": "Miyake Taiko is a powerful style of traditional Japanese drumming from Miyake Island, played from a deep, low stance on both sides of a drum set close to the ground. This in-depth beginner workshop from Calgary Miyake Renshu Kai covers proper grip, the low stance, the ura and omote rhythms, drum rotations and choreography, and by the end you play the full rotation from start to finish. It is a full-body workout as much as a music lesson.\n\nSaturday, February 6, 2027, noon to 3 p.m. at the Calgary Japanese Community Association (2236 29 Street SW). $50, all equipment provided; bring water and a towel. A one-time waiver is required before your first session. Spots are limited, so register early online.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/events/calgary-miyake-winter-2027.webp",
+            "alt": "Calgary Miyake Renshu Kai winter 2027 poster: a taiko drummer mid-strike beside a large drum, with practice and workshop dates",
+            "credit": "Calgary Miyake Renshu Kai",
+            "presentation": "poster"
+          },
+          "priceRange": [
+            50,
+            50
+          ],
+          "start": "2027-02-06T12:00:00-06:00",
+          "end": "2027-02-06T15:00:00-06:00"
+        }
+      },
+      {
+        "id": "calgary-miyake-intro-workshop-2027-03-06",
+        "input": {
+          "kind": "event",
+          "organizer": "Calgary Miyake Renshu Kai",
+          "venue": "Calgary Japanese Community Association",
+          "address": "2236 29 Street SW, Calgary, AB T3E 2K2",
+          "neighbourhood": "Killarney",
+          "pricing": "paid",
+          "sourceUrl": "https://www.calgarymiyake.com/register",
+          "categories": [
+            "learning",
+            "music",
+            "indoor",
+            "fitness"
+          ],
+          "tags": [
+            "taiko",
+            "drumming",
+            "workshop",
+            "beginner friendly",
+            "Japanese culture"
+          ],
+          "title": "Introduction to Miyake Taiko Workshop",
+          "summary": "A three-hour beginner workshop in Miyake-style Japanese taiko drumming, no experience needed.",
+          "description": "Miyake Taiko is a powerful style of traditional Japanese drumming from Miyake Island, played from a deep, low stance on both sides of a drum set close to the ground. This in-depth beginner workshop from Calgary Miyake Renshu Kai covers proper grip, the low stance, the ura and omote rhythms, drum rotations and choreography, and by the end you play the full rotation from start to finish. It is a full-body workout as much as a music lesson.\n\nSaturday, March 6, 2027, noon to 3 p.m. at the Calgary Japanese Community Association (2236 29 Street SW). $50, all equipment provided; bring water and a towel. A one-time waiver is required before your first session. Spots are limited, so register early online.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/events/calgary-miyake-winter-2027.webp",
+            "alt": "Calgary Miyake Renshu Kai winter 2027 poster: a taiko drummer mid-strike beside a large drum, with practice and workshop dates",
+            "credit": "Calgary Miyake Renshu Kai",
+            "presentation": "poster"
+          },
+          "priceRange": [
+            50,
+            50
+          ],
+          "start": "2027-03-06T12:00:00-06:00",
+          "end": "2027-03-06T15:00:00-06:00"
+        }
+      },
+      {
+        "id": "calgary-miyake-drop-in-2027-01-09",
+        "input": {
+          "kind": "event",
+          "organizer": "Calgary Miyake Renshu Kai",
+          "venue": "Calgary Japanese Community Association",
+          "address": "2236 29 Street SW, Calgary, AB T3E 2K2",
+          "neighbourhood": "Killarney",
+          "pricing": "paid",
+          "sourceUrl": "https://www.calgarymiyake.com/register",
+          "categories": [
+            "learning",
+            "music",
+            "indoor",
+            "fitness"
+          ],
+          "tags": [
+            "taiko",
+            "drumming",
+            "drop-in",
+            "Japanese culture"
+          ],
+          "title": "Miyake Taiko Drop-In Practice",
+          "summary": "A casual 90-minute guided taiko practice: refine your Miyake technique, get a workout and play as a group.",
+          "description": "Calgary Miyake Renshu Kai's new drop-in practice sessions are shorter, casual group sessions for building on what you've learned in Miyake Taiko, the energetic low-stance style of Japanese drumming from Miyake Island. Guided practice helps you refine technique, work on fitness and play together. An Introductory Workshop first is recommended but not required; everyone is welcome.\n\nSaturday, January 9, 2027, noon to 1:30 p.m. at the Calgary Japanese Community Association (2236 29 Street SW). $15 per session, or passes of 2 for $28, 5 for $60 and 10 for $100 (passes never expire). All equipment provided; bring water and a towel. One-time waiver required. Register online.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/events/calgary-miyake-winter-2027.webp",
+            "alt": "Calgary Miyake Renshu Kai winter 2027 poster: a taiko drummer mid-strike beside a large drum, with practice and workshop dates",
+            "credit": "Calgary Miyake Renshu Kai",
+            "presentation": "poster"
+          },
+          "priceRange": [
+            15,
+            15
+          ],
+          "start": "2027-01-09T12:00:00-06:00",
+          "end": "2027-01-09T13:30:00-06:00"
+        }
+      },
+      {
+        "id": "calgary-miyake-drop-in-2027-01-16",
+        "input": {
+          "kind": "event",
+          "organizer": "Calgary Miyake Renshu Kai",
+          "venue": "Calgary Japanese Community Association",
+          "address": "2236 29 Street SW, Calgary, AB T3E 2K2",
+          "neighbourhood": "Killarney",
+          "pricing": "paid",
+          "sourceUrl": "https://www.calgarymiyake.com/register",
+          "categories": [
+            "learning",
+            "music",
+            "indoor",
+            "fitness"
+          ],
+          "tags": [
+            "taiko",
+            "drumming",
+            "drop-in",
+            "Japanese culture"
+          ],
+          "title": "Miyake Taiko Drop-In Practice",
+          "summary": "A casual 90-minute guided taiko practice: refine your Miyake technique, get a workout and play as a group.",
+          "description": "Calgary Miyake Renshu Kai's new drop-in practice sessions are shorter, casual group sessions for building on what you've learned in Miyake Taiko, the energetic low-stance style of Japanese drumming from Miyake Island. Guided practice helps you refine technique, work on fitness and play together. An Introductory Workshop first is recommended but not required; everyone is welcome.\n\nSaturday, January 16, 2027, noon to 1:30 p.m. at the Calgary Japanese Community Association (2236 29 Street SW). $15 per session, or passes of 2 for $28, 5 for $60 and 10 for $100 (passes never expire). All equipment provided; bring water and a towel. One-time waiver required. Register online.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/events/calgary-miyake-winter-2027.webp",
+            "alt": "Calgary Miyake Renshu Kai winter 2027 poster: a taiko drummer mid-strike beside a large drum, with practice and workshop dates",
+            "credit": "Calgary Miyake Renshu Kai",
+            "presentation": "poster"
+          },
+          "priceRange": [
+            15,
+            15
+          ],
+          "start": "2027-01-16T12:00:00-06:00",
+          "end": "2027-01-16T13:30:00-06:00"
+        }
+      },
+      {
+        "id": "calgary-miyake-drop-in-2027-01-23",
+        "input": {
+          "kind": "event",
+          "organizer": "Calgary Miyake Renshu Kai",
+          "venue": "Calgary Japanese Community Association",
+          "address": "2236 29 Street SW, Calgary, AB T3E 2K2",
+          "neighbourhood": "Killarney",
+          "pricing": "paid",
+          "sourceUrl": "https://www.calgarymiyake.com/register",
+          "categories": [
+            "learning",
+            "music",
+            "indoor",
+            "fitness"
+          ],
+          "tags": [
+            "taiko",
+            "drumming",
+            "drop-in",
+            "Japanese culture"
+          ],
+          "title": "Miyake Taiko Drop-In Practice",
+          "summary": "A casual 90-minute guided taiko practice: refine your Miyake technique, get a workout and play as a group.",
+          "description": "Calgary Miyake Renshu Kai's new drop-in practice sessions are shorter, casual group sessions for building on what you've learned in Miyake Taiko, the energetic low-stance style of Japanese drumming from Miyake Island. Guided practice helps you refine technique, work on fitness and play together. An Introductory Workshop first is recommended but not required; everyone is welcome.\n\nSaturday, January 23, 2027, noon to 1:30 p.m. at the Calgary Japanese Community Association (2236 29 Street SW). $15 per session, or passes of 2 for $28, 5 for $60 and 10 for $100 (passes never expire). All equipment provided; bring water and a towel. One-time waiver required. Register online.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/events/calgary-miyake-winter-2027.webp",
+            "alt": "Calgary Miyake Renshu Kai winter 2027 poster: a taiko drummer mid-strike beside a large drum, with practice and workshop dates",
+            "credit": "Calgary Miyake Renshu Kai",
+            "presentation": "poster"
+          },
+          "priceRange": [
+            15,
+            15
+          ],
+          "start": "2027-01-23T12:00:00-06:00",
+          "end": "2027-01-23T13:30:00-06:00"
+        }
+      },
+      {
+        "id": "calgary-miyake-drop-in-2027-02-13",
+        "input": {
+          "kind": "event",
+          "organizer": "Calgary Miyake Renshu Kai",
+          "venue": "Calgary Japanese Community Association",
+          "address": "2236 29 Street SW, Calgary, AB T3E 2K2",
+          "neighbourhood": "Killarney",
+          "pricing": "paid",
+          "sourceUrl": "https://www.calgarymiyake.com/register",
+          "categories": [
+            "learning",
+            "music",
+            "indoor",
+            "fitness"
+          ],
+          "tags": [
+            "taiko",
+            "drumming",
+            "drop-in",
+            "Japanese culture"
+          ],
+          "title": "Miyake Taiko Drop-In Practice",
+          "summary": "A casual 90-minute guided taiko practice: refine your Miyake technique, get a workout and play as a group.",
+          "description": "Calgary Miyake Renshu Kai's new drop-in practice sessions are shorter, casual group sessions for building on what you've learned in Miyake Taiko, the energetic low-stance style of Japanese drumming from Miyake Island. Guided practice helps you refine technique, work on fitness and play together. An Introductory Workshop first is recommended but not required; everyone is welcome.\n\nSaturday, February 13, 2027, noon to 1:30 p.m. at the Calgary Japanese Community Association (2236 29 Street SW). $15 per session, or passes of 2 for $28, 5 for $60 and 10 for $100 (passes never expire). All equipment provided; bring water and a towel. One-time waiver required. Register online.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/events/calgary-miyake-winter-2027.webp",
+            "alt": "Calgary Miyake Renshu Kai winter 2027 poster: a taiko drummer mid-strike beside a large drum, with practice and workshop dates",
+            "credit": "Calgary Miyake Renshu Kai",
+            "presentation": "poster"
+          },
+          "priceRange": [
+            15,
+            15
+          ],
+          "start": "2027-02-13T12:00:00-06:00",
+          "end": "2027-02-13T13:30:00-06:00"
+        }
+      },
+      {
+        "id": "calgary-miyake-drop-in-2027-02-20",
+        "input": {
+          "kind": "event",
+          "organizer": "Calgary Miyake Renshu Kai",
+          "venue": "Calgary Japanese Community Association",
+          "address": "2236 29 Street SW, Calgary, AB T3E 2K2",
+          "neighbourhood": "Killarney",
+          "pricing": "paid",
+          "sourceUrl": "https://www.calgarymiyake.com/register",
+          "categories": [
+            "learning",
+            "music",
+            "indoor",
+            "fitness"
+          ],
+          "tags": [
+            "taiko",
+            "drumming",
+            "drop-in",
+            "Japanese culture"
+          ],
+          "title": "Miyake Taiko Drop-In Practice",
+          "summary": "A casual 90-minute guided taiko practice: refine your Miyake technique, get a workout and play as a group.",
+          "description": "Calgary Miyake Renshu Kai's new drop-in practice sessions are shorter, casual group sessions for building on what you've learned in Miyake Taiko, the energetic low-stance style of Japanese drumming from Miyake Island. Guided practice helps you refine technique, work on fitness and play together. An Introductory Workshop first is recommended but not required; everyone is welcome.\n\nSaturday, February 20, 2027, noon to 1:30 p.m. at the Calgary Japanese Community Association (2236 29 Street SW). $15 per session, or passes of 2 for $28, 5 for $60 and 10 for $100 (passes never expire). All equipment provided; bring water and a towel. One-time waiver required. Register online.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/events/calgary-miyake-winter-2027.webp",
+            "alt": "Calgary Miyake Renshu Kai winter 2027 poster: a taiko drummer mid-strike beside a large drum, with practice and workshop dates",
+            "credit": "Calgary Miyake Renshu Kai",
+            "presentation": "poster"
+          },
+          "priceRange": [
+            15,
+            15
+          ],
+          "start": "2027-02-20T12:00:00-06:00",
+          "end": "2027-02-20T13:30:00-06:00"
+        }
+      },
+      {
+        "id": "calgary-miyake-drop-in-2027-02-27",
+        "input": {
+          "kind": "event",
+          "organizer": "Calgary Miyake Renshu Kai",
+          "venue": "Calgary Japanese Community Association",
+          "address": "2236 29 Street SW, Calgary, AB T3E 2K2",
+          "neighbourhood": "Killarney",
+          "pricing": "paid",
+          "sourceUrl": "https://www.calgarymiyake.com/register",
+          "categories": [
+            "learning",
+            "music",
+            "indoor",
+            "fitness"
+          ],
+          "tags": [
+            "taiko",
+            "drumming",
+            "drop-in",
+            "Japanese culture"
+          ],
+          "title": "Miyake Taiko Drop-In Practice",
+          "summary": "A casual 90-minute guided taiko practice: refine your Miyake technique, get a workout and play as a group.",
+          "description": "Calgary Miyake Renshu Kai's new drop-in practice sessions are shorter, casual group sessions for building on what you've learned in Miyake Taiko, the energetic low-stance style of Japanese drumming from Miyake Island. Guided practice helps you refine technique, work on fitness and play together. An Introductory Workshop first is recommended but not required; everyone is welcome.\n\nSaturday, February 27, 2027, noon to 1:30 p.m. at the Calgary Japanese Community Association (2236 29 Street SW). $15 per session, or passes of 2 for $28, 5 for $60 and 10 for $100 (passes never expire). All equipment provided; bring water and a towel. One-time waiver required. Register online.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/events/calgary-miyake-winter-2027.webp",
+            "alt": "Calgary Miyake Renshu Kai winter 2027 poster: a taiko drummer mid-strike beside a large drum, with practice and workshop dates",
+            "credit": "Calgary Miyake Renshu Kai",
+            "presentation": "poster"
+          },
+          "priceRange": [
+            15,
+            15
+          ],
+          "start": "2027-02-27T12:00:00-06:00",
+          "end": "2027-02-27T13:30:00-06:00"
+        }
+      },
+      {
+        "id": "calgary-miyake-drop-in-2027-03-13",
+        "input": {
+          "kind": "event",
+          "organizer": "Calgary Miyake Renshu Kai",
+          "venue": "Calgary Japanese Community Association",
+          "address": "2236 29 Street SW, Calgary, AB T3E 2K2",
+          "neighbourhood": "Killarney",
+          "pricing": "paid",
+          "sourceUrl": "https://www.calgarymiyake.com/register",
+          "categories": [
+            "learning",
+            "music",
+            "indoor",
+            "fitness"
+          ],
+          "tags": [
+            "taiko",
+            "drumming",
+            "drop-in",
+            "Japanese culture"
+          ],
+          "title": "Miyake Taiko Drop-In Practice",
+          "summary": "A casual 90-minute guided taiko practice: refine your Miyake technique, get a workout and play as a group.",
+          "description": "Calgary Miyake Renshu Kai's new drop-in practice sessions are shorter, casual group sessions for building on what you've learned in Miyake Taiko, the energetic low-stance style of Japanese drumming from Miyake Island. Guided practice helps you refine technique, work on fitness and play together. An Introductory Workshop first is recommended but not required; everyone is welcome.\n\nSaturday, March 13, 2027, noon to 1:30 p.m. at the Calgary Japanese Community Association (2236 29 Street SW). $15 per session, or passes of 2 for $28, 5 for $60 and 10 for $100 (passes never expire). All equipment provided; bring water and a towel. One-time waiver required. Register online.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/events/calgary-miyake-winter-2027.webp",
+            "alt": "Calgary Miyake Renshu Kai winter 2027 poster: a taiko drummer mid-strike beside a large drum, with practice and workshop dates",
+            "credit": "Calgary Miyake Renshu Kai",
+            "presentation": "poster"
+          },
+          "priceRange": [
+            15,
+            15
+          ],
+          "start": "2027-03-13T12:00:00-06:00",
+          "end": "2027-03-13T13:30:00-06:00"
+        }
+      },
+      {
+        "id": "calgary-miyake-drop-in-2027-03-20",
+        "input": {
+          "kind": "event",
+          "organizer": "Calgary Miyake Renshu Kai",
+          "venue": "Calgary Japanese Community Association",
+          "address": "2236 29 Street SW, Calgary, AB T3E 2K2",
+          "neighbourhood": "Killarney",
+          "pricing": "paid",
+          "sourceUrl": "https://www.calgarymiyake.com/register",
+          "categories": [
+            "learning",
+            "music",
+            "indoor",
+            "fitness"
+          ],
+          "tags": [
+            "taiko",
+            "drumming",
+            "drop-in",
+            "Japanese culture"
+          ],
+          "title": "Miyake Taiko Drop-In Practice",
+          "summary": "A casual 90-minute guided taiko practice: refine your Miyake technique, get a workout and play as a group.",
+          "description": "Calgary Miyake Renshu Kai's new drop-in practice sessions are shorter, casual group sessions for building on what you've learned in Miyake Taiko, the energetic low-stance style of Japanese drumming from Miyake Island. Guided practice helps you refine technique, work on fitness and play together. An Introductory Workshop first is recommended but not required; everyone is welcome.\n\nSaturday, March 20, 2027, noon to 1:30 p.m. at the Calgary Japanese Community Association (2236 29 Street SW). $15 per session, or passes of 2 for $28, 5 for $60 and 10 for $100 (passes never expire). All equipment provided; bring water and a towel. One-time waiver required. Register online.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/events/calgary-miyake-winter-2027.webp",
+            "alt": "Calgary Miyake Renshu Kai winter 2027 poster: a taiko drummer mid-strike beside a large drum, with practice and workshop dates",
+            "credit": "Calgary Miyake Renshu Kai",
+            "presentation": "poster"
+          },
+          "priceRange": [
+            15,
+            15
+          ],
+          "start": "2027-03-20T12:00:00-06:00",
+          "end": "2027-03-20T13:30:00-06:00"
+        }
+      },
+      {
+        "id": "calgary-miyake-drop-in-2027-03-27",
+        "input": {
+          "kind": "event",
+          "organizer": "Calgary Miyake Renshu Kai",
+          "venue": "Calgary Japanese Community Association",
+          "address": "2236 29 Street SW, Calgary, AB T3E 2K2",
+          "neighbourhood": "Killarney",
+          "pricing": "paid",
+          "sourceUrl": "https://www.calgarymiyake.com/register",
+          "categories": [
+            "learning",
+            "music",
+            "indoor",
+            "fitness"
+          ],
+          "tags": [
+            "taiko",
+            "drumming",
+            "drop-in",
+            "Japanese culture"
+          ],
+          "title": "Miyake Taiko Drop-In Practice",
+          "summary": "A casual 90-minute guided taiko practice: refine your Miyake technique, get a workout and play as a group.",
+          "description": "Calgary Miyake Renshu Kai's new drop-in practice sessions are shorter, casual group sessions for building on what you've learned in Miyake Taiko, the energetic low-stance style of Japanese drumming from Miyake Island. Guided practice helps you refine technique, work on fitness and play together. An Introductory Workshop first is recommended but not required; everyone is welcome.\n\nSaturday, March 27, 2027, noon to 1:30 p.m. at the Calgary Japanese Community Association (2236 29 Street SW). $15 per session, or passes of 2 for $28, 5 for $60 and 10 for $100 (passes never expire). All equipment provided; bring water and a towel. One-time waiver required. Register online.",
+          "image": {
+            "src": "https://calgarywatch.ca/images/events/calgary-miyake-winter-2027.webp",
+            "alt": "Calgary Miyake Renshu Kai winter 2027 poster: a taiko drummer mid-strike beside a large drum, with practice and workshop dates",
+            "credit": "Calgary Miyake Renshu Kai",
+            "presentation": "poster"
+          },
+          "priceRange": [
+            15,
+            15
+          ],
+          "start": "2027-03-27T12:00:00-06:00",
+          "end": "2027-03-27T13:30:00-06:00"
+        }
       }
     ]
   },

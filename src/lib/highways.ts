@@ -227,8 +227,19 @@ export function corridorHeadline(c: Corridor, snap: CorridorSnapshot | undefined
     return crash ? `Good roads, collision reported near ${stopNear(c, crash.at)}` : 'Good roads the whole way';
   }
   const bad = snap.segments.filter(s => s.level === worst.level);
-  const where = bad.length > 1 ? `${stopNear(c, bad[0].at)} to ${stopNear(c, bad[bad.length - 1].at)}` : stopNear(c, worst.at);
-  return `${worst.condition} ${bad.length > 1 ? 'from' : 'near'} ${where}`;
+  const a = stopNear(c, bad[0].at), b = stopNear(c, bad[bad.length - 1].at);
+  return `${segmentLabel(worst)} ${a !== b ? `from ${a} to ${b}` : `near ${a}`}`;
+}
+
+/**
+ * What made a stretch its level: "Bare Dry" with icy sections is a caution
+ * because of the ice, so say "Icy Sections", not "Bare Dry".
+ */
+export function segmentLabel(s: Pick<HighwaySegment, 'condition' | 'secondary' | 'visibility' | 'level'>): string {
+  if (conditionLevel(s.condition) >= s.level) return s.condition;
+  const why = s.secondary.find(x => !/^\s*shoulder/i.test(x) && conditionLevel('Bare Dry', [x]) >= 1);
+  if (why) return why;
+  return s.visibility ? `${s.visibility} visibility` : s.condition;
 }
 
 /** The named stop closest to a point along the route. */

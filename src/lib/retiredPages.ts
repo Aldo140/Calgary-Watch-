@@ -43,6 +43,14 @@ export function slugBase(slug: string): string {
   return slug.replace(/-[0-9a-f]{6}$/, '');
 }
 
+/**
+ * The series a listing belongs to: its title slug with any year dropped, so
+ * "granary-road-christmas-market-2026" and "granary-road-christmas-market-2027" are one series.
+ */
+export function seriesKey(slug: string): string {
+  return slugBase(slug).replace(/(^|-)20\d\d(?=-|$)/g, '').replace(/^-+|-+$/g, '');
+}
+
 function pathParts(path: string): { section: string; slug: string } {
   const [, section = '', slug = ''] = path.split('/');
   return { section, slug };
@@ -83,7 +91,9 @@ export function successorPath(path: string, visible: readonly { kind: string; sl
   const kind = section === 'events' ? 'event' : section === 'markets' ? 'market' : '';
   const base = slugBase(slug);
   if (!kind || base.length < 4) return undefined;
-  const same = visible.filter(e => e.kind === kind && e.slug !== slug && slugBase(e.slug) === base);
+  const series = seriesKey(slug);
+  if (series.length < 4) return undefined;
+  const same = visible.filter(e => e.kind === kind && e.slug !== slug && seriesKey(e.slug) === series);
   if (!same.length) return undefined;
   const t = now.getTime();
   const end = (e: { start?: string; end?: string }) => Date.parse(e.end ?? e.start ?? '') || Infinity;
@@ -91,6 +101,27 @@ export function successorPath(path: string, visible: readonly { kind: string; sl
   const upcoming = same.filter(e => end(e) > t).sort((a, b) => start(a) - start(b));
   const pick = upcoming[0] ?? [...same].sort((a, b) => start(b) - start(a))[0];
   return sectionPath(pick.kind, pick.slug);
+}
+
+/**
+ * A published listing whose dates are all over, when the next edition of the same series is
+ * already listed with dates still to come (Festival of Crafts 2026 -> 2027). Its old page then
+ * redirects to the new edition, so links and search signals the old page earned carry over to
+ * the dates people are now looking for. `lastEnd` is the listing's last date (its end, or for a
+ * market its last occurrence).
+ */
+export function nextEditionPath(path: string, lastEnd: number, visible: readonly { kind: string; slug: string; start?: string; end?: string }[], sectionPath: (kind: string, slug: string) => string, now: Date, lastEndOf?: (e: { kind: string; slug: string; start?: string; end?: string }) => number): string | undefined {
+  if (!Number.isFinite(lastEnd) || lastEnd > now.getTime()) return undefined;
+  const { section, slug } = pathParts(path);
+  const kind = section === 'events' ? 'event' : section === 'markets' ? 'market' : '';
+  const series = seriesKey(slug);
+  if (!kind || series.length < 4) return undefined;
+  const end = lastEndOf ?? ((e: { start?: string; end?: string }) => Date.parse(e.end ?? e.start ?? '') || 0);
+  const start = (e: { start?: string }) => Date.parse(e.start ?? '') || 0;
+  const next = visible
+    .filter(e => e.kind === kind && e.slug !== slug && seriesKey(e.slug) === series && end(e) > now.getTime())
+    .sort((a, b) => start(a) - start(b))[0];
+  return next ? sectionPath(next.kind, next.slug) : undefined;
 }
 
 export function parseLedger(json: unknown): RetiredEntry[] {

@@ -32,7 +32,7 @@ import { outputPathForRoute, renderMovedHtml, renderNotFoundHtml, renderRetiredH
 import inventory from '../../src/generated/discovery-index.json';
 import type { DiscoveryEntity } from '../../src/types/discovery';
 import { loadRoutePreloads, withRoutePreloads } from './routePreloads.js';
-import { entryFor, mergeLedger, parseLedger, RETIRED_LEDGER_PATH, successorPath, type RetiredEntry } from '../../src/lib/retiredPages.js';
+import { entryFor, mergeLedger, parseLedger, RETIRED_LEDGER_PATH, successorPath, nextEditionPath, type RetiredEntry } from '../../src/lib/retiredPages.js';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const DIST = join(REPO_ROOT, 'dist');
@@ -66,11 +66,12 @@ async function run(): Promise<void> {
     console.log(`[prerender] ${route} → ${outPath.replace(REPO_ROOT + '/', '')}`);
   }
 
+  const nextEdition = await writeNextEditionRedirects();
   written += await writeRetiredPages(new Set([...PRERENDER_OUTPUT_ROUTES, '/submit', ...discoveryRepository.list().map(entityPath), ...claimRoutes]));
   await writeFile(join(DIST, '404.html'), renderNotFoundHtml(shell), 'utf8');
   console.log(`[prerender] Wrote ${written} page(s) and 404.html.`);
   // Verified discovery inventory will be passed here by the publishing adapter.
-  await writeFile(join(DIST, 'sitemap.xml'), buildSitemap(PRERENDER_ROUTES, discoveryIndexingEnabled ? discoveryRepository.list().filter(e => sitemapInventory(e)) : [], PRODUCTION_ORIGIN), 'utf8');
+  await writeFile(join(DIST, 'sitemap.xml'), buildSitemap(PRERENDER_ROUTES, discoveryIndexingEnabled ? discoveryRepository.list().filter(e => sitemapInventory(e) && !nextEdition.has(entityPath(e))) : [], PRODUCTION_ORIGIN), 'utf8');
 }
 
 /** The ledger the last deploy published; the checked-in seed when the live site can't be read. */
@@ -87,6 +88,40 @@ async function previousLedger(): Promise<RetiredEntry[]> {
     console.warn(`[prerender] Live retired-page ledger unavailable (${error instanceof Error ? error.message : String(error)}); using the checked-in seed.`);
     return seed;
   }
+}
+
+/**
+ * A listing that is over, when its next edition is already listed (src/lib/retiredPages.ts
+ * nextEditionPath): its page becomes a permanent redirect to the new edition.
+ */
+async function writeNextEditionRedirects(): Promise<Set<string>> {
+  const now = new Date();
+  const visible = discoveryRepository.list().filter(e => e.kind === 'event' || e.kind === 'market');
+  const lastByMarket = new Map<string, number>();
+  for (const o of discoveryRepository.occurrences()) {
+    if (o.cancelled) continue;
+    const t = Date.parse(o.end ?? o.start);
+    if (Number.isFinite(t)) lastByMarket.set(o.marketId, Math.max(lastByMarket.get(o.marketId) ?? 0, t));
+  }
+  const bySlug = new Map(visible.map(e => [`${e.kind}:${e.slug}`, e]));
+  const lastEnd = (e: { kind: string; slug: string; start?: string; end?: string }) => {
+    const entity = bySlug.get(`${e.kind}:${e.slug}`);
+    if (entity?.kind === 'market') return lastByMarket.get(entity.id) ?? Number.NaN;
+    return Date.parse(e.end ?? e.start ?? '');
+  };
+  const plain = visible as unknown as { kind: string; slug: string; start?: string; end?: string }[];
+  const sectionPath = (kind: string, slug: string) => entityPath({ kind, slug } as DiscoveryEntity);
+  const moved = new Set<string>();
+  for (const e of plain) {
+    const target = nextEditionPath(entityPath(e as unknown as DiscoveryEntity), lastEnd(e), plain, sectionPath, now, lastEnd);
+    if (!target) continue;
+    const entity = bySlug.get(`${e.kind}:${e.slug}`)!;
+    await writeFile(join(DIST, outputPathForRoute(entityPath(entity))), renderMovedHtml(target, entity.title, PRODUCTION_ORIGIN), 'utf8');
+    moved.add(entityPath(entity));
+    console.log(`[prerender] ${entityPath(entity)} → next edition ${target}`);
+  }
+  console.log(`[prerender] Next-edition redirects: ${moved.size}.`);
+  return moved;
 }
 
 /**

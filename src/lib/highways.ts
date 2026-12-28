@@ -132,9 +132,16 @@ export const LEVEL_LABEL: Record<Level, string> = { [-1]: 'No report', 0: 'Good'
 export const LEVEL_CLASS: Record<Level, string> = { [-1]: 'none', 0: 'good', 1: 'fair', 2: 'poor', 3: 'closed' };
 
 /** 511 winter road wording ("Bare Dry", "Partly Snow Covered", "Travel Not Recommended") to a level. */
+/** 511's shorthand ("Ptly Cvd Snw") in plain words ("Partly Covered Snow"). */
+export function expandCondition(s: string): string {
+  return s.replace(/\bPtly\b/gi, 'Partly').replace(/\bPchy\b/gi, 'Patchy').replace(/\bCvd\b/gi, 'Covered')
+    .replace(/\bSnw\b/gi, 'Snow').replace(/\bWt\b/gi, 'Wet').replace(/\bCmpct\b/gi, 'Compact').replace(/\s+/g, ' ').trim();
+}
+
 export function conditionLevel(primary?: string | null, secondary: readonly string[] = [], visibility?: string | null): Level {
-  const p = (primary ?? '').toLowerCase().trim();
-  const extra = [...secondary, visibility ?? ''].join(' ').toLowerCase();
+  const p = expandCondition(primary ?? '').toLowerCase();
+  // Snow on the shoulder is normal all winter: it doesn't make a bare lane a caution.
+  const extra = [...secondary.filter(x => !/^\s*shoulder/i.test(x)), visibility ?? ''].map(expandCondition).join(' ').toLowerCase();
   if (!p || /no report|not reported|unknown|no data/.test(p)) return /closed|not recommended/.test(extra) ? 3 : -1;
   let level: Level;
   if (/closed|not recommended|impassable/.test(p)) level = 3;
@@ -145,7 +152,7 @@ export function conditionLevel(primary?: string | null, secondary: readonly stri
   else level = 1;
   if (level < 3 && /closed|not recommended/.test(extra)) level = 3;
   if (level < 2 && /black ice|whiteout|blowing snow|drifting/.test(extra)) level = 2;
-  if (level < 1 && /poor|fog|reduced|ice|icy|slush|snow/.test(extra)) level = 1;
+  if (level < 1 && /poor|fog|reduced|\bice\b|icy|slush|slippery|snowing|packed snow/.test(extra)) level = 1;
   return level;
 }
 
@@ -305,9 +312,11 @@ export function highwayNumbers(name?: string | null): string[] {
 export function onCorridor(c: Corridor, road: string | null | undefined, points: readonly LatLng[]): { at: number } | null {
   if (!points.length) return null;
   const nums = highwayNumbers(road);
-  if (nums.length && !nums.some(x => c.highways.includes(x))) return null;
+  // Only numbered highways: a town street or a side road beside the route
+  // (Tunnel Mountain Dr, Lac Beauvert Rd) closing is not the highway closing.
+  if (!nums.length || !nums.some(x => c.highways.includes(x))) return null;
   // Named highway: within 4 km of our sketch of it. Unreadable name: stay tight.
-  const buffer = nums.length ? 4 : 1.2;
+  const buffer = 4;
   const hits = points.map(p => project(c, p)).filter(r => r.km <= buffer);
   if (hits.length < Math.ceil(points.length * 0.6)) return null;
   const at = hits.reduce((s, r) => s + r.at, 0) / hits.length;

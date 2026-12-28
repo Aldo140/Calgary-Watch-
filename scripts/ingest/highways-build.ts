@@ -7,6 +7,7 @@
 import {
   CORRIDORS,
   conditionLevel,
+  expandCondition,
   corridorLevel,
   decodePolyline,
   onCorridor,
@@ -43,7 +44,7 @@ function polylinePoints(v: unknown): LatLng[] {
 }
 
 /** Readable "Bare Dry" whatever case 511 sends. */
-const tidy = (s: string) => s.replace(/\s+/g, ' ').toLowerCase().replace(/(^|\s)\S/g, ch => ch.toUpperCase()).replace(/\bAnd\b/g, 'and');
+const tidy = (s: string) => expandCondition(s).replace(/\s+/g, ' ').toLowerCase().replace(/(^|\s)\S/g, ch => ch.toUpperCase()).replace(/\bAnd\b/g, 'and');
 
 /** Some deployments report °F, despite the station being in Alberta: anything above 45 can't be °C in winter or summer. */
 function celsius(v: unknown): number | undefined {
@@ -78,7 +79,8 @@ export function buildHighwaysSnapshot({ winterRoads, events, weather, now = Date
       if (!hit) continue;
       const condition = str(r['Primary Condition'] ?? r.PrimaryCondition);
       const secondary = list(r['Secondary Conditions'] ?? r.SecondaryConditions);
-      const visibility = str(r.Visibility) || undefined;
+      // "Good" and "None" (not reported) say nothing worth showing.
+      const visibility = /^(good|none|n\/a)?$/i.test(str(r.Visibility)) ? undefined : str(r.Visibility);
       segments.push({
         id: str(r.Id ?? r.ID) || `${road}:${str(r.LocationDescription)}`,
         road: road.slice(0, 60),
@@ -110,7 +112,11 @@ export function buildHighwaysSnapshot({ winterRoads, events, weather, now = Date
       if (!hit) continue;
       const kind = eventKind(e);
       // Months-long roadwork rarely changes a drive; keep it only when it closes the road.
-      if (kind === 'roadwork' && e.IsFullClosure !== true) continue;
+      // Only what changes a drive today: closures and collisions. Long-running
+      // roadwork, weight limits and "drive with caution" notes are left out, and so
+      // are seasonal closures (Highway 40's winter gate is closed every winter).
+      if (/^\s*seasonal/i.test(str(e.Description)) || /seasonal/i.test(str(e.EventSubType))) continue;
+      if (kind !== 'collision' && !(kind === 'closure' && e.IsFullClosure === true)) continue;
       evs.push({
         id: str(e.ID ?? e.SourceId) || `${road}:${start}`,
         road: road.slice(0, 60),

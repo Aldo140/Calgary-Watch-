@@ -152,3 +152,21 @@ test('every route has a sane shape', () => {
     for (const [lat, lng] of c.path) assert.ok(lat > 49 && lat < 54 && lng < -110 && lng > -119, c.id);
   }
 });
+
+test('real 511 shorthand and side roads (Dec 27 2026 feed)', () => {
+  assert.equal(conditionLevel('Ptly Cvd Snw'), 1);
+  assert.equal(conditionLevel('Cvd Snw'), 2);
+  assert.equal(conditionLevel('Cvd Ice'), 2);
+  assert.equal(conditionLevel('Bare Dry', ['Shoulder Ice/snow']), 0);
+  assert.equal(conditionLevel('Bare Dry', ['Shoulder Ice/snow', 'Icy Sections']), 1);
+  const ice = corridorById('icefields-parkway')!;
+  assert.equal(onCorridor(ice, 'Toe of Athabasca Glacier Rd', [[52.21, -117.23]]), null);
+  assert.ok(onCorridor(ice, 'Hwy 93 N', [[52.22, -117.22]]));
+  const now = Date.UTC(2026, 11, 27, 12);
+  const snap = buildHighwaysSnapshot({ now, winterRoads: [], weather: [], events: [
+    { ID: 1, RoadwayName: 'HWY-40', Description: 'Seasonal Road Closure on HWY-40 Both Directions Near HWY-742. All lanes closed.', EventType: 'closures', IsFullClosure: true, Latitude: 50.7, Longitude: -115.08, StartDate: now / 1000 - 86400 * 20 },
+    { ID: 2, RoadwayName: 'HWY-93', Description: 'General Information on HWY-93. Activities: Drive with caution', EventType: 'generalInfo', IsFullClosure: false, Latitude: 51.97, Longitude: -116.72, StartDate: now / 1000 - 3600 },
+  ] });
+  assert.equal(snap.kananaskis.events.length, 0);
+  assert.equal(snap['icefields-parkway'].events.length, 0);
+});

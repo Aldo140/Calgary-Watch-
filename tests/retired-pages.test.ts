@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mergeLedger, parseLedger, RETIRED_KEEP_DAYS, slugBase, successorPath, type RetiredEntry } from '../src/lib/retiredPages';
+import { mergeLedger, nextEditionPath, parseLedger, RETIRED_KEEP_DAYS, seriesKey, slugBase, successorPath, type RetiredEntry } from '../src/lib/retiredPages';
 import { renderMovedHtml, renderRetiredHtml } from '../scripts/seo/rewriteHtml';
 
 const now = new Date('2026-12-07T12:00:00-07:00');
@@ -76,4 +76,34 @@ test('a moved listing is an instant redirect with a canonical to the new page', 
   assert.match(html, /<link rel="canonical" href="https:\/\/calgarywatch.ca\/events\/alberta-ballet-in-the-nutcracker-8eb2ae"/);
   assert.doesNotMatch(html, /name="robots"/, 'a redirect must not also say noindex');
   assert.match(html, /location.replace\("\/events\/alberta-ballet-in-the-nutcracker-8eb2ae"/);
+});
+
+test('seriesKey drops the year so yearly editions are one series', () => {
+  assert.equal(seriesKey('sample-craft-fair-2026-aaaaaa'), 'sample-craft-fair');
+  assert.equal(seriesKey('sample-craft-fair-2027-bbbbbb'), 'sample-craft-fair');
+  assert.equal(seriesKey('2026-sample-gala-cccccc'), 'sample-gala');
+  assert.equal(seriesKey('sample-craft-fair-cccccc'), 'sample-craft-fair');
+  assert.equal(seriesKey('route-2026x-dddddd'), 'route-2026x');
+});
+
+test('a retired yearly listing redirects to the next year\'s edition', () => {
+  const visible = [{ kind: 'market', slug: 'sample-christmas-market-2027-abcdef', start: '2027-11-20T10:00:00-06:00', end: '2027-11-20T17:00:00-06:00' }];
+  assert.equal(successorPath('/markets/sample-christmas-market-2026-123456', visible, path, now), '/markets/sample-christmas-market-2027-abcdef');
+});
+
+test('an ended listing moves to its next edition only when that edition is still to come', () => {
+  const visible = [
+    { kind: 'event', slug: 'sample-craft-fair-2026-aaaaaa', start: '2026-10-29T10:00:00-06:00', end: '2026-11-02T00:00:00-06:00' },
+    { kind: 'event', slug: 'sample-craft-fair-2027-bbbbbb', start: '2027-10-28T10:00:00-06:00', end: '2027-11-01T00:00:00-06:00' },
+    { kind: 'event', slug: 'other-show-2025-cccccc', start: '2025-05-01T10:00:00-06:00', end: '2025-05-02T00:00:00-06:00' },
+    { kind: 'event', slug: 'other-show-2026-dddddd', start: '2026-05-01T10:00:00-06:00', end: '2026-05-02T00:00:00-06:00' },
+  ];
+  const end = (e: { start?: string; end?: string }) => Date.parse(e.end ?? e.start ?? '');
+  assert.equal(nextEditionPath('/events/sample-craft-fair-2026-aaaaaa', end(visible[0]), visible, path, now), '/events/sample-craft-fair-2027-bbbbbb');
+  // The upcoming edition itself never redirects.
+  assert.equal(nextEditionPath('/events/sample-craft-fair-2027-bbbbbb', end(visible[1]), visible, path, now), undefined);
+  // Both editions over: no redirect (the "has ended" page handles it).
+  assert.equal(nextEditionPath('/events/other-show-2025-cccccc', end(visible[2]), visible, path, now), undefined);
+  // A market with no known dates never redirects.
+  assert.equal(nextEditionPath('/markets/sample-craft-fair-2026-aaaaaa', Number.NaN, visible, path, now), undefined);
 });

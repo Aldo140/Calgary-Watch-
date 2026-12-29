@@ -1,0 +1,32 @@
+[
+  {
+    "id": "cd-2026-12-30-explainer-x18-budget",
+    "brand": "calgarydaily",
+    "scheduledFor": "2026-12-30T08:00:00-06:00",
+    "relevantUntil": "2027-02-15T00:00:00-06:00",
+    "image": "https://calgarywatch.ca/images/social/calgarydaily/explainers-dec/x18-budget-cover.jpg",
+    "video": "https://calgarywatch.ca/images/social/calgarydaily/explainers-dec/x18-budget.mp4",
+    "link": "https://newsroom.calgary.ca/council-approves-20272030-budget-focused-on-calgarians-priorities/",
+    "headline": "Calgary's 2027 budget: about $37 more a month",
+    "altText": "Animated explainer: the City of Calgary estimates a typical home will pay about $37 more a month in 2027, $21 in property tax and $16 for water, waste and recycling. Council cut the City tax increase from a proposed 15 per cent to 12.9 per cent; total property tax rises about 6.1 per cent. Spending highlights and the Jan. 13 assessment notices.",
+    "caption": "In 2027, a typical Calgary home pays about $37 more a month, the City estimates 🏠💸\n\n🧾 $21 more in property tax and $16 more for water, waste and recycling (home assessed at the median, $688,000)\n✂️ Council cut the City's tax increase from a proposed 15% to 12.9%. With the provincial portion going down, total property tax rises about 6.1%\n🚧 Big items: $2.3B for wastewater plants and water mains, $540M to fix 2,300+ lane km of bad roads, $300M for buses, $192M for police, $102M for new fire stations\n🗣️ Mayor Jeromy Farkas says delaying maintenance leaves taxpayers \"a bigger bill tomorrow.\" The City also says affordability remains an important concern for Calgarians\n📬 Assessment notices go out Jan. 13. Use calgary.ca/taxcalculator to estimate your own bill\n\nSend this to a homeowner 👇\nIs $37 a month worth it for what's on the list?\n\nSource: The City of Calgary, Dec. 10. Full budget at calgary.ca/budget\n\n#yyc #calgary #yyccc #propertytax #yycnews",
+    "sponsored": false,
+    "template": "slide",
+    "facts": "Daily explainer x18. City of Calgary newsroom Dec 10 2026 'Council approves 2027-2030 Budget focused on Calgarians' priorities' ($37/mo = $21 tax + $16 utilities, median $688,000; 15% proposed -> 12.9%; total 6.1%; $1.7B + $616M water; Jan 13 assessment notices)."
+  },
+  {
+    "id": "cd-2026-12-30-explainer-x19-band",
+    "brand": "calgarydaily",
+    "scheduledFor": "2026-12-30T17:00:00-06:00",
+    "relevantUntil": "2027-01-11T00:00:00-06:00",
+    "image": "https://calgarywatch.ca/images/social/calgarydaily/explainers-dec/x19-band-cover.jpg",
+    "video": "https://calgarywatch.ca/images/social/calgarydaily/explainers-dec/x19-band.mp4",
+    "link": "https://newsroom.calgary.ca/calgary-police-recover-stolen-band-equipment-belonging-to-the-calgary-fire-department/",
+    "headline": "Stolen fire band gear turned up on Marketplace",
+    "altText": "Animated explainer: Calgary Police say about $18,000 in instruments and equipment belonging to the Calgary Fire Department's Cappy Smart Band was stolen from a City maintenance facility on 18 Ave. N.E. One item was found listed on Facebook Marketplace; police recovered the gear and a man faces two charges. None proven in court.",
+    "caption": "The Calgary Fire Department band's instruments were stolen. Then one showed up on Facebook Marketplace 🎺🚒\n\n💰 About $18,000 in instruments and gear belonging to the CFD's Cappy Smart Band, police say\n🏭 It was taken from the City's emergency vehicle maintenance facility on 18 Ave. N.E., sometime between Nov. 11 and Dec. 8\n📱 Police found one of the items listed for sale on Facebook Marketplace\n🏠 Dec. 11: officers went to the seller's home, recovered most of it and arrested a man. A Dec. 18 vehicle search turned up the rest\n⚖️ 2 charges: break and enter, and trafficking stolen property\n\nNone of the charges have been proven in court.\n\nBuying used online and something feels off? Police ask you to call 403-266-1234.\n\nSend this to someone who shops Marketplace 👇\nHave you ever spotted something online you thought was stolen?\n\nSource: Calgary Police Service, Dec. 28. See what's happening near you at calgarywatch.ca/map\n\n#yyc #calgary #yycpolice #yycfire #yycnews",
+    "sponsored": false,
+    "template": "slide",
+    "facts": "Daily explainer x19. CPS release Dec 28 2026 'Calgary police recover stolen band equipment belonging to the Calgary Fire Department'. Accused not named."
+  }
+]

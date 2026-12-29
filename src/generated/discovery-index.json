@@ -24038,14 +24038,14 @@
       "editorialSelection": false,
       "status": "published",
       "verification": "source-checked",
-      "verifiedAt": "2026-12-16T16:45:00-06:00",
-      "updatedAt": "2026-12-16T16:45:00-06:00",
+      "verifiedAt": "2026-12-29T09:00:00-06:00",
+      "updatedAt": "2026-12-29T09:00:00-06:00",
       "id": "biz-vibetribeyyc",
       "slug": "vibetribeyyc",
       "name": "VibeTribeYYC",
       "title": "VibeTribeYYC",
-      "summary": "Calgary hip hop dance classes for all ages and abilities: drop in or use a class pass, plus a performance crew and choreography for hire.",
-      "description": "VibeTribeYYC is a Calgary hip hop dance movement built around classes, choreography and crew. Classes are open to all ages, genders and abilities, and it describes itself as a safe space where everyone is welcome. You can drop in to any class without booking (booking online guarantees your spot), register and pay in person or online, and save with class passes. Wear whatever you can move in, bring indoor shoes and water. Dancers can also join the performance crew and community piece, and VibeTribe can be hired for choreography and performances.",
+      "summary": "Hip hop choreography classes at Pure Passion Dance on Buffalo Run Blvd: Vibe U runs every Thursday 7 to 8:30 pm, $25 drop-in or save with 5- and 10-class passes.",
+      "description": "VibeTribeYYC is a Calgary hip hop dance collective built on energy and connection. Its weekly class, Vibe U, is an intermediate/advanced hip hop choreography class every Thursday from 7 to 8:30 p.m. at Pure Passion Dance (11501 Buffalo Run Blvd, Tsuut'ina), and it runs every Thursday through January.\n\nDrop in for $25, or save with a 5-class pass ($115) or a 10-class pass ($215). Book online to guarantee your spot, wear something you can move in, and bring indoor shoes and water.\n\nBeyond class, VibeTribe has a performance crew, a Community Piece (auditions in summer 2027 for a spot in the annual showcase), and The Vibe-Out, its annual hip hop dance night, coming in August 2027. The crew can also be hired for choreography and performances.",
       "categories": [
         "arts",
         "wellness"
@@ -24053,12 +24053,13 @@
       "tags": [
         "hip hop",
         "dance classes",
+        "choreography",
         "drop-in",
-        "beginner friendly",
-        "new year",
-        "all ages"
+        "class passes",
+        "Thursday nights",
+        "new year"
       ],
-      "address": "Calgary, AB",
+      "address": "Pure Passion Dance, 11501 Buffalo Run Blvd, Tsuut'ina, AB T3T 0E4",
       "website": "https://www.vibetribeyyc.com/",
       "sources": [
         {
@@ -24072,16 +24073,32 @@
           "url": "https://www.vibetribeyyc.com/faq",
           "kind": "official",
           "retrievedAt": "2026-12-16T16:45:00-06:00"
+        },
+        {
+          "name": "Sean Butler (VibeTribeYYC), email to CalgaryWatch",
+          "url": "https://www.vibetribeyyc.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-29T09:00:00-06:00"
         }
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "https://calgarywatch.ca/images/orgs/biz-vibetribeyyc.webp",
+          "alt": "VibeTribeYYC dancers performing hip hop choreography on a dark stage"
+        },
+        {
+          "src": "https://calgarywatch.ca/images/orgs/biz-vibetribeyyc-2.webp",
+          "alt": "Four VibeTribeYYC dancers mid-move in a choreography piece"
+        }
+      ],
       "socials": {
         "website": "https://www.vibetribeyyc.com/"
       },
       "services": [
-        "Drop-in hip hop classes",
-        "Class passes",
-        "Performance crew and community piece",
+        "Vibe U: Thursdays 7-8:30 pm (intermediate/advanced hip hop choreography)",
+        "Drop-in $25",
+        "5-class pass $115, 10-class pass $215",
+        "Performance crew and Community Piece",
         "Choreography and performance hire"
       ],
       "email": "vibetribeyyc@gmail.com"
@@ -37788,6 +37805,124 @@
         "Free admission"
       ],
       "vendorIds": [],
+      "images": []
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-29T09:00:00-06:00",
+      "updatedAt": "2026-12-29T09:00:00-06:00",
+      "id": "biz-andrea-dean-pilates",
+      "slug": "andrea-dean-pilates",
+      "name": "Andrea Dean Pilates & Movement",
+      "title": "Andrea Dean Pilates & Movement",
+      "summary": "Personalized one-on-one Pilates in a private Calgary studio, by appointment, with 25+ years of movement and rehabilitation experience. Every program starts with an assessment.",
+      "description": "Andrea Dean Pilates & Movement is for people who want careful, precise instruction instead of a fast-paced group class. Andrea has been involved in Pilates since 2000, holds a comprehensive Pilates certification and a Rehabilitation Therapy Diploma, and grounds her work in classical Pilates principles informed by rehab practice.\n\nEverything starts with a one-on-one assessment of how your body moves today. From there Andrea builds a personalized program around your needs, with attention to posture, spinal health, breath and movement efficiency, and it evolves as your body changes. Sessions are held by appointment in a private studio setting in Calgary. Book an assessment through the website or call 403-852-2999.",
+      "categories": [
+        "wellness"
+      ],
+      "tags": [
+        "pilates",
+        "private pilates",
+        "one-on-one",
+        "classical pilates",
+        "posture",
+        "rehabilitation",
+        "new year"
+      ],
+      "address": "Calgary, AB (private studio, by appointment)",
+      "website": "https://andreadeanpilates.com/",
+      "phone": "403-852-2999",
+      "email": "move@andreadeanpilates.com",
+      "socials": {
+        "website": "https://andreadeanpilates.com/",
+        "instagram": "https://instagram.com/AndreaDeanPilates",
+        "facebook": "https://www.facebook.com/AndreaDeanPilates"
+      },
+      "services": [
+        "Initial one-on-one assessment",
+        "Personalized Pilates instruction",
+        "Private studio sessions by appointment",
+        "Posture and spinal health focus"
+      ],
+      "sources": [
+        {
+          "name": "Andrea Dean Pilates & Movement",
+          "url": "https://andreadeanpilates.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-29T09:00:00-06:00"
+        },
+        {
+          "name": "Andrea Dean Pilates & Movement: services",
+          "url": "https://andreadeanpilates.com/services",
+          "kind": "official",
+          "retrievedAt": "2026-12-29T09:00:00-06:00"
+        },
+        {
+          "name": "Andrea Dean Pilates & Movement: about",
+          "url": "https://andreadeanpilates.com/about",
+          "kind": "official",
+          "retrievedAt": "2026-12-29T09:00:00-06:00"
+        }
+      ],
+      "images": []
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-29T09:00:00-06:00",
+      "updatedAt": "2026-12-29T09:00:00-06:00",
+      "id": "biz-pho-binh-minh",
+      "slug": "pho-binh-minh",
+      "name": "Pho Binh Minh",
+      "title": "Pho Binh Minh",
+      "summary": "Family Vietnamese restaurant on 17 Avenue SE in Forest Lawn, serving pho for nearly 30 years. Open daily 9 am to 9 pm, with reservations, online ordering, private parties and catering.",
+      "description": "Pho Binh Minh has been serving Calgary from Forest Lawn for nearly 30 years, and pho is the star: the Binh Minh special beef noodle soup comes loaded with brisket and other cuts in a slow-simmered broth, with fresh herbs, lime, bean sprouts and chili on the side. The menu also covers vermicelli bowls, rice dishes and appetizers like house-made egg rolls.\n\nYou can reserve a table online, order for pickup or delivery, or book the restaurant for birthdays, family gatherings and private events. Pho Binh Minh also caters parties, corporate events and weddings with pho, vermicelli, rice dishes and appetizers.",
+      "categories": [
+        "food"
+      ],
+      "tags": [
+        "pho",
+        "vietnamese",
+        "noodle soup",
+        "Forest Lawn",
+        "catering",
+        "private parties",
+        "Lunar New Year",
+        "Tet"
+      ],
+      "address": "4710 17 Avenue SE, Calgary, AB T2A 0V1",
+      "neighbourhood": "Forest Lawn",
+      "website": "https://phobinhminhyyc.ca/",
+      "phone": "403-235-2521",
+      "email": "phobinhminhyyc@gmail.com",
+      "socials": {
+        "website": "https://phobinhminhyyc.ca/"
+      },
+      "services": [
+        "Pho and Vietnamese noodle soups",
+        "Vermicelli and rice dishes",
+        "Online ordering, pickup and delivery",
+        "Table reservations",
+        "Private parties",
+        "Catering"
+      ],
+      "sources": [
+        {
+          "name": "Pho Binh Minh",
+          "url": "https://phobinhminhyyc.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-29T09:00:00-06:00"
+        }
+      ],
       "images": []
     }
   ],

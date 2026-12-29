@@ -36310,6 +36310,132 @@
       ]
     },
     {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T18:30:00-06:00",
+      "updatedAt": "2026-12-28T18:30:00-06:00",
+      "id": "biz-crown-barbershop-taradale",
+      "slug": "crown-barbershop-taradale",
+      "name": "Crown Barbershop Taradale",
+      "title": "Crown Barbershop Taradale",
+      "summary": "Taradale barber shop open seven days a week, 10 am to 7 pm: skin fades, regular cuts, beard trims and hot towel shaves, plus kids' and seniors' cuts, booked online.",
+      "description": "Crown Barbershop's Taradale location on 80 Avenue NE is open every day from 10 a.m. to 7 p.m., which makes it an easy stop for busy people in the northeast. The team of barbers does men's regular cuts and skin fades, beard trims and lineups, hot towel shaves, hair and beard colour, threading and waxing, facials and head massages, plus perms, smoothing and keratin.\n\nKids 12 and under and seniors 65 and over get their own lower-priced cuts. Book a time online through the shop's booking page, or call. The shop has a 4.9 rating from more than 700 reviews.",
+      "categories": [
+        "services",
+        "wellness"
+      ],
+      "tags": [
+        "barber",
+        "barbershop",
+        "skin fade",
+        "beard trim",
+        "hot towel shave",
+        "kids haircut",
+        "Taradale",
+        "northeast Calgary"
+      ],
+      "address": "7171 80 Avenue NE, Calgary, AB T3J 0P9",
+      "neighbourhood": "Taradale",
+      "website": "https://crownbarbershoptaradale.setmore.com/",
+      "phone": "825-962-7696",
+      "email": "crownbarbershoptaradale@gmail.com",
+      "socials": {
+        "website": "https://crownbarbershoptaradale.setmore.com/",
+        "instagram": "https://www.instagram.com/_crownbarbershop_/"
+      },
+      "services": [
+        "Men's haircuts and skin fades",
+        "Beard trims and lineups",
+        "Hot towel shaves",
+        "Kids' and seniors' cuts",
+        "Hair and beard colour",
+        "Facials and head massage",
+        "Online booking, open 7 days"
+      ],
+      "sources": [
+        {
+          "name": "Crown Barbershop Taradale: booking page",
+          "url": "https://crownbarbershoptaradale.setmore.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T18:30:00-06:00"
+        },
+        {
+          "name": "Crown Barber Shop",
+          "url": "https://crownbarbershop.ca/",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T18:30:00-06:00"
+        }
+      ],
+      "images": []
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-28T18:30:00-06:00",
+      "updatedAt": "2026-12-28T18:30:00-06:00",
+      "id": "biz-fernanda-bautzer-photography",
+      "slug": "fernanda-bautzer-photography",
+      "name": "Fernanda Bautzer Photography",
+      "title": "Fernanda Bautzer Photography",
+      "summary": "Newborn, maternity and family photographer in a calm studio in Yorkville, SW Calgary. Fernanda has photographed Calgary families since 2010, with guided sessions for every stage from bump to birthday.",
+      "description": "Fernanda Bautzer is a photographer and mother of two who has been photographing growing families since 2010. Her studio at 231 Yorkville Road SW is a calm, comfortable space for family portraits, newborn and maternity sessions, baby milestones, cake smashes and birthdays. She guides you through the session and helps everyone, little ones included, relax in front of the camera.\n\nFamily portraits are a good fit for Family Day or any time the family is together. More than 100 families booked her Holiday Mini sessions in 2026, and she holds 5-star Google reviews. Check availability and packages on her website, and gift cards are available too.",
+      "categories": [
+        "family",
+        "arts",
+        "services"
+      ],
+      "tags": [
+        "photographer",
+        "family photography",
+        "family portraits",
+        "newborn photography",
+        "maternity photography",
+        "cake smash",
+        "family day",
+        "Yorkville"
+      ],
+      "address": "231 Yorkville Road SW, Calgary, AB T2X 4X3",
+      "neighbourhood": "Yorkville",
+      "website": "https://www.fernandabautzer.com/",
+      "email": "fernanda@fernandabautzer.com",
+      "socials": {
+        "website": "https://www.fernandabautzer.com/",
+        "instagram": "https://www.instagram.com/fernanda_bautzer_photography",
+        "facebook": "https://www.facebook.com/fernandabautzerphotography"
+      },
+      "services": [
+        "Family portraits",
+        "Newborn sessions",
+        "Maternity sessions",
+        "Baby milestones and cake smash",
+        "Birthday sessions",
+        "Gift cards"
+      ],
+      "sources": [
+        {
+          "name": "Fernanda Bautzer Photography",
+          "url": "https://www.fernandabautzer.com/",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T18:30:00-06:00"
+        },
+        {
+          "name": "Fernanda Bautzer Photography: Family",
+          "url": "https://www.fernandabautzer.com/family-photography-calgary",
+          "kind": "official",
+          "retrievedAt": "2026-12-28T18:30:00-06:00"
+        }
+      ],
+      "images": []
+    },
+    {
       "id": "7f5631381c08bdef79eca06551c8",
       "kind": "event",
       "slug": "festival-of-crafts-2027-7f5631",

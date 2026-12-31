@@ -29858,7 +29858,7 @@
       "kind": "guide",
       "slug": "new-year-picks-calgary",
       "title": "New Year picks",
-      "summary": "Thirty-four ways to start something new in Calgary this January, from local studios, gyms, clubs and teachers, with their own intro offers.",
+      "summary": "Thirty-five ways to start something new in Calgary this January, from local studios, gyms, clubs and teachers, with their own intro offers.",
       "description": "CalgaryWatch's New Year 2027 picks: one way in from each local business, from a karate club in Capitol Hill to a ukulele night in Highfield. Every business said yes to being included, and nobody paid to be on the list.",
       "categories": [
         "guides",
@@ -30060,12 +30060,18 @@
           "url": "https://madeforeveryone.ca/workshops",
           "kind": "official",
           "retrievedAt": "2026-12-26T12:30:00-06:00"
+        },
+        {
+          "name": "ol.facto",
+          "url": "https://olfacto.space/products/golden-decadence-amber-cognac-copy",
+          "kind": "official",
+          "retrievedAt": "2026-12-30T22:30:00-06:00"
         }
       ],
       "status": "published",
       "verification": "source-checked",
       "verifiedAt": "2026-12-19T15:00:00Z",
-      "updatedAt": "2026-12-26T12:30:00-06:00",
+      "updatedAt": "2026-12-30T22:30:00-06:00",
       "image": {
         "src": "/images/photo/calgary4.webp",
         "alt": "Calgary in winter"
@@ -30208,6 +30214,10 @@
         {
           "entityId": "biz-made-for-everyone",
           "note": "Made for Everyone"
+        },
+        {
+          "entityId": "biz-ol-facto",
+          "note": "ol.facto"
         }
       ],
       "relatedGuideIds": [
@@ -30518,6 +30528,73 @@
             "label": "Book a private workshop",
             "url": "https://madeforeveryone.ca/workshops"
           }
+        },
+        {
+          "name": "ol.facto",
+          "area": "Beltline",
+          "entityId": "biz-ol-facto",
+          "mapQuery": "ol.facto, 323 10th Ave SW, Calgary, AB",
+          "note": "Blend your own perfume with a neuroscientist and perfumer, and learn how smell shapes memory and mood along the way.",
+          "tip": "Tuesday, January 26, 6:30 to 8:30 pm. $84 with a 5 ml bottle to take home; third floor, no elevator.",
+          "action": {
+            "label": "Book the January workshop",
+            "url": "https://olfacto.space/products/golden-decadence-amber-cognac-copy"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "business",
+      "claimed": false,
+      "partner": false,
+      "editorialSelection": false,
+      "status": "published",
+      "verification": "source-checked",
+      "verifiedAt": "2026-12-30T22:30:00-06:00",
+      "updatedAt": "2026-12-30T22:30:00-06:00",
+      "id": "biz-ol-facto",
+      "slug": "ol-facto",
+      "name": "ol.facto",
+      "title": "ol.facto",
+      "summary": "A downtown Calgary fragrance studio where you blend your own perfume with a neuroscientist and perfumer in a two-hour, hands-on workshop.",
+      "description": "ol.facto is a fragrance studio at 323 10th Ave SW where the art of fragrance meets the science of smell. Its Signature Scent Lab workshops are guided by a neuroscientist and perfumer: you explore a curated palette of notes, learn how smell shapes memory and mood, and blend a scent that is entirely yours, from top notes to base.\n\nThe winter edition runs two hours and costs $84 (tax included), and you take home a 5 ml bottle of your creation, or a 10 ml bottle for $15 more. Upcoming dates are Tuesday, January 26, 2027, 6:30 to 8:30 pm, and Saturday, February 27, 2027, 2 to 4 pm; book on the ol.facto website. The studio is on the third floor with no elevator access. To redeem a gift card, contact ol.facto by email or Instagram.",
+      "categories": [
+        "arts",
+        "shopping"
+      ],
+      "tags": [
+        "perfume",
+        "fragrance",
+        "workshop",
+        "make your own",
+        "date night",
+        "gift idea",
+        "new year"
+      ],
+      "address": "323 10th Ave SW, Calgary, AB",
+      "website": "https://olfacto.space/",
+      "email": "info@olfacto.space",
+      "socials": {
+        "website": "https://olfacto.space/"
+      },
+      "services": [
+        "Signature Scent Lab workshops (2 hours, $84)",
+        "5 ml bottle of your own scent included (10 ml for $15 more)",
+        "Gift cards"
+      ],
+      "images": [],
+      "sources": [
+        {
+          "name": "ol.facto",
+          "url": "https://olfacto.space/",
+          "kind": "official",
+          "retrievedAt": "2026-12-30T22:30:00-06:00"
+        },
+        {
+          "name": "ol.facto: The Signature Scent Lab: Winter Edition",
+          "url": "https://olfacto.space/products/golden-decadence-amber-cognac-copy",
+          "kind": "official",
+          "retrievedAt": "2026-12-30T22:30:00-06:00"
         }
       ]
     },

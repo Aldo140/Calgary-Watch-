@@ -15082,5 +15082,77 @@
         }
       }
     ]
+  },
+  {
+    "source": {
+      "id": "ol-facto",
+      "name": "ol.facto",
+      "approved": true,
+      "hosts": [
+        "olfacto.space",
+        "www.olfacto.space"
+      ],
+      "kind": "official"
+    },
+    "records": [
+      {
+        "id": "ol-facto-scent-lab-2027-01-26",
+        "input": {
+          "kind": "event",
+          "title": "The Signature Scent Lab: Winter Edition",
+          "summary": "Blend your own perfume with a neuroscientist and perfumer in a two-hour, hands-on workshop at ol.facto downtown. $84 with a 5 ml bottle to take home.",
+          "description": "Warm up this winter by creating a fragrance that's entirely yours. Guided by a neuroscientist and perfumer, you explore a curated palette of notes, learn how smell shapes memory and mood, and blend your own signature scent from top notes to base.\n\n$84, tax included, with a 5 ml bottle of your creation (or a 10 ml bottle for $15 more). The studio is on the third floor with no elevator access. Late arrivals of more than 15 minutes may not be admitted; see ol.facto's booking page for the cancellation policy.",
+          "organizer": "ol.facto",
+          "address": "323 10th Ave SW, Calgary, AB",
+          "venue": "ol.facto Studio",
+          "neighbourhood": "Beltline",
+          "sourceUrl": "https://olfacto.space/products/golden-decadence-amber-cognac-copy",
+          "tickets": "https://olfacto.space/products/golden-decadence-amber-cognac-copy",
+          "categories": [
+            "arts",
+            "workshops"
+          ],
+          "tags": [
+            "workshop",
+            "perfume",
+            "fragrance",
+            "date night",
+            "make your own"
+          ],
+          "pricing": "paid",
+          "start": "2027-01-26T18:30:00-06:00",
+          "end": "2027-01-26T20:30:00-06:00"
+        }
+      },
+      {
+        "id": "ol-facto-scent-lab-2027-02-27",
+        "input": {
+          "kind": "event",
+          "title": "The Signature Scent Lab: Winter Edition",
+          "summary": "Blend your own perfume with a neuroscientist and perfumer in a two-hour, hands-on workshop at ol.facto downtown. $84 with a 5 ml bottle to take home.",
+          "description": "Warm up this winter by creating a fragrance that's entirely yours. Guided by a neuroscientist and perfumer, you explore a curated palette of notes, learn how smell shapes memory and mood, and blend your own signature scent from top notes to base.\n\n$84, tax included, with a 5 ml bottle of your creation (or a 10 ml bottle for $15 more). The studio is on the third floor with no elevator access. Late arrivals of more than 15 minutes may not be admitted; see ol.facto's booking page for the cancellation policy.",
+          "organizer": "ol.facto",
+          "address": "323 10th Ave SW, Calgary, AB",
+          "venue": "ol.facto Studio",
+          "neighbourhood": "Beltline",
+          "sourceUrl": "https://olfacto.space/products/golden-decadence-amber-cognac-copy",
+          "tickets": "https://olfacto.space/products/golden-decadence-amber-cognac-copy",
+          "categories": [
+            "arts",
+            "workshops"
+          ],
+          "tags": [
+            "workshop",
+            "perfume",
+            "fragrance",
+            "date night",
+            "make your own"
+          ],
+          "pricing": "paid",
+          "start": "2027-02-27T14:00:00-06:00",
+          "end": "2027-02-27T16:00:00-06:00"
+        }
+      }
+    ]
   }
 ]

@@ -1,0 +1,13 @@
+/* markets v3 shared tokens. Brand: navy night sky of the home hero, sign-up yellow #ffdf4f, brand blue #1554d1, cyan dot, paper #f6f3ec. */
+.mk3 {
+  --mk3-night: #0b1633;
+  --mk3-ink: #0d1b2a;
+  --mk3-paper: #f6f3ec;
+  --mk3-yellow: #ffdf4f;
+  --mk3-blue: #1554d1;
+  --mk3-cyan: #22c3e6;
+  --mk3-red: #e5483b;
+  background: var(--mk3-paper);
+  color: var(--mk3-ink);
+  overflow-x: clip;
+}

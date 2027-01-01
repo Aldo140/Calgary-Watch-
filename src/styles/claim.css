@@ -213,3 +213,9 @@ a.cl-verified-by { color: inherit; text-decoration: underline; text-underline-of
 .ow-welcome .pl-btn { background:#ffdf4f; color:#06162f; display:inline-flex; align-items:center; gap:6px; }
 .ow-welcome .pl-textbtn { color:#ffdf4f; font-weight:700; }
 .ow-welcome .ow-small { font-size:13.5px; color:#b9c6d3; }
+
+/* /apply/:id: vendor account hand-offs */
+.cl-status .cl-status-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 14px; }
+.cw-site .cl-status-links .pl-btn { text-decoration: none; }
+.cw-site .vd-prefilled { margin: 0 0 14px; padding: 12px 16px; border-radius: 16px; background: #fff7cc; border: 1.5px solid var(--cw-text); font-size: 15px; }
+.cw-site .cl-apply-tag { display: inline-flex; margin: 0; padding: 7px 12px; border-radius: 999px; background: #0b1633; color: #fff; font: 700 14px/1.2 Inter, sans-serif; }

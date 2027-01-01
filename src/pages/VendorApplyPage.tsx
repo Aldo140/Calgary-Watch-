@@ -7,7 +7,8 @@ import { realName } from '../lib/auth';
 import { discoveryRepository } from '../data/discovery';
 import { entityPath } from '../lib/discovery';
 import { VENDOR_CATEGORIES, applicationProblem, type ApplicationDraft } from '../lib/markets';
-import { myApplications, submitApplication } from '../lib/marketsApi';
+import { loadVendorProfile, myApplications, saveVendorProfile, submitApplication } from '../lib/marketsApi';
+import { VENDOR_DESK_PATH, draftFromProfile } from '../lib/vendorAccount';
 import { auth } from '../firebase';
 import '../styles/plans.css';
 import '../styles/claim.css';
@@ -16,8 +17,14 @@ import '../styles/hq.css';
 
 /**
  * Apply to sell at a market. The organizer gets it in Market HQ and can add
- * the vendor to their roster in one tap. Registering uses Firebase sign-in, so
- * every application has a real, verified address behind it.
+ * the vendor to their roster in one tap; CalgaryWatch is emailed about every
+ * application and the vendor gets a confirmation (scripts/markets/
+ * notify-vendor-applications.ts). Registering uses Firebase sign-in, so every
+ * application has a real, verified address behind it.
+ *
+ * Applying also makes a free vendor account: the business details are saved
+ * (vendor_profiles) and prefill the next application, and /vendor finds more
+ * market days that fit.
  */
 export default function VendorApplyPage() {
   const { id = '' } = useParams();
@@ -26,12 +33,24 @@ export default function VendorApplyPage() {
   const [d, setD] = useState<ApplicationDraft>({ businessName: '', category: '', description: '', website: '', instagram: '', contactName: '', email: '', phone: '', availability: '', agree: false });
   const [state, setState] = useState<'idle' | 'busy' | 'sent' | 'already'>('idle');
   const [error, setError] = useState('');
+  const [hasProfile, setHasProfile] = useState(false);
   const pending = useRef(false);
+  const prefilled = useRef(false);
 
   useEffect(() => { document.title = market ? `Sell at ${market.title} | CalgaryWatch` : 'Vendor application | CalgaryWatch'; }, [market]);
   useEffect(() => {
     if (!user) return;
     setD((x) => ({ ...x, contactName: x.contactName || user.displayName || '', email: x.email || user.email || '' }));
+    // A vendor account's saved details fill whatever the form doesn't have yet.
+    if (!prefilled.current) {
+      prefilled.current = true;
+      void loadVendorProfile(user.uid).then((p) => {
+        if (!p) return;
+        setHasProfile(true);
+        const saved = draftFromProfile(p, { name: user.displayName, email: user.email });
+        setD((x) => ({ ...x, ...Object.fromEntries(Object.entries(saved).filter(([k, v]) => v && !x[k as keyof ApplicationDraft])) }));
+      });
+    }
     void myApplications(user.uid).then((apps) => { if (apps.some((a) => a.marketId === id && a.status === 'pending')) setState((s) => (s === 'idle' ? 'already' : s)); });
   }, [user, id]);
 
@@ -40,12 +59,17 @@ export default function VendorApplyPage() {
     const current = auth?.currentUser;
     const problem = applicationProblem(d);
     if (problem) { setError(problem); return; }
-    if (!current) { pending.current = true; await signIn({ mode: 'signup', email: d.email, name: d.contactName, verify: true, title: `Apply to ${market.title}.`, intro: 'Create a free account to send your application. Everything you typed is kept, and the organizer replies by email.' }); if (!auth?.currentUser) pending.current = false; return; }
+    if (!current) { pending.current = true; await signIn({ mode: 'signup', email: d.email, name: d.contactName, verify: true, title: `Apply to ${market.title}.`, intro: 'Create a free vendor account to send your application. Everything you typed is kept, your details are saved for your next market, and the organizer replies by email.' }); if (!auth?.currentUser) pending.current = false; return; }
     if (!realName(current.displayName)) void saveName(d.contactName).catch(() => {});
     // The rules only take applications from verified emails; send it once verification lands.
     if (!current.emailVerified) { pending.current = true; setError('Verify your email to send this application. We’ll send it as soon as you do.'); return; }
     setState('busy'); setError('');
-    try { await submitApplication(current, { id: market.id, title: market.title }, d); setState('sent'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    try {
+      await submitApplication(current, { id: market.id, title: market.title }, d);
+      // The vendor account: saved details for next time. A failure here never un-sends the application.
+      void saveVendorProfile(current.uid, d).catch(() => {});
+      setState('sent'); window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
     catch { setState('idle'); setError('That didn’t send. Try again in a moment.'); }
   };
   useEffect(() => { if (pending.current && user?.emailVerified) { pending.current = false; setError(''); void send(); } /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [user, user?.emailVerified]);
@@ -56,9 +80,9 @@ export default function VendorApplyPage() {
     <SiteLayout>
       <div className="cw-plans cl-page">
         <header className="cw-wrap cl-head">
-          <p className="pl-eyebrow">Vendor application</p>
+          <p className="cl-apply-tag">Vendor application · free vendor account included</p>
           <h1 className="cl-title">Sell at {market.title}. <em>Apply here.</em></h1>
-          <p className="cl-lead">The organizer reviews every application and gets back to you by email. Approved vendors appear in the market’s lineup on CalgaryWatch, so shoppers know you’ll be there.</p>
+          <p className="cl-lead">The organizer reviews every application and gets back to you by email. Applying also sets up your free vendor account: your details are saved, and you can find other upcoming market days that fit your dates and apply in one tap.</p>
         </header>
         <div className="cw-wrap cl-grid">
           <div className="cl-main">
@@ -67,16 +91,18 @@ export default function VendorApplyPage() {
                 <Check size={22} aria-hidden="true" />
                 <div>
                   <h2>{state === 'sent' ? 'Application sent.' : 'You’ve already applied.'}</h2>
-                  <p>{market.title}’s organizer will reply to {d.email || 'your email'}. Once you’re approved you’ll show up in their lineup on CalgaryWatch.</p>
-                  <p><Link to={entityPath(market)}>Back to the market</Link></p>
+                  <p>{market.title}’s organizer will reply to {d.email || 'your email'}, and we’ve emailed you a confirmation. Once you’re approved you’ll show up in their lineup on CalgaryWatch.</p>
+                  <p><strong>Your vendor account is ready.</strong> Your details are saved, so the next application takes one tap.</p>
+                  <p className="cl-status-links"><Link to={VENDOR_DESK_PATH} className="pl-btn">Find more markets <ArrowUpRight size={18} aria-hidden="true" /></Link> <Link to={entityPath(market)}>Back to the market</Link></p>
                 </div>
               </section>
             ) : (
               <>
               <VerifyEmailNotice action="send your application" />
+              {hasProfile ? <p className="cl-lead vd-prefilled">Filled in from your <Link to={VENDOR_DESK_PATH}>vendor account</Link>. Check it, add your dates, and send.</p> : null}
               <form className="pl-form cl-form" onSubmit={(e) => { e.preventDefault(); void send(); }} noValidate>
                 <fieldset className="pl-step">
-                  <legend><span className="pl-num">01</span> Your business</legend>
+                  <legend>Your business</legend>
                   <label className="pl-field"><span>Business name</span><input value={d.businessName} onChange={(e) => setD({ ...d, businessName: e.target.value })} /></label>
                   <div className="cl-roles" role="radiogroup" aria-label="What you sell">
                     {VENDOR_CATEGORIES.map((c) => (
@@ -92,7 +118,7 @@ export default function VendorApplyPage() {
                   </div>
                 </fieldset>
                 <fieldset className="pl-step">
-                  <legend><span className="pl-num">02</span> How to reach you</legend>
+                  <legend>How to reach you</legend>
                   <div className="hq-form-grid">
                     <label className="pl-field"><span>Your name</span><input value={d.contactName} onChange={(e) => setD({ ...d, contactName: e.target.value })} autoComplete="name" /></label>
                     <label className="pl-field"><span>Email</span><input type="email" value={d.email} onChange={(e) => setD({ ...d, email: e.target.value })} autoComplete="email" /></label>
@@ -104,7 +130,7 @@ export default function VendorApplyPage() {
                 {error ? <p className="pl-error" role="alert">{error}</p> : null}
                 <div className="pl-actions">
                   <button type="submit" className="pl-btn" data-ready={!applicationProblem(d)} disabled={state === 'busy' || !isFirebaseConfigured}>{state === 'busy' ? 'Sending…' : user ? 'Send application' : 'Sign in or create an account'} <ArrowUpRight size={18} aria-hidden="true" /></button>
-                  <p className="pl-fine pl-trust"><Lock size={12} aria-hidden="true" /> {user ? 'Goes straight to the organizer.' : 'A free account keeps applications real. What you typed is kept.'}</p>
+                  <p className="pl-fine pl-trust"><Lock size={12} aria-hidden="true" /> {user ? 'Goes to the organizer. Your details are saved to your vendor account for next time.' : 'A free vendor account keeps applications real and saves your details. What you typed is kept.'}</p>
                 </div>
               </form>
               </>
@@ -120,6 +146,7 @@ export default function VendorApplyPage() {
             <ul className="cl-perks">
               <li><Store size={18} aria-hidden="true" /><span><strong>Shoppers see you</strong>Approved vendors appear in the weekly lineup on CalgaryWatch and in event picks.</span></li>
               <li><Lock size={18} aria-hidden="true" /><span><strong>Your details stay private</strong>Only the organizer sees your email and phone.</span></li>
+              <li><Check size={18} aria-hidden="true" /><span><strong>A free vendor account</strong>Saved details, your applications in one place, and upcoming market days that fit your dates. <Link to={VENDOR_DESK_PATH}>See the vendor desk</Link></span></li>
             </ul>
           </aside>
         </div>

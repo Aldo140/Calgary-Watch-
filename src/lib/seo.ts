@@ -224,6 +224,15 @@ export const ROUTE_SEO: Record<string, SeoConfig> = {
     dateModified: '2026-12-22',
     image: DEFAULT_IMAGE,
   },
+  '/vendor': {
+    title: 'Sell at Calgary Markets: Free Vendor Account | CalgaryWatch',
+    description:
+      'A free vendor account for Calgary makers, growers and food vendors: save your details once, see your market applications in one place, and find upcoming Calgary market days that fit the dates you’re free.',
+    index: true,
+    pageType: 'WebPage',
+    dateModified: '2027-01-01',
+    image: DEFAULT_IMAGE,
+  },
   '/partners': {
     title: 'How CalgaryWatch Works With Local Businesses | CalgaryWatch',
     description:

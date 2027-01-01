@@ -52,7 +52,8 @@
     "claims:invite": "tsx scripts/claims/invite-links.ts",
     "spotlight:report": "tsx scripts/ops/spotlight-report.ts",
     "feature:report": "tsx scripts/ops/feature-report.ts",
-    "picks:followups": "tsx scripts/picks/send-followups.ts"
+    "picks:followups": "tsx scripts/picks/send-followups.ts",
+    "markets:vendor-mail": "tsx scripts/markets/notify-vendor-applications.ts"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",

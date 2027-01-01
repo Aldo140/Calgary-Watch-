@@ -102,6 +102,16 @@ jobs:
           VITE_FIRESTORE_DATABASE_ID: ${{ secrets.VITE_FIRESTORE_DATABASE_ID }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           ADMIN_ALERT_TO: ${{ vars.ADMIN_ALERT_TO }}
+      # New vendor applications: a confirmation to the vendor and one alert to admins (src/lib/vendorAccount.ts).
+      - name: Email vendor application confirmations and alerts
+        if: ${{ !inputs.claim_email_sample && !inputs.pick_email_sample }}
+        run: npx tsx scripts/markets/notify-vendor-applications.ts
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          VITE_FIRESTORE_DATABASE_ID: ${{ secrets.VITE_FIRESTORE_DATABASE_ID }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ADMIN_ALERT_TO: ${{ vars.ADMIN_ALERT_TO }}
+          DIGEST_MAILING_ADDRESS: ${{ vars.DIGEST_MAILING_ADDRESS }}
       - name: Republish the site
         if: ${{ !inputs.claim_email_sample && steps.apply.outputs.applied != '' && steps.apply.outputs.applied != '0' }}
         run: gh workflow run deploy-firebase.yml --ref main

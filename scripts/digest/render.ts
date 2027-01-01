@@ -58,6 +58,7 @@ import type { IncidentCategory } from '../../src/types/index.js';
 import { eventsEmailMode, eventsIntro, eventsSubject } from '../../src/lib/eventsDigest.js';
 import { interestLabel, pickDistance, pickWhen, type EventInterestId, type EventPicks, type PickItem } from '../../src/lib/eventPicks.js';
 import { digestWeekKey } from '../../src/lib/digest.js';
+import { PIN_TONE, posterTag, type Poster } from './posters.js';
 import { CID } from './art.js';
 import {
   areasHeading,
@@ -235,7 +236,7 @@ function fmt(timestamp: number, opts: Intl.DateTimeFormatOptions): string {
 
 const dateLabel = (t: number) => fmt(t, { weekday: 'short', day: 'numeric', month: 'short' });
 /** Three letters for the rail, where the column is only wide enough for that. */
-const dayShort = (t: number) => fmt(t, { weekday: 'short' }).toUpperCase().slice(0, 3);
+const dayShort = (t: number) => fmt(t, { weekday: 'short' }).slice(0, 3);
 
 /** Where a report came from, phrased as the briefing phrases it. */
 function sourceLabel(item: ScoredIncident): string {
@@ -285,7 +286,20 @@ const SHELL_W = 560;
  * turning the whole identity into an empty rectangle when a client blocks
  * images. It is embedded with the message, never fetched from a hosted URL.
  */
-function masthead(dateLine: string, kicker = 'Monday brief'): string {
+function masthead(dateLine: string, kicker = 'Monday brief', slim = false): string {
+  if (slim) {
+    // The poster below carries the mark and the edition; this line keeps the
+    // name in live text for a reader with images off.
+    return `
+  <tr><td style="padding:28px 36px 0;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+      <tr>
+        <td class="cw-ink" style="font:800 15px/1 ${DISPLAY};color:${C.ink};letter-spacing:-0.2px;vertical-align:middle;">CALGARY<span style="font-weight:600;">WATCH</span><span style="color:${C.bow};">&nbsp;&#8226;</span></td>
+        <td align="right" class="cw-soft" style="font:600 12px/1 ${BODY};color:${C.soft};vertical-align:middle;">${escapeHtml(dateLine)}</td>
+      </tr>
+    </table>
+  </td></tr>`;
+  }
   return `
   <tr><td style="padding:30px 36px 0;">
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
@@ -301,18 +315,17 @@ function masthead(dateLine: string, kicker = 'Monday brief'): string {
           <div class="cw-ink" style="font:800 16px/1 ${DISPLAY};color:${C.ink};letter-spacing:-0.2px;">
             CALGARY<span style="font-weight:600;">WATCH</span><span style="color:${C.bow};">&nbsp;&#8226;</span>
           </div>
-          <div class="cw-soft" style="font:500 11px/1 ${MONO};color:${C.soft};padding-top:7px;letter-spacing:0.4px;">
+          <div class="cw-soft" style="font:500 12px/1 ${BODY};color:${C.soft};padding-top:7px;">
             ${escapeHtml(dateLine)}
           </div>
         </td>
         <td align="right" style="vertical-align:middle;">
-          <span style="display:inline-block;padding:6px 10px;border-radius:999px;background:${C.gold};color:${C.buttonInk};font:600 10.5px/1 ${MONO};letter-spacing:1px;text-transform:uppercase;white-space:nowrap;">
+          <span style="display:inline-block;padding:8px 13px;border-radius:999px;background:${C.gold};color:${C.buttonInk};font:800 12px/1 ${BODY};white-space:nowrap;">
             ${escapeHtml(kicker)}
           </span>
         </td>
       </tr>
     </table>
-    <div style="height:2px;background:${C.gold};font-size:0;line-height:0;margin-top:16px;">&nbsp;</div>
   </td></tr>`;
 }
 
@@ -398,7 +411,7 @@ export function cover(options: {
   const fig = options.figure ? `
         <td width="150" class="cw-cover-fig" style="width:150px;padding:22px 22px 22px 0;vertical-align:bottom;text-align:right;">
           <div style="font:800 64px/0.9 ${DISPLAY};color:${t.ink};letter-spacing:-2.5px;">${escapeHtml(options.figure.value)}</div>
-          <div style="font:700 10.5px/1.35 ${MONO};color:${t.ink};letter-spacing:.8px;text-transform:uppercase;padding-top:9px;">${escapeHtml(options.figure.label)}</div>
+          <div style="font:700 10.5px/1.35 ${BODY};color:${t.ink};padding-top:9px;">${escapeHtml(options.figure.label)}</div>
         </td>` : '';
   return `
   <tr><td style="padding:22px 36px 0;">
@@ -406,12 +419,20 @@ export function cover(options: {
            class="cw-cover cw-cover-${options.tone}" style="background:${t.bg};border-radius:14px;">
       <tr>
         <td style="padding:22px 22px 24px 24px;vertical-align:top;">
-          <div style="font:700 10.5px/1.3 ${MONO};color:${t.eyebrow};letter-spacing:1.4px;text-transform:uppercase;">${escapeHtml(options.eyebrow)}</div>
+          <div style="font:700 10.5px/1.3 ${BODY};color:${t.eyebrow};">${escapeHtml(options.eyebrow)}</div>
           <div style="font:800 32px/1.04 ${DISPLAY};color:${t.ink};letter-spacing:-1px;padding-top:14px;">${escapeHtml(options.title)}</div>
           ${options.sub ? `<div style="font:500 14px/1.45 ${BODY};color:${t.ink};padding-top:10px;">${escapeHtml(options.sub)}</div>` : ''}
         </td>${fig}
       </tr>
     </table>
+  </td></tr>`;
+}
+
+/** The per-reader cover art, linked, in place of the HTML cover. */
+function posterBlock(poster: Poster, href: string): string {
+  return `
+  <tr><td style="padding:18px 36px 0;">
+    <a href="${escapeHtml(href)}" style="text-decoration:none;display:block;">${posterTag(poster)}</a>
   </td></tr>`;
 }
 
@@ -461,9 +482,9 @@ function dayStrip(days: DayCount[], unit: string): string {
     const tone = d.count === 0 ? C.line : d === busiest ? C.gold : C.edge;
     return `
       <td width="${Math.floor(100 / days.length)}%" align="center" style="width:${(100 / days.length).toFixed(2)}%;vertical-align:bottom;padding:0 3px;">
-        <div class="${d.count ? 'cw-ink' : 'cw-soft'}" style="font:700 11.5px/1 ${MONO};color:${d.count ? C.ink : C.soft};padding-bottom:6px;">${d.count}</div>
+        <div class="${d.count ? 'cw-ink' : 'cw-soft'}" style="font:700 11.5px/1 ${BODY};color:${d.count ? C.ink : C.soft};padding-bottom:6px;">${d.count}</div>
         <div style="height:${h}px;background:${tone};border-radius:3px 3px 0 0;font-size:0;line-height:0;">&nbsp;</div>
-        <div class="cw-soft" style="font:600 10px/1 ${MONO};color:${C.soft};letter-spacing:.6px;text-transform:uppercase;padding-top:7px;">${escapeHtml(d.label)}</div>
+        <div class="cw-soft" style="font:600 10px/1 ${BODY};color:${C.soft};padding-top:7px;">${escapeHtml(d.label)}</div>
       </td>`;
   }).join('');
   return `
@@ -509,7 +530,7 @@ function weekBand(summary: DigestSummary): string {
               <span class="cw-soft" style="font:400 12px/1.4 ${BODY};color:${C.soft};">
                 ${escapeHtml(c.label)}
               </span>
-              <span class="cw-ink" style="font:700 12px/1.4 ${MONO};color:${C.ink};">
+              <span class="cw-ink" style="font:700 12px/1.4 ${BODY};color:${C.ink};">
                 &nbsp;${c.count}
               </span>
             </td>
@@ -536,10 +557,10 @@ function weekBand(summary: DigestSummary): string {
         <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
           <tr>
             <td style="vertical-align:middle;">
-              <div style="font:700 10.5px/1 ${BODY};color:${C.gold};letter-spacing:1.9px;text-transform:uppercase;">Day by day</div>
+              <div style="font:800 13px/1.2 ${BODY};color:${C.gold};">Day by day</div>
             </td>
             <td align="right" style="vertical-align:middle;">
-              <div class="cw-soft" style="font:400 10.5px/1 ${MONO};color:${C.soft};letter-spacing:1px;text-transform:uppercase;">
+              <div class="cw-soft" style="font:400 10.5px/1 ${BODY};color:${C.soft};">
                 ${escapeHtml(dateRange(summary))}
               </div>
             </td>
@@ -564,7 +585,7 @@ function angleVisual(angle: DigestAngle): string {
     const total = v.parts.reduce((n, p) => n + p.count, 0) || 1;
     const shown = v.parts.filter((p) => p.count > 0);
     const cells = shown.map((p, i) => `<td style="width:${Math.max(6, Math.round((p.count / total) * 100))}%;height:10px;background:${ANGLE_TONE[p.tone]};font-size:0;line-height:0;${i < shown.length - 1 ? `border-right:2px solid ${C.rail};` : ''}">&nbsp;</td>`).join('');
-    const legend = v.parts.map((p) => `<td style="padding:0 14px 0 0;white-space:nowrap;"><span style="display:inline-block;width:8px;height:8px;background:${ANGLE_TONE[p.tone]};border-radius:2px;"></span><span class="cw-soft" style="font:400 11.5px/1.4 ${BODY};color:${C.soft};">&nbsp;${escapeHtml(p.label)}</span><span class="cw-ink" style="font:700 11.5px/1.4 ${MONO};color:${C.ink};">&nbsp;${p.count}</span></td>`).join('');
+    const legend = v.parts.map((p) => `<td style="padding:0 14px 0 0;white-space:nowrap;"><span style="display:inline-block;width:8px;height:8px;background:${ANGLE_TONE[p.tone]};border-radius:2px;"></span><span class="cw-soft" style="font:400 11.5px/1.4 ${BODY};color:${C.soft};">&nbsp;${escapeHtml(p.label)}</span><span class="cw-ink" style="font:700 11.5px/1.4 ${BODY};color:${C.ink};">&nbsp;${p.count}</span></td>`).join('');
     return `
       <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-top:16px;border-radius:3px;overflow:hidden;"><tr>${cells}</tr></table>
       <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="cw-legend" style="padding-top:10px;"><tr>${legend}</tr></table>`;
@@ -582,19 +603,19 @@ function angleVisual(angle: DigestAngle): string {
       </table>
       <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="padding-top:8px;">
         <tr>
-          <td class="cw-soft" style="font:600 10.5px/1 ${MONO};color:${C.soft};letter-spacing:.6px;text-transform:uppercase;">Home</td>
-          <td align="right" class="cw-soft" style="font:600 10.5px/1 ${MONO};color:${C.soft};letter-spacing:.6px;text-transform:uppercase;">20-min walk</td>
+          <td class="cw-soft" style="font:600 10.5px/1 ${BODY};color:${C.soft};">Home</td>
+          <td align="right" class="cw-soft" style="font:600 10.5px/1 ${BODY};color:${C.soft};">20-min walk</td>
         </tr>
       </table>`;
   }
   const max = Math.max(1, v.before, v.after);
   const bar = (label: string, n: number, tone: string) => `
         <tr>
-          <td width="84" class="cw-soft" style="width:84px;font:600 10.5px/1 ${MONO};color:${C.soft};letter-spacing:.5px;text-transform:uppercase;padding:5px 0;">${escapeHtml(label)}</td>
+          <td width="84" class="cw-soft" style="width:84px;font:600 10.5px/1 ${BODY};color:${C.soft};padding:5px 0;">${escapeHtml(label)}</td>
           <td style="padding:5px 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>
             <td style="width:${n ? Math.max(4, Math.round((n / max) * 100)) : 1}%;height:10px;background:${n ? tone : C.line};font-size:0;line-height:0;border-radius:2px;">&nbsp;</td><td style="font-size:0;line-height:0;">&nbsp;</td>
           </tr></table></td>
-          <td width="34" align="right" class="cw-ink" style="width:34px;font:700 12px/1 ${MONO};color:${C.ink};">${n}</td>
+          <td width="34" align="right" class="cw-ink" style="width:34px;font:700 12px/1 ${BODY};color:${C.ink};">${n}</td>
         </tr>`;
   return `
       <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-top:14px;">
@@ -621,8 +642,8 @@ function angleBlock(summary: DigestSummary): string {
       <tr><td style="padding:18px 20px 20px;">
         <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
           <tr>
-            <td><span style="display:inline-block;padding:5px 9px;border-radius:999px;background:${C.gold};color:${C.buttonInk};font:700 10px/1 ${MONO};letter-spacing:1px;text-transform:uppercase;">CW pick</span></td>
-            <td align="right" class="cw-soft" style="font:600 10.5px/1 ${MONO};color:${C.soft};letter-spacing:1px;text-transform:uppercase;">${escapeHtml(lead.kicker)}</td>
+            <td><span style="display:inline-block;padding:5px 9px;border-radius:999px;background:${C.gold};color:${C.buttonInk};font:700 10px/1 ${BODY};">CW pick</span></td>
+            <td align="right" class="cw-soft" style="font:600 10.5px/1 ${BODY};color:${C.soft};">${escapeHtml(lead.kicker)}</td>
           </tr>
         </table>
         <div class="cw-ink" style="font:800 25px/1.12 ${DISPLAY};color:${C.ink};letter-spacing:-0.6px;padding-top:14px;">${escapeHtml(lead.headline)}</div>
@@ -630,7 +651,7 @@ function angleBlock(summary: DigestSummary): string {
         ${angleVisual(lead)}
         ${more ? `
         <div style="height:1px;background:${C.line};font-size:0;line-height:0;margin:18px 0 12px;">&nbsp;</div>
-        <div style="font:700 10.5px/1 ${BODY};color:${C.gold};letter-spacing:1.6px;text-transform:uppercase;padding-bottom:10px;">Also worth noticing</div>
+        <div style="font:800 13px/1.2 ${BODY};color:${C.gold};padding-bottom:10px;">Also worth noticing</div>
         <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">${more}</table>` : ''}
       </td></tr>
     </table>
@@ -652,8 +673,7 @@ function angleText(summary: DigestSummary): string[] {
 
 /** Small caps heading above a block. Quiet, warm, not a system label. */
 function heading(text: string): string {
-  return `<div style="font:700 11px/1 ${BODY};color:${C.gold};letter-spacing:1.9px;
-                      text-transform:uppercase;padding-bottom:12px;">${escapeHtml(text)}</div>`;
+  return `<div class="cw-ink" style="font:800 21px/1.15 ${DISPLAY};color:${C.ink};letter-spacing:-0.4px;padding-bottom:14px;">${escapeHtml(text)}</div>`;
 }
 
 function contributionInline(tokens: DigestInlineToken[]): string {
@@ -684,7 +704,7 @@ function contributionExtras(contribution: DigestContribution): string {
     ? `<div class="cw-soft" style="font:600 12.5px/1.5 ${BODY};color:${C.soft};padding-top:15px;">${escapeHtml(contribution.byline.trim())}</div>`
     : '';
   const cta = contribution.ctaLabel?.trim() && contribution.ctaUrl?.trim()
-    ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:17px;"><tr><td style="background:${C.button};border-radius:3px;"><a href="${escapeHtml(contribution.ctaUrl)}" style="display:inline-block;padding:11px 17px;font:700 13px/1 ${BODY};color:${C.buttonInk};text-decoration:none;">${escapeHtml(contribution.ctaLabel)}&nbsp;→</a></td></tr></table>`
+    ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:17px;"><tr><td style="background:${C.button};border-radius:999px;"><a href="${escapeHtml(contribution.ctaUrl)}" style="display:inline-block;padding:11px 17px;font:700 13px/1 ${BODY};color:${C.buttonInk};text-decoration:none;">${escapeHtml(contribution.ctaLabel)}&nbsp;→</a></td></tr></table>`
     : '';
   return byline + cta;
 }
@@ -712,10 +732,10 @@ function contributionBlock(contribution: DigestContribution | undefined): string
         <tr><td style="padding:16px 20px 18px;">
           <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
             <tr>
-              <td style="font:700 10.5px/1 ${BODY};color:${C.gold};letter-spacing:1.7px;text-transform:uppercase;">
+              <td style="font:800 13px/1.2 ${BODY};color:${C.gold};">
                 ${escapeHtml(copy.emailLabel)}
               </td>
-              <td align="right" style="font:400 10.5px/1 ${MONO};color:${C.soft};">
+              <td align="right" style="font:400 10.5px/1 ${BODY};color:${C.soft};">
                 ${escapeHtml(contribution.weekKey)}
               </td>
             </tr>
@@ -791,7 +811,7 @@ function topAreasBlock(summary: DigestSummary): string {
         </table>
       </td>
       <td align="right" style="padding:0 0 7px 0;width:30px;">
-        <span class="cw-ink" style="font:700 12px/1.4 ${MONO};color:${C.ink};">${area.count}</span>
+        <span class="cw-ink" style="font:700 12px/1.4 ${BODY};color:${C.ink};">${area.count}</span>
       </td>
     </tr>`;
   }).join('');
@@ -814,64 +834,26 @@ function topAreasBlock(summary: DigestSummary): string {
  * their rail carries the weekday; it is never padded with a radius we did not
  * measure.
  */
-function reportRow(item: ScoredIncident, origin: string): string {
-  const title = `
-    <a href="${escapeHtml(origin)}/map?i=${encodeURIComponent(item.incident.id)}"
-       style="font:700 15px/1.42 ${DISPLAY};color:${C.ink};text-decoration:none;">
-      ${escapeHtml(item.incident.title)}
-    </a>
-    <div class="cw-soft" style="font:400 12px/1.45 ${BODY};color:${C.soft};padding-top:6px;">
-      ${escapeHtml(itemSubtitle(item))}
-    </div>`;
-
-  // No distance, no rail.
-  //
-  // The rail exists to answer one question — how close was this — and it earns
-  // its 76px only when it can. Filling it with the weekday instead produced a
-  // column reading MON, MON, MON, MON down a city-wide digest: a fixed gutter
-  // spent on a value that repeats. Those readers get the full width, and the
-  // day moves into the subtitle where it costs nothing.
-  // The category, as a 3px edge down the left of the card.
-  //
-  // A list of twelve reports is read by sorting before it is read by reading,
-  // and the sort people actually run is "is this my problem" — a break-in and
-  // a lane closure are not the same kind of news. The edge answers that in
-  // peripheral vision, ahead of the headline, and costs no bytes and no image.
-  //
-  // It is a table cell and not `border-left`, for two reasons. The rules that
-  // restate the card for a client that repaints backgrounds carry
-  // `border-color: !important`, which silently ate the first version of this —
-  // it was in the HTML, correct, and painted the wrong colour in every preview.
-  // And Outlook on Windows is unreliable about borders on tables while being
-  // completely reliable about a cell with a background. A cell cannot lose.
-  const edge = `
-        <td width="3" class="cw-edge" style="width:3px;background:${TONE[item.incident.category]};
-                   font-size:0;line-height:0;">&nbsp;</td>`;
-
-  if (item.distanceM === null) {
-    return `
-  <tr><td style="padding-bottom:9px;">
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"
-           class="cw-card" style="background:${C.card};border:1px solid ${C.line};border-radius:3px;">
-      <tr>${edge}
-        <td style="padding:13px 16px;">${title}</td>
-      </tr>
-    </table>
-  </td></tr>`;
-  }
-
+function reportRow(item: ScoredIncident, origin: string, n: number): string {
+  // The number matches the pin on the cover map, in the same category colour,
+  // so the list and the map read as one thing. The distance sits on the right
+  // in the display face: how close it was is the question people open with.
+  const tone = PIN_TONE[item.incident.category];
+  const old = Boolean(item.contextOnly);
+  const distance = item.distanceM !== null ? formatDigestDistance(item.distanceM) : '';
   return `
-  <tr><td style="padding-bottom:9px;">
+  <tr><td style="padding-bottom:10px;">
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"
-           class="cw-card cw-stack" style="background:${C.card};border:1px solid ${C.line};border-radius:3px;">
-      <tr>${edge}
-        <td width="76" class="cw-rail" style="width:76px;background:${C.rail};border-right:1px solid ${C.line};
-                   padding:14px 6px;text-align:center;vertical-align:middle;">
-          <span class="cw-ink" style="font:700 11.5px/1.2 ${MONO};color:${C.ink};">
-            ${escapeHtml(formatDigestDistance(item.distanceM))}
-          </span>
+           class="cw-card" style="background:${C.card};border:1px solid ${C.line};border-radius:14px;">
+      <tr>
+        <td width="34" style="width:34px;padding:15px 0 15px 15px;vertical-align:top;">
+          <div style="width:30px;height:30px;border-radius:50%;background:${old ? C.card : tone};border:2px solid ${tone};text-align:center;font:800 14px/30px ${BODY};color:${old ? tone : C.page};">${n}</div>
         </td>
-        <td style="padding:13px 16px;">${title}</td>
+        <td style="padding:14px 16px 15px 12px;vertical-align:top;">
+          <a href="${escapeHtml(origin)}/map?i=${encodeURIComponent(item.incident.id)}"
+             style="font:700 15.5px/1.38 ${DISPLAY};color:${C.ink};text-decoration:none;">${escapeHtml(item.incident.title)}</a>
+          <div class="cw-soft" style="font:400 12.5px/1.45 ${BODY};color:${C.soft};padding-top:5px;">${distance ? `<strong class="cw-ink" style="color:${C.ink};font-weight:800;">${escapeHtml(distance)} away</strong> · ` : ''}${escapeHtml(itemSubtitle(item))}</div>
+        </td>
       </tr>
     </table>
   </td></tr>`;
@@ -884,7 +866,7 @@ function reportList(summary: DigestSummary, origin: string): string {
   <tr><td style="padding:30px 36px 0;">
     ${heading(listHeading(summary))}
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
-      ${summary.highlights.map((i) => reportRow(i, origin)).join('')}
+      ${summary.highlights.map((i, n) => reportRow(i, origin, n + 1)).join('')}
     </table>
     ${summary.total > summary.currentHighlightCount
       ? p(`${summary.total - summary.currentHighlightCount} more from this week are on the map.`,
@@ -910,9 +892,9 @@ function cta(origin: string, label: string): string {
   return `
   <tr><td style="padding:24px 36px 0;">
     <table role="presentation" cellpadding="0" cellspacing="0" border="0">
-      <tr><td style="background:${C.button};border-radius:3px;">
+      <tr><td style="background:${C.button};border-radius:999px;">
         <a href="${escapeHtml(origin)}/map"
-           style="display:inline-block;padding:14px 26px;font:700 14px/1 ${BODY};
+           style="display:inline-block;padding:16px 28px;font:800 15px/1 ${BODY};
                   color:${C.buttonInk};text-decoration:none;">
           ${escapeHtml(label)}&nbsp;→
         </a>
@@ -977,7 +959,7 @@ function locationPromptBlock(summary: DigestSummary, origin = 'https://calgarywa
          class="cw-card cw-make-it-yours" style="background:${C.card};border:1px solid ${C.line};border-radius:10px;margin-top:18px;">
     <tr><td height="4" style="height:4px;background:${C.bow};font-size:0;line-height:0;border-radius:10px 10px 0 0;">&nbsp;</td></tr>
     <tr><td style="padding:16px 18px 18px;">
-      <div style="font:700 10.5px/1 ${BODY};color:${C.bow};letter-spacing:1.6px;text-transform:uppercase;">Make it yours</div>
+      <div style="font:700 10.5px/1 ${BODY};color:${C.bow};">Make it yours</div>
       <div class="cw-ink" style="font:800 19px/1.25 ${DISPLAY};color:${C.ink};padding-top:9px;">Next Monday could be about your blocks</div>
       <div class="cw-body" style="font:400 13.5px/1.55 ${BODY};color:${C.body};padding-top:6px;">${escapeHtml(prompt)}</div>
       <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:14px;">
@@ -1167,8 +1149,11 @@ export function renderDigestHtml(options: {
   offerThursday?: boolean;
   /** Topics the reader limited their Monday email to; empty = everything. */
   categories?: readonly IncidentCategory[];
+  /** Per-reader cover art (posters.tsx); the HTML cover when absent. */
+  poster?: Poster | null;
 }): string {
   const { summary, unsubscribeUrl, branding } = options;
+  const poster = options.poster ?? null;
   assertBrandingComplete(branding);
   const { origin } = branding;
   const name = firstName(options.displayName);
@@ -1180,8 +1165,8 @@ export function renderDigestHtml(options: {
     title: digestSubject(summary),
     preheader: contribution?.preheader?.trim() || leadParagraph(summary),
     inner: `
-    ${masthead(dateRange(summary))}
-    ${mondayCover(summary)}
+    ${masthead(dateRange(summary), 'Monday brief', Boolean(poster))}
+    ${poster ? posterBlock(poster, `${origin}/map`) : mondayCover(summary)}
     ${contributionBlock(contribution)}
     <tr><td style="padding:26px 36px 0;">
       ${salutation(name, summary.until)}
@@ -1189,9 +1174,9 @@ export function renderDigestHtml(options: {
       ${categoryLine(options.categories, origin)}
       ${locationPromptBlock(summary, origin)}
     </td></tr>
-    ${weekBand(summary)}
+    ${poster ? '' : weekBand(summary)}
     ${angleBlock(summary)}
-    ${topAreasBlock(summary)}
+    ${poster ? '' : topAreasBlock(summary)}
     ${reportList(summary, origin)}
     ${cta(origin, summary.quiet ? CTA_LABEL_QUIET : CTA_LABEL)}
     ${options.offerThursday ? crossPromoHtml(origin, 'thursday') : ''}
@@ -1566,26 +1551,28 @@ const EVENTS_REASON = "You're getting this because you asked for Thursday event 
 function eventRow(item: PickItem, origin: string): string {
   const sub = [item.venue || item.neighbourhood, pickDistance(item.distanceM), item.free ? 'Free' : null]
     .filter(Boolean).join(' · ');
-  const tags = item.matched.filter((m) => m !== 'free').slice(0, 3).map((m) => interestLabel(m)).join(' · ');
+  const tags = item.matched.filter((m) => m !== 'free').slice(0, 2).map((m) => interestLabel(m));
+  // A ticket: the stub carries the date set large, a perforation, then the
+  // show. Reads as "an event" at a glance, before a word is read.
+  const start = Date.parse(item.start);
+  const when = (opts: Intl.DateTimeFormatOptions) => fmt(start, opts);
+  const time = pickWhen(item.start).split(' · ')[1] ?? '';
   return `
-  <tr><td style="padding-bottom:9px;">
+  <tr><td style="padding-bottom:10px;">
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"
-           class="cw-card cw-stack" style="background:${C.card};border:1px solid ${C.line};border-radius:3px;">
+           class="cw-card" style="background:${C.card};border:1px solid ${C.line};border-radius:14px;">
       <tr>
-        <td width="3" class="cw-edge" style="width:3px;background:${C.gold};font-size:0;line-height:0;">&nbsp;</td>
-        <td width="96" class="cw-rail" style="width:96px;background:${C.rail};border-right:1px solid ${C.line};
-                   padding:14px 8px;text-align:center;vertical-align:middle;">
-          <span class="cw-ink" style="font:700 11px/1.35 ${MONO};color:${C.ink};">
-            ${pickWhen(item.start).split(' · ').map(escapeHtml).join('<br>')}
-          </span>
+        <td width="74" class="cw-stub" style="width:74px;background:${C.rail};border-right:2px dashed ${C.edge};border-radius:14px 0 0 14px;
+                   padding:14px 4px;text-align:center;vertical-align:middle;">
+          <div style="font:800 12px/1 ${BODY};color:${C.gold};">${escapeHtml(when({ weekday: 'short' }))}</div>
+          <div class="cw-ink" style="font:800 34px/1 ${DISPLAY};color:${C.ink};letter-spacing:-1px;padding-top:4px;">${escapeHtml(when({ day: 'numeric' }))}</div>
+          <div class="cw-soft" style="font:600 11.5px/1.2 ${BODY};color:${C.soft};padding-top:4px;">${escapeHtml(when({ month: 'short' }))}${time ? `<br>${escapeHtml(time)}` : ''}</div>
         </td>
-        <td style="padding:13px 16px;">
+        <td style="padding:15px 16px;vertical-align:middle;">
           <a href="${escapeHtml(origin)}${escapeHtml(item.path)}"
-             style="font:700 15px/1.42 ${DISPLAY};color:${C.ink};text-decoration:none;">
-            ${escapeHtml(item.title)}
-          </a>
-          ${sub ? `<div class="cw-soft" style="font:400 12px/1.45 ${BODY};color:${C.soft};padding-top:6px;">${escapeHtml(sub)}</div>` : ''}
-          ${tags ? `<div style="font:700 10.5px/1.4 ${BODY};color:${C.bow};letter-spacing:.6px;text-transform:uppercase;padding-top:6px;">${escapeHtml(tags)}</div>` : ''}
+             style="font:700 15.5px/1.38 ${DISPLAY};color:${C.ink};text-decoration:none;">${escapeHtml(item.title)}</a>
+          ${sub ? `<div class="cw-soft" style="font:400 12.5px/1.45 ${BODY};color:${C.soft};padding-top:5px;">${escapeHtml(sub)}</div>` : ''}
+          ${tags.length ? `<div style="padding-top:8px;">${tags.map((t) => `<span style="display:inline-block;margin:0 5px 0 0;padding:4px 9px;border-radius:999px;background:${C.rail};font:700 11px/1.2 ${BODY};color:${C.bow};">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
           ${item.lineup?.summary ? `<div class="cw-body" style="font:400 12.5px/1.45 ${BODY};color:${C.body};padding-top:6px;">${escapeHtml(item.lineup.summary)}</div>` : ''}
           ${item.lineup?.note ? `<div style="font:italic 400 12.5px/1.45 ${BODY};color:${C.bow};padding-top:4px;">“${escapeHtml(item.lineup.note.slice(0, 180))}”</div>` : ''}
         </td>
@@ -1609,9 +1596,9 @@ function plansButton(origin: string, reminderDay = 'Thursday'): string {
   return `
   <tr><td style="padding:24px 36px 0;">
     <table role="presentation" cellpadding="0" cellspacing="0" border="0">
-      <tr><td style="background:${C.button};border-radius:3px;">
+      <tr><td style="background:${C.button};border-radius:999px;">
         <a href="${escapeHtml(origin)}/plans"
-           style="display:inline-block;padding:14px 26px;font:700 14px/1 ${BODY};color:${C.buttonInk};text-decoration:none;">
+           style="display:inline-block;padding:16px 28px;font:800 15px/1 ${BODY};color:${C.buttonInk};text-decoration:none;">
           See all your plans&nbsp;→
         </a>
       </td></tr>
@@ -1630,7 +1617,28 @@ function plansButton(origin: string, reminderDay = 'Thursday'): string {
  * is the one the ranking is most sure of, so it is set large with its reasons
  * spelled out, and the rest follow as the usual rows.
  */
-function heroPick(item: PickItem, origin: string, label = 'CW pick of the week'): string {
+function heroPick(item: PickItem, origin: string, label = 'CW pick of the week', onPoster = false): string {
+  if (onPoster) {
+    // The cover already shows the ticket; this is the bit the art can't hold.
+    return `
+  <tr><td style="padding:22px 36px 0;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"
+           class="cw-card" style="background:${C.card};border:1px solid ${C.line};border-radius:14px;">
+      <tr><td style="padding:18px 20px 20px;">
+        <div style="font:800 13px/1.2 ${BODY};color:${C.gold};">${escapeHtml(label)} · ${escapeHtml(pickWhen(item.start))}</div>
+        <a href="${escapeHtml(origin)}${escapeHtml(item.path)}" class="cw-hero-pick-title"
+           style="display:block;font:800 22px/1.15 ${DISPLAY};color:${C.ink};text-decoration:none;letter-spacing:-0.4px;padding-top:8px;">${escapeHtml(item.title)}</a>
+        ${item.summary ? p(escapeHtml(item.summary.slice(0, 220)), { top: 8, size: 14 }) : ''}
+        ${item.lineup?.summary ? p(escapeHtml(item.lineup.summary), { top: 8, size: 13.5 }) : ''}
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:14px;">
+          <tr><td style="background:${C.button};border-radius:999px;">
+            <a href="${escapeHtml(origin)}${escapeHtml(item.path)}" style="display:inline-block;padding:12px 20px;font:800 13.5px/1 ${BODY};color:${C.buttonInk};text-decoration:none;">See the details&nbsp;→</a>
+          </td></tr>
+        </table>
+      </td></tr>
+    </table>
+  </td></tr>`;
+  }
   const where = [item.venue || item.neighbourhood, pickDistance(item.distanceM)].filter(Boolean).join(' · ');
   const why = item.matched.filter((m) => m !== 'free').slice(0, 2).map((m) => interestLabel(m));
   const reasons = [
@@ -1646,8 +1654,8 @@ function heroPick(item: PickItem, origin: string, label = 'CW pick of the week')
       <tr><td style="padding:18px 20px 20px;">
         <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
           <tr>
-            <td><span style="display:inline-block;padding:5px 9px;border-radius:999px;background:${C.gold};color:${C.buttonInk};font:700 10px/1 ${MONO};letter-spacing:1px;text-transform:uppercase;">${escapeHtml(label)}</span></td>
-            <td align="right" class="cw-ink" style="font:700 11.5px/1.3 ${MONO};color:${C.ink};">${escapeHtml(pickWhen(item.start))}</td>
+            <td><span style="display:inline-block;padding:5px 9px;border-radius:999px;background:${C.gold};color:${C.buttonInk};font:700 10px/1 ${BODY};">${escapeHtml(label)}</span></td>
+            <td align="right" class="cw-ink" style="font:700 11.5px/1.3 ${BODY};color:${C.ink};">${escapeHtml(pickWhen(item.start))}</td>
           </tr>
         </table>
         <a href="${escapeHtml(origin)}${escapeHtml(item.path)}" class="cw-hero-pick-title"
@@ -1675,7 +1683,7 @@ function picksGlanceBlock(picks: EventPicks, list: PickItem[], at: number): stri
             <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" class="cw-angle" style="background:${C.rail};border-radius:8px;">
               <tr><td style="padding:10px 12px;">
                 <span class="cw-ink" style="font:800 22px/1 ${DISPLAY};color:${C.ink};">${n}</span>
-                <span class="cw-soft" style="font:600 10.5px/1.3 ${MONO};color:${C.soft};letter-spacing:.6px;text-transform:uppercase;">&nbsp;${escapeHtml(label)}</span>
+                <span class="cw-soft" style="font:600 10.5px/1.3 ${BODY};color:${C.soft};">&nbsp;${escapeHtml(label)}</span>
               </td></tr>
             </table>
           </td>`;
@@ -1684,7 +1692,7 @@ function picksGlanceBlock(picks: EventPicks, list: PickItem[], at: number): stri
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"
            class="cw-card" style="background:${C.card};border:1px solid ${C.line};border-radius:10px;">
       <tr><td style="padding:16px 18px 18px;">
-        <div style="font:700 10.5px/1 ${BODY};color:${C.gold};letter-spacing:1.9px;text-transform:uppercase;padding-bottom:16px;">Your next seven days</div>
+        <div style="font:800 13px/1.2 ${BODY};color:${C.gold};padding-bottom:16px;">Your next seven days</div>
         ${dayStrip(g.days, 'Picks')}
         <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-top:16px;">
           <tr>${tile(g.free, 'free to go')}${tile(g.nearby, 'within 3 km')}</tr>
@@ -1708,7 +1716,7 @@ export function crossPromoHtml(origin: string, offer: 'monday' | 'thursday'): st
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"
            class="cw-card" style="background:${C.card};border:1px solid ${C.line};border-radius:3px;">
       <tr><td style="padding:16px 18px;">
-        <div style="font:700 10.5px/1 ${BODY};color:${C.gold};letter-spacing:1.6px;text-transform:uppercase;">Also free · ${copy.day}</div>
+        <div style="font:800 13px/1.2 ${BODY};color:${C.gold};">Also free · ${copy.day}</div>
         <div class="cw-ink" style="font:700 16px/1.35 ${DISPLAY};color:${C.ink};padding-top:7px;">${escapeHtml(copy.title)}</div>
         <div class="cw-body" style="font:400 13px/1.5 ${BODY};color:${C.body};padding-top:4px;">${escapeHtml(copy.body)}</div>
         <a href="${escapeHtml(origin)}/plans?email=${offer}#emails" style="display:inline-block;margin-top:10px;font:700 13px/1 ${BODY};color:${C.bow};text-decoration:none;">${copy.cta}&nbsp;→</a>
@@ -1737,6 +1745,8 @@ export interface EventsEmailOptions {
   first?: boolean;
   /** Not on the Monday list: offer it once at the bottom. */
   offerMonday?: boolean;
+  /** Per-reader cover art (posters.tsx); the HTML cover when absent. */
+  poster?: Poster | null;
 }
 
 /** "Here's what's on near Beltline." in the brand yellow under the greeting. */
@@ -1762,37 +1772,60 @@ export function eventsEmailContent(options: EventsEmailOptions) {
   };
 }
 
-export function renderEventsHtml(options: EventsEmailOptions): string {
-  const { picks, branding, at } = options;
-  assertBrandingComplete(branding);
-  const { origin } = branding;
+/** Hero and cover copy for a Thursday email; shared by the HTML cover and the poster. */
+function eventsCover(options: EventsEmailOptions) {
+  const { picks } = options;
   const c = eventsEmailContent(options);
   // The hero is the strongest new pick. A fallback week has no "pick" — it is
   // what else is on — so it keeps the plain list; a reminder-only week leads
   // with the plan itself.
   const hero = c.mode === 'picks' ? c.list[0] : c.mode === 'going-only' ? picks.going[0] : undefined;
-  const rest = c.mode === 'picks' ? c.list.slice(1) : c.list;
-  const going = c.mode === 'going-only' ? picks.going.slice(1) : picks.going;
   const area = options.area && options.area !== 'home' ? displayAreaName(options.area) : '';
   const coverCopy = c.mode === 'fallback'
     ? { title: 'Something different', sub: 'Nothing matched your interests, so here’s what else is on.', figure: { value: String(c.list.length), label: c.list.length === 1 ? 'thing on' : 'things on' } }
     : c.mode === 'going-only'
       ? { title: 'Don’t forget', sub: `You said you’re going to ${picks.going[0]?.title ?? 'something'}.`, figure: { value: String(picks.going.length), label: 'on your plans' } }
       : { title: options.first ? 'Your first picks' : area ? `What’s on near ${area}` : 'Your next ten days', sub: area ? 'The next ten days, near home first' : 'The next ten days, across Calgary', figure: { value: String(c.list.length), label: c.list.length === 1 ? 'pick for you' : 'picks for you' } };
+  return { c, hero, area, coverCopy, label: c.mode === 'going-only' ? 'You’re going' : 'CW pick of the week' };
+}
+
+/** What posters.tsx needs to draw this reader's Thursday cover. */
+export function eventsPosterInput(options: EventsEmailOptions) {
+  const { c, hero, coverCopy, label } = eventsCover(options);
+  const glance = picksGlance(options.picks, c.list, options.at);
+  return {
+    hero: hero ?? null,
+    label,
+    title: coverCopy.title,
+    sub: coverCopy.sub.replace(/\.$/, ''),
+    count: Number(coverCopy.figure.value),
+    countLabel: coverCopy.figure.label,
+    days: glance.total >= 2 ? glance.days : [],
+    at: options.at,
+  };
+}
+
+export function renderEventsHtml(options: EventsEmailOptions): string {
+  const { picks, branding, at } = options;
+  assertBrandingComplete(branding);
+  const { origin } = branding;
+  const { c, hero, area, coverCopy } = eventsCover(options);
+  const rest = c.mode === 'picks' ? c.list.slice(1) : c.list;
+  const going = c.mode === 'going-only' ? picks.going.slice(1) : picks.going;
   return shell({
     title: c.subject,
     preheader: options.first ? 'Your first Thursday picks, chosen from what you’re into.' : c.lead,
     inner: `
-    ${masthead(dateLabel(at), 'Thursday picks')}
-    ${cover({ tone: 'thursday', eyebrow: `Thursday picks · ${editionNo(digestWeekKey(at))}${area ? ` · ${area}` : ''}`, ...coverCopy })}
+    ${masthead(dateLabel(at), 'Thursday picks', Boolean(options.poster))}
+    ${options.poster ? posterBlock(options.poster, hero ? `${origin}${hero.path}` : `${origin}/plans`) : cover({ tone: 'thursday', eyebrow: `Thursday picks · ${editionNo(digestWeekKey(at))}${area ? ` · ${area}` : ''}`, ...coverCopy })}
     <tr><td style="padding:26px 36px 0;">
       ${salutation(firstName(options.displayName), at)}
       ${options.first ? p(escapeHtml(FIRST_HELLO), { top: 12 }) : ''}
       ${p(escapeHtml(c.lead), { top: options.first ? 10 : 12 })}
       ${!options.area ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" class="cw-card" style="background:${C.card};border:1px solid ${C.line};border-left:3px solid ${C.bow};border-radius:3px;margin-top:16px;"><tr><td style="padding:14px 16px;"><div class="cw-body" style="font:400 13px/1.55 ${BODY};color:${C.body};">${escapeHtml(NO_AREA_LINE)} <a href="${escapeHtml(origin)}/plans" style="color:${C.bow};font-weight:700;text-decoration:none;">Add it&nbsp;→</a></div></td></tr></table>` : ''}
     </td></tr>
-    ${hero ? heroPick(hero, origin, c.mode === 'going-only' ? 'You’re going' : 'CW pick of the week') : ''}
-    ${picksGlanceBlock(picks, c.list, at)}
+    ${hero ? heroPick(hero, origin, c.mode === 'going-only' ? 'You’re going' : 'CW pick of the week', Boolean(options.poster)) : ''}
+    ${options.poster ? '' : picksGlanceBlock(picks, c.list, at)}
     ${eventSection('You’re going', going, origin)}
     ${eventSection(c.mode === 'picks' && hero ? 'More picked for you' : c.listTitle, rest, origin)}
     ${c.mode === 'fallback' ? `<tr><td style="padding:0 36px;">${p(`<a href="${escapeHtml(origin)}/events" style="color:${C.bow};font-weight:700;text-decoration:none;">Everything on in Calgary&nbsp;→</a>`, { top: 6 })}</td></tr>` : ''}
@@ -1869,6 +1902,8 @@ export interface CombinedEmailOptions {
   unsubscribeAllUrl: string;
   unsubscribeMondayUrl: string;
   unsubscribeEventsUrl: string;
+  /** Per-reader cover art (posters.tsx); the HTML cover when absent. */
+  poster?: Poster | null;
 }
 
 export function combinedEmailContent(options: CombinedEmailOptions) {
@@ -1926,7 +1961,7 @@ function glance(options: CombinedEmailOptions, listed: number, fallback: boolean
           <tr><td style="height:3px;background:${t.accent};font-size:0;line-height:0;border-radius:3px 3px 0 0;">&nbsp;</td></tr>
           <tr><td class="cw-tile-in" style="padding:13px 14px 14px;">
             <div class="cw-ink cw-tile-n" style="font:800 34px/1 ${DISPLAY};color:${t.n ? C.ink : C.soft};letter-spacing:-1px;">${t.n}</div>
-            <div class="cw-tile-l" style="font:700 10.5px/1.3 ${MONO};color:${t.accent};letter-spacing:.8px;text-transform:uppercase;padding-top:9px;">${t.label}</div>
+            <div class="cw-tile-l" style="font:700 10.5px/1.3 ${BODY};color:${t.accent};padding-top:9px;">${t.label}</div>
             <div class="cw-soft cw-tile-s" style="font:400 11.5px/1.4 ${BODY};color:${C.soft};padding-top:4px;">${t.sub}</div>
           </td></tr>
         </table>
@@ -1940,22 +1975,20 @@ function glance(options: CombinedEmailOptions, listed: number, fallback: boolean
 }
 
 /** A chapter opener: numbered disc, title, and a mono line saying what it covers. */
-function chapter(n: number, title: string, meta: string): string {
+function chapter(title: string, meta: string, tone: string): string {
   return `
   <tr><td style="padding:40px 36px 0;">
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
       <tr>
-        <td width="46" style="width:46px;vertical-align:middle;">
-          <div style="width:34px;height:34px;border-radius:50%;background:${C.gold};text-align:center;
-                      font:700 13px/34px ${MONO};color:${C.buttonInk};">0${n}</div>
+        <td width="12" style="width:12px;vertical-align:middle;">
+          <div style="width:12px;height:12px;border-radius:50%;background:${tone};font-size:0;line-height:0;">&nbsp;</div>
         </td>
-        <td style="vertical-align:middle;">
-          <div class="cw-ink" style="font:800 23px/1.1 ${DISPLAY};color:${C.ink};letter-spacing:-0.4px;">${escapeHtml(title)}</div>
-          <div class="cw-soft" style="font:500 11px/1 ${MONO};color:${C.soft};letter-spacing:.8px;text-transform:uppercase;padding-top:7px;">${escapeHtml(meta)}</div>
+        <td style="vertical-align:middle;padding-left:12px;">
+          <div class="cw-ink" style="font:800 28px/1.05 ${DISPLAY};color:${C.ink};letter-spacing:-0.7px;">${escapeHtml(title)}</div>
         </td>
       </tr>
     </table>
-    <div class="cw-hair" style="height:1px;background:${C.line};font-size:0;line-height:0;margin-top:16px;">&nbsp;</div>
+    <div class="cw-soft" style="font:500 13px/1.4 ${BODY};color:${C.soft};padding-top:6px;">${escapeHtml(meta)}</div>
   </td></tr>`;
 }
 
@@ -1988,8 +2021,8 @@ export function renderCombinedHtml(options: CombinedEmailOptions): string {
     title: c.subject,
     preheader: contribution?.preheader?.trim() || c.lead,
     inner: `
-    ${masthead(dateRange(summary), 'Your week')}
-    ${cover({
+    ${masthead(dateRange(summary), 'Your week', Boolean(options.poster))}
+    ${options.poster ? posterBlock(options.poster, `${origin}/map`) : cover({
       tone: 'week',
       eyebrow: `Your week · ${editionNo(summary.weekKey)} · ${where}`,
       title: c.subline.replace(/^Here’s /, '').replace(/\.$/, '').replace(/^./, (x) => x.toUpperCase()),
@@ -2001,21 +2034,21 @@ export function renderCombinedHtml(options: CombinedEmailOptions): string {
       ${p(escapeHtml(c.lead), { top: 12 })}
       ${options.firstCombined ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" class="cw-card" style="background:${C.card};border:1px solid ${C.line};border-left:3px solid ${C.gold};border-radius:3px;margin-top:16px;"><tr><td style="padding:13px 16px;"><div class="cw-body" style="font:400 13px/1.55 ${BODY};color:${C.body};">${escapeHtml(COMBINED_HELLO)}</div></td></tr></table>` : ''}
     </td></tr>
-    ${glance(options, c.list.length, c.mode === 'fallback')}
+    ${options.poster ? '' : glance(options, c.list.length, c.mode === 'fallback')}
 
-    ${chapter(1, 'Near home', `Last 7 days · ${where}`)}
+    ${chapter('Near home', `Last 7 days · ${where}`, C.bow)}
     <tr><td style="padding:16px 36px 0;">
       ${p(escapeHtml(leadParagraph(summary)), { top: 0 })}
       ${categoryLine(options.categories, origin)}
       ${locationPromptBlock(summary, origin)}
     </td></tr>
-    ${weekBand(summary)}
+    ${options.poster ? '' : weekBand(summary)}
     ${angleBlock(summary)}
-    ${topAreasBlock(summary)}
+    ${options.poster ? '' : topAreasBlock(summary)}
     ${reportList(summary, origin)}
     ${cta(origin, summary.quiet ? CTA_LABEL_QUIET : CTA_LABEL)}
 
-    ${chapter(2, 'Out & about', 'Next 7 days · Picked for you')}
+    ${chapter('Out & about', 'Next 7 days · Picked for you', C.gold)}
     <tr><td style="padding:16px 36px 0;">
       ${p(escapeHtml(c.eventsLead), { top: 0 })}
     </td></tr>

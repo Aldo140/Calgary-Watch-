@@ -66,7 +66,8 @@ import { normalizeInterests, type EventInterestId, type Point } from '../../src/
 import { allUnsubscribeUrl, eventsConsentRefusal, eventsUnsubscribeUrl } from '../../src/lib/eventsDigest.js';
 import { loadInventory, processEventsUnsubscribes, readerPicks, withLineups, type Inventory } from './eventsShared.js';
 import { WELCOME } from './copy.js';
-import { letterheadImages, welcomeImages } from './art.js';
+import { POSTERS_ON, posterImages, welcomeImages } from './art.js';
+import { mondayPoster } from './posters.js';
 import { loadSenderConfig, sendDigestEmail, sleep } from './send.js';
 import type { Incident } from '../../src/types/index.js';
 
@@ -491,14 +492,17 @@ async function run(): Promise<void> {
           unsubscribeEventsUrl: eventsUnsubscribeUrl(origin, profile.uid, token),
         };
         const content = combinedEmailContent(combined);
+        const poster = POSTERS_ON
+          ? await mondayPoster(summary, { kicker: 'Your week', ticket: content.mode === 'picks' ? content.list[0] : events.picks.going[0] ?? null })
+          : null;
         const result = await sendDigestEmail({
           to: profile.email!.trim(),
           subject: content.subject,
-          html: renderCombinedHtml(combined),
+          html: renderCombinedHtml({ ...combined, poster }),
           text: renderCombinedText(combined),
           unsubscribeUrl: combined.unsubscribeAllUrl,
           replyTo: tokenizedReplyAddress(sender.inboundAddress, replyToken) ?? sender.replyTo,
-          inline: letterheadImages(),
+          inline: posterImages(poster),
         }, sender);
         const stats = `${summary.total} report(s) ${summary.ringLabel}, ${content.mode} picks: ${content.list.length} listed, ${events.picks.going.length} going`;
         if (result.skipped) {
@@ -538,6 +542,8 @@ async function run(): Promise<void> {
 
       const render = isFirstEmail ? renderWelcomeHtml : renderDigestHtml;
       const renderText = isFirstEmail ? renderWelcomeText : renderDigestText;
+      // The welcome keeps its own letter layout; weekly briefs get cover art.
+      const poster = !isFirstEmail && POSTERS_ON ? await mondayPoster(summary) : null;
       const shared = {
         summary,
         displayName: profile.displayName,
@@ -546,6 +552,7 @@ async function run(): Promise<void> {
         contribution: isFirstEmail ? undefined : contribution,
         offerThursday: !profile._eventsOn,
         categories: isFirstEmail ? undefined : profile.digestCategories,
+        poster,
       };
 
       const email = {
@@ -555,7 +562,7 @@ async function run(): Promise<void> {
         text: renderText(shared),
         unsubscribeUrl: unsubUrl,
         replyTo: tokenizedReplyAddress(sender.inboundAddress, replyToken) ?? sender.replyTo,
-        inline: isFirstEmail ? welcomeImages() : letterheadImages(),
+        inline: isFirstEmail ? welcomeImages() : posterImages(poster),
       };
 
       const result = await sendDigestEmail(email, sender);

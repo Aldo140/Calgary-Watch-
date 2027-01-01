@@ -1,0 +1,121 @@
+/* market page hero art (src/components/markets/detail/assets/hero-art.tsx). Classes mpa-. Motion: transform/opacity only; final states kept under reduced motion. */
+
+/* Sky */
+.mpa-sky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mpa-star { fill: #fff; opacity: .7; }
+.mpa-star.is-tw { animation: mpa-tw 4s ease-in-out infinite; }
+@keyframes mpa-tw { 50% { opacity: .15; } }
+.mpa-arch { animation: mpa-arch 14s ease-in-out infinite alternate; }
+@keyframes mpa-arch { to { opacity: .08; } }
+.mpa-rays { transform-box: view-box; animation: mpa-spin 60s linear infinite; }
+@keyframes mpa-spin { to { transform: rotate(360deg); } }
+.mpa-cloud { animation: mpa-drift 40s ease-in-out infinite alternate; }
+.mpa-cloud.is-b { animation-duration: 55s; animation-direction: alternate-reverse; }
+@keyframes mpa-drift { to { transform: translateX(70px); } }
+
+/* Horizon: colours per phase */
+.mpa-horizon { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; display: block; }
+.mpa-horizon { --far: #1c2b5c; --near: #17244f; --cap: #c9d6f2; --tw-a: #1f2d5e; --tw-b: #24336a; --ct: #2f4180; --win: #ffd36b; }
+.mpa-horizon.is-dusk { --far: #3b2f6e; --near: #2c2658; --cap: #f3c6d2; --tw-a: #2a2660; --tw-b: #322c6c; --ct: #3d3580; }
+.mpa-horizon.is-day { --far: #4f6fc0; --near: #3e5cae; --cap: #f4f8ff; --tw-a: #3554a4; --tw-b: #3d5db0; --ct: #4a66b8; }
+.mpa-mtn-far { fill: var(--far); }
+.mpa-mtn-near { fill: var(--near); }
+.mpa-snowcap { fill: var(--cap); opacity: .8; }
+.mpa-tower { fill: var(--tw-a); }
+.mpa-tower.is-b { fill: var(--tw-b); }
+.mpa-ctower { fill: var(--ct); }
+.mpa-win { fill: var(--win); opacity: .8; }
+.mpa-win.is-tw { animation: mpa-win 7s steps(1) infinite; }
+@keyframes mpa-win { 40% { opacity: 0; } 70% { opacity: .8; } }
+.mpa-beacon { animation: mpa-beacon 1.6s ease-in-out infinite; }
+@keyframes mpa-beacon { 50% { opacity: .2; } }
+
+/* Front */
+.mpa-front { display: block; width: 100%; height: auto; overflow: visible; }
+.mpa-pool { opacity: 0; transition: opacity .8s .5s; }
+.mpa-window-lit, .mpa-booth-glow { opacity: .12; transition: opacity .8s .35s; }
+.mpa-window-goods { opacity: .45; transition: opacity .8s .35s; }
+.mpa-front.is-open .mpa-pool { opacity: .85; }
+.mpa-front.is-open .mpa-window-lit, .mpa-front.is-open .mpa-booth-glow { opacity: .92; animation: mpa-lighton 1.2s .3s both; }
+.mpa-front.is-open .mpa-window-goods { opacity: 1; }
+.mpa-front.is-soon .mpa-window-lit, .mpa-front.is-soon .mpa-booth-glow { opacity: .4; }
+.mpa-front.is-soon .mpa-window-goods { opacity: .8; }
+.mpa-front.is-soon .mpa-pool { opacity: .25; }
+@keyframes mpa-lighton { 0% { opacity: .12; } 20% { opacity: .7; } 28% { opacity: .2; } 45% { opacity: .92; } }
+
+/* Marquee */
+.mpa-marquee-text { font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 800; letter-spacing: -.02em; fill: #d6d0bb; transition: fill .6s; }
+.mpa-marquee-glow { opacity: 0; transition: opacity .6s; }
+.mpa-bulb { fill: #3a4470; stroke: #0b1433; stroke-width: 1; }
+.mpa-marquee.is-soon .mpa-bulb { fill: #c9a24a; }
+.mpa-marquee.is-soon .mpa-marquee-text { fill: #f3e2a8; }
+.mpa-marquee.is-open .mpa-marquee-text { fill: #fff7d6; }
+.mpa-marquee.is-open .mpa-marquee-glow { opacity: .1; }
+.mpa-marquee.is-open .mpa-bulb { fill: #fff1b0; animation: mpa-bulb-on .35s calc(var(--i) * 28ms) both, mpa-chase 1.6s calc(var(--i) * 28ms + .6s) ease-in-out infinite; }
+@keyframes mpa-bulb-on { from { fill: #3a4470; } }
+@keyframes mpa-chase { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+.mpa-marquee.is-open { filter: drop-shadow(0 0 14px rgba(255, 223, 79, .45)); }
+
+/* Festoons */
+.mpa-fbulb { fill: #3a4470; }
+.mpa-front.is-open .mpa-fbulb, .mpa-front.is-soon .mpa-fbulb { fill: var(--c); }
+.mpa-front.is-soon .mpa-fbulb { opacity: .55; }
+.mpa-front.is-open .mpa-fbulb { animation: mpa-bulb-pop .4s calc(var(--i) * 45ms + .2s) both, mpa-chase 2.4s calc(var(--i) * 90ms) ease-in-out infinite; }
+@keyframes mpa-bulb-pop { from { opacity: 0; transform: scale(.4); } }
+.mpa-fbulb { transform-box: fill-box; transform-origin: center; }
+
+/* Neon */
+.mpa-neon-text { font: 800 15px/1 'Bricolage Grotesque', Inter, sans-serif; fill: #5a6488; }
+.mpa-neon.is-on .mpa-neon-text { fill: #c9ffe0; }
+.mpa-neon.is-on { filter: drop-shadow(0 0 6px #2fd67b); animation: mpa-flicker 5s 1s infinite; }
+@keyframes mpa-flicker { 0%, 92%, 100% { opacity: 1; } 93% { opacity: .5; } 94% { opacity: 1; } 96% { opacity: .6; } }
+
+/* Chalkboard */
+.mpa-chalk-text { font: 800 15px/1 Inter, sans-serif; fill: #f4f1e6; }
+.mpa-chalk-text.is-sub { font-size: 13px; font-weight: 600; fill: #ffdf4f; }
+
+/* Small life */
+.mpa-flag { transform-box: fill-box; transform-origin: 0 50%; animation: mpa-flag 2.6s ease-in-out infinite alternate; }
+@keyframes mpa-flag { to { transform: scaleX(.78) skewY(6deg); } }
+.mpa-awning { transform-box: fill-box; transform-origin: 50% 0; }
+.mpa-front:hover .mpa-awning { animation: mpa-flutter .8s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes mpa-flutter { 30% { transform: skewX(-3deg) scaleY(.94); } 60% { transform: skewX(2deg) scaleY(1.03); } }
+.mpa-front.is-open .mpa-orn { animation: mpa-chase 1.8s calc(var(--i) * .3s) ease-in-out infinite; }
+
+/* Glow + beams behind the front */
+.mpa-glow { position: absolute; inset: -30% -20% 0; z-index: -1; pointer-events: none; }
+.mpa-glow i { position: absolute; display: block; }
+.mpa-halo { left: 10%; right: 10%; top: 20%; bottom: -5%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 207, 107, .32), rgba(255, 207, 107, 0)); opacity: .35; transition: opacity 1s .4s; }
+.mpa-glow.is-soon .mpa-halo { opacity: .55; }
+.mpa-glow.is-open .mpa-halo { opacity: 1; }
+.mpa-glow.is-day .mpa-halo { background: radial-gradient(closest-side, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0)); }
+.mpa-beam {
+  left: 50%; bottom: 30%; width: 90px; height: 130%; margin-left: -45px; transform-origin: 50% 100%;
+  background: linear-gradient(to top, rgba(255, 236, 170, .34), rgba(255, 236, 170, 0)); clip-path: polygon(44% 100%, 56% 100%, 100% 0, 0 0);
+  animation: mpa-sweep 9s ease-in-out infinite alternate; opacity: 0;
+}
+.mpa-beam { animation: mpa-beam-in 1.2s .9s both, mpa-sweep 9s 2s ease-in-out infinite alternate; }
+.mpa-beam.is-b { animation: mpa-beam-in 1.2s 1.1s both, mpa-sweep-b 11s 2s ease-in-out infinite alternate; }
+@keyframes mpa-beam-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mpa-sweep { from { transform: rotate(-28deg); opacity: 1; } to { transform: rotate(-6deg); opacity: 1; } }
+@keyframes mpa-sweep-b { from { transform: rotate(26deg); opacity: 1; } to { transform: rotate(4deg); opacity: 1; } }
+
+/* Partner seal */
+.mpa-seal { display: inline-block; position: relative; flex: none; }
+.mpa-seal svg { display: block; overflow: visible; filter: drop-shadow(0 6px 0 rgba(5, 11, 31, .55)); }
+.mpa-seal { animation: mpa-stamp .7s .4s cubic-bezier(.2, 1.5, .4, 1) both; }
+@keyframes mpa-stamp { from { opacity: 0; transform: scale(1.6) rotate(-24deg); } }
+.mpa-seal-ring { transform-box: view-box; transform-origin: 100px 100px; animation: mpa-spin 40s linear infinite; }
+.mpa-seal-text { font: 700 15.5px/1 'Bricolage Grotesque', Inter, sans-serif; fill: #0d1b2a; letter-spacing: .01em; }
+.mpa-seal-mid { font: 800 17px/1 'Bricolage Grotesque', Inter, sans-serif; fill: #ffdf4f; letter-spacing: -.01em; }
+.mpa-seal-glint { animation: mpa-glint 6s 1.2s ease-in-out infinite; }
+@keyframes mpa-glint { 0% { transform: rotate(24deg) translateX(0); } 30%, 100% { transform: rotate(24deg) translateX(300px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mpa-beam, .mpa-beam.is-b, .mpa-star.is-tw, .mpa-arch, .mpa-rays, .mpa-cloud, .mpa-win.is-tw, .mpa-beacon, .mpa-flag, .mpa-neon.is-on, .mpa-seal, .mpa-seal-ring, .mpa-seal-glint, .mpa-orn,
+  .mpa-marquee.is-open .mpa-bulb, .mpa-front.is-open .mpa-fbulb, .mpa-front.is-open .mpa-window-lit, .mpa-front.is-open .mpa-booth-glow, .mpa-front:hover .mpa-awning { animation: none !important; }
+  .mpa-pool, .mpa-window-lit, .mpa-booth-glow, .mpa-window-goods, .mpa-marquee-text, .mpa-marquee-glow { transition: none; }
+  .mpa-seal-glint { opacity: 0; }
+  .mpa-beam { opacity: 1; transform: rotate(-16deg); }
+  .mpa-beam.is-b { transform: rotate(14deg); }
+}

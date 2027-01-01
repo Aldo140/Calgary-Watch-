@@ -1,0 +1,49 @@
+/* market page custom art (src/components/markets/detail/assets/{partner,story,visit,around}-art.tsx).
+   Classes mpa-pt- (partner), mpa-am- (amenities), mpa-vs- (visit), mpa-ar- (around).
+   Motion is transform/opacity only and only adds to a complete resting frame; all of it stops under reduced motion. */
+
+/* ---------- Partner ---------- */
+.mpa-pt-seal { overflow: visible; font-family: 'Bricolage Grotesque', Inter, sans-serif; }
+.mpa-pt-engrave { opacity: .7; }
+.mpa-pt-beacon { transform-box: fill-box; transform-origin: center; animation: mpa-pt-beacon 2.4s ease-in-out infinite; }
+.mpa-pt-win { animation: mpa-pt-win 9s steps(1) infinite; }
+.mpa-pt-glint { transform-box: fill-box; transform-origin: center; transform: scale(0); animation: mpa-pt-glint 5s 1.6s ease-in-out infinite; }
+.mppa-seal:is(:hover, :focus-visible) .mpa-pt-glint { animation-duration: 1.6s; animation-delay: 0s; }
+@keyframes mpa-pt-beacon { 50% { opacity: .25; } }
+@keyframes mpa-pt-win { 30% { opacity: .25; } 60% { opacity: 1; } }
+@keyframes mpa-pt-glint { 0%, 70%, 100% { transform: scale(0) rotate(0); } 80% { transform: scale(1) rotate(45deg); } 90% { transform: scale(0) rotate(90deg); } }
+
+.mpa-pt-crest { overflow: visible; font-family: 'Bricolage Grotesque', Inter, sans-serif; }
+
+.mpa-pt-stall { overflow: visible; }
+.mp-partner .mpa-pt-stall .mppa-pop { transform-origin: 160px 160px; }
+.mpa-pt-flag { transform-box: fill-box; transform-origin: 50% 0; animation: mpa-pt-flag 3.2s ease-in-out infinite; }
+.mpa-pt-key { transform-box: fill-box; transform-origin: 50% 0; animation: mpa-pt-key 4.5s ease-in-out infinite; }
+@keyframes mpa-pt-flag { 50% { transform: rotate(7deg); } }
+@keyframes mpa-pt-key { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(10deg); } 80% { transform: rotate(-7deg); } 90% { transform: rotate(3deg); } }
+
+
+/* ---------- Visit ---------- */
+.mpa-vs-page { overflow: visible; }
+.mpa-vs-glow { transform-box: fill-box; transform-origin: center; animation: mpa-vs-glow 2.6s ease-in-out infinite; }
+.mpa-vs-lantern { transform-box: fill-box; transform-origin: 50% 0; animation: mpa-vs-sway 3.4s ease-in-out infinite; }
+.mpa-vs-magpie { transform-box: fill-box; transform-origin: 60% 100%; animation: mpa-vs-peek 6s 1s ease-in-out infinite; }
+@keyframes mpa-vs-glow { 50% { opacity: .25; transform: scale(.8); } }
+@keyframes mpa-vs-sway { 50% { transform: rotate(6deg); } }
+@keyframes mpa-vs-peek { 0%, 70%, 100% { transform: none; } 76% { transform: rotate(-10deg); } 84% { transform: rotate(4deg); } 90% { transform: none; } }
+.mpa-vs-travel { overflow: visible; }
+.mpa-vs-travel.is-active .mpa-vs-wheel { animation: mpa-vs-roll .7s cubic-bezier(.2, .8, .3, 1) both; }
+@keyframes mpa-vs-roll { from { transform: rotate(-300deg); } }
+.mpa-vs-wx { position: relative; display: inline-block; flex: none; line-height: 0; }
+.mpa-vs-wx > svg:first-child { display: block; }
+.mpa-vs-acc { position: absolute; right: -9%; bottom: -9%; width: 50%; height: 50%; filter: drop-shadow(0 2px 0 rgba(13, 27, 42, .25)); animation: mpa-vs-acc .5s .25s cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes mpa-vs-acc { from { opacity: 0; transform: scale(.3) rotate(-30deg); } }
+
+/* ---------- Around ---------- */
+.mpa-ar-steam { animation: mpa-ar-steam 3s ease-in-out infinite; }
+@keyframes mpa-ar-steam { 50% { opacity: .1; transform: translateY(-3px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  [class*='mpa-pt-'], [class*='mpa-pt-'] *, [class*='mpa-am'], [class*='mpa-am'] *, [class*='mpa-vs'], [class*='mpa-vs'] *, [class*='mpa-ar'], [class*='mpa-ar'] * { animation: none !important; transition: none !important; }
+  .mpa-pt-glint { transform: scale(0); }
+}

@@ -1,5 +1,0 @@
-{
-  "name": "Calgary Watch",
-  "description": "See it. Share it. Calgary knows. The layer that brings Calgary's scattered incident sources into one map \u2014 community-submitted reports alongside attributed public data.",
-  "requestFramePermissions": ["geolocation"]
-}

@@ -10,16 +10,22 @@ Calgarians aged roughly 20 to 40 who want to know what's happening in their
 city and what to do with their evening or weekend. They follow us because we
 show them Calgary, not because we list events.
 
-## What the numbers say (Oct 2026, from our own account)
+## What the numbers say (Dec 31, 2026: 677 posts, from our own account)
 
-- Credited Reels of real Calgary moments (shared with the creator's
-  permission) got a median of 2,500 views and 248 likes. Our best got 114,000.
-- Text cards listing events got a median of 42 views and 0 likes. Instagram
-  barely shows them to anyone.
-- Posts with a real photo or video of a place or a moment do far better than
-  anything with only words on it.
-- Posts from 3 to 6 pm and after 9 pm did best; 6 to 9 pm and Sundays were
-  the weakest.
+- **Credited creator Reels win, by a mile.** 254 of them: median 2,414 views
+  and 230 interactions. Our 423 original posts: median 76 views and 5
+  interactions. All 15 of our best posts ever are credited Reels (best
+  114,000 views).
+- **Reels over everything else.** Reels: median 1,716 views. Carousels: 180.
+  Single images: 57.
+- **Events and things-to-do cards barely get seen**: median 69 views and 0
+  interactions across 69 posts. Food (57) and sports (55) are just as low.
+  Wildlife, weather and Stampede do better, but mostly as Reels.
+- **Timing.** After 9 pm is the best slot (median 1,374 views), then noon to
+  3 (323). Before 9 am is the weakest (139). Monday and Saturday are the best
+  days (about 580), Wednesday and Sunday the weakest (about 150).
+- These medians include older posts, so a slot or topic with few posts can
+  swing. Check the admin's performance panel for the last three weeks.
 
 ## Rules for every post
 
@@ -43,17 +49,25 @@ show them Calgary, not because we list events.
    feels like. If we don't know it, we don't say it.
 7. **Credit always.** Name the organizer or photographer. Other people's
    videos only with their written yes (see brand/reposts/README.md).
+8. **Keep creator clips clean.** On a Reel made from someone else's video,
+   don't put their handle on the clip itself: no "Video: @handle" tag in a
+   corner while it plays. The credit goes on our end card (the branded
+   CalgaryDaily clip at the end) and in the caption, nowhere else. Our own
+   headline text on the clip is fine.
 
 ## Content mix for a week (up to 5 posts a day)
 
-- **Things to do (40%)**: one standout event with its photo, Tonight and
-  weekend Reels with a photo per slide, date night ideas, free stuff.
-- **Calgary moments (30%)**: creator Reels shared with permission: weather,
-  wildlife, skylines, Stampede, Flames and Stamps game-day energy, chinooks.
-  These grew the account. The agent drafts the DM asking for permission;
-  Aldo sends it.
-- **Useful city news (20%)**: road closures, new openings, city decisions that
-  change someone's week. Credible sources only.
+Do more of what works: credited creator Reels are what grew the account, so
+they lead. Everything else should be a Reel too where it can be.
+
+- **Calgary moments (50%)**: creator Reels shared with permission: weather,
+  wildlife, skylines, roads in a storm, Stampede, Flames and Stamps game-day
+  energy, chinooks. At least one a day, in the after-9 pm slot when there's
+  a choice. The agent drafts the DM asking for permission; Aldo sends it.
+- **Things to do (25%)**: as Reels with real photos or video (Tonight and
+  weekend Reels, date night, free stuff). No text-only event cards.
+- **Useful city news (15%)**: road closures, new openings, city decisions that
+  change someone's week, as explainer Reels. Credible sources only.
 - **Local and relatable (10%)**: Calgary inside jokes, "only in Calgary",
   neighbourhood pride. Original, never a copied meme.
 

@@ -24,6 +24,12 @@ Parks Canada and Canadian government video is Crown copyright, not public domain
 First batch: public/images/social/calgarydaily/dec10-15/r1-r4, queued with
 scripts/ops/partner-posts/calgarydaily-dec10-15.json.
 
+## Where the credit goes on the video
+
+Keep the creator's clip clean: no "Video: @handle" tag on it while it plays.
+Their credit goes on our end card (the branded CalgaryDaily clip at the end)
+and in the caption. Keep any watermark the creator put on it themselves.
+
 If a creator later asks us to take it down, delete the post in Instagram and
 add `"withdrawn": true` to the draft.
 
@@ -31,8 +37,8 @@ add `"withdrawn": true` to the draft.
 
 > Hi! This is so good. I run @calgarydaily (Calgary events and news, about
 > 4,300 followers). Would you be okay with us sharing this clip as a Reel,
-> with you credited and tagged in the caption and on the video? Happy to take
-> it down any time you ask. Thanks either way!
+> with you credited and tagged in the caption and at the end of the video?
+> Happy to take it down any time you ask. Thanks either way!
 
 ## Example draft
 
@@ -49,7 +55,7 @@ add `"withdrawn": true` to the draft.
     "video": "brand/reposts/someone-yyc-elk.mp4",
     "permission": { "grantedBy": "@someone.yyc", "how": "Instagram DM", "date": "2026-10-01", "quote": "Yes go for it, just tag me!" }
   },
-  "slides": [{ "template": "news", "eyebrow": "SEEN IN CALGARY", "headline": "Elk on the Bow River pathway.", "details": ["Video: @someone.yyc"], "footer": "Shared with permission" }],
+  "slides": [{ "template": "news", "eyebrow": "SEEN IN CALGARY", "headline": "Elk on the Bow River pathway.", "footer": "Shared with permission" }],
   "caption": "Just a regular Tuesday on the Bow River pathway.\n\n🎥 @someone.yyc, shared with permission.\n\n#yyc #calgary #calgarydaily",
   "altText": "Video of an elk walking along the Bow River pathway in Calgary.",
   "sources": [{ "name": "Original post by @someone.yyc", "url": "https://www.instagram.com/reel/XXXXXXXX/" }]

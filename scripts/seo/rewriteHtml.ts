@@ -478,6 +478,11 @@ export function buildStaticRouteBody(pathname: string, now = new Date()): string
       copy: 'CalgaryWatch lists Calgary events, markets and local places for free, checked against each business’s own page, and @calgarydaily, our sister Instagram account, posts from the same listings. Our picks are never sold. Featured partner placements, when they open, will always be labelled. We email a listed business only at an address it publishes itself, and a reply of “stop” is permanent.',
       links: [['/local', 'Local places'], ['/events', 'Events'], ['/markets', 'Markets'], ['/about', 'About CalgaryWatch']],
     },
+    '/vendor': {
+      heading: 'One vendor account for every Calgary market.',
+      copy: 'Apply to sell at any Calgary market on CalgaryWatch and you get a free vendor account. Your business details are saved, so every application after the first is filled in for you; your applications and their status live in one place; and the vendor desk shows upcoming Calgary market days that fit the dates you are free, by weekends, days of the week or a date range, farmers’ or makers’ markets, indoors or out. Free for vendors. Your contact details only go to the markets you apply to.',
+      links: [['/markets', 'Calgary markets'], ['/for-markets', 'Run a market?'], ['/network', 'The CalgaryWatch Network']],
+    },
     '/privacy': {
       heading: 'Calgary Watch privacy policy',
       copy: 'Read what Calgary Watch collects, why each piece of information is needed, how long it is retained, and how to make a privacy request. Public incident reports do not expose a reporter email address.',

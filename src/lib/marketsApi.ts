@@ -1,12 +1,13 @@
 import { syncVerifiedToken } from './auth';
 import { useEffect, useState } from 'react';
-import { addDoc, collection, doc, getDocs, limit, onSnapshot, query, setDoc, updateDoc, where, writeBatch } from 'firebase/firestore';
+import { addDoc, collection, doc, getDoc, getDocs, limit, onSnapshot, query, setDoc, updateDoc, where, writeBatch } from 'firebase/firestore';
 import type { User } from 'firebase/auth';
 import { db } from '../firebase';
 import {
   APPLICATIONS, LINEUPS, MESSAGES, SERVICE, VENDORS, VENDOR_CONTACTS, vendorId, vendorSlug,
   type ApplicationDraft, type Lineup, type Vendor, type VendorApplication, type VendorContact, type VendorMessage,
 } from './markets';
+import { VENDOR_PROFILES, cleanProfile, vendorProfileProblem, type VendorProfile } from './vendorAccount';
 
 /** Live rows of one market's collection. `null` while loading, `[]` on denial. */
 function useMarketCollection<T>(name: string, marketId: string | undefined, extra?: [string, unknown]): Array<T & { id: string }> | null {
@@ -105,11 +106,11 @@ export async function submitApplication(user: User, market: { id: string; title:
   } satisfies VendorApplication);
 }
 
-export async function myApplications(uid: string): Promise<VendorApplication[]> {
+export async function myApplications(uid: string): Promise<Array<VendorApplication & { id: string }>> {
   if (!db) return [];
   try {
     const s = await getDocs(query(collection(db, APPLICATIONS), where('uid', '==', uid), limit(50)));
-    return s.docs.map((d) => d.data() as VendorApplication);
+    return s.docs.map((d) => ({ ...(d.data() as VendorApplication), id: d.id }));
   } catch { return []; }
 }
 
@@ -118,4 +119,23 @@ export async function requestService(user: User, market: { id: string; title: st
   await setDoc(doc(db, SERVICE, `${user.uid}_${market.id}`), {
     uid: user.uid, marketId: market.id, marketTitle: market.title.slice(0, 160), plan, note: note.trim().slice(0, 1200), contact: contact.trim().slice(0, 160), status: 'new', createdAt: Date.now(),
   });
+}
+
+/** The signed-in vendor's saved details, or null before their first application. */
+export async function loadVendorProfile(uid: string): Promise<VendorProfile | null> {
+  if (!db) return null;
+  try {
+    const s = await getDoc(doc(db, VENDOR_PROFILES, uid));
+    return s.exists() ? (s.data() as VendorProfile) : null;
+  } catch { return null; }
+}
+
+/** Saves the vendor's details (the whole profile, so firestore.rules can check every field). */
+export async function saveVendorProfile(uid: string, p: Omit<VendorProfile, 'updatedAt'>): Promise<VendorProfile> {
+  if (!db) throw new Error('Unavailable');
+  const clean = cleanProfile(p, Date.now());
+  const problem = vendorProfileProblem(clean);
+  if (problem) throw new Error(problem);
+  await setDoc(doc(db, VENDOR_PROFILES, uid), clean satisfies VendorProfile);
+  return clean;
 }

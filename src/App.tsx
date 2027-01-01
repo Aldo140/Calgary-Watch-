@@ -32,6 +32,7 @@ const ClaimListingPage = lazy(() => import('@/src/pages/ClaimListingPage'));
 const ClaimFinderPage = lazy(() => import('@/src/pages/ClaimFinderPage'));
 const MarketHQPage = lazy(() => import('@/src/pages/MarketHQPage'));
 const VendorApplyPage = lazy(() => import('@/src/pages/VendorApplyPage'));
+const VendorDeskPage = lazy(() => import('@/src/pages/VendorDeskPage'));
 const ForMarketsPage = lazy(() => import('@/src/pages/ForMarketsPage'));
 const DiscoveryPage = lazy(() => import('@/src/pages/DiscoveryPage'));
 const SearchPage  = lazy(() => import('@/src/pages/SearchPage'));
@@ -267,6 +268,7 @@ export default function App() {
           <Route path="/claim/:id" element={<ClaimListingPage />} />
           <Route path="/organizer/:id" element={<MarketHQPage />} />
           <Route path="/apply/:id" element={<VendorApplyPage />} />
+          <Route path="/vendor" element={<VendorDeskPage />} />
           <Route path="/for-markets" element={<ForMarketsPage />} />
           <Route path="/community" element={<CommunityPage />} />
           <Route path="/events" element={<DiscoveryPage />} />

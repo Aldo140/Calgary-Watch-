@@ -35,3 +35,9 @@ Then the asset agent replaces each stub's implementation with the real art, keep
 - Local data: 29 markets but the committed feed is from October, so only a few show upcoming dates locally. Design for 0-30 upcoming markets and 0-10 open now.
 - `npx tsc --noEmit -p .` must pass for your files.
 - Don't commit or push; the lead does.
+
+## Use our own assets (owner ask, Jan 1)
+- Organizer-granted photos: `market.image` / `market.images` (EntityImage {src, alt, credit}); always print the credit. Currently Dalhousie Harvest + MAG Holiday (public/images/markets/). Show the real photo where a market has one; fall back to the custom generated identity art.
+- Organizer logos/images: public/images/orgs/ (115 files; match via market.organizerEntityId -> organization entity images/logo in discovery data).
+- Brand: public/images/brand/ (city-spark mark, plane marks, logo), public/images/illustration/ (calgarywatch-start-market-v1.webp, skyline rule, bow emblem), public/images/photo/calgary*.webp, CalgarySky component.
+- Vendor account: applying to any market also creates a free vendor account with a /vendor desk (browse markets that fit your category/dates, one-tap apply). Link "Become a vendor" to /vendor.

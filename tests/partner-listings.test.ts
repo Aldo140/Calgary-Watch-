@@ -110,10 +110,11 @@ describe('Dalhousie Harvest Farmers’ Market', () => {
     const art = read('src/components/discovery/ListingArt.tsx');
     assert.match(art, /export function MarketCover/);
     assert.match(read('src/index.css'), /\.cw-art\.cw-art-photo > img \{[^}]*object-fit: contain/);
-    for (const file of ['src/components/markets/MarketDetail.tsx', 'src/components/discovery/ListingBoard.tsx', 'src/components/discovery/DiscoveryCards.tsx']) {
+    for (const file of ['src/components/discovery/ListingBoard.tsx', 'src/components/discovery/DiscoveryCards.tsx']) {
       assert.match(read(file), /<MarketCover market=/, file);
       assert.doesNotMatch(read(file), /<MarketArt /, file);
     }
+    assert.match(read('src/components/markets/detail/useMarketDetail.ts'), /i\?\.src && i\.credit/);
     // /markets v3 draws its own art but shows a supplied photo, fitted, with its credit.
     assert.match(read('src/components/markets/v3/Browse.tsx'), /i\?\.src && i\.credit/);
     assert.doesNotMatch(read('src/styles/markets-v3/browse.css'), /br-photo-main[^{]*\{[^}]*object-fit: cover/);

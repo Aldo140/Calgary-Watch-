@@ -13,6 +13,7 @@
  */
 import type { CSSProperties, ReactNode } from 'react';
 import '../../../../styles/market-page/hero-art.css';
+import { SealCore } from './partner-art';
 
 export type HeroPhase = 'day' | 'dusk' | 'night';
 export type HeroVariant = 'phone' | 'desk';
@@ -183,14 +184,19 @@ export function MarqueeSign({ name, state, hue = 'yellow', cx = 300, y = 70, max
   return (
     <g className={`mpa-marquee is-${state}`}>
       <path d={`M${x + 24} ${y + h} V${y + h + 60} M${x + w - 24} ${y + h} V${y + h + 60}`} stroke={OL} strokeWidth="6" />
+      <path d={`M${x + 24} ${y + h + 30} L${x + 44} ${y + h} M${x + w - 24} ${y + h + 30} L${x + w - 44} ${y + h}`} stroke={OL} strokeWidth="3.5" strokeLinecap="round" />
+      <rect x={x + 5} y={y + 8} width={w} height={h} rx="12" fill="#050b1f" opacity=".45" />
       <rect x={x} y={y} width={w} height={h} rx="12" fill={INK} stroke={OL} strokeWidth="3" />
+      <rect x={x + 8} y={y + 8} width={w - 16} height={(h - 16) * .42} rx="6" fill="#fff" opacity=".04" />
       <rect x={x + 4} y={y + 4} width={w - 8} height={h - 8} rx="9" fill="none" stroke={HUES[hue]} strokeWidth="3" />
       <rect className="mpa-marquee-glow" x={x + 14} y={y + 14} width={w - 28} height={h - 28} rx="6" fill={HUES[hue]} />
       {lines.map((l, i) => (
         <text key={i} className="mpa-marquee-text" x={cx} y={y + 17 + font * .8 + i * font * 1.02} textAnchor="middle" fontSize={font}
           {...(l.length * font * .56 > w - 50 ? { textLength: w - 50, lengthAdjust: 'spacingAndGlyphs' } : {})}>{l}</text>
       ))}
+      {bulbs.map(([bx, by], i) => <circle key={`h${i}`} className="mpa-bulb-halo" cx={bx} cy={by} r="8" style={{ ['--i' as string]: i } as CSSProperties} />)}
       {bulbs.map(([bx, by], i) => <circle key={i} className="mpa-bulb" cx={bx} cy={by} r="3.6" style={{ ['--i' as string]: i } as CSSProperties} />)}
+      {bulbs.map(([bx, by], i) => <circle key={`s${i}`} className="mpa-bulb-spec" cx={bx - 1.1} cy={by - 1.1} r="1.1" />)}
     </g>
   );
 }
@@ -515,39 +521,30 @@ export function FrontGlow({ state, phase }: { state: LightState; phase: HeroPhas
 /* ── Partner seal ────────────────────────────────────────────────────── */
 
 /**
- * The CalgaryWatch Partner seal for claimed markets: a yellow rosette with the
- * city-spark mark, ring text that slowly turns, a foil glint and two ribbon
- * tails. It stamps in once when the page opens.
+ * The CalgaryWatch Partner seal for claimed markets. The same medallion as the
+ * Partner section's seal (partner-art SealCore: milled gold rim, engraved band,
+ * a Calgary night with the Tower), here with the ring text turning slowly, a
+ * "Partner" ribbon and two ribbon tails. It stamps in once when the page opens.
  */
 export function PartnerSeal({ size = 120, ring = 'CalgaryWatch Partner  ✦  Confirmed by the organizer  ✦  ' }: { size?: number; ring?: string }) {
-  const petals = 24;
-  const rosette = Array.from({ length: petals * 2 }, (_, i) => {
-    const a = (i / (petals * 2)) * Math.PI * 2;
-    const rad = i % 2 ? 90 : 98;
-    return `${(100 + Math.cos(a) * rad).toFixed(1)},${(100 + Math.sin(a) * rad).toFixed(1)}`;
-  }).join(' ');
+  const k = 0.8;
   return (
     <span className="mpa-seal" style={{ width: size, height: size * 1.18 }} aria-hidden="true">
       <svg viewBox="0 0 200 236" width={size} height={size * 1.18} focusable="false">
-        <defs>
-          <path id="mpa-seal-ring" d="M100 100 m-70 0 a70 70 0 1 1 140 0 a70 70 0 1 1 -140 0" />
-          <linearGradient id="mpa-seal-foil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff1a0" /><stop offset=".45" stopColor="#ffdf4f" /><stop offset="1" stopColor="#f2b928" /></linearGradient>
-          <clipPath id="mpa-seal-clip"><polygon points={rosette} /></clipPath>
-        </defs>
-        <g className="mpa-seal-tails" stroke={OL} strokeWidth="3" strokeLinejoin="round">
-          <path d="M70 160 L52 230 L72 218 L84 234 L98 168 Z" fill="#1554d1" />
-          <path d="M130 160 L148 230 L128 218 L116 234 L102 168 Z" fill="#22c3e6" />
+        <g stroke={OL} strokeWidth="2.6" strokeLinejoin="round">
+          <path d="M72 150L50 226l16-6 10 14 22-74z" fill="#1554d1" />
+          <path d="M128 150l22 76-16-6-10 14-22-74z" fill="#1554d1" />
         </g>
-        <polygon points={rosette} fill="url(#mpa-seal-foil)" stroke={OL} strokeWidth="3" strokeLinejoin="round" />
-        <g clipPath="url(#mpa-seal-clip)"><rect className="mpa-seal-glint" x="-60" y="-20" width="40" height="260" fill="#fff" opacity=".55" transform="rotate(24 100 100)" /></g>
-        <circle cx="100" cy="100" r="80" fill="none" stroke={OL} strokeWidth="2" />
-        <g className="mpa-seal-ring">
-          <text className="mpa-seal-text"><textPath href="#mpa-seal-ring" startOffset="0">{ring}</textPath></text>
+        <path d="M72 150l-8 26 12 2 8-24zM128 150l8 26-12 2-8-24z" fill="#0b1633" opacity=".3" />
+        <svg x={100 - 130 * k} y={98 - 128 * k} width={260 * k} height={256 * k} viewBox="0 0 260 256" overflow="visible">
+          <SealCore ring={ring} ringClass="mpa-seal-ring" shineClass="mpa-seal-glint" />
+        </svg>
+        <g stroke={OL} strokeWidth="2.6" strokeLinejoin="round">
+          <path d="M40 150l-18 3 7 12-6 12 21-2z" fill="#d9a514" />
+          <path d="M160 150l18 3-7 12 6 12-21-2z" fill="#d9a514" />
+          <path d="M34 148Q100 170 166 148v26Q100 196 34 174z" fill="#fffdf4" />
         </g>
-        <circle cx="100" cy="100" r="52" fill={INK} stroke={OL} strokeWidth="3" />
-        <circle cx="100" cy="100" r="47" fill="none" stroke="#ffdf4f" strokeWidth="1.5" strokeDasharray="2 5" />
-        <image href="/images/brand/calgarywatch-city-spark-v2.webp" x="70" y="62" width="60" height="60" />
-        <text x="100" y="138" textAnchor="middle" className="mpa-seal-mid">Partner</text>
+        <text x="100" y="178" textAnchor="middle" className="mpa-seal-mid">Partner</text>
       </svg>
     </span>
   );

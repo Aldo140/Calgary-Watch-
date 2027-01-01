@@ -50,9 +50,9 @@ describe('market date tickets', () => {
     assert.equal(countdown({ start: '2026-11-29T11:00:00-07:00', end: '2026-11-29T16:00:00-07:00' }, now), 'In 6 weeks');
   });
   it('the page status follows the same verification the badge reads', () => {
-    const page = read('src/components/markets/MarketDetail.tsx');
+    const page = read('src/components/markets/detail/useMarketDetail.ts');
     assert.match(page, /const verified = useVerifiedListing\(market\.id, isOwnerVerified\(market\)\)/);
-    assert.doesNotMatch(page, /ProfileRibbon/);
+    for (const f of ['Hero', 'Visit', 'Story', 'Partner', 'Around']) assert.doesNotMatch(read(`src/components/markets/detail/${f}.tsx`), /ProfileRibbon|<MarketCover|<MarketArt /);
   });
 });
 
@@ -76,7 +76,7 @@ describe('event page themes', async () => {
     assert.match(page, /<EventScene theme=\{theme\.id\} \/>/);
     assert.match(page, /moreAtVenue\(event, all, now\)/);
     assert.match(page, /<OrganizerDesk listing=\{event\}/);
-    assert.match(read('src/components/markets/MarketDetail.tsx'), /<OrganizerDesk listing=\{market\}/);
+    assert.match(read('src/components/markets/detail/Partner.tsx'), /<OrganizerDesk listing=\{market\}/);
     assert.match(read('src/styles/event-detail.css'), /prefers-reduced-motion: reduce/);
   });
 });

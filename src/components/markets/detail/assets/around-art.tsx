@@ -19,18 +19,18 @@ export function AroundDayOut({ quiet = false, className }: { quiet?: boolean; cl
       <ellipse cx="100" cy="128" rx="92" ry="8" fill={INK} opacity=".1" />
       <g className="mpa-sun">
         <g stroke={YEL} strokeWidth="4.5" strokeLinecap="round" opacity={quiet ? 0.6 : 1}>
-          {Array.from({ length: 8 }, (_, i) => { const t = (i * Math.PI) / 4; return <path key={i} d={`M${(158 + Math.cos(t) * 26).toFixed(1)} ${(34 + Math.sin(t) * 26).toFixed(1)}L${(158 + Math.cos(t) * 32).toFixed(1)} ${(34 + Math.sin(t) * 32).toFixed(1)}`} />; })}
+          {Array.from({ length: 8 }, (_, i) => { const t = (i * Math.PI) / 4; return <path key={i} d={`M${(118 + Math.cos(t) * 21).toFixed(1)} ${(28 + Math.sin(t) * 21).toFixed(1)}L${(118 + Math.cos(t) * 26).toFixed(1)} ${(28 + Math.sin(t) * 26).toFixed(1)}`} />; })}
         </g>
-        <circle cx="158" cy="34" r="18" fill={YEL} {...line} strokeWidth="3.5" />
+        <circle cx="118" cy="28" r="14" fill={YEL} {...line} strokeWidth="3.5" />
       </g>
       {/* the path on */}
-      <path d="M40 132C70 118 80 100 112 96s52-6 80-26" fill="none" stroke="#e6dfcd" strokeWidth="16" strokeLinecap="round" />
-      <path d="M40 132C70 118 80 100 112 96s52-6 80-26" fill="none" stroke={INK} strokeWidth="2" strokeDasharray="4 8" strokeLinecap="round" opacity=".35" />
+      <path d="M96 128C130 120 140 96 160 88s30-10 40-24" fill="none" stroke="#e6dfcd" strokeWidth="14" strokeLinecap="round" />
+      <path d="M96 128C130 120 140 96 160 88s30-10 40-24" fill="none" stroke={INK} strokeWidth="2" strokeDasharray="4 8" strokeLinecap="round" opacity=".35" />
       <g {...line} strokeWidth="3">
-        <path d="M184 72V58" /><circle cx="184" cy="50" r="10" fill={LEAF} />
-        <path d="M160 86h12v9a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4z" fill="#fff" /><path d="M172 89h2a3 3 0 0 1 0 6h-2" fill="none" strokeWidth="2.2" />
+        <path d="M184 66V50" /><circle cx="184" cy="42" r="11" fill={LEAF} />
+        <path d="M156 58h15v12a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5z" fill="#fff" /><path d="M171 61h2.5a3.5 3.5 0 0 1 0 7H171" fill="none" strokeWidth="2.2" /><path d="M156 64h15" stroke={RED} strokeWidth="3" />
       </g>
-      <path className="mpa-ar-steam" d="M164 80q-3-3 0-6t0-6M169 80q-3-3 0-6t0-6" fill="none" stroke={INK} strokeWidth="2" strokeLinecap="round" opacity=".5" />
+      <path className="mpa-ar-steam" d="M161 52q-3-3 0-6t0-6M166 52q-3-3 0-6t0-6" fill="none" stroke={INK} strokeWidth="2" strokeLinecap="round" opacity=".5" />
       {/* tote with a leek and a loaf */}
       <g {...line}>
         <path d="M58 70l-8-34M64 70l10-30" stroke={LEAF} strokeWidth="6" fill="none" />
@@ -49,24 +49,22 @@ export function AroundDayOut({ quiet = false, className }: { quiet?: boolean; cl
   );
 }
 
-const PIN: Record<AroundQuadrant, [number, number]> = { NW: [100, 60], NE: [226, 56], SW: [104, 120], SE: [222, 118] };
-const QUAD: Record<AroundQuadrant, [number, number]> = { NW: [0, 0], NE: [160, 0], SW: [0, 86], SE: [160, 86] };
+const PIN: Record<AroundQuadrant, [number, number]> = { NW: [96, 52], NE: [228, 50], SW: [122, 124], SE: [234, 138] };
 const PARKS = new Set(['1-0', '6-1', '2-3', '5-4', '7-3']);
 
 /** Drawn map fragment of Calgary: blocks, parks, the Bow and the Elbow, Centre Street. The pin marks only the quadrant, never an exact spot. */
 export function AroundHoodFragment({ quadrant, className }: { quadrant?: AroundQuadrant | null; className?: string }) {
   const pin = quadrant ? PIN[quadrant] : null;
-  const q = quadrant ? QUAD[quadrant] : null;
   const blocks: JSX.Element[] = [];
   for (let c = 0; c < 8; c++) for (let r = 0; r < 5; r++) {
     const park = PARKS.has(`${c}-${r}`);
-    blocks.push(<rect key={`${c}-${r}`} x={6 + c * 40} y={4 + r * 34} width="30" height="25" rx="5" fill={park ? '#17434f' : '#122a5c'} />);
-    if (park) blocks.push(<g key={`t${c}-${r}`} fill="#2a6b5e">{[[12, 10], [22, 16], [14, 20]].map(([x, y], i) => <circle key={i} cx={6 + c * 40 + x} cy={4 + r * 34 + y} r="3.2" />)}</g>);
+    const x = 4 + c * 40 + (r % 2) * 10 - 10, w = 24 + ((c * 7 + r * 3) % 3) * 5, y = 4 + r * 34;
+    blocks.push(<rect key={`${c}-${r}`} x={x} y={y} width={w} height="26" rx="4" fill={park ? '#15404c' : '#11295a'} />);
+    if (park) blocks.push(<g key={`t${c}-${r}`} fill="#2a6b5e">{[[8, 9], [18, 16], [10, 19]].map(([tx, ty], i) => <circle key={i} cx={x + tx} cy={y + ty} r="3.4" />)}</g>);
   }
   return (
     <svg className={`mpa-hood mpa-ar-hood ${className ?? ''}`} viewBox="0 0 320 170" preserveAspectRatio="xMidYMid slice" {...decorative}>
       <rect width="320" height="170" fill={NIGHT} />
-      {q ? <rect x={q[0]} y={q[1]} width="160" height="84" fill={YEL} opacity=".07" /> : null}
       {blocks}
       <path d="M0 170L120 60" stroke="#24407a" strokeWidth="6" strokeLinecap="round" opacity=".8" />
       <path d="M-10 74C50 56 96 104 160 90s104 20 172 0" stroke={CYAN} strokeWidth="11" fill="none" strokeLinecap="round" opacity=".9" />

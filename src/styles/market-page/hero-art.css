@@ -54,6 +54,12 @@
 .mpa-marquee.is-open .mpa-bulb { fill: #fff1b0; animation: mpa-bulb-on .35s calc(var(--i) * 28ms) both, mpa-chase 1.6s calc(var(--i) * 28ms + .6s) ease-in-out infinite; }
 @keyframes mpa-bulb-on { from { fill: #3a4470; } }
 @keyframes mpa-chase { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+.mpa-bulb-halo { fill: #ffe9a0; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.mpa-bulb-spec { fill: #fff; opacity: .35; pointer-events: none; }
+.mpa-marquee.is-soon .mpa-bulb-halo { opacity: .12; }
+.mpa-marquee.is-open .mpa-bulb-halo { opacity: .3; animation: mpa-halo-on .5s calc(var(--i) * 28ms) both, mpa-halo-chase 1.6s calc(var(--i) * 28ms + .6s) ease-in-out infinite; }
+@keyframes mpa-halo-on { from { opacity: 0; transform: scale(.3); } }
+@keyframes mpa-halo-chase { 0%, 100% { opacity: .35; } 50% { opacity: .08; } }
 .mpa-marquee.is-open { filter: drop-shadow(0 0 14px rgba(255, 223, 79, .45)); }
 
 /* Festoons */
@@ -107,13 +113,14 @@
 @keyframes mpa-stamp { from { opacity: 0; transform: scale(1.6) rotate(-24deg); } }
 .mpa-seal-ring { transform-box: view-box; transform-origin: 100px 100px; animation: mpa-spin 40s linear infinite; }
 .mpa-seal-text { font: 700 15.5px/1 'Bricolage Grotesque', Inter, sans-serif; fill: #0d1b2a; letter-spacing: .01em; }
-.mpa-seal-mid { font: 800 17px/1 'Bricolage Grotesque', Inter, sans-serif; fill: #ffdf4f; letter-spacing: -.01em; }
+.mpa-seal-mid { font: 800 22px/1 'Bricolage Grotesque', Inter, sans-serif; fill: #0d1b2a; letter-spacing: -.01em; }
+.mpa-seal svg text { font-family: 'Bricolage Grotesque', Inter, sans-serif; }
 .mpa-seal-glint { animation: mpa-glint 6s 1.2s ease-in-out infinite; }
-@keyframes mpa-glint { 0% { transform: rotate(24deg) translateX(0); } 30%, 100% { transform: rotate(24deg) translateX(300px); } }
+@keyframes mpa-glint { 0% { transform: translateX(0) skewX(-20deg); } 30%, 100% { transform: translateX(340px) skewX(-20deg); } }
 
 @media (prefers-reduced-motion: reduce) {
   .mpa-beam, .mpa-beam.is-b, .mpa-star.is-tw, .mpa-arch, .mpa-rays, .mpa-cloud, .mpa-win.is-tw, .mpa-beacon, .mpa-flag, .mpa-neon.is-on, .mpa-seal, .mpa-seal-ring, .mpa-seal-glint, .mpa-orn,
-  .mpa-marquee.is-open .mpa-bulb, .mpa-front.is-open .mpa-fbulb, .mpa-front.is-open .mpa-window-lit, .mpa-front.is-open .mpa-booth-glow, .mpa-front:hover .mpa-awning { animation: none !important; }
+  .mpa-marquee.is-open .mpa-bulb, .mpa-marquee.is-open .mpa-bulb-halo, .mpa-front.is-open .mpa-fbulb, .mpa-front.is-open .mpa-window-lit, .mpa-front.is-open .mpa-booth-glow, .mpa-front:hover .mpa-awning { animation: none !important; }
   .mpa-pool, .mpa-window-lit, .mpa-booth-glow, .mpa-window-goods, .mpa-marquee-text, .mpa-marquee-glow { transition: none; }
   .mpa-seal-glint { opacity: 0; }
   .mpa-beam { opacity: 1; transform: rotate(-16deg); }

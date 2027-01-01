@@ -20,43 +20,45 @@ const star = (cx: number, cy: number, r: number, inner = 0.45, pts = 5) =>
 const CX = 130, CY = 128;
 const RIM = `M${Array.from({ length: 128 }, (_, i) => { const [x, y] = polar(CX, CY, i % 2 ? 114 : 121, (i * 360) / 128); return `${f(x)} ${f(y)}`; }).join('L')}Z`;
 const BEADS = Array.from({ length: 56 }, (_, i) => polar(CX, CY, 106, (i * 360) / 56));
+const FULL_RING = f(2 * Math.PI * 93 - 4);
 const WINDOWS: [number, number][] = [[68, 160], [74, 170], [86, 150], [92, 164], [160, 146], [166, 158], [178, 166], [186, 152], [194, 172], [104, 176], [152, 178]];
 
-/** The partner medallion: milled gold rim, engraved band, a Calgary night with the Tower and the Rockies, and a ribbon with the market's name. Tap it to turn it. */
-export function PartnerSeal({ name, since }: { name: string; since?: string }) {
-  const [turn, setTurn] = useState(0);
+/**
+ * The medallion itself (shared with the hero's PartnerSeal so the partner mark is the same everywhere):
+ * milled gold rim, bevel, engraved band, a Calgary night with the Tower, the Rockies and the Bow.
+ * Drawn in a 260 x 256 box around ({CX}, {CY}). `ring` sets full-circle ring text instead of the top arc.
+ */
+export function SealCore({ ring, ringClass, shineClass = 'mppa-shine' }: { ring?: string; ringClass?: string; shineClass?: string }) {
   const id = useId().replace(/:/g, '');
   const g = (k: string) => `mpa-pt-${k}-${id}`;
   return (
-    <button type="button" className="mppa-seal" onClick={() => setTurn(t => t + 1)} aria-label={`CalgaryWatch Partner seal for ${name}${since ? `, since ${since}` : ''}`}>
-      <svg key={turn} className={`mpa-pt-seal${turn ? ' is-turning' : ''}`} viewBox="0 0 260 286" aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id={g('gold')} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff6c2" /><stop offset=".38" stopColor={YEL} /><stop offset=".72" stopColor="#f0c232" /><stop offset="1" stopColor="#c8920c" /></linearGradient>
-          <linearGradient id={g('bevel')} x1="1" y1="1" x2="0" y2="0"><stop offset="0" stopColor="#fff3b0" /><stop offset=".5" stopColor="#f2c73a" /><stop offset="1" stopColor="#b98408" /></linearGradient>
-          <linearGradient id={g('sky')} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#081230" /><stop offset=".65" stopColor="#15307a" /><stop offset="1" stopColor="#2a56b8" /></linearGradient>
-          <linearGradient id={g('ribbon')} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2e6cf0" /><stop offset="1" stopColor="#0f3fa8" /></linearGradient>
-          <clipPath id={g('face')}><circle cx={CX} cy={CY} r="80" /></clipPath>
-          <clipPath id={g('coin')}><path d={RIM} /></clipPath>
-          <path id={g('arc')} d={`M${CX - 93} ${CY}a93 93 0 0 1 186 0`} />
-          <path id={g('name')} d="M30 217Q130 249 230 217" />
-        </defs>
-
-        {/* ribbon tails */}
-        <g {...line}>
-          <path d="M86 206L56 280l18-7 12 13 26-68z" fill={`url(#${g('ribbon')})`} />
-          <path d="M174 206l30 74-18-7-12 13-26-68z" fill={`url(#${g('ribbon')})`} />
-        </g>
-        <path d="M86 206l-12 30 14 2 10-26zM174 206l12 30-14 2-10-26z" fill={NIGHT} opacity=".28" />
-
+    <g className="mpa-pt-core">
+      <defs>
+      <linearGradient id={g('gold')} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff6c2" /><stop offset=".38" stopColor={YEL} /><stop offset=".72" stopColor="#f0c232" /><stop offset="1" stopColor="#c8920c" /></linearGradient>
+      <linearGradient id={g('bevel')} x1="1" y1="1" x2="0" y2="0"><stop offset="0" stopColor="#fff3b0" /><stop offset=".5" stopColor="#f2c73a" /><stop offset="1" stopColor="#b98408" /></linearGradient>
+      <linearGradient id={g('sky')} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#081230" /><stop offset=".65" stopColor="#15307a" /><stop offset="1" stopColor="#2a56b8" /></linearGradient>
+      <clipPath id={g('face')}><circle cx={CX} cy={CY} r="80" /></clipPath>
+      <clipPath id={g('coin')}><path d={RIM} /></clipPath>
+      <path id={g('arc')} d={`M${CX - 93} ${CY}a93 93 0 0 1 186 0`} />
+      <path id={g('ring')} d={`M${CX - 93} ${CY}a93 93 0 1 1 186 0a93 93 0 1 1-186 0`} />
+      </defs>
         {/* milled rim, bevel and engraved band */}
         <path d={RIM} fill={`url(#${g('gold')})`} {...line} />
         <circle cx={CX} cy={CY} r="111" fill={`url(#${g('bevel')})`} stroke="#8a6206" strokeWidth="1.2" />
         <circle cx={CX} cy={CY} r="108" fill={`url(#${g('gold')})`} />
         <g fill="#a87a0a" opacity=".55">{BEADS.map(([x, y], i) => <circle key={i} cx={f(x)} cy={f(y)} r="1.25" />)}</g>
         <circle cx={CX} cy={CY} r="84" fill="none" stroke="#8a6206" strokeWidth="1.2" opacity=".6" />
-        <text className="mpa-pt-engrave" fill="#fff8d6" fontSize="16.5" fontWeight="800" textAnchor="middle" letterSpacing=".4" transform="translate(0 1)"><textPath href={`#${g('arc')}`} startOffset="50%">CalgaryWatch Partner</textPath></text>
-        <text fill="#2a1d00" fontSize="16.5" fontWeight="800" textAnchor="middle" letterSpacing=".4"><textPath href={`#${g('arc')}`} startOffset="50%">CalgaryWatch Partner</textPath></text>
-        {[198, 342].map(a => { const [x, y] = polar(CX, CY, 94, a); return <path key={a} d={star(x, y, 6)} fill={NIGHT} />; })}
+        {ring ? (
+          <g className={ringClass} style={{ transformOrigin: `${CX}px ${CY}px` }}>
+            <text fill="#2a1d00" fontSize="15.5" fontWeight="800" textLength={FULL_RING} lengthAdjust="spacing"><textPath href={`#${g('ring')}`}>{ring}</textPath></text>
+          </g>
+        ) : (
+          <>
+            <text className="mpa-pt-engrave" fill="#fff8d6" fontSize="16.5" fontWeight="800" textAnchor="middle" letterSpacing=".4" transform="translate(0 1)"><textPath href={`#${g('arc')}`} startOffset="50%">CalgaryWatch Partner</textPath></text>
+            <text fill="#2a1d00" fontSize="16.5" fontWeight="800" textAnchor="middle" letterSpacing=".4"><textPath href={`#${g('arc')}`} startOffset="50%">CalgaryWatch Partner</textPath></text>
+            {[198, 342].map(a => { const [x, y] = polar(CX, CY, 94, a); return <path key={a} d={star(x, y, 6)} fill={NIGHT} />; })}
+          </>
+        )}
 
         {/* the night face */}
         <circle cx={CX} cy={CY} r="80" fill={`url(#${g('sky')})`} />
@@ -94,8 +96,33 @@ export function PartnerSeal({ name, since }: { name: string; since?: string }) {
 
         {/* polish: rim highlight, moving sheen, glint */}
         <path d={`M${f(polar(CX, CY, 116, 200)[0])} ${f(polar(CX, CY, 116, 200)[1])}A116 116 0 0 1 ${f(polar(CX, CY, 116, 250)[0])} ${f(polar(CX, CY, 116, 250)[1])}`} fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity=".6" />
-        <g clipPath={`url(#${g('coin')})`}><rect className="mppa-shine" x="-64" y="0" width="40" height="260" fill="#fff" opacity=".28" /></g>
+        <g clipPath={`url(#${g('coin')})`}><rect className={shineClass} x="-64" y="0" width="40" height="260" fill="#fff" opacity=".28" /></g>
         <path className="mpa-pt-glint" d={star(214, 44, 9, 0.22, 4)} fill="#fff" />
+    </g>
+  );
+}
+
+/** The partner medallion: milled gold rim, engraved band, a Calgary night with the Tower and the Rockies, and a ribbon with the market's name. Tap it to turn it. */
+export function PartnerSeal({ name, since }: { name: string; since?: string }) {
+  const [turn, setTurn] = useState(0);
+  const id = useId().replace(/:/g, '');
+  const g = (k: string) => `mpa-pt-${k}-${id}`;
+  return (
+    <button type="button" className="mppa-seal" onClick={() => setTurn(t => t + 1)} aria-label={`CalgaryWatch Partner seal for ${name}${since ? `, since ${since}` : ''}`}>
+      <svg key={turn} className={`mpa-pt-seal${turn ? ' is-turning' : ''}`} viewBox="0 0 260 286" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id={g('ribbon')} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2e6cf0" /><stop offset="1" stopColor="#0f3fa8" /></linearGradient>
+          <path id={g('name')} d="M30 217Q130 249 230 217" />
+        </defs>
+
+        {/* ribbon tails */}
+        <g {...line}>
+          <path d="M86 206L56 280l18-7 12 13 26-68z" fill={`url(#${g('ribbon')})`} />
+          <path d="M174 206l30 74-18-7-12 13-26-68z" fill={`url(#${g('ribbon')})`} />
+        </g>
+        <path d="M86 206l-12 30 14 2 10-26zM174 206l12 30-14 2-10-26z" fill={NIGHT} opacity=".28" />
+
+        <SealCore />
 
         {/* name ribbon */}
         <g {...line}>

@@ -15,7 +15,7 @@ import { LocalBoard } from '../components/discovery/LocalBoard';
 import { GuideDetail, GuidesBoard } from '../components/guides/Guides';
 import { NeighbourhoodDetail, NeighbourhoodsBoard } from '../components/neighbourhoods/Neighbourhoods';
 import { MarketsV3 } from '../components/markets/v3/MarketsV3';
-import { MarketDetail } from '../components/markets/MarketDetail';
+import { MarketPage } from '../components/markets/detail/MarketPage';
 import '../styles/home.css';
 import '../styles/local.css';
 import '../styles/listings.css';
@@ -60,7 +60,7 @@ export default function DiscoveryPage() {
   }
   if (root === 'markets' && !missing) {
     return <SiteLayout>{entity?.kind === 'market'
-      ? <MarketDetail market={entity} all={all} occurrences={discoveryRepository.occurrences()} />
+      ? <MarketPage market={entity} all={all} occurrences={discoveryRepository.occurrences()} />
       : <MarketsV3 items={items} all={all} occurrences={discoveryRepository.occurrences()} period={period} query={within} />}</SiteLayout>;
   }
   if (root === 'local' && !entity && !missing) {

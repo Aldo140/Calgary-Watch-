@@ -107,9 +107,11 @@ describe('the verified badge', () => {
     const organizer = renderToStaticMarkup(createElement(MemoryRouter, null, createElement(VerifiedBadge, { organizer: { title: 'Downstage', to: '/local/downstage' } })));
     assert.match(organizer, /<strong>Verified organizer<\/strong>/);
     assert.match(organizer, /href="\/local\/downstage"[^>]*>Downstage</);
-    for (const page of ['entity/ListingDetail.tsx', 'markets/MarketDetail.tsx', 'entity/EntityDetail.tsx']) {
+    for (const page of ['entity/ListingDetail.tsx', 'entity/EntityDetail.tsx']) {
       assert.match(readFileSync(new URL(`../src/components/${page}`, import.meta.url), 'utf8'), /<VerifiedMark entityId=\{[\w.]+\} verifiedAt=\{[\w.]+\} \/>/, page);
     }
+    // Market pages show the claim as the CalgaryWatch Partner seal, from the same live verification.
+    assert.match(readFileSync(new URL('../src/components/markets/detail/Hero.tsx', import.meta.url), 'utf8'), /\{verified \? <div className="mph-seal"><PartnerSeal/);
   });
 
   it('5. does not show on an unverified listing, which offers the claim instead', () => {

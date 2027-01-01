@@ -1,0 +1,32 @@
+[
+  {
+    "id": "cd-2027-01-02-explainer-x24-daylight",
+    "brand": "calgarydaily",
+    "scheduledFor": "2027-01-02T12:00:00-06:00",
+    "relevantUntil": "2027-01-10T00:00:00-06:00",
+    "image": "https://calgarywatch.ca/images/social/calgarydaily/explainers-jan/x24-daylight-cover.jpg",
+    "video": "https://calgarywatch.ca/images/social/calgarydaily/explainers-jan/x24-daylight.mp4",
+    "link": "https://sunrise-sunset.org/",
+    "headline": "Calgary gets 69 more minutes of daylight by Jan. 31",
+    "altText": "Animated explainer: Calgary's daylight grows from 8 h 2 min on Jan. 2 to 9 h 11 min on Jan. 31, with sunset at 6:25 p.m., then 7:15 p.m. by Feb. 28 and 12 h 10 min of daylight on Mar. 20.",
+    "caption": "By the end of January, Calgary gets 69 more minutes of daylight than today ☀️🌇\n\n🌅 Today, Jan. 2: sunrise 9:39 a.m., sunset 5:41 p.m. That's 8 h 2 min of light\n🌇 Jan. 31: sunset at 6:25 p.m., 44 more minutes after work\n📈 Feb. 28: sunset at 7:15 p.m., 10 h 52 min of daylight\n⚖️ Mar. 20: 12 h 10 min, more light than dark\n\nThe darkest stretch is behind us.\n\nSend this to someone who hates the dark. What's the first thing you'll do with the extra light?\n\nSource: sunrise-sunset.org, times for Calgary.\n\n#yyc #calgary #calgarydaily #yycweather #alberta",
+    "sponsored": false,
+    "template": "slide",
+    "facts": "sunrise-sunset.org API for 51.0447,-114.0719, converted to Calgary UTC-6: Jan 2 09:39/17:41 482 min; Jan 31 09:14/18:25 551 min; Feb 28 08:22/19:15 652 min; Mar 20 07:38/19:49 730 min. Checked Jan 1 2027."
+  },
+  {
+    "id": "cd-2027-01-03-explainer-x25-chinook",
+    "brand": "calgarydaily",
+    "scheduledFor": "2027-01-03T16:00:00-06:00",
+    "relevantUntil": "2027-02-28T00:00:00-06:00",
+    "image": "https://calgarywatch.ca/images/social/calgarydaily/explainers-jan/x25-chinook-cover.jpg",
+    "video": "https://calgarywatch.ca/images/social/calgarydaily/explainers-jan/x25-chinook.mp4",
+    "link": "https://en.wikipedia.org/wiki/Chinook_wind",
+    "headline": "Why Calgary gets spring in January: the chinook",
+    "altText": "Animated explainer: chinook winds come down the east side of the Rockies warm and dry. The Blackfoot name means snow eater. The chinook arch is a band of clear sky under cloud. Pincher Creek warmed from -23.2 to 2.2 degrees in one hour on Jan. 6, 1966.",
+    "caption": "One Alberta town warmed up 25.5 degrees in a single hour. That's a chinook 🌬️🏔️\n\n🏔️ Air drops its moisture on the B.C. side, then comes down the east side of the Rockies warm and dry\n❄️ The Blackfoot name means snow eater\n🌤️ Look west for the arch: clear sky under a wall of cloud. It rarely brings rain or snow\n🌡️ Jan. 6, 1966: Pincher Creek went from -23.2 to 2.2 degrees in one hour\n\nSend this to someone new to Calgary. Chinook headaches: real or not?\n\nSource: Wikipedia, Chinook wind.\n\n#yyc #calgary #calgarydaily #chinook #yycweather",
+    "sponsored": false,
+    "template": "slide",
+    "facts": "Same facts as the Dec 24 chinook carousel (Wikipedia Chinook wind, checked Dec 9): snow eater Blackfoot; Pincher Creek -23.2 to 2.2 in 1 h Jan 6 1966; arch rarely produces precipitation."
+  }
+]

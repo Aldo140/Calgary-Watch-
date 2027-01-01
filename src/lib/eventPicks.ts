@@ -141,8 +141,6 @@ export interface PickItem {
   matched: EventInterestId[];
   /** Straight-line metres from the reader's home area, when both ends are known. */
   distanceM: number | null;
-  /** The listing's own photo, when it has one (the Thursday poster uses it). */
-  image?: string;
   /** Claimed and confirmed by the organization (verified.ts). */
   verified?: boolean;
   /** Markets only: the organizer's published lineup for this date (Market HQ). */
@@ -214,11 +212,6 @@ function datedItems(entities: readonly DiscoveryEntity[], occurrences: readonly 
   return out;
 }
 
-function photoOf(entity: Event | Market): string | undefined {
-  const src = entity.kind === 'event' ? entity.image?.src : entity.images?.[0]?.src;
-  return src?.trim() || undefined;
-}
-
 function toItem({ entity, key, start, end }: { entity: Event | Market; key: string; start: string; end: string }, wanted: ReadonlySet<EventInterestId>, home: Point | null): PickItem {
   const interests = interestsFor(entity);
   const where = neighbourhoodPoint(entity.neighbourhood);
@@ -239,7 +232,6 @@ function toItem({ entity, key, start, end }: { entity: Event | Market; key: stri
     matched: interests.filter((i) => wanted.has(i)),
     distanceM: home && where ? Math.round(metresBetween(home, where)) : null,
     verified: verificationCounts({ ...entity, end }, Date.parse(start)),
-    ...(photoOf(entity) ? { image: photoOf(entity) } : {}),
   };
 }
 

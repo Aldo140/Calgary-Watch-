@@ -335,12 +335,6 @@ export interface DigestSummary {
   quiet: boolean;
   areaName: string;
   /**
-   * The reader's resolved home point and the ring radius in metres, for the
-   * 'home' scope only. The Monday poster plots reports around it.
-   */
-  home?: Point;
-  ringMetres?: number;
-  /**
    * Where the week's reports actually landed, busiest first.
    *
    * Only populated for a city-wide digest, where it does the work the distance
@@ -547,8 +541,6 @@ export function buildDigestSummary(options: {
           scope: 'home',
           areaName: savedArea || 'your area',
           ringLabel: rings[i].label,
-          home,
-          ringMetres: rings[i].metres,
           items: inRing,
           highlightPool: contextInRing,
           previousTotal: lastWeek.filter((x) => (x.distanceM ?? Infinity) <= rings[i].metres).length,
@@ -629,8 +621,6 @@ function finish(parts: {
   since: number;
   until: number;
   corroborations?: ReadonlyMap<string, number>;
-  home?: Point;
-  ringMetres?: number;
 }): DigestSummary {
   const items = [...parts.items].sort((a, b) => {
     if (a.distanceM !== null && b.distanceM !== null && a.distanceM !== b.distanceM) {
@@ -679,7 +669,6 @@ function finish(parts: {
     areaName: parts.areaName,
     // Only the city-wide digest needs it; everybody else already has a place.
     topAreas: parts.scope === 'city' ? topAreasIn(items) : [],
-    ...(parts.home ? { home: { lat: parts.home.lat, lng: parts.home.lng }, ringMetres: parts.ringMetres } : {}),
   };
 }
 

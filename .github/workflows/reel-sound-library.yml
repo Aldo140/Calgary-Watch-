@@ -1,0 +1,30 @@
+name: Reel sound library
+# Run by hand: generates the @calgarydaily reel sound effects and music beds
+# with ElevenLabs and uploads them as an artifact.
+on:
+  workflow_dispatch:
+    inputs:
+      names:
+        description: Comma-separated item names from library.json (blank = all)
+        required: false
+        default: ""
+permissions:
+  contents: read
+jobs:
+  sfx:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          if [ -z "$ELEVENLABS_API_KEY" ]; then echo "ELEVENLABS_API_KEY secret is not set"; exit 1; fi
+          python3 -u scripts/ops/sfx/generate.py scripts/ops/sfx/library.json "${{ inputs.names }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sfx-${{ github.run_id }}
+          path: sfx-out
+          retention-days: 30

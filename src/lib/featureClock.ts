@@ -109,6 +109,8 @@ export function scheduleNudge(f: Feature, now: number): LiveNudge | undefined {
   for (let i = 0; i < 8; i++) {
     const dow = (c.dow + i) % 7;
     if (!clock.days.includes(dow)) continue;
+    const date = new Date(c.midnight + i * DAY + OFFSET_MIN * 60_000 + 12 * 3_600_000).toISOString().slice(0, 10);
+    if (clock.closed?.includes(date)) continue;
     const next = starts.find(s => i > 0 || s.m > c.minutes + 5);
     if (next) return { tone: 'soon', label: 'Next class', line: `${next.d.day} · ${next.d.deal}`, at: c.midnight + i * DAY + next.m * 60_000, verb: 'starts' };
   }

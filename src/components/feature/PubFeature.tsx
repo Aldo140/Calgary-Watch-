@@ -1,5 +1,5 @@
 import { useState, type MouseEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowDown, ArrowUpRight, Beer, Car, Clock, Flame, Gift, Heart, MapPin, Shield, Mic2, Moon, Phone, Smile, Sun, Target, Trophy, Truck, Users, UtensilsCrossed, Circle, Wine, Bike, Gauge, Mail } from 'lucide-react';
 import { SiteLayout } from '../site/SiteLayout';
 import { entityPath } from '../../lib/discovery';
@@ -7,6 +7,9 @@ import { trackFeatureLink } from '../../lib/features';
 import type { Feature, PubFeature as PubData } from '../../content/features';
 import type { DiscoveryEntity } from '../../types/discovery';
 import LeadSheet from './LeadSheet';
+import { NudgePill, useFeatureNudge, useNow } from './LiveNudge';
+import { PerkBand } from './PerkPass';
+import { activePerk } from '../../lib/featureClock';
 import '../../styles/feature-pub.css';
 
 const PERK_ICONS = [Car, Target, Circle, Trophy, Moon, Smile];
@@ -30,6 +33,11 @@ export default function PubFeature({ f, pub, profile }: { f: Feature; pub: PubDa
   const email = f.links.find(l => l.id === 'email');
   // With a lead form, the main call to action opens it instead of leaving the page.
   const [leadAt, setLeadAt] = useState<string | null>(null);
+  const live = useFeatureNudge(f, true);
+  const now = useNow();
+  const [params] = useSearchParams();
+  const preview = params.get('preview') === 'perk';
+  const perk = now != null ? activePerk(f, now, preview) : undefined;
   const order = (id: string) => (e: MouseEvent) => {
     if (f.leads) { e.preventDefault(); setLeadAt(id); }
     trackFeatureLink(f, id);
@@ -42,6 +50,11 @@ export default function PubFeature({ f, pub, profile }: { f: Feature; pub: PubDa
           <img className="cp-hero-img" src={pub.hero.image} alt={pub.hero.alt} width={1600} height={728} fetchPriority="high" />
           <div className="cw-wrap cp-hero-in">
             <p className="cp-label"><span>{f.label}</span><span>{f.season}</span></p>
+            {live ? (
+              <a className="cp-live" href={pub.order.url} target="_blank" rel="noopener noreferrer" onClick={order('live-pill')} aria-live="polite">
+                <NudgePill n={live.n} when={live.when} />
+              </a>
+            ) : null}
             <img className="cp-logo" src={f.brand.logo} alt={f.brand.logoAlt} width={140} height={140} />
             <p className="cp-kicker">{f.hero.kicker}</p>
             <h1>{pub.hero.title} <span>{pub.hero.titleAccent}</span></h1>
@@ -56,12 +69,15 @@ export default function PubFeature({ f, pub, profile }: { f: Feature; pub: PubDa
           </div>
         </header>
 
+        {perk ? <PerkBand f={f} perk={perk} preview={preview && !perk.live} /> : null}
+
         <section id="deals" className="cp-board" aria-labelledby="deals-h">
           <div className="cw-wrap">
             <div className="cp-slate">
               <p className="cp-eyebrow">{c.dealsEyebrow ?? 'Daily deals'}</p>
               <h2 id="deals-h">{c.dealsTitle ?? 'Every day’s'} <span>{c.dealsAccent ?? 'a deal.'}</span></h2>
-              {tonight ? <p className="cp-tonight"><b>{c.todayLabel ?? 'Today'}, {tonight.day}:</b> {tonight.deal}</p> : null}
+              {tonight && pub.clock?.kind !== 'classes' ? <p className="cp-tonight"><b>{c.todayLabel ?? 'Today'}, {tonight.day}:</b> {tonight.deal}{live?.n.tone === 'live' ? <span className="cp-tonight-when"> · {live.when}</span> : null}</p> : null}
+              {pub.clock?.kind === 'classes' && live ? <p className="cp-tonight"><b>{live.n.label}:</b> {live.n.line.split(' · ')[0]}, {live.when}</p> : null}
               <ol className="cp-days">
                 {pub.deals.map(d => (
                   <li key={d.day} className={d.day === today ? 'is-today' : undefined}>

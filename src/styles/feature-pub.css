@@ -405,3 +405,8 @@
   .cp-profile text { font-size: 54px; }
 }
 
+
+/* Live nudge under the hero buttons (src/components/feature/LiveNudge.tsx). */
+.cp-live { display: flex; width: fit-content; max-width: 100%; margin: 0 0 1rem; text-decoration: none; }
+.cp-live:hover .fl-what { text-decoration: underline; }
+.cp-tonight-when { font: 700 1rem/1 Inter, system-ui, sans-serif; color: var(--cp-cream); font-variant-numeric: tabular-nums; }

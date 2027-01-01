@@ -58,6 +58,8 @@ export interface PubFeature {
     nightIcon?: 'mic' | 'glass' | 'flame' | 'bike';
   };
   /** Icon per perk, same order as perks. */
+  /** Live schedule nudge (src/lib/featureClock.ts): today's deal with its closing time, or the next class start from `deals` times. */
+  clock?: { kind: 'deals'; opens: string; closes: string } | { kind: 'classes'; days: number[] };
   perkIcons?: ('car' | 'target' | 'circle' | 'trophy' | 'moon' | 'smile' | 'wine' | 'gift' | 'users' | 'utensils' | 'beer' | 'sun' | 'shield' | 'flame' | 'heart' | 'bike' | 'gauge')[];
 }
 
@@ -84,6 +86,28 @@ export interface FeatureLeads {
   image?: string;
   /** Where the reader can carry on after sending (the business's own page). */
   then?: { label: string; url: string };
+}
+
+/**
+ * A CalgaryWatch reader perk: something the BUSINESS agreed to give readers
+ * who show the pass (src/components/feature/PerkPass.tsx). Never invent one:
+ * `agreed` records who said yes and when. Drafts stay `live: false` and only
+ * show with ?preview=perk, marked as a preview, so we can show the owner.
+ */
+export interface FeaturePerk {
+  live: boolean;
+  /** "A free pop with any Saturday pizza". */
+  title: string;
+  /** One line on how to use it. */
+  detail: string;
+  /** Fine print, as the business set it. */
+  terms: string;
+  /** "Show this at the counter", "Show this to your coach". */
+  show: string;
+  from: string;
+  until: string;
+  /** Internal: who agreed and when, e.g. "Sandeep by email, Jan 4 2027". Not shown. */
+  agreed: string;
 }
 
 export interface FeatureOffer {
@@ -119,6 +143,8 @@ export interface Feature {
   /** A neighbourhood pub/restaurant feature (weekly deals, nights, menu) instead of a show lineup. */
   pub?: PubFeature;
   offers: FeatureOffer[];
+  /** Reader perk with a countdown, shown on the page and the card while live. */
+  perk?: FeaturePerk;
   /** Turn the main call to action into an opt-in lead form emailed to the business. */
   leads?: FeatureLeads;
   visit: { address: string; area: string; phone: string; mapQuery: string; hours: string };
@@ -281,8 +307,19 @@ export const CALGARY_PUB: Feature = {
       { src: '/images/features/calgary-pub/fish-and-chips.webp', alt: 'Fish and chips with salad and lime at Calgary Pub & Restaurant', caption: 'Friday: fish & chips $11.99' },
     ],
     order: { label: 'Order online', url: PUB_ORDER },
+    clock: { kind: 'deals', opens: '13:00', closes: '01:00' },
   },
   offers: [],
+  perk: {
+    live: false,
+    title: 'A free pop with any Saturday pizza',
+    detail: 'Order Saturday’s $14.99 pizza at the pub and show this pass for a free fountain pop.',
+    terms: 'Dine in, one per table, Saturdays in January. Drafted for the pub to approve; not on offer yet.',
+    show: 'Show this to your server when you order',
+    from: '2027-01-02T00:00:00-06:00',
+    until: '2027-02-01T00:00:00-06:00',
+    agreed: 'DRAFT, not agreed yet',
+  },
   visit: {
     address: '4501 26 Ave SE, Calgary',
     area: 'Dover, southeast Calgary',
@@ -399,6 +436,17 @@ export const CLUB_GRUPETTO: Feature = {
       { src: `${CG_IMG}/bike-row.webp`, alt: 'A row of PowerWatts bikes with red wheels and yellow bar tape, set up and ready for class', caption: 'Your bike, set up' },
     ],
     order: { label: 'Request a free trial', url: CG_JOIN },
+    clock: { kind: 'classes', days: [1, 2, 3, 4, 5, 6] },
+  },
+  perk: {
+    live: false,
+    title: 'Bring a friend to your free trial',
+    detail: 'Book your free first class and bring a friend, who rides free too.',
+    terms: 'First-time riders only, January 2027. Drafted for the club to approve; not on offer yet.',
+    show: 'Show this to your coach when you arrive',
+    from: '2027-01-02T00:00:00-06:00',
+    until: '2027-02-01T00:00:00-06:00',
+    agreed: 'DRAFT, not agreed yet',
   },
   offers: [],
   leads: {

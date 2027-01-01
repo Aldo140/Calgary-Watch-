@@ -15,6 +15,13 @@
 @keyframes mk3a-beacon { 50% { opacity: .2; } }
 
 /* Stall */
+.mk3a-awn { transform-box: fill-box; transform-origin: 50% 0; transition: transform .3s; }
+:hover > .mk3a-stall .mk3a-awn, :focus-visible > .mk3a-stall .mk3a-awn { animation: mk3a-flutter .7s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes mk3a-flutter { 0% { transform: skewX(0) scaleY(1); } 30% { transform: skewX(-3deg) scaleY(.94); } 60% { transform: skewX(2deg) scaleY(1.03); } 100% { transform: none; } }
+.mk3a-lantern-body { transition: fill .4s; }
+.mk3a-stall.is-later:not(.is-sel) .mk3a-lantern-body, .mk3a-stall.is-closed .mk3a-lantern-body { fill: #5a5a48; }
+.mk3a-lantern { transform-box: fill-box; transform-origin: 80% 0; animation: mk3a-lsway 4s ease-in-out infinite; }
+@keyframes mk3a-lsway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
 .mk3a-stall { display: block; width: 100%; height: auto; overflow: visible; }
 .mk3a-stall-glow, .mk3a-stall-pool { opacity: 0; transition: opacity .5s; }
 .mk3a-stall-bulb { fill: #3a4470; transition: fill .4s; }
@@ -46,7 +53,10 @@
 .mk3a-crowd { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; pointer-events: none; overflow: hidden; }
 .mk3a-crowd span { position: absolute; bottom: 0; left: 0; width: 18px; animation: mk3a-walk linear infinite; }
 .mk3a-crowd span.is-rev { animation-name: mk3a-walk-rev; }
-.mk3a-walker { display: block; width: 100%; height: auto; fill: #040a1c; stroke: rgba(255, 223, 79, .35); stroke-width: 1; }
+.mk3a-walker { display: block; width: 100%; height: auto; overflow: visible; }
+.mk3a-leg { transform-box: fill-box; transform-origin: 50% 0; animation: mk3a-step .5s ease-in-out infinite alternate; }
+.mk3a-leg.is-b { animation-direction: alternate-reverse; }
+@keyframes mk3a-step { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
 .mk3a-crowd span svg { animation: mk3a-bob .5s ease-in-out infinite alternate; }
 .mk3a-crowd span.is-rev svg { scale: -1 1; }
 @keyframes mk3a-walk { from { transform: translateX(-40px); } to { transform: translateX(110vw); } }
@@ -60,7 +70,7 @@
 
 /* Tow banner */
 .mk3a-tow { position: absolute; left: 0; right: 0; height: 52px; pointer-events: none; overflow: hidden; }
-.mk3a-tow-fly { position: absolute; left: 0; top: 0; animation: mk3a-tow 50s linear infinite; animation-delay: -31s; }
+.mk3a-tow-fly { position: absolute; left: 0; top: 0; animation: mk3a-tow 50s linear infinite; animation-delay: -14s; }
 @keyframes mk3a-tow { 0% { transform: translateX(100vw); } 80%, 100% { transform: translateX(-110%); } }
 .mk3a-tow-bob { display: flex; align-items: center; animation: mk3a-tow-bob 3.2s ease-in-out infinite alternate; }
 @keyframes mk3a-tow-bob { from { transform: translateY(-3px) rotate(-1deg); } to { transform: translateY(3px) rotate(.6deg); } }
@@ -85,7 +95,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .mk3a-star.is-tw, .mk3a-arch, .mk3a-win.is-tw, .mk3a-beacon, .mk3a-stall-bulb, .mk3a-lights i, .mk3a-tow-bob, .mk3a-tow-prop, .mk3a-strobe,
-  .mk3a-crowd span, .mk3a-crowd span svg, .mk3a-tether i { animation: none !important; }
+  .mk3a-crowd span, .mk3a-crowd span svg, .mk3a-tether i, .mk3a-leg, .mk3a-lantern, .mk3a-awn { animation: none !important; }
   .mk3a-steam path { animation: none; opacity: .35; }
   .mk3a-snow, .mk3a-tow { display: none; }
   .mk3a-crowd span:nth-child(1) { transform: translateX(12vw); }

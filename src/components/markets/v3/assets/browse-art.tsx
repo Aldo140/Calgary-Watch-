@@ -68,10 +68,10 @@ function Stars({ r, n }: { r: Rand; n: number }) {
   return (
     <g fill="#fff">
       {Array.from({ length: n }, (_, i) => {
-        const x = 150 + r() * 210 - (i % 3 === 0 ? 150 : 0), y = 4 + r() * 58, big = i % 6 === 0;
+        const x = 150 + r() * 210 - (i % 3 === 0 ? 150 : 0), y = -50 + r() * 110, big = i % 6 === 0;
         return big
           ? <path key={i} className="mka-twinkle" style={{ animationDelay: `${(i % 5) * -0.7}s` }} d={`M${x} ${y - 4}q.6 3.4 4 4q-3.4.6-4 4q-.6-3.4-4-4q3.4-.6 4-4z`} />
-          : <circle key={i} className="mka-twinkle" style={{ animationDelay: `${(i % 7) * -0.5}s` }} cx={x} cy={y} r={0.9 + r() * 0.8} opacity={0.75} />;
+          : <circle key={i} className={i % 3 ? undefined : 'mka-twinkle'} style={i % 3 ? undefined : { animationDelay: `${(i % 7) * -0.5}s` }} cx={x} cy={y} r={0.9 + r() * 0.8} opacity={0.75} />;
       })}
     </g>
   );
@@ -157,7 +157,7 @@ function Bunting({ x0, x1, y, r }: { x0: number; x1: number; y: number; r: Rand 
 function Snowfall({ r }: { r: Rand }) {
   return (
     <g fill="#fff">
-      {Array.from({ length: 22 }, (_, i) => (
+      {Array.from({ length: 16 }, (_, i) => (
         <circle key={i} className="mka-snow" style={{ animationDelay: `${-r() * 8}s`, animationDuration: `${7 + (i % 4)}s` }} cx={r() * 360} cy={r() * 112} r={1 + (i % 3) * 0.6} opacity=".9" />
       ))}
     </g>
@@ -391,9 +391,11 @@ function Vintage({ c }: { c: Ctx }) {
         <path d="M120 74v-14h40v14z" fill={WOOD} />
         <ellipse className="mka-spin" cx="140" cy="58" rx="18" ry="4.5" fill={INK} />
         <ellipse cx="140" cy="58" rx="4" ry="1.5" fill={RED} stroke="none" />
-        <path d="M150 58q6-18 18-26" fill="none" strokeWidth="3" />
-        <path d="M160 40q0-24 30-32q8 10 4 22q14 4 18 14q-24 14-52-4z" fill={BRASS} />
-        <path d="M168 38q14-12 30-22M170 40q16-4 32 0M166 34q4-16 20-24" fill="none" strokeWidth="1.4" />
+        <path d="M150 58q4-14 14-22" fill="none" strokeWidth="3.5" />
+        <path d="M160 40l12-34q22 6 30 28z" fill={BRASS} />
+        <ellipse cx="187" cy="20" rx="11" ry="19" transform="rotate(-50 187 20)" fill={BRASS} />
+        <ellipse cx="187" cy="20" rx="6" ry="12" transform="rotate(-50 187 20)" fill="#a8741f" strokeWidth="1.6" />
+        <path d="M166 34l10-22M170 37l18-20" fill="none" strokeWidth="1.2" opacity=".6" />
         {/* gilt frame leaning */}
         <g transform="rotate(6 228 114)">
           <rect x="198" y="52" width="58" height="62" rx="4" fill={BRASS} />
@@ -463,6 +465,96 @@ function Lights({ c, r2 }: { c: Ctx; r2: Rand }) {
       </g>
       <Bulbs x0={150} y0={72} x1={246} y1={72} sag={6} n={7} r={r2} wire={INK} />
       <Steam x={186} y={94} /><Steam x={208} y={94} d={-1.3} />
+    </g>
+  );
+}
+
+/** A small market hut with a snowy gable roof and a lit counter. */
+function Hut({ x, w, top, fill, c }: { x: number; w: number; top: number; fill: string; c: Ctx }) {
+  const m = x + w / 2, eave = top + w * 0.36;
+  return (
+    <g {...S}>
+      <path d={`M${x + 4} 116V${eave}h${w - 8}V116z`} fill={fill} />
+      <path d={`M${x + w * 0.2} ${eave + 12}h${w * 0.6}v${(116 - eave) * 0.45}h-${w * 0.6}z`} fill={c.lit} />
+      <path className="mka-glow" d={`M${x + w * 0.2} ${eave + 12 + (116 - eave) * 0.45}l-10 ${116 - (eave + 12 + (116 - eave) * 0.45)}h${w * 0.6 + 20}l-10-${116 - (eave + 12 + (116 - eave) * 0.45)}z`} fill={YEL} opacity=".3" />
+      <path d={`M${x + w * 0.16} ${eave + 12 + (116 - eave) * 0.45}h${w * 0.68}v5h-${w * 0.68}z`} fill={WOOD} />
+      <path d={`M${x - 6} ${eave}L${m} ${top}L${x + w + 6} ${eave}`} fill={WOOD_D} />
+      <path d={`M${x - 8} ${eave + 1}L${m} ${top - 2}L${x + w + 8} ${eave + 1}`} fill="none" stroke={SNOW} strokeWidth="6" />
+      <path d={`M${x - 8} ${eave + 1}L${m} ${top - 2}L${x + w + 8} ${eave + 1}`} fill="none" strokeWidth="1.4" />
+    </g>
+  );
+}
+
+function LightsLane({ c, r2 }: { c: Ctx; r2: Rand }) {
+  const { r } = c;
+  const a = pick(r, [RED, '#2a7d5b', BLUE, PLUM]), b = pick(r, [WOOD, YEL, CYAN, RED]);
+  return (
+    <g>
+      <Hut x={96} w={64} top={58} fill={a} c={c} />
+      <Hut x={200} w={76} top={46} fill={b === a ? WOOD : b} c={c} />
+      <Bulbs x0={128} y0={56} x1={238} y1={44} sag={10} n={7} r={r2} />
+      <g {...S}>
+        <path d="M180 116V64" fill="none" strokeWidth="3.5" />
+        <path className="mka-glow" d="M174 62l-14 54h40l-14-54z" fill={YEL} opacity=".2" />
+        <path d="M172 52h16l-3 12h-10z" fill={INK} /><rect className="mka-lamp" x="175" y="54" width="10" height="8" fill={YEL} strokeWidth="1.2" />
+        <circle cx="180" cy="82" r="7" fill="none" stroke={LEAF} strokeWidth="4" /><path d="M177 88l3 4 3-4" fill={RED} strokeWidth="1.4" />
+      </g>
+      <path className="mka-twinkle-star" d="M180 10l4 9 9.5.8-7.2 6 2.3 9.2-8.6-5.2-8.6 5.2 2.3-9.2-7.2-6 9.5-.8z" fill={YEL} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <path d="M180 -10V10" stroke="#fff" strokeWidth="1.2" opacity=".5" />
+      <g {...S} strokeWidth="2"><rect x="160" y="104" width="12" height="12" fill={RED} /><path d="M166 104v12" fill="none" stroke={YEL} strokeWidth="2.2" /></g>
+    </g>
+  );
+}
+
+function LightsTree({ c, r2 }: { c: Ctx; r2: Rand }) {
+  const { r } = c;
+  const sled = pick(r, [RED, BLUE, '#2a7d5b']);
+  return (
+    <g>
+      <Spruce x={180} s={1.32} r={r2} lights />
+      <g {...S} strokeWidth="2">
+        <rect x="150" y="102" width="18" height="14" fill={RED} /><path d="M159 102v14M150 108h18" fill="none" stroke={YEL} strokeWidth="2.4" />
+        <rect x="194" y="98" width="20" height="18" fill={CYAN} /><path d="M204 98v18" fill="none" stroke={PAPER} strokeWidth="2.4" />
+        <rect x="212" y="106" width="12" height="10" fill={YEL} />
+        {/* sled with parcels */}
+        <path d="M232 110h46q8 0 8-8" fill="none" strokeWidth="3" />
+        <path d="M236 104h40v6h-40z" fill={sled} />
+        <rect x="240" y="90" width="14" height="14" fill={PAPER} /><rect x="256" y="94" width="16" height="10" fill={c.accent} />
+        <path d="M247 90v14M256 99h16" fill="none" stroke={RED} strokeWidth="2" />
+        {/* lantern post */}
+        <path d="M108 116V60" fill="none" strokeWidth="3.5" />
+        <path className="mka-glow" d="M102 58l-14 58h40l-14-58z" fill={YEL} opacity=".2" />
+        <path d="M100 48h16l-3 12h-10z" fill={INK} /><rect className="mka-lamp" x="103" y="50" width="10" height="8" fill={YEL} strokeWidth="1.2" />
+      </g>
+    </g>
+  );
+}
+
+function WinterHut({ c }: { c: Ctx }) {
+  const { r } = c;
+  const hut = pick(r, [RED, BLUE, '#2a9d8f', PLUM, WOOD]);
+  return (
+    <g>
+      <Steam x={226} y={30} /><Steam x={230} y={26} d={-1.4} />
+      <g {...S}>
+        <path d="M222 48V30h10v18" fill="#5a6a8a" />
+        <path d="M124 116V84a56 46 0 0 1 112 0v32z" fill={hut} />
+        <path d="M142 116V72M160 116V56M180 116V52M200 116V56M218 116V72" fill="none" strokeWidth="1.2" opacity=".4" />
+        <path d="M128 70q52-50 104 0q-8 6-14 0q-6 5-12 0q-7 6-14 0q-7 6-14 0q-7 6-14 0q-6 5-12 0q-6 5-12 0q-6 6-12 0z" fill={SNOW} />
+        <path d="M166 116V84q14-14 28 0v32z" fill={c.lit} />
+        <path className="mka-glow" d="M166 116l-16 0l16-8zM194 116l16 0l-16-8z" fill={YEL} opacity=".4" />
+        <circle cx="190" cy="100" r="2" fill={INK} />
+        {/* skates on a nail */}
+        <path d="M140 84l-4 12M146 84l4 12" fill="none" strokeWidth="1.4" />
+        <path d="M130 96h8v8h6v4h-14z" fill={PAPER} strokeWidth="1.8" /><path d="M129 111h16" fill="none" strokeWidth="1.8" />
+        <path d="M146 96h8v8h6v4h-14z" fill={PAPER} strokeWidth="1.8" /><path d="M145 111h16" fill="none" strokeWidth="1.8" />
+        {/* bench with mugs */}
+        <path d="M240 104h40v5h-40zM244 109v7M276 109v7" fill={WOOD} />
+        <path d="M248 96h9v8h-9z" fill={YEL} strokeWidth="1.6" /><path d="M264 96h9v8h-9z" fill={PAPER} strokeWidth="1.6" />
+        {/* snowy spruce on the other side */}
+      </g>
+      <Steam x={252} y={92} d={-0.6} />
+      <Spruce x={100} s={0.7} r={r} lights={false} />
     </g>
   );
 }
@@ -596,6 +688,11 @@ function Stall({ c }: { c: Ctx }) {
   );
 }
 
+/** Square crop for the thumb: subject centre x and width, per kind (mirrored with the drawing). */
+const THUMB: Record<EmblemKind, [number, number]> = {
+  produce: [186, 166], hall: [180, 132], craft: [180, 150], vintage: [204, 152], lights: [188, 150], winter: [182, 158], night: [184, 150], stall: [182, 144],
+};
+
 /** Per-market identity drawing (the fallback when the organizer gave us no photo). */
 export function MarketEmblem({ market, open, hot, variant = 'banner' }: { market: Market; open?: boolean; hot?: boolean; variant?: 'banner' | 'thumb' }) {
   const h = hash(market.id);
@@ -611,31 +708,34 @@ export function MarketEmblem({ market, open, hot, variant = 'banner' }: { market
   const far = (h >>> 9) % 3; // 0 Rockies, 1 skyline, 2 both
   const moonX = flip ? 170 + (h % 40) : 250 + (h % 44);
 
+  const [tc, tw] = THUMB[kind];
+  const cx = flip ? 360 - tc : tc;
+  const thumbBox = `${cx - tw / 2} ${122 - tw} ${tw} ${tw}`;
   let subject: ReactNode;
   switch (kind) {
     case 'produce': subject = <Produce c={c} flipTruck={false} />; break;
     case 'hall': subject = <Hall c={c} />; break;
     case 'craft': subject = <Craft c={c} easel={/art\b|artisan|artist/i.test(market.title) || ((h >>> 11) & 3) === 0} />; break;
     case 'vintage': subject = <Vintage c={c} />; break;
-    case 'lights': subject = <Lights c={c} r2={rng(h + 7)} />; break;
-    case 'winter': subject = <Winter c={c} />; break;
+    case 'lights': { const v = (h >>> 13) % 3; subject = v === 0 ? <Lights c={c} r2={rng(h + 7)} /> : v === 1 ? <LightsLane c={c} r2={rng(h + 7)} /> : <LightsTree c={c} r2={rng(h + 7)} />; break; }
+    case 'winter': subject = ((h >>> 13) & 1) ? <WinterHut c={c} /> : <Winter c={c} />; break;
     case 'night': subject = <Night c={c} />; break;
     default: subject = <Stall c={c} />;
   }
 
   return (
-    <svg className={`be mka-emb mka-${kind} be-${variant}${open ? ' is-open' : ''}${hot ? ' is-hot' : ''}`} viewBox={variant === 'thumb' ? '114 22 132 110' : '0 0 360 132'} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <svg className={`be mka-emb mka-${kind} be-${variant}${open ? ' is-open' : ''}${hot ? ' is-hot' : ''}`} viewBox={variant === 'thumb' ? thumbBox : '0 0 360 132'} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
       {indoor ? (
         <g>
-          <rect width="360" height="132" fill={wall.wall} />
-          <g fill={wall.trim}>{Array.from({ length: 30 }, (_, i) => <rect key={i} x={(i % 6) * 64 + (Math.floor(i / 6) % 2 ? 32 : 0) - 20} y={Math.floor(i / 6) * 22 + 6} width="56" height="2" opacity=".6" />)}</g>
+          <rect y="-80" width="360" height="212" fill={wall.wall} />
+          <g fill={wall.trim}>{Array.from({ length: 54 }, (_, i) => <rect key={i} x={(i % 6) * 64 + (Math.floor(i / 6) % 2 ? 32 : 0) - 20} y={Math.floor(i / 6) * 22 - 82} width="56" height="2" opacity=".6" />)}</g>
           <rect y="116" width="360" height="16" fill={wall.floor} />
         </g>
       ) : (
         <g>
-          <rect width="360" height="132" fill={sky.sky} />
+          <rect y="-80" width="360" height="212" fill={sky.sky} />
           <path d="M0 70Q180 56 360 70V132H0z" fill={sky.band} opacity=".7" />
-          <Stars r={r} n={20} />
+          <Stars r={r} n={30} />
           <Moon x={moonX} y={30} />
           <g transform={flip ? 'translate(360 0) scale(-1 1)' : undefined}>
             {far !== 1 ? <Rockies r={r} fill={sky.mtn} y={104} /> : null}
@@ -648,7 +748,7 @@ export function MarketEmblem({ market, open, hot, variant = 'banner' }: { market
       )}
       {bunting ? <Bunting x0={96} x1={264} y={4} r={r} /> : null}
       <g className="mka-subject">
-        <g transform={flip && kind !== 'produce' ? 'translate(360 0) scale(-1 1)' : flip ? 'translate(360 0) scale(-1 1)' : undefined}>{subject}</g>
+        <g transform={flip ? 'translate(360 0) scale(-1 1)' : undefined}>{subject}</g>
       </g>
       {!indoor && snow ? <Snowfall r={r} /> : null}
       {indoor ? <rect y="115" width="360" height="2" fill={INK} opacity=".5" /> : null}

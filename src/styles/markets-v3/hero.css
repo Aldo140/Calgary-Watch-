@@ -51,7 +51,7 @@
 .mk3h-plaza { position: absolute; left: 0; right: 0; bottom: 0; height: 34px; background: linear-gradient(#22346e, var(--hx-plaza)); }
 .mk3h-plaza::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: rgba(255, 223, 79, .25); }
 .mk3h-scene .mk3a-crowd { bottom: 6px; height: 34px; opacity: .9; z-index: 1; }
-.mk3h-scene .mk3a-crowd span { width: 15px; }
+.mk3h-scene .mk3a-crowd span { width: 20px; }
 
 .mk3h-stallrow { position: absolute; left: var(--hx-pad); right: var(--hx-pad); bottom: 8px; z-index: 2; }
 .mk3h-stallrow .mk3a-lights { position: absolute; left: 0; right: 0; bottom: calc(100% - 44px); }
@@ -206,7 +206,7 @@
   .mk3h-bg .mk3a-tow { top: 104px; left: 48%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%); mask-image: linear-gradient(90deg, transparent, #000 18%); }
   .mk3h-plaza { height: 64px; }
   .mk3h-scene .mk3a-crowd { bottom: 30px; height: 44px; }
-  .mk3h-scene .mk3a-crowd span { width: 18px; }
+  .mk3h-scene .mk3a-crowd span { width: 24px; }
   .mk3h-stallrow { position: relative; left: auto; right: auto; grid-column: 4; align-self: end; bottom: 34px; }
   .mk3h-stallrow .mk3a-lights { bottom: calc(100% - 58px); }
   .mk3h-stalls { gap: 10px; }

@@ -221,10 +221,18 @@ export function MarketsBrowse({ ctx }: { ctx: MarketsCtx }) {
   useEffect(() => {
     const el = results.current;
     if (!el || typeof IntersectionObserver === 'undefined') return;
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { rootMargin: '-30% 0px -25% 0px' });
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { rootMargin: '-30% 0px -55% 0px' });
     io.observe(el);
     return () => io.disconnect();
   }, []);
+  // Cards scrolled out of view pause their emblem motion, so long lists stay light on phones.
+  useEffect(() => {
+    const el = results.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('is-off', !e.isIntersecting)), { rootMargin: '120px 0px' });
+    el.querySelectorAll('.bc').forEach(c => io.observe(c));
+    return () => io.disconnect();
+  });
 
   const nextAt = (m: Market) => upcoming(m, occurrences, tick).find(o => !o.cancelled);
   const shown: Row[] = dayOn

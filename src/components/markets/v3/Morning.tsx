@@ -191,7 +191,7 @@ export function MarketsMorning({ ctx }: { ctx: MarketsCtx }) {
 
         <div className="mk3m-pack" data-reveal>
           <h3>Pack the bag</h3>
-          <MorningTote packed={packed} className="mk3m-tote" />
+          <MorningTote packed={packed} total={packList.length} className="mk3m-tote" />
           <p className="mk3m-count" aria-live="polite">
             {packed.length === packList.length ? 'All set. Have a good one.' : `${packed.length} of ${packList.length} in the bag`}
           </p>

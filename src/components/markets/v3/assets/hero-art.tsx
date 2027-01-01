@@ -141,19 +141,76 @@ export function HeroSkyline({ variant }: { variant: HeroVariant }) {
 /* ── Stall ───────────────────────────────────────────────────────────── */
 
 const HUES: Record<StallHue, string> = { yellow: '#ffdf4f', blue: '#2f6bff', red: '#e5483b', cyan: '#22c3e6' };
+const OL = '#0b1433';
+const ol = { stroke: OL, strokeWidth: 1.5, strokeLinejoin: 'round', strokeLinecap: 'round' } as const;
 
+/** Goods on the counter (y ~64 to 98) and a piece on the back wall, per kind of market. */
 function Goods({ kind }: { kind: StallGoods }) {
   switch (kind) {
     case 'bakery':
-      return <g>{[20, 42, 64, 86].map(x => <ellipse key={x} cx={x + 6} cy="91" rx="10" ry="5.5" fill="#d99a4e" stroke="#7a4a1c" strokeWidth="1.2" />)}</g>;
+      return (
+        <g {...ol}>
+          <path d="M14 62h28v6H14z" fill="#8a5a2e" />
+          {[18, 28, 36].map((x, i) => <rect key={x} x={x - 3} y={i === 1 ? 44 : 48} width="7" height="18" rx="3.5" fill="#e0a95a" transform={`rotate(${(i - 1) * 10} ${x} 62)`} />)}
+          <path d="M14 98q-2-20 20-20t20 20z" fill="#d98e3f" /><path d="M24 86l5 5M34 84l5 5" fill="none" stroke="#f6d29a" strokeWidth="2" />
+          <path d="M60 98v-14h30v14z" fill="#c98a4b" />
+          {[64, 74, 84].map(x => <rect key={x} x={x - 4} y="68" width="8" height="18" rx="4" fill="#e0a95a" transform={`rotate(${x === 74 ? 0 : x < 74 ? -12 : 12} ${x} 86)`} />)}
+          <path d="M94 92h20l-3 6h-14z" fill="#e0a95a" /><path d="M95 92q9-9 18 0" fill="#e5483b" /><path d="M98 90l4-3M104 88l4 2" fill="none" stroke="#f6d29a" strokeWidth="1.4" />
+        </g>
+      );
     case 'craft':
-      return <g>{[18, 38, 58, 78, 96].map((x, i) => <rect key={x} x={x} y={i % 2 ? 80 : 84} width="11" height={i % 2 ? 16 : 12} rx="3" fill={['#9fdcf0', '#ffdf4f', '#e58bd0', '#8fd48a', '#ff9a6b'][i]} stroke="#151515" strokeWidth="1" />)}</g>;
+      return (
+        <g {...ol}>
+          <rect x="70" y="50" width="26" height="20" fill="#fbf3dc" /><rect x="73" y="53" width="20" height="14" fill="#9fdcf0" strokeWidth="1" />
+          <path d="M73 67l6-7 4 4 5-6 5 9z" fill="#2f6bff" strokeWidth="1" />
+          <circle cx="30" cy="60" r="8" fill="#e58bd0" /><path d="M24 56q6 2 10 10M23 61q4 1 7 6" fill="none" strokeWidth="1" />
+          <path d="M14 98v-4q-4-6 0-14h4v-4h6v4h4q4 8 0 14v4z" fill="#2f6bff" /><path d="M13 88h16" fill="none" stroke="#ffdf4f" strokeWidth="2.4" />
+          <path d="M38 98l2-16h14l2 16z" fill="#ff9a6b" /><path d="M39 90h16" fill="none" strokeWidth="1" />
+          <path d="M62 98v-22h4v-6h6v6h4v22z" fill="#8fd48a" />
+          <rect x="82" y="84" width="14" height="14" rx="3" fill="#ffdf4f" /><rect x="81" y="80" width="16" height="5" fill={OL} />
+          <path d="M100 98v-10q0-6 7-6t7 6v10z" fill="#e5483b" />
+        </g>
+      );
     case 'food':
-      return <g><rect x="40" y="78" width="40" height="18" rx="4" fill="#3a3f55" stroke="#151515" strokeWidth="1.2" /><rect x="36" y="76" width="48" height="4" rx="2" fill="#5a6078" /><circle cx="22" cy="90" r="6" fill="#ffb347" /><circle cx="98" cy="90" r="6" fill="#ffb347" /></g>;
+      return (
+        <g {...ol}>
+          <path d="M70 52h34v16H70z" fill="#151a30" /><path d="M74 57h14M74 62h20" fill="none" stroke="#ffdf4f" strokeWidth="1.8" />
+          <path d="M30 98V80h40v18z" fill="#3a3f55" /><path d="M26 80h48v-5H26z" fill="#5a6078" /><path d="M46 75v-4h8v4" fill="#5a6078" />
+          <path d="M26 86h-5M74 86h5" fill="none" strokeWidth="2.4" />
+          <path d="M82 90h26q-2 8-13 8t-13-8z" fill="#22c3e6" /><path d="M84 90q11-4 22 0" fill="#ffdf4f" strokeWidth="1" />
+          <path d="M8 90h18q-1 8-9 8t-9-8z" fill="#ffdf4f" />
+          <rect x="98" y="74" width="10" height="12" rx="2" fill="#fbf3dc" />
+        </g>
+      );
     case 'holiday':
-      return <g>{[24, 60, 96].map(x => <g key={x}><path d={`M${x} 72 L${x + 10} 95 H${x - 10} Z`} fill="#2f9e5b" stroke="#151515" strokeWidth="1" /><circle cx={x} cy="71" r="2.4" fill="#ffdf4f" /><circle cx={x - 3} cy="86" r="1.6" fill="#e5483b" /><circle cx={x + 4} cy="81" r="1.6" fill="#22c3e6" /></g>)}</g>;
+      return (
+        <g {...ol}>
+          <circle cx="60" cy="58" r="8" fill="none" stroke="#2f9e5b" strokeWidth="4" /><circle cx="60" cy="58" r="8" fill="none" strokeWidth="1" />
+          <path d="M57 65l3 4 3-4z" fill="#e5483b" strokeWidth="1" />
+          {[[22, 1], [96, .85]].map(([x, k]) => (
+            <g key={x} transform={`translate(${x} 98) scale(${k})`}>
+              <path d="M0-34l9 12h-4l10 14h-5l10 8h-40l10-8h-5l10-14h-4z" fill="#2f9e5b" />
+              <circle cx="-5" cy="-10" r="2" fill="#e5483b" strokeWidth=".8" /><circle cx="5" cy="-17" r="2" fill="#22c3e6" strokeWidth=".8" /><circle cx="3" cy="-5" r="2" fill="#ffdf4f" strokeWidth=".8" />
+              <path d="M0-39l1.6 3.4 3.6.3-2.8 2.3.9 3.5-3.3-2-3.3 2 .9-3.5-2.8-2.3 3.6-.3z" fill="#ffdf4f" strokeWidth=".8" />
+            </g>
+          ))}
+          <rect x="44" y="84" width="16" height="14" fill="#e5483b" /><path d="M52 84v14M44 90h16" fill="none" stroke="#ffdf4f" strokeWidth="2" />
+          <rect x="62" y="88" width="14" height="10" fill="#22c3e6" /><path d="M69 88v10" fill="none" stroke="#fbf3dc" strokeWidth="2" />
+        </g>
+      );
     default:
-      return <g>{[16, 40, 64, 88].map((x, i) => <g key={x}><rect x={x} y="86" width="18" height="10" fill="#b7773f" stroke="#5e3614" strokeWidth="1" />{[0, 6, 12].map(d => <circle key={d} cx={x + 3 + d} cy="84" r="3.6" fill={['#e5483b', '#8fd48a', '#ffb347', '#a66bd6'][i]} />)}</g>)}</g>;
+      return (
+        <g {...ol}>
+          <path d="M72 50h30v10H72z" fill="#fbf3dc" /><path d="M76 55h22" fill="none" stroke="#2f9e5b" strokeWidth="2" />
+          {[[12, ['#e5483b', '#e5483b', '#ff9a6b']], [42, ['#8fd48a', '#8fd48a', '#2f9e5b']], [72, ['#ffb347', '#ff9a6b', '#ffb347']]].map(([x, cs]) => (
+            <g key={x as number}>
+              {[5, 13, 21, 9, 17].map((dx, j) => <circle key={j} cx={(x as number) + dx} cy={j < 3 ? 84 : 78} r="4.6" fill={(cs as string[])[j % 3]} strokeWidth="1.1" />)}
+              <path d={`M${x} 98v-12h26v12z`} fill="#b7773f" /><path d={`M${x} 92h26`} fill="none" strokeWidth="1" />
+            </g>
+          ))}
+          <ellipse cx="106" cy="90" rx="8" ry="7" fill="#f08a3c" /><path d="M106 83q1-3 4-4" fill="none" stroke="#2f9e5b" strokeWidth="2" />
+        </g>
+      );
   }
 }
 
@@ -167,42 +224,64 @@ export function MarketStall({ hue, goods, state, selected = false, snowy = false
 }) {
   const c = HUES[hue];
   const lit = state === 'open' || state === 'soon' || selected;
+  const shutter = (state === 'later' && !selected) || state === 'closed';
+  const full = state === 'closed';
+  const id = `mk3a-aw-${hue}`;
   return (
     <svg className={`mk3a-stall is-${state}${selected ? ' is-sel' : ''}`} viewBox="0 0 120 140" aria-hidden="true" focusable="false">
-      <ellipse className="mk3a-stall-pool" cx="60" cy="136" rx="74" ry="11" fill="#ffcf6b" />
-      <ellipse cx="60" cy="137" rx="58" ry="3.5" fill="#050b1f" opacity=".55" />
-      <rect x="8" y="24" width="4" height="112" fill="#0d1430" />
-      <rect x="108" y="24" width="4" height="112" fill="#0d1430" />
-      <rect x="12" y="44" width="96" height="54" fill="#0f1836" />
-      <rect className="mk3a-stall-glow" x="12" y="44" width="96" height="54" fill="#ffc863" />
-      {[24, 42, 60, 78, 96].map((x, i) => <circle key={x} className="mk3a-stall-bulb" cx={x} cy="52" r="2.6" style={{ animationDelay: `${-i * .4}s` }} />)}
+      <ellipse className="mk3a-stall-pool" cx="60" cy="134" rx="76" ry="12" fill="#ffcf6b" />
+      <ellipse cx="60" cy="137" rx="60" ry="3.5" fill="#050b1f" opacity=".55" />
+      {/* back wall + warm light */}
+      <rect x="10" y="40" width="100" height="60" fill="#121c3e" />
+      <rect className="mk3a-stall-glow" x="10" y="40" width="100" height="60" fill="#ffc863" />
+      <path className="mk3a-stall-glow" d="M10 40h100v14H10z" fill="#fff0b8" />
+      <path d="M12 74h96" stroke={OL} strokeWidth="1.2" opacity=".35" />
       <Goods kind={goods} />
       {steam ? (
         <g className="mk3a-steam" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round">
-          <path d="M52 74 C 48 66, 56 62, 52 54" />
-          <path d="M62 74 C 58 64, 66 60, 62 50" />
-          <path d="M72 74 C 68 66, 76 62, 72 54" />
+          <path d="M48 72 C 44 64, 52 60, 48 52" />
+          <path d="M58 70 C 54 62, 62 58, 58 48" />
+          <path d="M68 72 C 64 64, 72 60, 68 52" />
         </g>
       ) : null}
-      {(state === 'later' && !selected) || state === 'closed' ? (
-        <g>
-          <rect x="12" y="44" width="96" height={state === 'closed' ? 54 : 26} fill="#253364" />
-          {Array.from({ length: state === 'closed' ? 9 : 4 }, (_, i) => <rect key={i} x="12" y={48 + i * 6} width="96" height="1.2" fill="#15214a" />)}
+      {shutter ? (
+        <g {...ol} strokeWidth="1.2">
+          <rect x="10" y="40" width="100" height={full ? 60 : 30} fill="#2a3a70" />
+          {Array.from({ length: full ? 9 : 4 }, (_, i) => <path key={i} d={`M10 ${46 + i * 6.4}h100`} fill="none" stroke="#1a2650" strokeWidth="1.6" />)}
+          <rect x="54" y={full ? 94 : 66} width="12" height="3" rx="1.5" fill="#8ea2d8" stroke="none" />
         </g>
       ) : null}
-      <rect x="4" y="96" width="112" height="40" rx="3" fill="#8a5a2e" />
-      <rect x="4" y="96" width="112" height="7" rx="3" fill="#a8703d" />
-      <rect x="10" y="108" width="100" height="22" rx="2" fill={c} opacity={lit ? 1 : .5} />
-      <path d="M10 119 H110" stroke="#151515" strokeOpacity=".18" strokeWidth="2" />
-      <clipPath id={`mk3a-aw-${hue}`}><path d="M4 42 L18 14 H102 L116 42 Z" /></clipPath>
-      <g clipPath={`url(#mk3a-aw-${hue})`}>
-        <rect x="0" y="10" width="120" height="36" fill="#fbf3dc" />
-        {[0, 24, 48, 72, 96].map(x => <rect key={x} x={x + 2} y="10" width="12" height="36" fill={c} />)}
+      {/* poles and a lantern on the left one */}
+      <g {...ol}>
+        <rect x="6" y="22" width="5" height="114" rx="1.5" fill="#1a2550" />
+        <rect x="109" y="22" width="5" height="114" rx="1.5" fill="#1a2550" />
       </g>
-      <path d="M4 42 L18 14 H102 L116 42 Z" fill="none" stroke="#0b1433" strokeWidth="1.6" strokeLinejoin="round" />
-      {[10, 26, 42, 58, 74, 90, 106].map((x, i) => <path key={x} d={`M${x - 7} 42 a7 7 0 0 0 14 0 Z`} fill={i % 2 ? '#fbf3dc' : c} stroke="#0b1433" strokeWidth="1.2" />)}
-      {!lit ? <path d="M4 42 L18 14 H102 L116 42 Z M3 42 h114 v8 h-114 Z" fill="#050b1f" opacity=".42" /> : null}
-      {snowy ? <path d="M17 16 C 24 9, 30 14, 38 10 C 46 6, 52 13, 60 9 C 68 6, 74 12, 82 9 C 90 7, 96 12, 103 15 L102 18 H18 Z" fill="#f4f8ff" /> : null}
+      <g className="mk3a-lantern">
+        <path d="M8.5 50h-6v6" fill="none" stroke={OL} strokeWidth="1.4" />
+        <circle className="mk3a-stall-bulb" cx="2.5" cy="62" r="8" opacity=".25" />
+        <rect x="-1" y="56" width="7" height="10" rx="2" fill="#ffdf4f" stroke={OL} strokeWidth="1.3" className="mk3a-lantern-body" />
+      </g>
+      {/* counter */}
+      <g {...ol}>
+        <rect x="3" y="96" width="114" height="40" rx="3" fill="#8a5a2e" />
+        <rect x="3" y="96" width="114" height="7" rx="3" fill="#b27a44" />
+        <path d="M10 108h100v20H10z" fill={c} opacity={lit ? 1 : .55} />
+        <path d="M10 114h100" fill="none" stroke="#fbf3dc" strokeWidth="3" opacity={lit ? .9 : .4} />
+        <path d="M10 114h100" fill="none" strokeWidth="1" />
+      </g>
+      {/* awning */}
+      <g className="mk3a-awn">
+        <clipPath id={id}><path d="M3 40 L18 12 H102 L117 40 Z" /></clipPath>
+        <g clipPath={`url(#${id})`}>
+          <rect x="0" y="10" width="120" height="32" fill="#fbf3dc" />
+          {[0, 2, 4, 6, 8].map(i => <path key={i} d={`M${18 + 8.4 * i} 12h8.4L${3 + 11.4 * (i + 1)} 40h-11.4z`} fill={c} />)}
+        </g>
+        <path d="M3 40 L18 12 H102 L117 40 Z" fill="none" {...ol} strokeWidth="1.8" />
+        {[10, 26, 42, 58, 74, 90, 106].map((x, i) => <path key={x} d={`M${x - 8} 40 a8 7 0 0 0 16 0 Z`} fill={i % 2 ? '#fbf3dc' : c} {...ol} strokeWidth="1.3" />)}
+        {[10, 26, 42, 58, 74, 90, 106].map(x => <circle key={x} className="mk3a-stall-bulb" cx={x} cy="51" r="2.4" />)}
+        {!lit ? <path d="M3 40 L18 12 H102 L117 40 Z M2 40 h116 v8 h-116 Z" fill="#050b1f" opacity=".4" /> : null}
+        {snowy ? <path d="M16 15 C 22 7, 30 12, 38 8 C 46 4, 52 11, 60 7 C 68 4, 74 10, 82 7 C 90 5, 97 10, 104 14 L103 18 Q100 22 97 18 Q94 21 90 17 H30 Q26 22 22 17 Q19 21 17 18 Z" fill="#f4f8ff" stroke={OL} strokeWidth="1.2" strokeLinejoin="round" /> : null}
+      </g>
     </svg>
   );
 }
@@ -233,26 +312,53 @@ export function StringLights({ swoops = 3, lit = true, sag = 22 }: { swoops?: nu
 
 /* ── People ──────────────────────────────────────────────────────────── */
 
-const WALKER = {
-  toque: 'M8 4 a5 5 0 0 1 10 0 v2 h-10 Z M9 7 a4 4 0 1 0 8 0 Z M7 12 h12 l2 18 h-4 l-1 14 h-3 l-1-12 -1 12 h-3 l-1-14 h-4 Z',
-  bag: 'M13 2 a4.5 4.5 0 1 1 0 9 a4.5 4.5 0 1 1 0-9 Z M7 12 h12 l2 17 h-4 l-1 15 h-3 l-1-12 -1 12 h-3 l-1-15 h-4 Z M20 18 h6 v8 h-6 Z',
-  kid: 'M10 14 a4 4 0 1 1 0 8 a4 4 0 1 1 0-8 Z M5 23 h10 l1 11 h-3 l-1 10 h-2 l-1-8 -1 8 h-2 l-1-10 h-3 Z',
-  dog: 'M2 34 h16 l4-6 h4 l2 3 -3 2 v6 h-2 l-1-4 h-14 l-1 4 h-2 l-1-5 Z',
-};
+type WalkerKind = 'toque' | 'bag' | 'kid' | 'dog';
+const COATS = ['#4a6bd1', '#2f9e5b', '#e5483b', '#8e5bd1', '#22c3e6'];
+
+/** A faceless walker with swinging legs: coat colour plus one prop (toque, tote, or a kid's pom hat); or a dog. */
+function Walker({ k, coat }: { k: WalkerKind; coat: string }) {
+  if (k === 'dog') return (
+    <svg viewBox="0 0 30 44" className="mk3a-walker is-dog">
+      <g stroke={OL} strokeWidth="1.4" strokeLinejoin="round" strokeLinecap="round">
+        <g className="mk3a-leg"><path d="M7 36v7M21 36v7" fill="none" strokeWidth="2.4" stroke="#c98a4b" /></g>
+        <g className="mk3a-leg is-b"><path d="M10 36v7M24 36v7" fill="none" strokeWidth="2.4" stroke="#8a5a34" /></g>
+        <path d="M4 30q0-6 8-6h10l3-5h3l1 4-2 2v5q0 6-6 6H10q-6 0-6-6z" fill="#c98a4b" />
+        <path d="M4 28q-4-2-3-7" fill="none" stroke="#c98a4b" strokeWidth="2.4" />
+        <path d="M24 19l1-3 2 3" fill="#8a5a34" />
+        <path d="M18 24h6" fill="none" stroke="#e5483b" strokeWidth="2" />
+      </g>
+    </svg>
+  );
+  const kid = k === 'kid';
+  const s = kid ? .72 : 1;
+  return (
+    <svg viewBox="0 0 30 44" className={`mk3a-walker is-${k}`}>
+      <g transform={`translate(${15 - 15 * s} ${44 - 44 * s}) scale(${s})`} stroke={OL} strokeWidth={1.4 / s} strokeLinejoin="round" strokeLinecap="round">
+        <g className="mk3a-leg"><path d="M13 30l-1 13" fill="none" strokeWidth={3 / s} /></g>
+        <g className="mk3a-leg is-b"><path d="M17 30l1 13" fill="none" strokeWidth={3 / s} /></g>
+        <path d="M8 16q0-4 7-4t7 4l1 16H7z" fill={coat} />
+        <circle cx="15" cy="7.5" r="4.6" fill="#f2c9a0" />
+        {k === 'toque' || kid ? <g><path d="M10.4 6.5a4.6 4.6 0 0 1 9.2 0z" fill={kid ? '#ffdf4f' : '#e5483b'} /><circle cx="15" cy="1.6" r="1.8" fill={kid ? '#e5483b' : '#ffdf4f'} /></g> : <path d="M10.4 6.5a4.6 4.6 0 0 1 9.2 0z" fill="#3a2a1f" />}
+        <path d="M8 19h14" fill="none" stroke="#fbf3dc" strokeWidth={1.6 / s} opacity=".7" />
+        {k === 'bag' ? <g><path d="M21 17q3 0 3 4" fill="none" /><rect x="20" y="21" width="8" height="9" rx="1.5" fill="#ffdf4f" /></g> : null}
+      </g>
+    </svg>
+  );
+}
 
 /**
- * Silhouettes crossing the plaza: a toque, a shopper with a tote, a kid, a
- * dog. `busy` (a market is open) brings more of them out. Decorative only.
+ * People crossing the plaza: a toque, a shopper with a tote, a kid, a dog.
+ * `busy` (a market is open) brings more of them out. Decorative only.
  */
 export function PlazaCrowd({ busy }: { busy: boolean }) {
-  const people: { k: keyof typeof WALKER; dur: number; delay: number; dir: 1 | -1 }[] = busy
+  const people: { k: WalkerKind; dur: number; delay: number; dir: 1 | -1 }[] = busy
     ? [{ k: 'toque', dur: 38, delay: -4, dir: 1 }, { k: 'bag', dur: 44, delay: -20, dir: -1 }, { k: 'kid', dur: 36, delay: -11, dir: 1 }, { k: 'dog', dur: 36, delay: -12.5, dir: 1 }, { k: 'bag', dur: 50, delay: -33, dir: 1 }]
     : [{ k: 'toque', dur: 52, delay: -18, dir: -1 }, { k: 'dog', dur: 52, delay: -19.6, dir: -1 }];
   return (
     <div className="mk3a-crowd" aria-hidden="true">
       {people.map((p, i) => (
-        <span key={i} className={p.dir < 0 ? 'is-rev' : undefined} style={{ animationDuration: `${p.dur}s`, animationDelay: `${p.delay}s` }}>
-          <svg viewBox="0 0 30 44" className="mk3a-walker"><path d={WALKER[p.k]} /></svg>
+        <span key={i} className={`${p.dir < 0 ? 'is-rev ' : ''}is-${p.k}`} style={{ animationDuration: `${p.dur}s`, animationDelay: `${p.delay}s` }}>
+          <Walker k={p.k} coat={COATS[i % COATS.length]} />
         </span>
       ))}
     </div>

@@ -231,3 +231,8 @@
   .mk3-browse *, .br-dock, .br-dock *, .br-sheet, .br-sheet * { animation: none !important; transition: none !important; }
   .mk3-browse { scroll-behavior: auto; }
 }
+
+/* Off-screen cards pause their art loops (toggled by Browse.tsx). */
+.mk3-browse .bc.is-off *,
+.mk3-browse .bc.is-off *::before,
+.mk3-browse .bc.is-off *::after { animation-play-state: paused !important; }

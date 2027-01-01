@@ -76,3 +76,15 @@ export function welcomeImages(): InlineImage[] {
   }
   return cache.get('welcome')!;
 }
+
+/**
+ * What a message with a per-reader cover carries: the cover, plus the skyline.
+ * The cover draws the mark itself, so the letterhead logo would ship unused.
+ */
+export function posterImages(poster: { image: InlineImage } | null | undefined, base: InlineImage[] = letterheadImages()): InlineImage[] {
+  if (!poster) return base;
+  return [...base.filter((i) => i.cid !== CID.logo), poster.image];
+}
+
+/** Posters are on unless DIGEST_POSTERS=off (a kill switch if a client misbehaves). */
+export const POSTERS_ON = (process.env.DIGEST_POSTERS ?? '').trim().toLowerCase() !== 'off';

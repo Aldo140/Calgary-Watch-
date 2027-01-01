@@ -28,8 +28,9 @@ import { digestSendId, digestWeekKey, isValidUnsubToken } from '../../src/lib/di
 import { normalizeInterests, type Point } from '../../src/lib/eventPicks.js';
 import { eventsConsentRefusal, eventsSendId, eventsUnsubscribeUrl, type EventsDigestRecipient } from '../../src/lib/eventsDigest.js';
 import { loadInventory, processEventsUnsubscribes, readerPicks, withLineups } from './eventsShared.js';
-import { assertBrandingComplete, eventsEmailContent, renderEventsHtml, renderEventsText, type DigestBranding } from './render.js';
-import { letterheadImages } from './art.js';
+import { assertBrandingComplete, eventsEmailContent, eventsPosterInput, renderEventsHtml, renderEventsText, type DigestBranding } from './render.js';
+import { thursdayPoster } from './posters.js';
+import { POSTERS_ON, posterImages } from './art.js';
 import { loadSenderConfig, sendDigestEmail, sleep } from './send.js';
 
 const PRODUCTION_ORIGIN = 'https://calgarywatch.ca';
@@ -184,17 +185,19 @@ async function run() {
         first: !profile.eventsWelcomeSentAt,
         offerMonday: !profile._mondayOn,
       };
+      // This reader's cover art; null (HTML cover) if drawing it fails.
+      const poster = POSTERS_ON ? await thursdayPoster(eventsPosterInput(shared)) : null;
       const content = eventsEmailContent(shared);
       const email = {
         to: profile.email!.trim(),
         subject: content.subject,
-        html: renderEventsHtml(shared),
+        html: renderEventsHtml({ ...shared, poster }),
         text: renderEventsText(shared),
         unsubscribeUrl,
         // Replies go to a person, not the Monday reply-routing inbox (whose
         // per-send tokens only exist for the Monday ledger).
         replyTo: process.env.DIGEST_REPLY_TO?.trim() || process.env.DIGEST_SUPPORT_EMAIL?.trim() || undefined,
-        inline: letterheadImages(),
+        inline: posterImages(poster),
       };
 
       const result = await sendDigestEmail(email, sender);

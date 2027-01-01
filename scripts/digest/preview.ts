@@ -22,9 +22,6 @@ import { buildEventPicks } from '../../src/lib/eventPicks.js';
 import { allUnsubscribeUrl, eventsUnsubscribeUrl } from '../../src/lib/eventsDigest.js';
 import type { Event } from '../../src/types/discovery.js';
 import { renderAlertEmail } from '../alerts/render.js';
-import { mondayPoster, thursdayPoster, type Poster } from './posters.js';
-import { eventsPosterInput } from './render.js';
-import type { DigestSummary } from '../../src/lib/digest.js';
 import { DIGEST_CONTRIBUTION_STYLES, type DigestContribution } from '../../src/lib/digestPlanner.js';
 import type { Incident } from '../../src/types/index.js';
 
@@ -36,14 +33,7 @@ const HOME = { lat: 51.0447, lng: -114.0719 };
 
 /** Nudges a point roughly `metres` north of home, for believable distances. */
 function north(metres: number) {
-  // Spread around the compass by distance so the cover map shows a believable
-  // scatter; distances from home stay exactly `metres`.
-  const deg = (metres * 0.37) % 360;
-  const rad = (deg * Math.PI) / 180;
-  return {
-    lat: HOME.lat + (Math.cos(rad) * metres) / 111_320,
-    lng: HOME.lng + (Math.sin(rad) * metres) / (111_320 * Math.cos((HOME.lat * Math.PI) / 180)),
-  };
+  return { lat: HOME.lat + metres / 111_320, lng: HOME.lng };
 }
 
 const SAMPLE: Incident[] = [
@@ -136,28 +126,8 @@ function inlineArt(html: string): string {
  * not let a reviewer accidentally follow a fixture incident, open a mailto, or
  * submit the sample unsubscribe token. The delivered email is not transformed.
  */
-let currentPoster: Poster | null = null;
-
-/** Render with this reader's cover art, exactly as the senders do. */
-async function postedMonday<O extends { summary: DigestSummary }>(render: (o: O & { poster?: Poster | null }) => string, o: O, kicker?: string): Promise<string> {
-  currentPoster = await mondayPoster(o.summary, { kicker });
-  return render({ ...o, poster: currentPoster });
-}
-async function postedThursday(o: Parameters<typeof renderEventsHtml>[0]): Promise<string> {
-  currentPoster = await thursdayPoster(eventsPosterInput(o));
-  return renderEventsHtml({ ...o, poster: currentPoster });
-}
-async function postedCombined(o: Parameters<typeof renderCombinedHtml>[0]): Promise<string> {
-  const c = combinedEmailContent(o);
-  currentPoster = await mondayPoster(o.summary, { kicker: 'Your week', ticket: c.mode === 'picks' ? c.list[0] : o.picks.going[0] ?? null });
-  return renderCombinedHtml({ ...o, poster: currentPoster });
-}
-
 function browserPreview(html: string): string {
-  const poster = currentPoster;
-  currentPoster = null;
   return inlineArt(html)
-    .replace(/cid:cw-poster/g, poster ? `data:${poster.image.contentType};base64,${poster.image.base64}` : 'cid:cw-poster')
     .replace('<head>', '<head><meta name="robots" content="noindex, nofollow">')
     .replace(/\s+href="[^"]*"/g, ' aria-disabled="true"');
 }
@@ -175,25 +145,25 @@ const manifest: Array<{ file: string; family: Family; label: string; who: string
 const describe = (file: string, family: Family, label: string, who: string, subject: string, notes: string, angle?: string) =>
   manifest.push({ file, family, label, who, subject, notes, ...(angle ? { angle } : {}) });
 const angleOf = (s: Parameters<typeof digestAngles>[0]) => digestAngles(s, 1)[0]?.headline;
-writeFileSync(`${OUTPUT_DIR}/digest.html`, browserPreview(await postedMonday(renderDigestHtml, shared)));
+writeFileSync(`${OUTPUT_DIR}/digest.html`, browserPreview(renderDigestHtml(shared)));
 writeFileSync(`${OUTPUT_DIR}/digest.txt`, renderDigestText(shared));
 writeFileSync(`${OUTPUT_DIR}/welcome.html`, browserPreview(renderWelcomeHtml(shared)));
-writeFileSync(`${OUTPUT_DIR}/digest-both.html`, browserPreview(await postedMonday(renderDigestHtml, { ...shared, offerThursday: false })));
+writeFileSync(`${OUTPUT_DIR}/digest-both.html`, browserPreview(renderDigestHtml({ ...shared, offerThursday: false })));
 describe('digest.html', 'monday', 'Near home', 'Monday reader with a saved address', digestSubject(summary), 'Blue cover with the count, a day-by-day strip, the CW pick angle, then reports closest first. Offers Thursday picks at the bottom.', angleOf(summary));
 describe('welcome.html', 'welcome', 'Welcome, with an area', 'Anyone’s first Monday, area saved', WELCOME.subject, 'Paper cover, a short hello, a checklist of how their Mondays are set up, then a sample of this week.', angleOf(summary));
 
 // Somebody whose blocks had nothing this week: the cyan "quiet" cover.
 const quietSummary0 = buildDigestSummary({ incidents: SAMPLE.map((i) => ({ ...i, timestamp: i.timestamp - 7 * 24 * HOUR })), profile: PROFILE, home: HOME, now: NOW });
-writeFileSync(`${OUTPUT_DIR}/digest-quiet.html`, browserPreview(await postedMonday(renderDigestHtml, { ...shared, summary: quietSummary0 })));
+writeFileSync(`${OUTPUT_DIR}/digest-quiet.html`, browserPreview(renderDigestHtml({ ...shared, summary: quietSummary0 })));
 describe('digest-quiet.html', 'monday', 'Quiet week', 'Monday reader whose area had nothing', digestSubject(quietSummary0), 'Cyan cover. Says plainly nothing was reported, compares with last week, and still lists recent context.', angleOf(quietSummary0));
 
 // A neighbourhood name but no street address: no distances, weekday rail.
 const communitySummary = buildDigestSummary({ incidents: SAMPLE, profile: PROFILE, home: null, now: NOW });
-writeFileSync(`${OUTPUT_DIR}/digest-community.html`, browserPreview(await postedMonday(renderDigestHtml, { ...shared, summary: communitySummary })));
+writeFileSync(`${OUTPUT_DIR}/digest-community.html`, browserPreview(renderDigestHtml({ ...shared, summary: communitySummary })));
 describe('digest-community.html', 'monday', 'Neighbourhood only', 'Monday reader with a community but no address', digestSubject(communitySummary), 'Same cover and strip, but reports are matched by community name, so no distances are shown or invented.', angleOf(communitySummary));
 
 // Narrowed to some topics.
-writeFileSync(`${OUTPUT_DIR}/digest-topics.html`, browserPreview(await postedMonday(renderDigestHtml, { ...shared, categories: ['crime'] as const, summary: buildDigestSummary({ incidents: SAMPLE, profile: PROFILE, home: HOME, now: NOW, categories: ['crime'] }) })));
+writeFileSync(`${OUTPUT_DIR}/digest-topics.html`, browserPreview(renderDigestHtml({ ...shared, categories: ['crime'], summary: buildDigestSummary({ incidents: SAMPLE, profile: PROFILE, home: HOME, now: NOW, categories: ['crime'] }) })));
 describe('digest-topics.html', 'monday', 'Chosen topics', 'Monday reader who picked crime only', digestSubject(buildDigestSummary({ incidents: SAMPLE, profile: PROFILE, home: HOME, now: NOW, categories: ['crime'] })), 'Only the topics they chose, with a line saying so and a link to change it.');
 describe('digest-both.html', 'monday', 'Near home, Thursday on', 'Monday reader already on Thursday picks', digestSubject(summary), 'The plain brief with no Thursday offer (used when a both-lists reader has no events at all that week).');
 
@@ -239,7 +209,7 @@ for (const style of DIGEST_CONTRIBUTION_STYLES) {
     ctaUrl: style === 'news-brief' ? 'https://calgarywatch.ca/map' : '',
     status: 'published',
   };
-  writeFileSync(`${OUTPUT_DIR}/planner-${style}.html`, browserPreview(await postedMonday(renderDigestHtml, { ...shared, contribution })));
+  writeFileSync(`${OUTPUT_DIR}/planner-${style}.html`, browserPreview(renderDigestHtml({ ...shared, contribution })));
   describe(`planner-${style}.html`, 'opening', ({ 'neighbour-note': 'Neighbour note', 'news-brief': 'News brief', 'personal-story': 'Personal story' } as Record<string, string>)[style] ?? style, 'Any week an admin adds an opening', digestSubject(summary), 'An optional opening note from the planner, set above the greeting in this format.');
 }
 
@@ -254,7 +224,7 @@ const citySample: Incident[] = Array.from({ length: 47 }, (_, i) => ({
 }));
 const cityProfile: DigestRecipient = { ...PROFILE, uid: 'city', neighborhood: undefined };
 const citySummary = buildDigestSummary({ incidents: citySample, profile: cityProfile, home: null, now: NOW });
-writeFileSync(`${OUTPUT_DIR}/city.html`, browserPreview(await postedMonday(renderDigestHtml, {
+writeFileSync(`${OUTPUT_DIR}/city.html`, browserPreview(renderDigestHtml({
   summary: citySummary, displayName: PROFILE.displayName,
   unsubscribeUrl: unsub, branding: BRANDING,
 })));
@@ -273,7 +243,7 @@ const ev = (id: string, title: string, start: string, extra: Partial<Event> = {}
   start, end: new Date(Date.parse(start) + 2 * HOUR).toISOString(), timezone: 'America/Edmonton', pricing: 'paid', organizer: 'Organizer', address: 'Calgary', ...extra,
 });
 const EVENTS: Event[] = [
-  ev('jazz', 'Late-night jazz at the Ironwood', at(1, 21), { venue: 'Ironwood Stage & Grill', neighbourhood: 'Inglewood', image: { src: '/images/events/clarion-live-press-2027.webp', alt: '' } }),
+  ev('jazz', 'Late-night jazz at the Ironwood', at(1, 21), { venue: 'Ironwood Stage & Grill', neighbourhood: 'Inglewood' }),
   ev('phil', 'Calgary Phil plays Beethoven 7', at(2, 19), { venue: 'Jack Singer Concert Hall', neighbourhood: 'Downtown' }),
   ev('market', 'Bridgeland night market', at(1, 17), { venue: 'Murdoch Park', neighbourhood: 'Bridgeland', categories: ['food'], pricing: 'free' }),
   ev('kids', 'Saturday storytime and crafts', at(2, 10), { venue: 'Central Library', neighbourhood: 'Downtown', categories: ['family'], pricing: 'free' }),
@@ -299,7 +269,7 @@ const THURSDAY_META: Record<string, [string, string, string]> = {
   'thursday-no-area': ['No home area', 'Picks without a neighbourhood', 'No distances, and a prompt to add their area.'],
 };
 for (const [name, options] of THURSDAY_CASES) {
-  writeFileSync(`${OUTPUT_DIR}/${name}.html`, browserPreview(await postedThursday(options)));
+  writeFileSync(`${OUTPUT_DIR}/${name}.html`, browserPreview(renderEventsHtml(options)));
   const [label, who, notes] = THURSDAY_META[name];
   describe(`${name}.html`, 'thursday', label, who, eventsEmailContent(options).subject, notes);
   writeFileSync(`${OUTPUT_DIR}/${name}.txt`, renderEventsText(options));
@@ -328,7 +298,7 @@ const COMBINED_META: Record<string, [string, string, string]> = {
   'combined-going-only': ['Reminder only', 'Both lists, no new picks but going to something', 'Safety chapter plus the reminder.'],
 };
 for (const [name, options] of COMBINED_CASES) {
-  writeFileSync(`${OUTPUT_DIR}/${name}.html`, browserPreview(await postedCombined(options)));
+  writeFileSync(`${OUTPUT_DIR}/${name}.html`, browserPreview(renderCombinedHtml(options)));
   const [label, who, notes] = COMBINED_META[name];
   describe(`${name}.html`, 'combined', label, who, combinedEmailContent(options).subject, notes, angleOf(options.summary));
   writeFileSync(`${OUTPUT_DIR}/${name}.txt`, renderCombinedText(options));

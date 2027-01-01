@@ -9,9 +9,12 @@
  *
  * Pure, so the rules are tested without Firestore or Resend.
  */
+import { subjectLine } from './emailSubject';
 import type { Market, MarketOccurrence } from '../types/discovery';
 import { MARKET_TYPES, dayKey, isIndoor } from './marketDays';
 import { VENDOR_CATEGORIES, type ApplicationDraft, type VendorApplication } from './markets';
+import { noticeDate, noticeStamp } from './claimApprovalEmail';
+import type { NoticeSpec, Rich } from '../../scripts/digest/paper/notices';
 
 export const VENDOR_PROFILES = 'vendor_profiles';
 export const VENDOR_DESK_PATH = '/vendor';
@@ -204,7 +207,6 @@ export function needsAdminAlert(a: ApplicationMailState, now: number): boolean {
 
 const SITE = 'https://calgarywatch.ca';
 const esc = (v: string) => v.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
-const para = (text: string) => `<div style="font:15px/1.6 -apple-system,Segoe UI,Arial,sans-serif;color:#151515;max-width:560px">${text.split('\n\n').map((p) => `<p style="margin:0 0 14px">${esc(p).replace(/\n/g, '<br>')}</p>`).join('')}</div>`;
 
 export interface ApplicationContext {
   /** Someone runs the market's CalgaryWatch page (an approved claim), so it reaches them in Market HQ. */
@@ -214,22 +216,60 @@ export interface ApplicationContext {
   marketPath?: string;
 }
 
-/** The confirmation a vendor gets for an application. Short, plain, no promises about the outcome. */
-export function vendorConfirmationEmail(a: Pick<VendorApplication, 'contactName' | 'businessName' | 'marketTitle'>, ctx: ApplicationContext, mailingAddress = ''): { subject: string; text: string; html: string } {
+/**
+ * The confirmation a vendor gets for an application: a notice-register receipt
+ * (NoticeSpec, rendered by scripts/digest/paper/notices.ts with the
+ * vendor-receipt cover). Short, plain, no promises about the outcome. The
+ * reference is the application's document id, so a reply can be matched.
+ */
+export function vendorConfirmationEmail(
+  a: Pick<VendorApplication, 'contactName' | 'businessName' | 'marketTitle'> & Partial<Pick<VendorApplication, 'email' | 'availability' | 'createdAt'>>,
+  ctx: ApplicationContext,
+  opts: { reference?: string; now?: number } = {},
+): { subject: string; spec: NoticeSpec } {
   const first = a.contactName.trim().split(/\s+/)[0] || 'there';
-  const next = ctx.hasOrganizer
-    ? `${a.marketTitle}’s organizer reviews applications on CalgaryWatch and will reply to this address. If you’re approved, ${a.businessName} shows up in their lineup so shoppers know you’ll be there.`
-    : `${a.marketTitle}’s organizer doesn’t run their CalgaryWatch page yet, so we’ll pass your application on to them ourselves.${ctx.marketUrl ? ` To be safe, it’s worth applying through their own site too: ${ctx.marketUrl}` : ''}`;
-  const text = [
-    `Hi ${first},`,
-    `Thanks for applying to sell at ${a.marketTitle}. We got your application for ${a.businessName}.`,
-    next,
-    `Your free vendor account is set up too. Your details are saved, so you can find other upcoming market days that fit your dates and apply with one tap: ${SITE}/vendor`,
-    'Questions? Just reply to this email.',
-    'CalgaryWatch',
-    ...(mailingAddress ? [`CalgaryWatch · ${mailingAddress}`] : []),
-  ].join('\n\n');
-  return { subject: `We got your application for ${a.marketTitle}`, text, html: para(text) };
+  const next: Rich = ctx.hasOrganizer
+    ? `Thanks, ${first}. ${a.marketTitle}’s organizer reviews applications on CalgaryWatch and will reply to this address. If you’re approved, ${a.businessName} shows up in their lineup so shoppers know you’ll be there.`
+    : [
+      `Thanks, ${first}. ${a.marketTitle}’s organizer doesn’t run their CalgaryWatch page yet, so we’ll pass your application on to them ourselves.`,
+      ...(ctx.marketUrl ? [' To be safe, it’s worth applying through their own site too: ', { a: ctx.marketUrl.replace(/^https?:\/\//, '').replace(/\/$/, ''), href: ctx.marketUrl }, '.'] : []),
+    ];
+  const dates = (a.availability ?? '').replace(/\s+/g, ' ').trim();
+  const subject = subjectLine(`We got your application for ${a.marketTitle}`);
+  const spec: NoticeSpec = {
+    kind: 'vendor',
+    subject,
+    preheader: `${a.businessName} for ${a.marketTitle}. Your free vendor account is set up too.`,
+    desk: 'For vendors',
+    date: noticeDate(opts.now ?? Date.now()),
+    status: 'received',
+    stamp: typeof a.createdAt === 'number' ? noticeStamp(a.createdAt) : undefined,
+    title: `We’ve got your application for ${a.marketTitle}.`,
+    body: [next],
+    pairs: [
+      ['Business', a.businessName],
+      ['Market', a.marketTitle],
+      ...(dates ? [['Your dates', dates.length > 140 ? `${dates.slice(0, 139)}…` : dates] as [string, string]] : []),
+      ...(opts.reference ? [['Reference', [{ mono: opts.reference }]] as [string, Rich]] : []),
+    ],
+    monoKeys: ['Reference'],
+    blocks: [
+      {
+        type: 'track', label: 'Where it stands', cells: ctx.hasOrganizer
+          ? [{ state: 'Done', text: 'Sent to us' }, { state: 'Now', text: 'With the organizer' }, { state: 'Next', text: 'Their reply' }]
+          : [{ state: 'Done', text: 'Sent to us' }, { state: 'Now', text: 'We pass it on' }, { state: 'Next', text: 'Their reply' }],
+      },
+      { type: 'para', text: 'Your free vendor account is set up too. Your details are saved, so you can find other upcoming market days that fit your dates and apply with one tap.' },
+    ],
+    cta: { label: 'Open your vendor account', href: `${SITE}${VENDOR_DESK_PATH}` },
+    smallPrint: opts.reference ? ['Writing about another application? Quote its reference so we find it fast.'] : undefined,
+    footer: {
+      why: `This is a service email about your vendor application for ${a.marketTitle}. You get it whether or not you're on any of our lists.`,
+      links: 'service',
+      recipient: a.email,
+    },
+  };
+  return { subject, spec };
 }
 
 export type AlertRow = Pick<VendorApplication, 'marketTitle' | 'businessName' | 'category' | 'description' | 'contactName' | 'email' | 'phone' | 'website' | 'instagram' | 'availability' | 'createdAt'> & ApplicationContext;
@@ -237,7 +277,7 @@ export type AlertRow = Pick<VendorApplication, 'marketTitle' | 'businessName' | 
 /** One email to CalgaryWatch per run, listing every new application. Unclaimed markets are called out: nobody else sees those. */
 export function vendorAdminAlertEmail(rows: readonly AlertRow[]): { subject: string; text: string; html: string } {
   const orphan = rows.filter((r) => !r.hasOrganizer).length;
-  const subject = `[CalgaryWatch] ${rows.length} new vendor application${rows.length === 1 ? '' : 's'}${rows.length === 1 ? `: ${rows[0].businessName} for ${rows[0].marketTitle}` : ''}${orphan ? ` (${orphan} with no organizer)` : ''}`;
+  const subject = subjectLine(`[CalgaryWatch] ${rows.length} new vendor application${rows.length === 1 ? '' : 's'}${rows.length === 1 ? `: ${rows[0].businessName} for ${rows[0].marketTitle}` : ''}${orphan ? ` (${orphan} with no organizer)` : ''}`);
   const block = (r: AlertRow) => [
     `${r.businessName} → ${r.marketTitle}`,
     r.hasOrganizer ? 'Organizer runs this market on CalgaryWatch: they see it in Market HQ.' : 'NO ORGANIZER on CalgaryWatch: nobody else sees this. Forward it to the market, or invite them to claim.',

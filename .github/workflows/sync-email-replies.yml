@@ -34,5 +34,6 @@ jobs:
         run: npx tsx scripts/digest/sync-replies.ts
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          VITE_FIRESTORE_DATABASE_ID: ${{ secrets.VITE_FIRESTORE_DATABASE_ID }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           DIGEST_INBOUND_ADDRESS: ${{ vars.DIGEST_INBOUND_ADDRESS }}

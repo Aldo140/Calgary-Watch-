@@ -55,18 +55,22 @@ import {
   DIGEST_CONTEXT_MS,
   isValidUnsubToken,
   unsubscribeUrl,
+  WEEK_MS,
   type DigestRecipient,
+  type DigestSummary,
 } from '../../src/lib/digest.js';
 import { buildDigestAudienceForecast, normalizeDigestContribution, type DigestContribution } from '../../src/lib/digestPlanner.js';
 import { aggregateFeedback, type IncidentFeedback } from '../../src/lib/feedback.js';
 import { resolveHomeLocation, type HomeLocation } from '../../src/hooks/useHomeLocation.js';
 import { looksLikeStreetAddress } from '../../src/lib/homeArea.js';
-import { assertBrandingComplete, combinedEmailContent, renderCombinedHtml, renderCombinedText, renderDigestHtml, renderDigestText, renderWelcomeHtml, renderWelcomeText, type DigestBranding } from './render.js';
+import { assertBrandingComplete, combinedEmailContent, renderCombinedHtml, renderCombinedText, renderDigestHtml, renderDigestText, renderWelcomeHtml, renderWelcomeText, warnIfClipped, type DigestBranding } from './render.js';
 import { normalizeInterests, type EventInterestId, type Point } from '../../src/lib/eventPicks.js';
 import { allUnsubscribeUrl, eventsConsentRefusal, eventsUnsubscribeUrl } from '../../src/lib/eventsDigest.js';
 import { loadInventory, processEventsUnsubscribes, readerPicks, withLineups, type Inventory } from './eventsShared.js';
 import { WELCOME } from './copy.js';
-import { letterheadImages, welcomeImages } from './art.js';
+import { digestImages } from './art.js';
+import { isNewLookWeek } from './newLook.js';
+import { loadRunWeather } from './runWeather.js';
 import { loadSenderConfig, sendDigestEmail, sleep } from './send.js';
 import type { Incident } from '../../src/types/index.js';
 
@@ -151,6 +155,7 @@ async function processUnsubscribes(db: Firestore): Promise<number> {
 type Loaded = DigestRecipient & {
   _address: string;
   _eventsOn: boolean;
+  _eventsLeftAt: number | null;
   _eventsConsentOk: boolean;
   _interests: EventInterestId[];
   _combinedIntroSentAt: number | null;
@@ -195,6 +200,8 @@ async function loadRecipients(db: Firestore): Promise<Loaded[]> {
       // Already on the Thursday list? Then the Monday email doesn't offer it,
       // and (with valid consent) it becomes the combined "your week" email.
       _eventsOn: d.eventsDigestOptIn === true,
+      // Left Thursday on purpose (email link or web settings)? Then Monday does not offer it back (QA round 2).
+      _eventsLeftAt: typeof d.eventsDigestUnsubscribedAt === 'number' ? d.eventsDigestUnsubscribedAt : null,
       _eventsConsentOk: eventsConsentRefusal({
         uid: doc.id,
         email: typeof d.email === 'string' ? d.email : undefined,
@@ -233,6 +240,24 @@ async function ensureUnsubToken(db: Firestore, profile: DigestRecipient): Promis
  * let a quiet neighbourhood show a useful, explicitly dated local crime item
  * instead of filling the email with unrelated city infrastructure.
  */
+/**
+ * Reports per week for the three weeks before this one, oldest first, from
+ * the 28 days already loaded. Only returned when every one of those weeks was
+ * measured the same way as this one (same scope, same ring): a "usual range"
+ * mixing a 1 km ring with a 3 km one would be a made-up comparison, so the
+ * module is left out instead.
+ */
+function usualWeeks(input: Parameters<typeof buildDigestSummary>[0], current: DigestSummary): number[] | undefined {
+  if (current.widenedToCity) return undefined;
+  const weeks: number[] = [];
+  for (const back of [3, 2, 1]) {
+    const earlier = buildDigestSummary({ ...input, now: input.now - back * WEEK_MS });
+    if (earlier.scope !== current.scope || earlier.ringLabel !== current.ringLabel || earlier.widenedToCity) return undefined;
+    weeks.push(earlier.total);
+  }
+  return weeks;
+}
+
 async function loadRecentIncidents(db: Firestore, now: number): Promise<Incident[]> {
   // The explicit descending order is load-bearing, not cosmetic.
   //
@@ -369,6 +394,14 @@ async function run(): Promise<void> {
   console.log(`[digest] resident corroboration on ${corroborations.size} report(s)`);
   const contribution = await loadWeeklyContribution(db, weekKey);
   console.log(`[digest] opening contribution ${contribution ? `revision ${contribution.revision ?? 1}` : 'not scheduled'}`);
+  // The one-time "new year, new look" hello: gated on this send's week key,
+  // so a re-run of the same week carries it and the next week never does.
+  const newLook = isNewLookWeek(weekKey);
+  if (newLook) console.log(`[digest] ${weekKey} is the new-look week: returning readers get the hello`);
+  // Weather: one city-wide fetch per run, shared by every reader (never a
+  // reader's point). A failed or invalid fetch is "no weather" and the email
+  // renders exactly as without it. DIGEST_WEATHER=off is the kill switch.
+  const weather = await loadRunWeather(now, 'digest');
 
   // Addresses repeat across a household; resolve each one once per run.
   const geocodeCache = new Map<string, HomeLocation | null>();
@@ -449,6 +482,8 @@ async function run(): Promise<void> {
       }
 
       const summary = buildDigestSummary({ incidents, profile, home, now, corroborations, categories: profile.digestCategories });
+      const usual = usualWeeks({ incidents, profile, home, now, corroborations, categories: profile.digestCategories }, summary);
+      const readerSince = profile.weeklyDigestOptInAt ?? null;
       const token = await ensureUnsubToken(db, profile);
       const unsubUrl = unsubscribeUrl(origin, profile.uid, token);
 
@@ -484,21 +519,28 @@ async function run(): Promise<void> {
           displayName: profile.displayName,
           branding,
           contribution,
+          newLook,
+          weather,
           categories: profile.digestCategories,
           firstCombined: profile._combinedIntroSentAt == null,
           unsubscribeAllUrl: allUnsubscribeUrl(origin, profile.uid, token),
           unsubscribeMondayUrl: unsubUrl,
           unsubscribeEventsUrl: eventsUnsubscribeUrl(origin, profile.uid, token),
+          usual,
+          readerSince,
+          recipient: profile.email!.trim(),
         };
         const content = combinedEmailContent(combined);
+        const combinedHtml = renderCombinedHtml(combined);
+        warnIfClipped('digest', profile.uid, combinedHtml);
         const result = await sendDigestEmail({
           to: profile.email!.trim(),
           subject: content.subject,
-          html: renderCombinedHtml(combined),
+          html: combinedHtml,
           text: renderCombinedText(combined),
           unsubscribeUrl: combined.unsubscribeAllUrl,
           replyTo: tokenizedReplyAddress(sender.inboundAddress, replyToken) ?? sender.replyTo,
-          inline: letterheadImages(),
+          inline: digestImages(combinedHtml),
         }, sender);
         const stats = `${summary.total} report(s) ${summary.ringLabel}, ${content.mode} picks: ${content.list.length} listed, ${events.picks.going.length} going`;
         if (result.skipped) {
@@ -519,6 +561,7 @@ async function run(): Promise<void> {
             status: 'sent', recipientEmail: profile.email!.trim(), sentAt: Date.now(), providerId: result.id ?? null, subject: content.subject,
             kind: 'combined', reportCount: summary.total, ring: summary.ringLabel,
             eventsMode: content.mode, picks: content.list.length, going: events.picks.going.length,
+            ...(newLook ? { newLook: true } : {}),
           }, { merge: true });
           // Thursday reads `kind: 'combined'` on this row and skips them this week.
           const stamp = Date.now();
@@ -544,18 +587,27 @@ async function run(): Promise<void> {
         unsubscribeUrl: unsubUrl,
         branding,
         contribution: isFirstEmail ? undefined : contribution,
-        offerThursday: !profile._eventsOn,
+        // Welcome readers' first email is already a hello; "new look" is for returning readers.
+        newLook: !isFirstEmail && newLook,
+        weather,
+        offerThursday: !profile._eventsOn && profile._eventsLeftAt == null,
         categories: isFirstEmail ? undefined : profile.digestCategories,
+        usual,
+        readerSince,
+        recipient: profile.email!.trim(),
       };
 
+      const html = render(shared);
+      warnIfClipped('digest', profile.uid, html);
       const email = {
         to: profile.email!.trim(),
         subject: isFirstEmail ? WELCOME.subject : digestSubject(summary),
-        html: render(shared),
+        html,
         text: renderText(shared),
         unsubscribeUrl: unsubUrl,
         replyTo: tokenizedReplyAddress(sender.inboundAddress, replyToken) ?? sender.replyTo,
-        inline: isFirstEmail ? welcomeImages() : letterheadImages(),
+        // Exactly the covers and marks this body references, nothing more.
+        inline: digestImages(html),
       };
 
       const result = await sendDigestEmail(email, sender);
@@ -615,6 +667,8 @@ async function run(): Promise<void> {
           reportCount: summary.total,
           ring: summary.ringLabel,
           ...(welcomesBoth ? { coversEvents: true } : {}),
+          // Thursday reads this and does not say hello twice in one week.
+          ...(shared.newLook ? { newLook: true } : {}),
         }, { merge: true });
         if (isFirstEmail) {
           await db.collection('users').doc(profile.uid).set({

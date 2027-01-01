@@ -53,7 +53,8 @@ function initFirebase(): Firestore {
   const raw = process.env.FIREBASE_SERVICE_ACCOUNT;
   if (!raw) throw new Error('FIREBASE_SERVICE_ACCOUNT is required.');
   if (!getApps().length) initializeApp({ credential: cert(JSON.parse(raw)) });
-  return getFirestore();
+  // The database weekly.ts writes replyToken to (QA round 2: this opened the default one).
+  return getFirestore(process.env.VITE_FIRESTORE_DATABASE_ID || '(default)');
 }
 
 function normalizeAddress(value: string): string {

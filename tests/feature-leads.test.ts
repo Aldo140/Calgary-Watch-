@@ -4,6 +4,11 @@ import { readFileSync } from 'node:fs';
 import { FEATURES } from '../src/content/features';
 import { featureBySlug } from '../src/lib/features';
 import { FEATURE_LEAD_CONSENT, buildFeatureLead, cleanPhone, featureLeadProblem, leadConsentText, leadEmailForBusiness, leadReceiptForReader } from '../src/lib/featureLeads';
+import { renderNotice } from '../scripts/digest/paper/notices.ts';
+import { validateImages } from '../scripts/digest/images.ts';
+
+const BRAND = { senderName: 'CalgaryWatch', mailingAddress: '1 Main St, Calgary AB', supportEmail: 'aldo@calgarywatch.ca', origin: 'https://calgarywatch.ca' };
+const flat = (t: string) => t.replace(/[ \n]+/g, ' ');
 
 const cg = featureBySlug('club-grupetto-yyc')!;
 
@@ -45,14 +50,34 @@ test('needs a name, a good email, a real phone if given, and the box ticked', ()
 
 test('business email carries the lead and asks them to reply fast; receipt is not marketing', () => {
   const l = buildFeatureLead(cg, { name: 'Sam Rider', email: 'sam@example.com', phone: '', note: 'mornings', at: 'hero-order' }, Date.parse('2027-01-05T15:00:00Z'));
-  const b = leadEmailForBusiness(cg, l);
+  const b = renderNotice(leadEmailForBusiness(cg, l).spec, BRAND);
   assert.match(b.subject, /Free trial request from Sam Rider/);
   assert.match(b.text, /Email: sam@example.com/);
   assert.match(b.text, /Their note: mornings/);
   assert.doesNotMatch(b.text, /Phone:/);
-  const r = leadReceiptForReader(cg, l);
-  assert.match(r.text, /didn’t add you to any mailing list/);
+  assert.match(flat(b.text), /hit reply to answer Sam directly/);
+  assert.match(flat(b.text), /only use these details to answer this request/);
+  assert.match(b.html, /href="mailto:sam@example.com\?subject=/);
+  assert.match(b.html, />Action needed</);
+  const r = renderNotice(leadReceiptForReader(cg, l).spec, BRAND);
+  assert.match(flat(r.text), /didn’t add you to any mailing list/);
   assert.doesNotMatch(r.text, /\n\n\n/);
+  assert.match(r.html, /s•••@example\.com/);
+  assert.doesNotMatch(r.html, /sam@example\.com/, 'the receipt masks the reader address');
+  assert.match(r.html, />Received</);
+  for (const m of [b, r]) {
+    assert.deepEqual(validateImages(m.html, m.inline), []);
+    assert.ok(m.inline.some((i) => i.cid === 'cw-paper-cover-lead-receipt'));
+    assert.equal((m.html.match(/<h1\b/g) ?? []).length, 1);
+    assert.doesNotMatch(m.html, /Unsubscribe/, 'transactional: no list to leave');
+  }
+});
+
+test('lead emails escape what the reader typed', () => {
+  const l = buildFeatureLead(cg, { name: 'Sam <b>Rider</b>', email: 'sam@example.com', phone: '', note: '<img src=x onerror=alert(1)>', at: 'x' });
+  const b = renderNotice(leadEmailForBusiness(cg, l).spec, BRAND);
+  assert.ok(!b.html.includes('<img src=x'));
+  assert.ok(!b.html.includes('<b>Rider</b>'));
 });
 
 test('firestore rules accept exactly the fields the page writes', () => {

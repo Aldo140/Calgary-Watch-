@@ -9,6 +9,10 @@ import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 
 import type { Market, MarketOccurrence } from '../src/types/discovery.ts';
+import { renderNotice } from '../scripts/digest/paper/notices.ts';
+import { validateImages } from '../scripts/digest/images.ts';
+
+const BRAND = { senderName: 'CalgaryWatch', mailingAddress: '1 Main St, Calgary AB', supportEmail: 'aldo@calgarywatch.ca', origin: 'https://calgarywatch.ca' };
 import {
   PROFILE_FIELDS, PROFILE_LIMITS, VENDOR_MAIL_START, calgaryDay, cleanProfile, draftFromProfile, marketDaysFor, marketsWithoutDays,
   needsAdminAlert, needsConfirmation, presetRange, suitsCategory, vendorAdminAlertEmail, vendorConfirmationEmail, vendorProfileProblem,
@@ -143,18 +147,38 @@ describe('application emails', () => {
   });
 
   it('confirmation is honest about who reviews it, links the desk, no emojis', () => {
-    const a = { contactName: 'Sam Example', businessName: 'Prairie Heat', marketTitle: 'Crossroads Market' };
-    const claimed = vendorConfirmationEmail(a, { hasOrganizer: true });
-    const orphan = vendorConfirmationEmail(a, { hasOrganizer: false, marketUrl: 'https://crossroadsmarket.ca' });
-    assert.match(claimed.text, /^Hi Sam,/);
+    const a = { contactName: 'Sam Example', businessName: 'Prairie Heat', marketTitle: 'Crossroads Market', email: 'sam@x.ca', availability: 'Saturdays in March', createdAt: now };
+    const flat = (m: ReturnType<typeof renderNotice>) => ({ ...m, text: m.text.replace(/[ \n]+/g, ' ') });
+    const claimed = flat(renderNotice(vendorConfirmationEmail(a, { hasOrganizer: true }, { reference: 'AbC123xyz' }).spec, BRAND));
+    const orphan = flat(renderNotice(vendorConfirmationEmail(a, { hasOrganizer: false, marketUrl: 'https://crossroadsmarket.ca' }).spec, BRAND));
+    assert.match(claimed.text, /Received: We’ve got your application for Crossroads Market\./);
+    assert.match(claimed.text, /Thanks, Sam\./);
     assert.match(claimed.text, /organizer reviews applications on CalgaryWatch/);
+    assert.match(claimed.text, /Now, with the organizer/);
     assert.match(orphan.text, /doesn’t run their CalgaryWatch page yet/);
     assert.match(orphan.text, /https:\/\/crossroadsmarket\.ca/);
+    assert.match(orphan.html, /href="https:\/\/crossroadsmarket\.ca"/);
+    assert.match(orphan.text, /Now, we pass it on/);
+    assert.match(claimed.html, /IBM Plex Mono[^>]*>AbC123xyz</);
+    assert.match(claimed.text, /Reference: AbC123xyz/);
+    assert.doesNotMatch(orphan.text, /Reference/);
+    assert.match(claimed.text, /Your dates: Saturdays in March/);
     for (const m of [claimed, orphan]) {
       assert.match(m.text, /calgarywatch\.ca\/vendor/);
-      assert.match(m.text, /\n\nCalgaryWatch$/);
+      assert.match(m.html, /href="https:\/\/calgarywatch\.ca\/vendor"/);
       assert.doesNotMatch(m.text, /\p{Extended_Pictographic}/u);
+      assert.deepEqual(validateImages(m.html, m.inline), []);
+      assert.ok(m.inline.some((i) => i.cid === 'cw-paper-cover-vendor-receipt'));
+      assert.match(m.text, /1 Main St, Calgary AB/);
     }
+  });
+
+  it('escapes what the vendor typed', () => {
+    const a = { contactName: '<Sam>', businessName: 'Heat & <b>Co</b>', marketTitle: 'Crossroads', availability: '<script>x</script>' };
+    const m = renderNotice(vendorConfirmationEmail(a, { hasOrganizer: true }).spec, BRAND);
+    assert.ok(!m.html.includes('<b>Co</b>'));
+    assert.ok(!m.html.includes('<script>'));
+    assert.ok(m.html.includes('Heat &amp; &lt;b&gt;Co&lt;/b&gt;'));
   });
 
   it('admin alert calls out markets nobody runs and escapes HTML', () => {

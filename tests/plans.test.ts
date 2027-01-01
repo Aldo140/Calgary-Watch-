@@ -276,7 +276,7 @@ describe('every Thursday case', () => {
     const unmatched = buildEventPicks({ entities, occurrences, interests: ['outdoors'], now: NOW });
     const text = renderEventsText({ ...base, picks: unmatched, fallback: buildEventPicks({ entities, occurrences, interests: [], now: NOW }) });
     assert.match(text, /Nothing we’ve checked with an organizer matches your interests/);
-    assert.match(text, /ALSO ON IN CALGARY/);
+    assert.match(text, /Also On in Calgary/);
   });
   it('first email says hello; later ones do not', () => {
     const picks = buildEventPicks({ entities, occurrences, interests: ['music'], now: NOW });
@@ -286,7 +286,7 @@ describe('every Thursday case', () => {
   });
   it('no home area asks for one', () => {
     const picks = buildEventPicks({ entities, occurrences, interests: ['music'], now: NOW });
-    assert.match(renderEventsHtml({ ...base, interests: ['music'], area: '', picks }), /Tell us your neighbourhood/);
+    assert.match(renderEventsHtml({ ...base, unsubscribeUrl: 'https://calgarywatch.ca/unsubscribe?uid=u&t=x', interests: ['music'], area: '', picks }), /Tell us your neighbourhood/);
   });
   it('each email offers the other list only to people not on it', () => {
     const picks = buildEventPicks({ entities, occurrences, interests: ['music'], now: NOW });
@@ -329,7 +329,7 @@ describe('combined "your week" email (both lists)', async () => {
       assert.match(body, /123 Main St/);
     }
     assert.match(html, /Near home/);
-    assert.match(html, /Out &amp; about/);
+    assert.match(html, /Out and about/);
     assert.match(html, /Unsubscribe from both/);
     assert.match(html, /Only stop safety reports/);
     assert.match(html, /Only stop event picks/);

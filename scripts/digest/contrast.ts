@@ -157,7 +157,10 @@ export function auditContrast(html: string): ContrastFinding[] {
 
     const style = STYLE.exec(attrs)?.[1] ?? '';
     const declared = declaration(style, 'background') ?? declaration(style, 'background-color');
-    const hex = declared ? /#[0-9a-f]{3,6}/i.exec(declared)?.[0] ?? null : null;
+    // Outlook's VML button paints its own fill (the cell behind it carries no
+    // colour, so the pill keeps its rounded corners): read fillcolor too.
+    const vmlFill = /\bfillcolor="(#[0-9a-f]{3,6})"/i.exec(attrs)?.[1] ?? null;
+    const hex = (declared ? /#[0-9a-f]{3,6}/i.exec(declared)?.[0] ?? null : null) ?? vmlFill;
     bgStack.push(hex ?? bgStack[bgStack.length - 1]);
     styleStack.push(style);
   }

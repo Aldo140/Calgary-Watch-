@@ -145,6 +145,12 @@ export interface PickItem {
   verified?: boolean;
   /** Markets only: the organizer's published lineup for this date (Market HQ). */
   lineup?: { summary: string; note: string };
+  /** The listing's own tags, as stored (the weekend forecast line reads "outdoor" / "indoor" here, never guesses). */
+  tags?: string[];
+  /** The listing gives a date, not a time (schedulePrecision 'date'). */
+  dateOnly?: boolean;
+  /** Markets only: true unless the market is tagged indoor or a food hall (same test as marketDays.isIndoor). */
+  outdoorMarket?: boolean;
 }
 
 export interface EventPicks {
@@ -232,6 +238,11 @@ function toItem({ entity, key, start, end }: { entity: Event | Market; key: stri
     matched: interests.filter((i) => wanted.has(i)),
     distanceM: home && where ? Math.round(metresBetween(home, where)) : null,
     verified: verificationCounts({ ...entity, end }, Date.parse(start)),
+    tags: [...(entity.tags ?? [])],
+    ...(entity.kind === 'event' && entity.schedulePrecision === 'date' ? { dateOnly: true } : {}),
+    ...(entity.kind === 'market'
+      ? { outdoorMarket: !((entity.tags ?? []).some((t) => /indoor|food hall/i.test(t)) || (entity.amenities ?? []).some((a) => /food hall/i.test(a))) }
+      : {}),
   };
 }
 
@@ -351,7 +362,7 @@ export function nextUp<T extends { start: string; end: string }>(items: readonly
 }
 
 export function pickDistance(metres: number | null): string | null {
-  if (metres === null) return null;
+  if (metres === null || !Number.isFinite(metres)) return null;
   if (metres < 1000) return 'In your area';
   return `${(metres / 1000).toFixed(metres < 10_000 ? 1 : 0)} km from home`;
 }

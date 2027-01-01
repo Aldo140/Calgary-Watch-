@@ -1,48 +1,37 @@
 /**
- * Calgary Watch — the weekly digest, as an email.
+ * Calgary Watch: the weekly emails (Monday brief, welcome, Thursday picks,
+ * "Your week"), set as one paper with two sections.
  *
- * ── The constraint ─────────────────────────────────────────────────────────
- * Email is not the web. This renders nested tables with inline styles because
- * Outlook ignores flexbox and grid, Gmail strips <style> blocks in several
- * contexts, and every remote asset is blocked until the reader says otherwise.
- * Everything below therefore has to survive being read as plain rectangles with
- * images switched off — which is the state most of these will first be read in.
+ * ── The design (emailv4/DIRECTION.md, approved by Aldo) ────────────────────
+ * What a reader signed up for decides which section of the paper lands in
+ * their inbox. The Monday brief is the paper of record: cool paper, condensed
+ * headlines, ink and navy, the envelope cover, no yellow slabs or photos.
+ * Thursday picks are the weekend section: warm paper, the yellow flag, a night
+ * cover carrying the headline, tickets. "Your week" is the whole paper,
+ * folded in the middle. The register is a rendering input only: it never
+ * changes which facts are shown, only how they are set.
  *
- * ── The design ─────────────────────────────────────────────────────────────
- * Set in Calgary's own colours rather than a newsletter's: the prairie-night
- * navy the map's chrome already uses for the masthead, Paskapoo sandstone for
- * the page, Bow River teal for anything actionable. Those are the product's
- * existing tokens, so an email and the map read as one thing.
+ * Everything is composed from the shared kit in ./paper (table HTML, inline
+ * styles, one <style> block for dark mode, forced colours, mobile and 200%
+ * zoom). Images are only ever inline `cid:` parts: `digestImages(html)` in
+ * art.ts returns exactly the parts the HTML references.
  *
- * The signature is the DISTANCE RAIL. Each report carries its distance from
- * home in a monospace column down the left edge, so scanning the list gives a
- * proximity ladder — 240 m, 620 m, 880 m, 1.0 km — before a single headline is
- * read. That is the question a resident actually opens this with: not what
- * happened, but how close. A reader who only gives us a community name has no
- * distance to show, so their rail carries the weekday instead; it is never
- * padded with a fake radius.
+ * ── Honesty ────────────────────────────────────────────────────────────────
+ * Every number printed comes from a real field (summary counts, day buckets,
+ * measured distances, pick titles and times, the reader's own settings). A
+ * module whose field is missing is left out; nothing falls back to an
+ * estimate. 311/open-data rows are pinned at the community centre, so they
+ * never get a metre distance, only "in your community".
  *
- * The count is the headline, set large in the display face. One number about
- * one place is the entire value of the message, and burying it under a greeting
- * would be pretending otherwise.
- *
- * Type follows the site's three roles — Bricolage Grotesque for display, IBM
- * Plex Mono for data and eyebrows, Inter for body — named first in each stack
- * for readers who have them installed, falling back to heavy Helvetica/Arial.
- * No web font is fetched: an external stylesheet would tell a third party
- * when somebody opened their email, and the tests forbid it.
- *
- * Every message is rendered twice, HTML and text. The text part is not a
- * courtesy: a message with no text/plain alternative scores worse with spam
- * filters, and watch and screen-reader clients often prefer it.
+ * Every message is rendered twice, HTML and plain text, in the same order
+ * (A11Y.md plain-text spec): 72-column lines, `Label: URL` links, units in
+ * words, Title Case headings, no ASCII rules.
  */
 
 import {
   DIGEST_CATEGORY_LABEL,
-  deltaSentence,
-  displayAreaName,
   digestSubject,
-  formatDigestDistance,
+  displayAreaName,
   type DigestSummary,
   type ScoredIncident,
 } from '../../src/lib/digest.js';
@@ -51,21 +40,26 @@ import {
   contributionAppliesToScope,
   digestBodyPlainText,
   parseDigestBody,
-  type DigestInlineToken,
   type DigestContribution,
+  type DigestInlineToken,
 } from '../../src/lib/digestPlanner.js';
 import type { IncidentCategory } from '../../src/types/index.js';
-import { eventsEmailMode, eventsIntro, eventsSubject } from '../../src/lib/eventsDigest.js';
-import { interestLabel, pickDistance, pickWhen, type EventInterestId, type EventPicks, type PickItem } from '../../src/lib/eventPicks.js';
-import { digestWeekKey } from '../../src/lib/digest.js';
-import { CID } from './art.js';
+import { englishList, eventsEmailMode, eventsIntro, eventsSubject } from '../../src/lib/eventsDigest.js';
+import { interestLabel, pickDistance, type EventInterestId, type EventPicks, type PickItem } from '../../src/lib/eventPicks.js';
+import { calgaryDateTimeFormat } from '../../src/lib/calgaryTz.js';
+import { digestAngles, glanceWeekDays, weekDays, type DayCount } from '../../src/lib/digestInsights.js';
+import { sunTimes } from '../../src/lib/sky.js';
+import * as paper from './paper/index.js';
+import { newLookRow, newLookText } from './newLook.js';
+import type { PickFacts, WeatherData } from './paper/weather.js';
+import { dressWarmIndex, weekendDays as forecastWeekend, WEEKDAY_LONG } from './paper/weather.js';
+import { FORECAST_CREDIT, LICENCE_CREDIT, injectPlannerWeather, plannerDates, renderWeather, renderWeatherText, withWeatherCss } from './paper/weatherRender.js';
 import {
-  areasHeading,
-  CTA_LABEL,
-  locationPrompt,
-  CTA_LABEL_QUIET,
-  greeting,
-  categoriesNote,
+  areaBars, blockLink, cornerCard, editorNote, glanceLabel, para, picksByDay, quietRunChip, usualRange, worthKnowing,
+  type CornerChip,
+} from './paper/digest.js';
+import {
+  combinedHeadline,
   combinedLead,
   combinedSubject,
   combinedSubline,
@@ -73,102 +67,51 @@ import {
   COMBINED_GOING_ONLY,
   COMBINED_HELLO,
   COMBINED_REASON,
-  mondaySubline,
+  conditionsSentence,
+  conditionsWord,
   leadParagraph,
-  listHeading,
+  locationPrompt,
+  longDayName,
+  mondayDeck,
+  mondayHeadline,
+  picksDeck,
+  quietRun,
+  quietRunLabel,
+  salutation,
+  spell,
+  spellCap,
+  thursdayHeadline,
+  usualSentence,
   WELCOME,
 } from './copy.js';
-import { calgaryDateTimeFormat } from '../../src/lib/calgaryTz.js';
-import { digestAngles, picksGlance, weekDays, type DigestAngle, type DayCount } from '../../src/lib/digestInsights.js';
 
-/**
- * The product's tokens, not a palette invented for email.
- *
- * `gold` is a step lighter than the app's #B0793C because it is used on navy
- * here rather than on sandstone, and the darker value fails contrast there.
- */
-/**
- * Set on Live navy, and the artwork is plated on the same navy.
- *
- * The marks carry a baked plate, because CSS behind an image cannot survive a
- * client that repaints backgrounds. That solved the vanishing, but introduced
- * the fault this palette answers: the plate was #121413 — dark, and not the
- * value the page was — so every mark showed its own rectangle. Blending two
- * near-blacks is not something you can eyeball into place; they either share a
- * constant or they do not.
- *
- * The first fix was to move the page to the plate: both #000000, and the seam
- * genuinely could not exist. It also cost the email the ground it was designed
- * on, to satisfy an image pipeline. The reason the plate had to be crude was
- * that the process icons arrived with their ground baked in and their ink
- * derived from a luminance curve; cut-out sources removed that constraint, so
- * the direction reverses. The plate moves to the page.
- *
- * PAGE here and PLATE in scripts/prepare-email-art.ts are both #06162F,
- * exactly. Not near, not tuned — the same constant, so the seam cannot exist.
- * If one changes, the other must change with it, and a test asserts they still
- * agree.
- *
- * The page is CalgaryWatch Live navy, the ground the site uses for everything
- * live, with the site's sun yellow for the one action and its cyan for links,
- * so an email reads as the same product as the page it links to. Every value
- * is checked against the surface it lands on by `npm run digest:contrast`.
- */
+// ── Shared tokens for other senders (alerts/render.ts reads these) ─────────
+//
+// PAGE here and PLATE in scripts/prepare-email-art.ts are both #06162F,
+// exactly (a test asserts they agree): the legacy alert letterhead is plated
+// on it. The paper emails use the kit tokens in ./paper/tokens.ts instead.
 const C = {
   /** CalgaryWatch Live navy. Must equal PLATE in scripts/prepare-email-art.ts. */
   page: '#06162F',
-  /** Cards, lifted just enough to read as a surface. */
   card: '#0E2242',
-  /** The distance/date rail, one step further up. */
   rail: '#15305A',
   line: '#22406C',
   edge: '#2E5287',
-  /** Headings and anything that must not be missed: the site's paper white. */
   ink: '#F2EFE8',
-  /** Running text: the site's on-navy body colour. */
   body: '#C9D6E4',
-  /** Secondary text. */
   soft: '#9DB2C9',
-  /** Links: the site's cyan, as used on navy. */
   bow: '#87DCE8',
-  /** Eyebrows and rules: the site's sun yellow. */
   gold: '#FFDF4F',
-  /** The one solid button: sun yellow with navy ink, as on the site. */
   button: '#FFDF4F',
   buttonInk: '#06162F',
-  /** Brand blue, the Monday cover. White type on it is 6.5:1. */
   blue: '#1554D1',
-  /** Brand red, the instant-alert cover. Navy type on it is 5.9:1. */
   coral: '#FF5A4E',
-  /** Paper, the welcome cover. */
   paper: '#F2EFE8',
   white: '#FFFFFF',
 } as const;
 
 /** Shared with the alert email so every message reads as one product. */
 export const EMAIL_TOKENS = C;
-
-/**
- * The app's category colours, lifted for this ground.
- *
- * `DIGEST_CATEGORY_COLOUR` is tuned against sandstone, where #2F5F52 reads as
- * a considered teal. On the spruce card it is a smudge — 1.6:1 against the
- * surface it sits on. These are the same hues moved up until they separate
- * from the card and from each other, which is the entire job of a category
- * colour in a list somebody scans rather than reads.
- *
- * They are never used behind text. Every one of them appears as a bar, a
- * swatch or a 3px edge, so the contrast audit has nothing to fail and no
- * reader gets a label they cannot make out.
- */
-const TONE: Record<IncidentCategory, string> = {
-  emergency: '#D2705C',
-  crime: '#D2705C',
-  traffic: '#FFC94D',
-  infrastructure: '#4FD1C5',
-  weather: '#A9B9CC',
-};
-
 export const DISPLAY = "'Bricolage Grotesque','Helvetica Neue',Helvetica,Arial,sans-serif";
 export const MONO = "'IBM Plex Mono','SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace";
 export const BODY = "Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif";
@@ -188,11 +131,9 @@ export interface DigestBranding {
  * Refuses to build an email that would be unlawful to send.
  *
  * Canada's Anti-Spam Legislation requires the sender to be identified, to give
- * a physical mailing address, and to offer a working unsubscribe. The first two
- * are static configuration, which means they are exactly the kind of thing that
- * ships empty and is noticed months later by a regulator rather than by a test.
- * So a missing or placeholder address is a hard failure at render time, before
- * a single message is handed to the provider.
+ * a physical mailing address, and to offer a working unsubscribe. A missing or
+ * placeholder address is a hard failure at render time, before a single
+ * message is handed to the provider. (The kit footer repeats this check.)
  */
 export function assertBrandingComplete(branding: DigestBranding): void {
   const missing: string[] = [];
@@ -215,1513 +156,896 @@ export function assertBrandingComplete(branding: DigestBranding): void {
 
 /** Anything interpolated into HTML goes through here. Titles are user input. */
 export function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
+  return paper.esc(value);
 }
 
-function firstName(displayName: string | undefined): string {
-  const first = (displayName ?? '').trim().split(/\s+/)[0];
-  return first && first.length <= 30 ? first : 'neighbour';
-}
+// ── Dates, times and small facts ────────────────────────────────────────────
+
+const HOUR = 3_600_000;
+const DAY = 24 * HOUR;
 
 function fmt(timestamp: number, opts: Intl.DateTimeFormatOptions): string {
-  return calgaryDateTimeFormat('en-CA', { timeZone: 'America/Edmonton', ...opts })
-    .format(new Date(timestamp));
+  return calgaryDateTimeFormat('en-CA', { timeZone: 'America/Edmonton', ...opts }).format(new Date(timestamp));
 }
 
-const dateLabel = (t: number) => fmt(t, { weekday: 'short', day: 'numeric', month: 'short' });
-/** Three letters for the rail, where the column is only wide enough for that. */
-const dayShort = (t: number) => fmt(t, { weekday: 'short' }).toUpperCase().slice(0, 3);
+/** "7:30 pm", "8 pm". */
+export function clock(t: number): string {
+  const hour = Number(fmt(t, { hour: 'numeric', hour12: false })) % 24;
+  const minute = Number(fmt(t, { minute: 'numeric' }));
+  const h12 = hour % 12 === 0 ? 12 : hour % 12;
+  return `${h12}${minute ? `:${String(minute).padStart(2, '0')}` : ''} ${hour < 12 ? 'am' : 'pm'}`;
+}
+/** "Monday, January 11" */
+const longDate = (t: number) => fmt(t, { weekday: 'long', month: 'long', day: 'numeric' });
+/** "January 11" */
+const monthDay = (t: number) => fmt(t, { month: 'long', day: 'numeric' });
+/** "Mon, Jan 4" */
+const shortDate = (t: number) => fmt(t, { weekday: 'short', month: 'short', day: 'numeric' }).replace(/\./g, '');
+/** "Jan 4" */
+const shortMonthDay = (t: number) => fmt(t, { month: 'short', day: 'numeric' }).replace(/\./g, '');
+/** "Sat" */
+const weekdayShort = (t: number) => fmt(t, { weekday: 'short' }).replace(/\./g, '').slice(0, 3);
+/** "August 2026" */
+const monthYear = (t: number) => fmt(t, { month: 'long', year: 'numeric' });
+/** 0-11 in Calgary time: picks the envelope grade. */
+const calMonth = (t: number) => Number(fmt(t, { month: 'numeric' })) - 1;
+const dateKey = (t: number) => fmt(t, { year: 'numeric', month: '2-digit', day: '2-digit' });
 
-/** Where a report came from, phrased as the briefing phrases it. */
+/** Whole Calgary calendar days from `a` to `b`. */
+function daysBetween(a: number, b: number): number {
+  const d = (t: number) => Date.parse(`${dateKey(t)}T12:00:00Z`);
+  return Math.round((d(b) - d(a)) / DAY);
+}
+
+function nextWeekday(from: number, weekday: 'Mon' | 'Thu'): number {
+  for (let i = 1; i <= 7; i += 1) {
+    const t = from + i * DAY;
+    if (weekdayShort(t) === weekday) return t;
+  }
+  return from + 7 * DAY;
+}
+
+/** Sunset and daylight for the cover caption, from sky.ts maths (no fetch). */
+function skyCaption(at: number): { lead: string; rest?: string } | undefined {
+  const today = sunTimes(new Date(at));
+  if (!today) return undefined;
+  const lastWeek = sunTimes(new Date(at - 7 * DAY));
+  const mins = Math.round((today.set - today.rise) / 60_000);
+  const daylight = `${Math.floor(mins / 60)} h ${mins % 60} min of daylight`;
+  let change = '';
+  if (lastWeek) {
+    const diff = mins - Math.round((lastWeek.set - lastWeek.rise) / 60_000);
+    if (diff !== 0) change = `, ${Math.abs(diff)} ${Math.abs(diff) === 1 ? 'minute' : 'minutes'} ${diff > 0 ? 'more' : 'less'} than last ${longDayName(weekdayShort(at))}`;
+  }
+  return { lead: `Sunset tonight ${clock(today.set)}.`, rest: `${daylight}${change}.` };
+}
+
+const sunsetOn = (t: number): string | null => {
+  const s = sunTimes(new Date(t));
+  return s ? clock(s.set) : null;
+};
+
+const HONORIFIC = /^(dr|mr|mrs|ms|mx|prof|rev)\.?$/i;
+/**
+ * The name the greeting uses. Never an email address, never a lone initial,
+ * and never a trailing full stop the greeting would double ("Dr..").
+ * "Dr. Smith" stays "Dr. Smith" (QA round 2).
+ */
+function firstName(displayName: string | undefined): string {
+  const words = (displayName ?? '').trim().split(/\s+/).filter(Boolean);
+  if (!words.length || words.some((w) => w.includes('@'))) return 'neighbour';
+  const name = HONORIFIC.test(words[0]) && words[1] ? `${words[0].replace(/\.?$/, '.')} ${words[1]}` : words[0];
+  const clean = name.replace(/[.,;:!]+$/, '');
+  return clean.replace(/\./g, '').length >= 2 && clean.length <= 30 ? clean : 'neighbour';
+}
+
+/** "2026-W33" → "No. 33": the edition number. */
+function issueNo(weekKey: string): string | undefined {
+  const m = weekKey.match(/W(\d{1,2})$/);
+  return m ? `No. ${Number(m[1])}` : undefined;
+}
+
+const areaOf = (summary: DigestSummary): string =>
+  summary.scope !== 'city' && summary.areaName && summary.areaName !== 'your area' ? displayAreaName(summary.areaName) : '';
+
+const maybeMask = (email?: string) => (email && email.includes('@') ? paper.maskEmail(email) : undefined);
+
+// ── Reports ─────────────────────────────────────────────────────────────────
+
+/** 311 / open-data rows sit at the community centre: never a metre distance for them. */
+const CENTROID_SOURCES = new Set(['calgary_open_data', 'calgary_infrastructure', 'calgary_water_main_breaks']);
+export const isCentroid = (item: ScoredIncident): boolean => CENTROID_SOURCES.has(String(item.incident.source_type ?? ''));
+const measured = (item: ScoredIncident): number | null => (item.distanceM !== null && !isCentroid(item) ? item.distanceM : null);
+
 function sourceLabel(item: ScoredIncident): string {
   const { incident } = item;
   if (incident.data_source === 'community') return 'A neighbour';
   return incident.source_name?.trim() || 'City of Calgary';
 }
 
-/**
- * The line under a headline — deliberately not repeating the rail.
- *
- * The rail already carries the distance (or the weekday, when there is no
- * distance to carry), so restating it here would spend the only other line this
- * row has on a number the eye has just read. Each variant therefore names what
- * the rail does not: with a distance on the rail, the day; with a weekday on
- * the rail, the community.
- */
-function itemSubtitle(item: ScoredIncident): string {
+function partOfDay(t: number): string {
+  const h = Number(fmt(t, { hour: 'numeric', hour12: false })) % 24;
+  if (h < 5) return 'overnight';
+  if (h < 12) return 'morning';
+  if (h < 17) return 'afternoon';
+  if (h < 21) return 'evening';
+  return 'night';
+}
+
+/** "A neighbour · 3 saw it too · came in Sat night" */
+function reportMeta(item: ScoredIncident, withArea = false): string {
   const bits = [sourceLabel(item)];
-  if (item.distanceM !== null) {
-    // The rail carries the distance, so this line carries the day.
-    bits.push(dateLabel(item.incident.timestamp));
-  } else {
-    // No rail: this line carries everything the reader would otherwise lose.
-    if (item.incident.neighborhood) bits.push(displayAreaName(item.incident.neighborhood));
-    bits.push(dateLabel(item.incident.timestamp));
-  }
+  if (withArea && item.incident.neighborhood) bits.unshift(displayAreaName(item.incident.neighborhood));
+  if (item.corroborations && item.corroborations > 0) bits.push(`${item.corroborations} ${item.corroborations === 1 ? 'neighbour' : 'neighbours'} saw it too`);
+  const t = item.incident.timestamp;
+  bits.push(item.contextOnly ? `came in ${shortMonthDay(t)}, before this week` : `came in ${weekdayShort(t)} ${partOfDay(t)}`);
   return bits.join(' · ');
 }
 
-/** The window, as "13–19 Aug 2026". */
-function dateRange(summary: DigestSummary): string {
-  const from = fmt(summary.since, { day: 'numeric', month: 'short' });
-  const to = fmt(summary.until, { day: 'numeric', month: 'short', year: 'numeric' });
-  return `${from} – ${to}`;
+const CATEGORY_WORD: Record<IncidentCategory, string> = { crime: 'Crime', traffic: 'Road', infrastructure: 'City', weather: 'Weather', emergency: 'Emergency' };
+function categoryWord(item: ScoredIncident): string {
+  const c = item.incident.category;
+  if (c === 'infrastructure' && (item.incident.source_type === 'calgary_water_main_breaks' || /water/i.test(item.incident.title))) return 'Water';
+  return CATEGORY_WORD[c] ?? 'Report';
 }
 
-// ── HTML ────────────────────────────────────────────────────────────────────
+const mapHref = (origin: string, item: ScoredIncident) => `${origin}/map?i=${encodeURIComponent(item.incident.id)}`;
 
-const SHELL_W = 560;
-
-/**
- * The Calgary Watch logo lockup.
- *
- * The primary plane mark is a real inline attachment and the wordmark remains live text.
- * That gives the brand its proper mark when images are available without
- * turning the whole identity into an empty rectangle when a client blocks
- * images. It is embedded with the message, never fetched from a hosted URL.
- */
-function masthead(dateLine: string, kicker = 'Monday brief'): string {
-  return `
-  <tr><td style="padding:30px 36px 0;">
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
-      <tr>
-        <td width="44" style="width:44px;padding-right:12px;vertical-align:middle;">
-          <!-- Inline part, not a hosted URL — see scripts/digest/art.ts. The
-               wordmark beside it is live text, so a reader with images off
-               still gets a masthead rather than an empty box. -->
-          <img src="cid:${CID.logo}" width="44" height="44" alt=""
-               style="display:block;width:44px;height:44px;border:0;border-radius:50%;">
-        </td>
-        <td style="vertical-align:middle;">
-          <div class="cw-ink" style="font:800 16px/1 ${DISPLAY};color:${C.ink};letter-spacing:-0.2px;">
-            CALGARY<span style="font-weight:600;">WATCH</span><span style="color:${C.bow};">&nbsp;&#8226;</span>
-          </div>
-          <div class="cw-soft" style="font:500 11px/1 ${MONO};color:${C.soft};padding-top:7px;letter-spacing:0.4px;">
-            ${escapeHtml(dateLine)}
-          </div>
-        </td>
-        <td align="right" style="vertical-align:middle;">
-          <span style="display:inline-block;padding:6px 10px;border-radius:999px;background:${C.gold};color:${C.buttonInk};font:600 10.5px/1 ${MONO};letter-spacing:1px;text-transform:uppercase;white-space:nowrap;">
-            ${escapeHtml(kicker)}
-          </span>
-        </td>
-      </tr>
-    </table>
-    <div style="height:2px;background:${C.gold};font-size:0;line-height:0;margin-top:16px;">&nbsp;</div>
-  </td></tr>`;
+function reportRowOptions(item: ScoredIncident, origin: string, summary: DigestSummary): paper.ReportRowOptions {
+  const metres = summary.scope === 'home' ? measured(item) : null;
+  const community = metres == null
+    ? (summary.scope === 'home' ? 'In your community' : summary.scope === 'city' ? undefined : undefined)
+    : undefined;
+  return {
+    category: item.incident.category as paper.CategoryKey,
+    categoryLabel: categoryWord(item),
+    title: item.incident.title,
+    href: mapHref(origin, item),
+    meta: reportMeta(item, summary.scope === 'city'),
+    ...(metres != null ? { metres } : community ? { community } : {}),
+  };
 }
 
-/**
- * The skyline, as a full-width band closing the letter.
- *
- * It went full width to hide a problem: while the plate was true black and the
- * page was not, a 230px version read as a black slab dropped into the gap
- * above the footer, and the only way to make the slab look intentional was to
- * make it the width of the column.
- *
- * The plate is the page now, so the slab is gone and the width is no longer
- * load-bearing. It stays anyway, because the wide version turned out to be the
- * better drawing — the city reads as a horizon rather than a stamp, and the
- * band does the separating a hairline used to do, which is why the hairline is
- * gone and not coming back.
- */
-function skylineRule(): string {
-  return `
-  <tr><td style="padding:26px 36px 0;">
-    <img src="cid:${CID.skyline}" width="488" height="111" alt=""
-         style="display:block;width:100%;max-width:488px;height:auto;border:0;">
-  </td></tr>`;
+/** The measured week as Calgary days, a partial edge day with nothing in it dropped (7 columns, honestly). */
+export function glanceDays(summary: DigestSummary): DayCount[] {
+  return glanceWeekDays(summary);
 }
 
-/** A paragraph in the body voice. One place, so leading never drifts. */
-function p(text: string, opts: { top?: number; color?: string; size?: number } = {}): string {
-  const { top = 14, color = C.body, size = 15.5 } = opts;
-  const tone = color === C.soft ? 'cw-soft' : 'cw-body';
-  return `<p class="${tone}" style="margin:${top}px 0 0;font:400 ${size}px/1.62 ${BODY};`
-    + `color:${color};">${text}</p>`;
-}
-
-/** The greeting, in the display face — the one place the serif goes large. */
-function categoryLine(categories: readonly IncidentCategory[] | undefined, origin: string): string {
-  const note = categoriesNote((categories ?? []).map((c) => DIGEST_CATEGORY_LABEL[c]).filter(Boolean));
-  return note ? p(`${escapeHtml(note)} <a href="${escapeHtml(origin)}/map?settings=alerts" style="color:${C.bow};text-decoration:none;font-weight:700;">Change topics&nbsp;→</a>`, { top: 8, color: C.soft, size: 13 }) : '';
-}
-
-function salutation(name: string, at: number, subline?: string): string {
-  return `<div class="cw-ink" style="font:800 30px/1.12 ${DISPLAY};color:${C.ink};letter-spacing:-0.6px;">
-    ${escapeHtml(greeting(at))}, ${escapeHtml(name)}.
-  </div>${subline ? `
-  <div style="font:800 30px/1.12 ${DISPLAY};color:${C.gold};letter-spacing:-0.6px;">${escapeHtml(subline)}</div>` : ''}`;
-}
-
-/** "2026-W33" → "No. 33": the edition number on every cover. */
-function editionNo(weekKey: string): string {
-  const m = weekKey.match(/W(\d{1,2})$/);
-  return m ? `No. ${Number(m[1])}` : weekKey;
-}
-
-export type CoverTone = 'monday' | 'quiet' | 'city' | 'thursday' | 'welcome' | 'week' | 'alert';
-
-/**
- * Each edition gets its own cover colour, the way a playlist gets its own art.
- *
- * A reader on two lists, or one who has been getting the Monday brief for a
- * year, can tell which email this is from the thumbnail before reading a word:
- * blue for Monday, cyan for a quiet week, yellow for Thursday picks, paper for
- * the first letter, red for an alert. Every pairing is measured by the
- * contrast audit, and none uses the cw-ink class, which a light-scheme client
- * would force to cream.
- */
-const COVER: Record<CoverTone, { bg: string; ink: string; eyebrow: string }> = {
-  monday: { bg: C.blue, ink: C.white, eyebrow: C.gold },
-  quiet: { bg: C.bow, ink: C.page, eyebrow: C.page },
-  city: { bg: C.rail, ink: C.ink, eyebrow: C.gold },
-  thursday: { bg: C.gold, ink: C.page, eyebrow: C.page },
-  welcome: { bg: C.paper, ink: C.page, eyebrow: C.blue },
-  week: { bg: C.blue, ink: C.white, eyebrow: C.gold },
-  alert: { bg: C.coral, ink: C.page, eyebrow: C.page },
-};
-
-export function cover(options: {
-  tone: CoverTone;
-  eyebrow: string;
-  title: string;
-  sub?: string;
-  figure?: { value: string; label: string };
-}): string {
-  const t = COVER[options.tone];
-  const fig = options.figure ? `
-        <td width="150" class="cw-cover-fig" style="width:150px;padding:22px 22px 22px 0;vertical-align:bottom;text-align:right;">
-          <div style="font:800 64px/0.9 ${DISPLAY};color:${t.ink};letter-spacing:-2.5px;">${escapeHtml(options.figure.value)}</div>
-          <div style="font:700 10.5px/1.35 ${MONO};color:${t.ink};letter-spacing:.8px;text-transform:uppercase;padding-top:9px;">${escapeHtml(options.figure.label)}</div>
-        </td>` : '';
-  return `
-  <tr><td style="padding:22px 36px 0;">
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"
-           class="cw-cover cw-cover-${options.tone}" style="background:${t.bg};border-radius:14px;">
-      <tr>
-        <td style="padding:22px 22px 24px 24px;vertical-align:top;">
-          <div style="font:700 10.5px/1.3 ${MONO};color:${t.eyebrow};letter-spacing:1.4px;text-transform:uppercase;">${escapeHtml(options.eyebrow)}</div>
-          <div style="font:800 32px/1.04 ${DISPLAY};color:${t.ink};letter-spacing:-1px;padding-top:14px;">${escapeHtml(options.title)}</div>
-          ${options.sub ? `<div style="font:500 14px/1.45 ${BODY};color:${t.ink};padding-top:10px;">${escapeHtml(options.sub)}</div>` : ''}
-        </td>${fig}
-      </tr>
-    </table>
-  </td></tr>`;
-}
-
-/** "+3 vs last week" when there is a like-for-like baseline, else nothing. */
-function deltaPhrase(summary: DigestSummary): string {
-  if (summary.widenedToCity) return '';
-  if (summary.previousTotal === 0 && summary.total === 0) return '';
-  if (summary.delta === 0) return 'Same as last week';
-  return `${summary.delta > 0 ? '+' : '−'}${Math.abs(summary.delta)} vs last week`;
-}
-
-/** The Monday cover: the place, the count, and how it compares. */
-function mondayCover(summary: DigestSummary, kicker = 'Monday brief'): string {
-  const named = summary.areaName && summary.areaName !== 'your area';
-  const area = summary.scope === 'city' ? 'Calgary' : named ? displayAreaName(summary.areaName) : 'Near home';
-  const tone: CoverTone = summary.quiet ? 'quiet' : summary.scope === 'city' ? 'city' : 'monday';
-  const where = summary.scope === 'city' ? 'across Calgary' : summary.ringLabel;
-  const delta = deltaPhrase(summary);
-  return cover({
-    tone,
-    eyebrow: `${kicker} · ${editionNo(summary.weekKey)} · ${area}`,
-    title: summary.quiet ? 'A quiet week' : summary.scope === 'city' ? 'Calgary’s week'
-      : named ? `${area}’s week`.replace(/s’s week$/, 's’ week') : 'Your week',
-    sub: summary.quiet
-      ? `Nothing reported ${where}.${summary.previousTotal ? ` Last week: ${summary.previousTotal}.` : ''}`
-      : [`Reports ${where}`, delta].filter(Boolean).join(' · '),
-    figure: { value: String(summary.total), label: summary.total === 1 ? 'report' : 'reports' },
+function heatLevels(days: DayCount[]): (0 | 1 | 2 | 3)[] {
+  const max = Math.max(0, ...days.map((d) => d.count));
+  return days.map((d) => {
+    if (!d.count) return 0;
+    if (max >= 3 && d.count >= max * 0.85) return 3;
+    if (max >= 2 && d.count >= max * 0.5) return 2;
+    return 1;
   });
 }
 
-/**
- * The week, day by day, and what kind of reports it was.
- *
- * The count lives on the cover now, so this panel answers the two questions the
- * count raises: when, and what. Seven columns read left to right as the week
- * did, with the busiest day picked out in yellow; the category bar under it
- * keeps the old panel's mix. Everything is table cells with background
- * colours, which every client renders and no image blocker can remove.
- */
-function dayStrip(days: DayCount[], unit: string): string {
-  const max = Math.max(1, ...days.map((d) => d.count));
-  // Only a day that genuinely stood out gets the yellow; a tie picks nothing.
-  const top = days.filter((d) => d.count === max);
-  const busiest = top.length === 1 && max > 1 ? top[0] : null;
-  const cols = days.map((d) => {
-    const h = d.count ? Math.max(6, Math.round((d.count / max) * 44)) : 2;
-    const tone = d.count === 0 ? C.line : d === busiest ? C.gold : C.edge;
-    return `
-      <td width="${Math.floor(100 / days.length)}%" align="center" style="width:${(100 / days.length).toFixed(2)}%;vertical-align:bottom;padding:0 3px;">
-        <div class="${d.count ? 'cw-ink' : 'cw-soft'}" style="font:700 11.5px/1 ${MONO};color:${d.count ? C.ink : C.soft};padding-bottom:6px;">${d.count}</div>
-        <div style="height:${h}px;background:${tone};border-radius:3px 3px 0 0;font-size:0;line-height:0;">&nbsp;</div>
-        <div class="cw-soft" style="font:600 10px/1 ${MONO};color:${C.soft};letter-spacing:.6px;text-transform:uppercase;padding-top:7px;">${escapeHtml(d.label)}</div>
-      </td>`;
-  }).join('');
-  return `
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" aria-label="${escapeHtml(unit)} by day">
-      <tr>${cols}</tr>
-    </table>`;
+function rangeLabel(days: DayCount[]): string {
+  if (!days.length) return '';
+  return `${shortDate(days[0].start)} to ${shortDate(days[days.length - 1].start)}`;
 }
 
-function weekBand(summary: DigestSummary): string {
-  if (summary.quiet || summary.total === 0) return '';
-
-  // ── The mix, as one bar ───────────────────────────────────────────────────
-  // Percentages are rounded, and rounding does not sum to 100. The remainder
-  // goes to the largest slice, where a percentage point is invisible, rather
-  // than to the last one, where it can double a small segment's width.
-  const mix = (() => {
-    if (summary.byCategory.length === 0) return '';
-    const parts = summary.byCategory.map((c) => ({
-      ...c,
-      // A single report out of 160 rounds to 0% and disappears from a bar it
-      // belongs in. Four percent is the narrowest slice that still reads as a
-      // slice at 490px, and the width it borrows comes off the largest.
-      pct: Math.max(4, Math.round((c.count / summary.total) * 100)),
-    }));
-    const largest = parts.reduce((a, b) => (a.pct >= b.pct ? a : b));
-    largest.pct += 100 - parts.reduce((n, c) => n + c.pct, 0);
-
-    const segments = parts.map((c, i) => `
-      <td style="width:${c.pct}%;background:${TONE[c.category]};height:9px;font-size:0;
-                 line-height:0;${i < parts.length - 1 ? `border-right:2px solid ${C.card};` : ''}">&nbsp;</td>`).join('');
-
-    // cw-legend flows the legend below 480px, where five categories across
-    // cannot fit and would otherwise crush the labels.
-    const legend = parts.map((c) => `
-      <td style="padding:0 16px 0 0;vertical-align:middle;white-space:nowrap;">
-        <table role="presentation" cellpadding="0" cellspacing="0" border="0">
-          <tr>
-            <td width="9" style="width:9px;vertical-align:middle;">
-              <div style="width:9px;height:9px;background:${TONE[c.category]};
-                          border-radius:2px;font-size:0;line-height:0;">&nbsp;</div>
-            </td>
-            <td style="padding-left:7px;">
-              <span class="cw-soft" style="font:400 12px/1.4 ${BODY};color:${C.soft};">
-                ${escapeHtml(c.label)}
-              </span>
-              <span class="cw-ink" style="font:700 12px/1.4 ${MONO};color:${C.ink};">
-                &nbsp;${c.count}
-              </span>
-            </td>
-          </tr>
-        </table>
-      </td>`).join('');
-
-    return `
-      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"
-             style="border-radius:2px;overflow:hidden;">
-        <tr>${segments}</tr>
-      </table>
-      <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="cw-legend"
-             style="padding-top:11px;">
-        <tr>${legend}</tr>
-      </table>`;
-  })();
-
-  return `
-  <tr><td style="padding:22px 36px 0;">
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"
-           class="cw-card" style="background:${C.card};border:1px solid ${C.line};border-radius:10px;">
-      <tr><td style="padding:16px 18px 18px;">
-        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
-          <tr>
-            <td style="vertical-align:middle;">
-              <div style="font:700 10.5px/1 ${BODY};color:${C.gold};letter-spacing:1.9px;text-transform:uppercase;">Day by day</div>
-            </td>
-            <td align="right" style="vertical-align:middle;">
-              <div class="cw-soft" style="font:400 10.5px/1 ${MONO};color:${C.soft};letter-spacing:1px;text-transform:uppercase;">
-                ${escapeHtml(dateRange(summary))}
-              </div>
-            </td>
-          </tr>
-        </table>
-        <div style="height:16px;font-size:0;line-height:0;">&nbsp;</div>
-        ${dayStrip(weekDays(summary), 'Reports')}
-        <div style="height:18px;font-size:0;line-height:0;">&nbsp;</div>
-        ${mix}
-      </td></tr>
-    </table>
-  </td></tr>`;
+/** "1 km" style figure for the quiet tile, parsed from the ring label. */
+function ringFigure(ringLabel: string): { figure: string; unit?: string } | null {
+  const m = /within (\d+(?:\.\d+)?) ?(km|m)\b/.exec(ringLabel);
+  if (m) return { figure: m[1], unit: m[2] };
+  return null;
 }
 
-const ANGLE_TONE = { gold: C.gold, bow: C.bow, coral: '#D2705C', soft: '#5C7699' } as const;
+const hasBaseline = (s: DigestSummary) => !s.widenedToCity && !(s.previousTotal === 0 && s.total === 0);
+const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${Math.abs(n)}` : '0');
 
-/** The small picture under an angle: a split bar, a walk, or a before/after. */
-function angleVisual(angle: DigestAngle): string {
-  const v = angle.visual;
-  if (!v) return '';
-  if (v.kind === 'segments') {
-    const total = v.parts.reduce((n, p) => n + p.count, 0) || 1;
-    const shown = v.parts.filter((p) => p.count > 0);
-    const cells = shown.map((p, i) => `<td style="width:${Math.max(6, Math.round((p.count / total) * 100))}%;height:10px;background:${ANGLE_TONE[p.tone]};font-size:0;line-height:0;${i < shown.length - 1 ? `border-right:2px solid ${C.rail};` : ''}">&nbsp;</td>`).join('');
-    const legend = v.parts.map((p) => `<td style="padding:0 14px 0 0;white-space:nowrap;"><span style="display:inline-block;width:8px;height:8px;background:${ANGLE_TONE[p.tone]};border-radius:2px;"></span><span class="cw-soft" style="font:400 11.5px/1.4 ${BODY};color:${C.soft};">&nbsp;${escapeHtml(p.label)}</span><span class="cw-ink" style="font:700 11.5px/1.4 ${MONO};color:${C.ink};">&nbsp;${p.count}</span></td>`).join('');
-    return `
-      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-top:16px;border-radius:3px;overflow:hidden;"><tr>${cells}</tr></table>
-      <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="cw-legend" style="padding-top:10px;"><tr>${legend}</tr></table>`;
+/** Distinct sources, officials first, neighbours last: "Calgary Police Service, 511 Alberta and your neighbours". */
+function sourcesLine(items: ScoredIncident[]): string {
+  const official = new Set<string>();
+  let neighbours = false;
+  for (const item of items) {
+    if (item.incident.data_source === 'community') neighbours = true;
+    else official.add(item.incident.source_name?.trim() || 'City of Calgary');
   }
-  if (v.kind === 'walk') {
-    // A 20-minute walk is the far end of the ruler; anything past it pins there.
-    const pct = Math.max(4, Math.min(100, Math.round((v.minutes / 20) * 100)));
-    return `
-      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-top:18px;">
-        <tr>
-          <td style="width:${pct}%;height:6px;background:${C.gold};font-size:0;line-height:0;border-radius:3px 0 0 3px;">&nbsp;</td>
-          <td width="14" style="width:14px;"><div style="width:14px;height:14px;border-radius:50%;background:${C.gold};border:3px solid ${C.rail};font-size:0;line-height:0;">&nbsp;</div></td>
-          <td style="height:6px;background:${C.line};font-size:0;line-height:0;border-radius:0 3px 3px 0;">&nbsp;</td>
-        </tr>
-      </table>
-      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="padding-top:8px;">
-        <tr>
-          <td class="cw-soft" style="font:600 10.5px/1 ${MONO};color:${C.soft};letter-spacing:.6px;text-transform:uppercase;">Home</td>
-          <td align="right" class="cw-soft" style="font:600 10.5px/1 ${MONO};color:${C.soft};letter-spacing:.6px;text-transform:uppercase;">20-min walk</td>
-        </tr>
-      </table>`;
-  }
-  const max = Math.max(1, v.before, v.after);
-  const bar = (label: string, n: number, tone: string) => `
-        <tr>
-          <td width="84" class="cw-soft" style="width:84px;font:600 10.5px/1 ${MONO};color:${C.soft};letter-spacing:.5px;text-transform:uppercase;padding:5px 0;">${escapeHtml(label)}</td>
-          <td style="padding:5px 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>
-            <td style="width:${n ? Math.max(4, Math.round((n / max) * 100)) : 1}%;height:10px;background:${n ? tone : C.line};font-size:0;line-height:0;border-radius:2px;">&nbsp;</td><td style="font-size:0;line-height:0;">&nbsp;</td>
-          </tr></table></td>
-          <td width="34" align="right" class="cw-ink" style="width:34px;font:700 12px/1 ${MONO};color:${C.ink};">${n}</td>
-        </tr>`;
-  return `
-      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-top:14px;">
-        ${bar(v.beforeLabel, v.before, '#5C7699')}${bar(v.afterLabel, v.after, C.gold)}
-      </table>`;
+  const all = [...official].slice(0, 3);
+  if (neighbours) all.push('your neighbours');
+  if (!all.length) return '';
+  return all.length === 1 ? all[0] : `${all.slice(0, -1).join(', ')} and ${all[all.length - 1]}`;
 }
 
-/**
- * The CW pick: the one angle on this reader's week worth leading with, and two
- * more in a line each. See src/lib/digestInsights.ts for how it is chosen.
- */
-function angleBlock(summary: DigestSummary): string {
-  const [lead, ...rest] = digestAngles(summary, 3);
-  if (!lead) return '';
-  const more = rest.map((a) => `
-        <tr>
-          <td width="18" style="width:18px;vertical-align:top;font:700 14px/1.5 ${BODY};color:${C.gold};">•</td>
-          <td class="cw-body" style="padding:0 0 6px;font:400 13px/1.5 ${BODY};color:${C.body};"><strong class="cw-ink" style="color:${C.ink};">${escapeHtml(a.headline)}.</strong> ${escapeHtml(a.body)}</td>
-        </tr>`).join('');
-  return `
-  <tr><td style="padding:24px 36px 0;">
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"
-           class="cw-angle" style="background:${C.rail};border:1px solid ${C.line};border-radius:10px;">
-      <tr><td style="padding:18px 20px 20px;">
-        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
-          <tr>
-            <td><span style="display:inline-block;padding:5px 9px;border-radius:999px;background:${C.gold};color:${C.buttonInk};font:700 10px/1 ${MONO};letter-spacing:1px;text-transform:uppercase;">CW pick</span></td>
-            <td align="right" class="cw-soft" style="font:600 10.5px/1 ${MONO};color:${C.soft};letter-spacing:1px;text-transform:uppercase;">${escapeHtml(lead.kicker)}</td>
-          </tr>
-        </table>
-        <div class="cw-ink" style="font:800 25px/1.12 ${DISPLAY};color:${C.ink};letter-spacing:-0.6px;padding-top:14px;">${escapeHtml(lead.headline)}</div>
-        ${p(escapeHtml(lead.body), { top: 8, size: 14.5 })}
-        ${angleVisual(lead)}
-        ${more ? `
-        <div style="height:1px;background:${C.line};font-size:0;line-height:0;margin:18px 0 12px;">&nbsp;</div>
-        <div style="font:700 10.5px/1 ${BODY};color:${C.gold};letter-spacing:1.6px;text-transform:uppercase;padding-bottom:10px;">Also worth noticing</div>
-        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">${more}</table>` : ''}
-      </td></tr>
-    </table>
-  </td></tr>`;
+// ── Editor's note (weekly_email_plans) ──────────────────────────────────────
+
+function safeHref(url: string): string | null {
+  try { paper.href(url); return url; } catch { return null; }
 }
 
-/** Plain-text version of the CW pick, so the text part says the same thing. */
-function angleText(summary: DigestSummary): string[] {
-  const [lead, ...rest] = digestAngles(summary, 3);
-  if (!lead) return [];
-  return [
-    `CW PICK: ${lead.kicker.toUpperCase()}`,
-    lead.headline,
-    wrap(lead.body),
-    ...rest.map((a) => wrap(`• ${a.headline}. ${a.body}`)),
-    '',
-  ];
-}
-
-/** Small caps heading above a block. Quiet, warm, not a system label. */
-function heading(text: string): string {
-  return `<div style="font:700 11px/1 ${BODY};color:${C.gold};letter-spacing:1.9px;
-                      text-transform:uppercase;padding-bottom:12px;">${escapeHtml(text)}</div>`;
-}
-
-function contributionInline(tokens: DigestInlineToken[]): string {
+function noteInline(tokens: DigestInlineToken[]): string {
   return tokens.map((token) => {
-    if (token.type === 'strong') return `<strong style="font-weight:700;color:${C.ink};">${escapeHtml(token.text)}</strong>`;
-    if (token.type === 'link') return `<a href="${escapeHtml(token.url)}" style="color:${C.bow};font-weight:700;text-decoration:underline;">${escapeHtml(token.text)}</a>`;
+    if (token.type === 'strong') return `<strong style="font-weight:800">${escapeHtml(token.text)}</strong>`;
+    if (token.type === 'link') {
+      const url = safeHref(token.url);
+      return url ? `<a href="${paper.href(url)}" class="cw-lnk" style="color:#1554D1;font-weight:800;text-decoration:underline">${escapeHtml(token.text)}</a>` : escapeHtml(token.text);
+    }
     return escapeHtml(token.text).replace(/\n/g, '<br>');
   }).join('');
 }
 
-function contributionContent(body: string): string {
-  return parseDigestBody(body).map((block, index) => {
-    if (block.type === 'heading') {
-      return `<div class="cw-ink" style="font:700 17px/1.35 ${DISPLAY};color:${C.ink};padding-top:${index ? 17 : 11}px;">${contributionInline(block.content)}</div>`;
-    }
-    if (block.type === 'quote') {
-      return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-top:${index ? 15 : 11}px;"><tr><td width="3" style="width:3px;background:${C.gold};font-size:0;line-height:0;">&nbsp;</td><td class="cw-body" style="padding-left:13px;font:italic 400 14.5px/1.62 ${DISPLAY};color:${C.body};">${contributionInline(block.content)}</td></tr></table>`;
-    }
-    if (block.type === 'list') {
-      return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-top:${index ? 13 : 10}px;">${block.items.map((item) => `<tr><td width="18" style="width:18px;vertical-align:top;font:700 15px/1.6 ${BODY};color:${C.gold};">•</td><td class="cw-body" style="padding:0 0 5px;font:400 14.5px/1.6 ${BODY};color:${C.body};">${contributionInline(item)}</td></tr>`).join('')}</table>`;
-    }
-    return p(contributionInline(block.content), { top: index === 0 ? 10 : 12, size: 14.5 });
+function noteContent(body: string): string {
+  return parseDigestBody(body).map((block) => {
+    if (block.type === 'heading') return `<p class="cw-navy" style="margin:16px 0 0;font:800 18px/24px ${paper.FONT.display};color:#13213B">${noteInline(block.content)}</p>`;
+    if (block.type === 'quote') return `<p class="cw-body" style="margin:14px 0 0;padding-left:14px;font:italic 400 17px/26px ${paper.FONT.body};color:#34425A">${noteInline(block.content)}</p>`;
+    if (block.type === 'list') return `<ul style="margin:12px 0 0;padding-left:20px">${block.items.map((item) => `<li class="cw-body" style="margin:0 0 6px;color:#34425A">${noteInline(item)}</li>`).join('')}</ul>`;
+    return `<p class="cw-body" style="margin:12px 0 0;color:#34425A">${noteInline(block.content)}</p>`;
   }).join('');
 }
 
-function contributionExtras(contribution: DigestContribution): string {
-  const byline = contribution.byline?.trim()
-    ? `<div class="cw-soft" style="font:600 12.5px/1.5 ${BODY};color:${C.soft};padding-top:15px;">${escapeHtml(contribution.byline.trim())}</div>`
-    : '';
-  const cta = contribution.ctaLabel?.trim() && contribution.ctaUrl?.trim()
-    ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:17px;"><tr><td style="background:${C.button};border-radius:3px;"><a href="${escapeHtml(contribution.ctaUrl)}" style="display:inline-block;padding:11px 17px;font:700 13px/1 ${BODY};color:${C.buttonInk};text-decoration:none;">${escapeHtml(contribution.ctaLabel)}&nbsp;→</a></td></tr></table>`
-    : '';
-  return byline + cta;
-}
-
-/**
- * Optional editor-written note. It is deliberately the first content block.
- *
- * These are editorial formats inside the weekly template—not three competing
- * email templates. Their structures differ because each has a different job:
- * a neighbour note reads like a short team message, a news brief exposes its
- * edition metadata, and a personal story gets quieter letter-like treatment.
- */
-function contributionBlock(contribution: DigestContribution | undefined): string {
+function noteRow(register: paper.Register, contribution: DigestContribution | undefined): string {
   if (!contribution?.body.trim()) return '';
   const copy = CONTRIBUTION_STYLE_COPY[contribution.style];
-  const title = contribution.headline.trim() || copy.label;
-  const content = contributionContent(contribution.body);
-  const extras = contributionExtras(contribution);
-
-  if (contribution.style === 'news-brief') {
-    return `
-    <tr><td style="padding:22px 36px 0;">
-      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"
-             class="cw-card cw-contribution-news-brief" style="background:${C.card};border:1px solid ${C.line};border-radius:3px;">
-        <tr><td style="padding:16px 20px 18px;">
-          <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
-            <tr>
-              <td style="font:700 10.5px/1 ${BODY};color:${C.gold};letter-spacing:1.7px;text-transform:uppercase;">
-                ${escapeHtml(copy.emailLabel)}
-              </td>
-              <td align="right" style="font:400 10.5px/1 ${MONO};color:${C.soft};">
-                ${escapeHtml(contribution.weekKey)}
-              </td>
-            </tr>
-          </table>
-          <div class="cw-ink" style="font:700 20px/1.3 ${DISPLAY};color:${C.ink};padding-top:12px;">
-            ${escapeHtml(title)}
-          </div>
-          ${content}${extras}
-        </td></tr>
-      </table>
-    </td></tr>`;
-  }
-
-  if (contribution.style === 'personal-story') {
-    return `
-    <tr><td style="padding:25px 36px 0;">
-      <div style="height:1px;background:${C.edge};font-size:0;line-height:0;">&nbsp;</div>
-      <div class="cw-contribution-personal-story" style="padding:19px 4px 20px;">
-        ${heading(copy.emailLabel)}
-        <div class="cw-ink" style="font:700 23px/1.3 ${DISPLAY};color:${C.ink};max-width:430px;">
-          ${escapeHtml(title)}
-        </div>
-        ${content}${extras || '<div class="cw-soft" style="font:600 12.5px/1.5 '+BODY+';color:'+C.soft+';padding-top:15px;">From your neighbours at CalgaryWatch</div>'}
-      </div>
-      <div style="height:1px;background:${C.edge};font-size:0;line-height:0;">&nbsp;</div>
-    </td></tr>`;
-  }
-
-  return `
-    <tr><td style="padding:22px 36px 0;">
-      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"
-             class="cw-card cw-contribution-neighbour-note" style="background:${C.card};border:1px solid ${C.line};border-radius:6px;">
-        <tr><td style="padding:19px 20px 20px;">
-          ${heading(copy.emailLabel)}
-          <div class="cw-ink" style="font:700 21px/1.3 ${DISPLAY};color:${C.ink};">
-            ${escapeHtml(title)}
-          </div>
-          ${content}${extras}
-        </td></tr>
-      </table>
-    </td></tr>`;
-}
-
-/**
- * The busiest communities, as a ranked bar list.
- *
- * Shown only on a city-wide digest, where it does the job the distance rail
- * does for everybody else: turns a number nobody can hold — 159 — into a shape
- * they can read in two seconds, and gives a reader with no saved location the
- * one thing they can still act on, which is recognising their own
- * neighbourhood in the list.
- *
- * The bar is a table cell with a width percentage rather than a graphic: it
- * renders in Outlook, needs no image, and cannot break.
- */
-function topAreasBlock(summary: DigestSummary): string {
-  if (summary.topAreas.length === 0) return '';
-  const max = summary.topAreas[0].count || 1;
-  const rows = summary.topAreas.map((area) => {
-    const pct = Math.max(6, Math.round((area.count / max) * 100));
-    return `
-    <tr>
-      <td style="padding:0 10px 7px 0;width:41%;">
-        <span class="cw-body" style="font:400 12.5px/1.4 ${BODY};color:${C.body};">
-          ${escapeHtml(area.name)}
-        </span>
-      </td>
-      <td style="padding:0 8px 7px 0;">
-        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
-          <tr><td style="width:${pct}%;background:${C.bow};height:7px;font-size:0;
-                     line-height:0;border-radius:2px;">&nbsp;</td>
-              <td style="font-size:0;line-height:0;">&nbsp;</td></tr>
-        </table>
-      </td>
-      <td align="right" style="padding:0 0 7px 0;width:30px;">
-        <span class="cw-ink" style="font:700 12px/1.4 ${MONO};color:${C.ink};">${area.count}</span>
-      </td>
-    </tr>`;
-  }).join('');
-  return `
-  <tr><td style="padding:28px 36px 0;">
-    ${heading(areasHeading(summary))}
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
-      ${rows}
-    </table>
-  </td></tr>`;
-}
-
-/**
- * A report, with its distance on the rail.
- *
- * The rail is the layout's one strong idea: a fixed-width column the eye reads
- * downward as a proximity ladder — 240 m, 620 m, 880 m, 1.0 km — before it
- * reads a single headline. How close it was is the question people open this
- * with. Somebody who gave us only a community name has no distance to show, so
- * their rail carries the weekday; it is never padded with a radius we did not
- * measure.
- */
-function reportRow(item: ScoredIncident, origin: string): string {
-  const title = `
-    <a href="${escapeHtml(origin)}/map?i=${encodeURIComponent(item.incident.id)}"
-       style="font:700 15px/1.42 ${DISPLAY};color:${C.ink};text-decoration:none;">
-      ${escapeHtml(item.incident.title)}
-    </a>
-    <div class="cw-soft" style="font:400 12px/1.45 ${BODY};color:${C.soft};padding-top:6px;">
-      ${escapeHtml(itemSubtitle(item))}
-    </div>`;
-
-  // No distance, no rail.
-  //
-  // The rail exists to answer one question — how close was this — and it earns
-  // its 76px only when it can. Filling it with the weekday instead produced a
-  // column reading MON, MON, MON, MON down a city-wide digest: a fixed gutter
-  // spent on a value that repeats. Those readers get the full width, and the
-  // day moves into the subtitle where it costs nothing.
-  // The category, as a 3px edge down the left of the card.
-  //
-  // A list of twelve reports is read by sorting before it is read by reading,
-  // and the sort people actually run is "is this my problem" — a break-in and
-  // a lane closure are not the same kind of news. The edge answers that in
-  // peripheral vision, ahead of the headline, and costs no bytes and no image.
-  //
-  // It is a table cell and not `border-left`, for two reasons. The rules that
-  // restate the card for a client that repaints backgrounds carry
-  // `border-color: !important`, which silently ate the first version of this —
-  // it was in the HTML, correct, and painted the wrong colour in every preview.
-  // And Outlook on Windows is unreliable about borders on tables while being
-  // completely reliable about a cell with a background. A cell cannot lose.
-  const edge = `
-        <td width="3" class="cw-edge" style="width:3px;background:${TONE[item.incident.category]};
-                   font-size:0;line-height:0;">&nbsp;</td>`;
-
-  if (item.distanceM === null) {
-    return `
-  <tr><td style="padding-bottom:9px;">
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"
-           class="cw-card" style="background:${C.card};border:1px solid ${C.line};border-radius:3px;">
-      <tr>${edge}
-        <td style="padding:13px 16px;">${title}</td>
-      </tr>
-    </table>
-  </td></tr>`;
-  }
-
-  return `
-  <tr><td style="padding-bottom:9px;">
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"
-           class="cw-card cw-stack" style="background:${C.card};border:1px solid ${C.line};border-radius:3px;">
-      <tr>${edge}
-        <td width="76" class="cw-rail" style="width:76px;background:${C.rail};border-right:1px solid ${C.line};
-                   padding:14px 6px;text-align:center;vertical-align:middle;">
-          <span class="cw-ink" style="font:700 11.5px/1.2 ${MONO};color:${C.ink};">
-            ${escapeHtml(formatDigestDistance(item.distanceM))}
-          </span>
-        </td>
-        <td style="padding:13px 16px;">${title}</td>
-      </tr>
-    </table>
-  </td></tr>`;
-}
-
-/** The report list, or nothing at all on a quiet week. */
-function reportList(summary: DigestSummary, origin: string): string {
-  if (summary.highlights.length === 0) return '';
-  return `
-  <tr><td style="padding:30px 36px 0;">
-    ${heading(listHeading(summary))}
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
-      ${summary.highlights.map((i) => reportRow(i, origin)).join('')}
-    </table>
-    ${summary.total > summary.currentHighlightCount
-      ? p(`${summary.total - summary.currentHighlightCount} more from this week are on the map.`,
-          { top: 10, color: C.soft, size: 13 })
-      : ''}
-  </td></tr>`;
-}
-
-/**
- * Table-and-padding button: the shape Outlook renders correctly.
- *
- * One filled button, and one plain link under it. The button is what the week
- * was about; the link is the other half of the product, and it is the reason
- * there is anything to send next Monday. A map fed only by official feeds is a
- * feed reader — the reports from neighbours are what makes it worth opening,
- * and this is the only moment in the week when somebody is already thinking
- * about what happened on their block.
- *
- * It is deliberately not a second button. Two buttons of equal weight is how a
- * reader ends up choosing neither.
- */
-function cta(origin: string, label: string): string {
-  return `
-  <tr><td style="padding:24px 36px 0;">
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0">
-      <tr><td style="background:${C.button};border-radius:3px;">
-        <a href="${escapeHtml(origin)}/map"
-           style="display:inline-block;padding:14px 26px;font:700 14px/1 ${BODY};
-                  color:${C.buttonInk};text-decoration:none;">
-          ${escapeHtml(label)}&nbsp;→
-        </a>
-      </td></tr>
-    </table>
-    <div class="cw-soft" style="font:400 12.5px/1.5 ${BODY};color:${C.soft};padding-top:13px;">
-      Something happen on your block?
-      <a href="${escapeHtml(origin)}/map" style="color:${C.bow};text-decoration:none;
-         font-weight:700;">Add a report&nbsp;→</a>
-    </div>
-  </td></tr>`;
-}
-
-/**
- * CASL footer.
- *
- * Sender identity, a real mailing address and a working unsubscribe are legal
- * requirements, not design elements — nothing here is safe to trim for
- * tidiness. The unsubscribe is styled to be found rather than hidden in grey: a
- * link somebody cannot see is what makes them press the spam button instead,
- * and that costs far more than the unsubscribe would have.
- */
-function footer(unsubscribeUrl: string, branding: DigestBranding, adminPreview = false, reason?: string): string {
-  if (adminPreview) {
-    return `
-    <tr><td style="padding:16px 36px 30px;">
-      ${p(`Internal preview for CalgaryWatch administrators. This test was generated from the email planner and was not sent to subscribers.`, { top: 4, color: C.soft, size: 12 })}
-      ${p(`<a href="${escapeHtml(branding.origin)}/admin" style="color:${C.bow};font-weight:700;text-decoration:underline;">Open the email planner</a>`, { top: 13, color: C.soft, size: 12 })}
-    </td></tr>`;
-  }
-  return `
-  <tr><td style="padding:16px 36px 30px;">
-    ${p(reason ? escapeHtml(reason) : `You're getting this because you turned on the Monday brief on CalgaryWatch. `
-      + `It's built from your saved area and public reports on the map, nothing else. `
-      + `Change what you get any time on <a href="${escapeHtml(branding.origin)}/plans" style="color:${C.bow};text-decoration:none;">Your CalgaryWatch</a>.`, { top: 4, color: C.soft, size: 12 })}
-    ${p(`<strong style="color:${C.body};">${escapeHtml(branding.senderName)}</strong><br>`
-      + `${escapeHtml(branding.mailingAddress)}<br>`
-      + `<a href="mailto:${escapeHtml(branding.supportEmail)}" `
-      + `style="color:${C.bow};text-decoration:none;">${escapeHtml(branding.supportEmail)}</a>`,
-      { top: 15, color: C.soft, size: 12 })}
-    ${p(`<a href="${escapeHtml(unsubscribeUrl)}" style="color:${C.bow};font-weight:700;`
-      + `text-decoration:underline;">Unsubscribe</a>`
-      + `<span style="color:${C.soft};">&nbsp;&nbsp;·&nbsp;&nbsp;</span>`
-      + `<a href="${escapeHtml(branding.origin)}/privacy" style="color:${C.bow};`
-      + `text-decoration:none;">Privacy</a>`, { top: 15, color: C.soft, size: 12 })}
-  </td></tr>`;
-}
-
-/**
- * The one line asking somebody to tell us where they live.
- *
- * Only rendered for an account with no location at all — never for somebody
- * whose neighbourhood simply had a quiet week, who would read it as being
- * blamed for our empty list. Set apart from the body so it is clearly an aside
- * rather than part of the week's news.
- */
-function locationPromptBlock(summary: DigestSummary, origin = 'https://calgarywatch.ca'): string {
-  const prompt = locationPrompt(summary);
-  if (!prompt) return '';
-  return `
-  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"
-         class="cw-card cw-make-it-yours" style="background:${C.card};border:1px solid ${C.line};border-radius:10px;margin-top:18px;">
-    <tr><td height="4" style="height:4px;background:${C.bow};font-size:0;line-height:0;border-radius:10px 10px 0 0;">&nbsp;</td></tr>
-    <tr><td style="padding:16px 18px 18px;">
-      <div style="font:700 10.5px/1 ${BODY};color:${C.bow};letter-spacing:1.6px;text-transform:uppercase;">Make it yours</div>
-      <div class="cw-ink" style="font:800 19px/1.25 ${DISPLAY};color:${C.ink};padding-top:9px;">Next Monday could be about your blocks</div>
-      <div class="cw-body" style="font:400 13.5px/1.55 ${BODY};color:${C.body};padding-top:6px;">${escapeHtml(prompt)}</div>
-      <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:14px;">
-        <tr><td style="background:${C.button};border-radius:999px;">
-          <a href="${escapeHtml(origin)}/plans#area" style="display:inline-block;padding:11px 18px;font:700 13px/1 ${BODY};color:${C.buttonInk};text-decoration:none;">Add your neighbourhood&nbsp;→</a>
-        </td></tr>
-      </table>
-    </td></tr>
-  </table>`;
-}
-
-/**
- * How the map is fed, as three illustrated steps.
- *
- * A table rather than stacked blocks so the three read as one row on a desktop
- * client and stack cleanly on a phone. The icons are decorative — every step
- * carries its own words — so their alt text is empty and a reader with images
- * off loses nothing but the drawing.
- */
-function processRow(): string {
-  const icons = [CID.stepSignal, CID.stepCommunity, CID.stepMegaphone];
-  const cells = WELCOME.steps.map((step, i) => `
-    <td width="33%" class="cw-step" style="width:33.33%;padding:0 7px;vertical-align:top;text-align:center;">
-      <img src="cid:${icons[i]}" width="44" height="44" alt=""
-           style="display:block;margin:0 auto 10px;width:44px;height:44px;border:0;">
-      <div class="cw-ink" style="font:700 12.5px/1.3 ${BODY};color:${C.ink};">
-        ${escapeHtml(step.title)}
-      </div>
-      <div class="cw-soft" style="font:400 11.5px/1.5 ${BODY};color:${C.soft};padding-top:5px;">
-        ${escapeHtml(step.body)}
-      </div>
-    </td>`).join('');
-  return `
-  <tr><td style="padding:28px 29px 0;">
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" class="cw-stack">
-      <tr>${cells}</tr>
-    </table>
-  </td></tr>`;
-}
-
-/**
- * The Bow emblem, under the sign-off, where a seal would sit.
- *
- * Small and centred. It closes the letter rather than decorating it, which is
- * why it appears once and only in the message that is actually a letter.
- */
-function emblem(): string {
-  return `
-  <tr><td style="padding:26px 36px 0;" align="center">
-    <img src="cid:${CID.emblem}" width="52" height="52" alt=""
-         style="display:block;width:52px;height:52px;border:0;">
-  </td></tr>`;
-}
-
-/** The document shell. Both emails are the same page with a different middle. */
-function shell(options: {
-  title: string; preheader: string; inner: string;
-}): string {
-  return `<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark">
-<meta name="supported-color-schemes" content="dark">
-<title>${escapeHtml(options.title)}</title>
-<style>
-  /*
-   * Dark mode, handled rather than suffered.
-   *
-   * Declaring "light only" does not stop Gmail: it inverts the page anyway,
-   * and because it leaves transparent PNGs alone, the letterhead ended up at
-   * 1.06:1 against its own background and disappeared. Two fixes, because no
-   * single one covers every client:
-   *
-   *   1. The artwork is tinted brand gold, which holds contrast on sandstone
-   *      AND on a dark ground — so even a client that force-inverts and
-   *      ignores everything below still shows a readable letterhead.
-   *   2. These rules, for the clients that do honour prefers-color-scheme
-   *      (Apple Mail, Outlook.com, Thunderbird), so they get a designed dark
-   *      version instead of an automatic approximation.
-   *
-   * !important is required: everything else in this document is an inline
-   * style, and inline styles otherwise win.
-   */
-  /*
-   * Narrow screens.
-   *
-   * The distance rail is a fixed 76px column. On a 600px client that is a
-   * gutter; on a 360px phone it is a fifth of the screen, and it squeezed
-   * "Water main break — expect low pressure until Thursday afternoon" into six
-   * lines. The three process icons had the same problem in thirds.
-   *
-   * Both stack below 480px: the rail becomes a slim label above its headline,
-   * and the steps become full-width rows. Outlook on Windows ignores media
-   * queries entirely, which is fine — it is never 360px wide.
-   */
-  @media only screen and (max-width: 480px) {
-    .cw-stack, .cw-stack > tbody > tr, .cw-stack td {
-      display: block !important;
-      width: 100% !important;
-      /* Without this the cell's own padding is added to a full-width box and
-         the text runs out past the card border it is supposed to sit inside. */
-      box-sizing: border-box !important;
-    }
-    .cw-rail {
-      border-right: 0 !important;
-      border-bottom: 1px solid #22406C !important;
-      text-align: left !important;
-      padding: 8px 14px !important;
-    }
-    .cw-edge { height: 3px !important; padding: 0 !important; }
-    /* The legend flows instead of stacking: five categories down the page is a
-       list, and the point of a legend is that it reads as one object. The
-       child combinator matters: cw-stack uses a plain descendant td, which
-       reaches into the swatch tables and puts every dot on its own line. */
-    .cw-legend > tbody > tr > td {
-      display: inline-block !important;
-      padding: 0 15px 7px 0 !important;
-    }
-    /* The chip drops under the count rather than crushing the ring label into
-       three lines next to it. */
-    .cw-count > tbody > tr > td {
-      display: block !important;
-      width: 100% !important;
-      text-align: left !important;
-    }
-    .cw-count > tbody > tr > td + td { padding-top: 13px !important; }
-    .cw-step { padding: 0 0 18px 0 !important; }
-    .cw-tile { padding: 0 3px !important; }
-    .cw-tile-in { padding: 11px 9px 12px !important; }
-    .cw-tile-n { font-size: 28px !important; }
-    .cw-tile-l { font-size: 9px !important; letter-spacing: .4px !important; }
-    .cw-tile-s { font-size: 10.5px !important; }
-    .cw-step img { margin-bottom: 6px !important; }
-    /* Covers: the figure drops under the title, left-aligned, so a long
-       area name keeps the full width instead of wrapping beside a 64px digit. */
-    .cw-cover-fig { text-align: left !important; padding: 0 24px 22px !important; border-radius: 0 0 14px 14px !important; }
-    .cw-hero-pick-title { font-size: 20px !important; }
-  }
-
-  /*
-   * The page is already dark, so there is no dark variant to switch to.
-   * These rules exist for the opposite case: a client that decides to render a
-   * dark email on a light ground would otherwise put cream type on white. They
-   * restate the surfaces so the message survives that too — and they restate
-   * them in the same values the marks are plated with, so a repainted page
-   * still meets the artwork at its own edge.
-   */
-  @media (prefers-color-scheme: light) {
-    .cw-page, .cw-shell { background: #06162F !important; }
-    .cw-angle { background: #15305A !important; border-color: #22406C !important; }
-    .cw-card { background: #0E2242 !important; border-color: #22406C !important; }
-    .cw-rail { background: #15305A !important; border-color: #22406C !important; }
-    .cw-ink, .cw-ink a { color: #F2EFE8 !important; }
-    .cw-soft { color: #9DB2C9 !important; }
-    .cw-body { color: #C9D6E4 !important; }
-    .cw-hair { background: #22406C !important; }
-  }
-</style>
-</head>
-<body class="cw-page" style="margin:0;padding:0;background:${C.page};-webkit-text-size-adjust:100%;">
-<!-- Preheader: the grey line an inbox shows beside the subject. Hidden in the
-     message itself so it is not repeated at the top of the page. -->
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;">
-  ${escapeHtml(options.preheader)}
-</div>
-<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"
-       class="cw-page" style="background:${C.page};">
-<tr><td align="center" style="padding:26px 12px 32px;">
-  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="${SHELL_W}"
-         class="cw-shell" style="width:100%;max-width:${SHELL_W}px;background:${C.page};">
-    ${options.inner}
-  </table>
-</td></tr>
-</table>
-</body></html>`;
-}
-
-export function renderDigestHtml(options: {
-  summary: DigestSummary;
-  displayName?: string;
-  unsubscribeUrl: string;
-  branding: DigestBranding;
-  contribution?: DigestContribution;
-  adminPreview?: boolean;
-  /** Not on the Thursday list: offer it once at the bottom. */
-  offerThursday?: boolean;
-  /** Topics the reader limited their Monday email to; empty = everything. */
-  categories?: readonly IncidentCategory[];
-}): string {
-  const { summary, unsubscribeUrl, branding } = options;
-  assertBrandingComplete(branding);
-  const { origin } = branding;
-  const name = firstName(options.displayName);
-  const contribution = contributionAppliesToScope(options.contribution, summary.scope)
-    ? options.contribution
-    : undefined;
-
-  return shell({
-    title: digestSubject(summary),
-    preheader: contribution?.preheader?.trim() || leadParagraph(summary),
-    inner: `
-    ${masthead(dateRange(summary))}
-    ${mondayCover(summary)}
-    ${contributionBlock(contribution)}
-    <tr><td style="padding:26px 36px 0;">
-      ${salutation(name, summary.until)}
-      ${p(escapeHtml(leadParagraph(summary)), { top: 12 })}
-      ${categoryLine(options.categories, origin)}
-      ${locationPromptBlock(summary, origin)}
-    </td></tr>
-    ${weekBand(summary)}
-    ${angleBlock(summary)}
-    ${topAreasBlock(summary)}
-    ${reportList(summary, origin)}
-    ${cta(origin, summary.quiet ? CTA_LABEL_QUIET : CTA_LABEL)}
-    ${options.offerThursday ? crossPromoHtml(origin, 'thursday') : ''}
-    ${skylineRule()}
-    ${footer(unsubscribeUrl, branding, options.adminPreview)}`,
+  const cta = contribution.ctaLabel?.trim() && contribution.ctaUrl?.trim() && safeHref(contribution.ctaUrl.trim())
+    ? { label: contribution.ctaLabel.trim(), href: contribution.ctaUrl.trim() } : undefined;
+  return paper.sectionRow({
+    register, top: 28,
+    inner: editorNote({
+      register, style: contribution.style, label: copy.emailLabel,
+      title: contribution.headline.trim() || copy.label,
+      content: paper.raw(noteContent(contribution.body)),
+      byline: contribution.byline?.trim() || undefined, cta,
+    }),
   });
 }
 
-/**
- * How this reader's Mondays are set up, as a checklist.
- *
- * The welcome used to explain the product to everybody the same way. What a
- * new subscriber actually needs to know is what *their* email will be: about
- * their blocks or the whole city, every topic or a few, Thursday picks or not.
- * Each row says what is set, and anything unset carries the one link that
- * fixes it, so nobody has to find a settings page to make the next one better.
- */
-function setupChecklist(summary: DigestSummary, origin: string, offerThursday: boolean): string {
-  const area = summary.areaName && summary.areaName !== 'your area' ? displayAreaName(summary.areaName) : '';
-  const link = (href: string, label: string) => ` <a href="${escapeHtml(origin)}${href}" style="color:${C.bow};font-weight:700;text-decoration:none;">${label}&nbsp;→</a>`;
-  const rows: Array<{ done: boolean; title: string; body: string }> = [
-    summary.needsLocation
-      ? { done: false, title: 'Your area', body: `Not set yet, so your Mondays cover all of Calgary.${link('/plans#area', 'Add your neighbourhood')}` }
-      : { done: true, title: area ? `Your area: ${escapeHtml(area)}` : 'Your area', body: summary.scope === 'home' ? 'Reports within a walk, 3 km and 10 km of home, closest first.' : summary.scope === 'community' ? `Reports named in ${escapeHtml(area || 'your community')}, newest first.` : 'Your area was quiet, so this first one widens to the city.' },
-    { done: true, title: 'Every Monday, 9 a.m.', body: 'Quiet weeks get sent too, because knowing nothing happened is useful.' },
-    { done: true, title: 'Every topic', body: `Crime, traffic, infrastructure and weather.${link('/map?settings=alerts', 'Narrow it')}` },
-    offerThursday
-      ? { done: false, title: 'Thursday picks', body: `Off. Weekend picks for what you’re into, near home first.${link('/plans?email=thursday#emails', 'Add them')}` }
-      : { done: true, title: 'Thursday picks', body: 'On. This email is your hello for both, so nothing extra comes Thursday. From next Monday, one email carries your week and your picks.' },
-  ];
-  const cells = rows.map((r) => `
-      <tr>
-        <td width="34" style="width:34px;vertical-align:top;padding:2px 0 14px;">
-          ${r.done
-            ? `<div style="width:24px;height:24px;border-radius:50%;background:${C.gold};text-align:center;font:800 13px/24px ${BODY};color:${C.buttonInk};">✓</div>`
-            : `<div style="width:20px;height:20px;border-radius:50%;border:2px solid ${C.bow};text-align:center;font:800 14px/20px ${BODY};color:${C.bow};">+</div>`}
-        </td>
-        <td style="vertical-align:top;padding:0 0 14px;">
-          <div class="cw-ink" style="font:700 14.5px/1.35 ${DISPLAY};color:${C.ink};">${r.title}</div>
-          <div class="cw-soft" style="font:400 12.5px/1.5 ${BODY};color:${C.soft};padding-top:3px;">${r.body}</div>
-        </td>
-      </tr>`).join('');
-  return `
-  <tr><td style="padding:26px 36px 0;">
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"
-           class="cw-card cw-setup" style="background:${C.card};border:1px solid ${C.line};border-radius:10px;">
-      <tr><td style="padding:18px 20px 6px;">
-        ${heading('How your Mondays are set up')}
-        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">${cells}</table>
-      </td></tr>
-    </table>
-  </td></tr>`;
-}
-
-/**
- * The first email, sent once.
- *
- * Same shell and same digest underneath, so nobody has to learn a second
- * format — but it opens with a note explaining who this is and what will
- * arrive, and closes by asking what people want from it. A digest arriving
- * cold from a half-remembered signup is indistinguishable from spam; this is
- * the message that makes the next twelve months of them welcome.
- */
-export function renderWelcomeHtml(options: {
-  summary: DigestSummary;
-  displayName?: string;
-  unsubscribeUrl: string;
-  branding: DigestBranding;
-  /** Not on the Thursday list: offer it once at the bottom. */
-  offerThursday?: boolean;
-}): string {
-  const { summary, unsubscribeUrl, branding } = options;
-  assertBrandingComplete(branding);
-  const { origin } = branding;
-  const name = firstName(options.displayName);
-
-  const note = WELCOME.paragraphs
-    .map((text, i) => p(escapeHtml(text), { top: i === 0 ? 13 : 14 }))
-    .join('');
-
-  return shell({
-    title: WELCOME.subject,
-    preheader: WELCOME.paragraphs[0],
-    inner: `
-    ${masthead(dateRange(summary), 'Welcome')}
-    ${cover({
-      tone: 'welcome',
-      eyebrow: `Your first Monday · ${editionNo(summary.weekKey)}`,
-      title: 'Welcome to the Monday brief',
-      sub: summary.needsLocation
-        ? 'One short email a week about what happened around Calgary.'
-        : `One short email a week about what happened around ${summary.areaName && summary.areaName !== 'your area' ? displayAreaName(summary.areaName) : 'home'}.`,
-    })}
-    <tr><td style="padding:26px 36px 0;">
-      ${salutation(name, summary.until)}
-      <!-- Why it arrived, in the first line rather than the small print.
-           Somebody who does not remember signing up reaches for the spam
-           button long before they reach the footer. -->
-      <div class="cw-soft" style="font:400 12.5px/1.5 ${BODY};color:${C.soft};padding-top:11px;">
-        ${escapeHtml(WELCOME.reason)}
-      </div>
-      ${note}
-    </td></tr>
-    ${setupChecklist(summary, origin, Boolean(options.offerThursday))}
-    ${processRow()}
-
-    <!-- The ask. Boxed so it reads as a question and not as another paragraph
-         somebody can skim past — it is the only thing in the message that
-         wants something back. -->
-    <tr><td style="padding:26px 36px 0;">
-      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"
-             class="cw-card" style="background:${C.card};border:1px solid ${C.line};
-                    border-left:3px solid ${C.bow};border-radius:3px;">
-        <tr><td style="padding:18px 20px;">
-          ${heading(WELCOME.askHeading)}
-          ${p(escapeHtml(WELCOME.ask), { top: 0, color: C.body, size: 14.5 })}
-        </td></tr>
-      </table>
-      ${p(escapeHtml(WELCOME.thanks), { top: 18 })}
-      ${p(`<span style="font:700 15.5px/1.5 ${DISPLAY};color:${C.ink};">— `
-        + `${escapeHtml(WELCOME.signOff)}</span><br>`
-        + `<span style="color:${C.soft};font-size:13px;">${escapeHtml(WELCOME.signOffRole)}</span>`,
-        { top: 10 })}
-    </td></tr>
-    ${emblem()}
-
-    <tr><td style="padding:32px 36px 0;">
-      <div style="height:1px;background:${C.edge};font-size:0;line-height:0;">&nbsp;</div>
-      ${p(escapeHtml(WELCOME.sampleIntro), { top: 20, color: C.soft, size: 13.5 })}
-    </td></tr>
-    ${mondayCover(summary, 'Sample')}
-    <tr><td style="padding:18px 36px 0;">
-      ${p(escapeHtml(leadParagraph(summary)), { top: 0 })}
-    </td></tr>
-    ${weekBand(summary)}
-    ${angleBlock(summary)}
-    ${topAreasBlock(summary)}
-    ${reportList(summary, origin)}
-    ${cta(origin, summary.quiet ? CTA_LABEL_QUIET : CTA_LABEL)}
-    ${options.offerThursday ? crossPromoHtml(origin, 'thursday') : ''}
-    ${skylineRule()}
-    ${footer(unsubscribeUrl, branding)}`,
-  });
-}
-
-// ── Plain text ──────────────────────────────────────────────────────────────
-
-export function renderDigestText(options: {
-  summary: DigestSummary;
-  displayName?: string;
-  unsubscribeUrl: string;
-  branding: DigestBranding;
-  contribution?: DigestContribution;
-  adminPreview?: boolean;
-  /** Not on the Thursday list: offer it once at the bottom. */
-  offerThursday?: boolean;
-  /** Topics the reader limited their Monday email to; empty = everything. */
-  categories?: readonly IncidentCategory[];
-}): string {
-  const { summary, unsubscribeUrl, branding } = options;
-  assertBrandingComplete(branding);
-  const name = firstName(options.displayName);
-  const delta = deltaSentence(summary);
-  const shownContribution = contributionAppliesToScope(options.contribution, summary.scope)
-    ? options.contribution
-    : undefined;
-
-  const lines: string[] = [
-    'CALGARY WATCH — WEEKLY BRIEF',
-    `${summary.weekKey}  ·  ${dateRange(summary)}`,
-    summary.areaName.toUpperCase(),
+function noteText(contribution: DigestContribution | undefined): string[] {
+  if (!contribution?.body.trim()) return [];
+  const copy = CONTRIBUTION_STYLE_COPY[contribution.style];
+  return [
+    copy.emailLabel,
+    contribution.headline.trim() || copy.label,
+    '',
+    paper.wrapText(digestBodyPlainText(contribution.body.trim())),
+    ...(contribution.byline?.trim() ? ['', contribution.byline.trim()] : []),
+    ...(contribution.ctaLabel?.trim() && contribution.ctaUrl?.trim() ? ['', paper.textLinkLine(contribution.ctaLabel.trim(), contribution.ctaUrl.trim())] : []),
     '',
   ];
+}
 
-  if (shownContribution?.body.trim()) {
-    const contribution = shownContribution;
-    lines.push(
-      CONTRIBUTION_STYLE_COPY[contribution.style].emailLabel.toUpperCase(),
-      contribution.headline.trim() || CONTRIBUTION_STYLE_COPY[contribution.style].label,
-      '',
-      wrap(digestBodyPlainText(contribution.body.trim())),
-      ...(contribution.byline?.trim() ? ['', contribution.byline.trim()] : []),
-      ...(contribution.ctaLabel?.trim() && contribution.ctaUrl?.trim()
-        ? ['', `${contribution.ctaLabel.trim()}: ${contribution.ctaUrl.trim()}`]
-        : []),
-      '',
-      '--------------------------------------------------------------',
-      '',
-    );
+// ── The Monday record: shared blocks ────────────────────────────────────────
+
+export interface DigestOptions {
+  summary: DigestSummary;
+  displayName?: string;
+  unsubscribeUrl: string;
+  branding: DigestBranding;
+  contribution?: DigestContribution;
+  /** The one-time "new year, new look" hello (newLook.ts); the sender sets it from the week key. */
+  newLook?: boolean;
+  /** Fetched once per run (paper/weather.ts); undefined or a failed fetch = no weather, the email as before. */
+  weather?: WeatherData | null;
+  adminPreview?: boolean;
+  /** Not on the Thursday list: offer it once. */
+  offerThursday?: boolean;
+  /** Topics the reader limited their Monday email to; empty = everything. */
+  categories?: readonly IncidentCategory[];
+  /** Reports per week for the three weeks before this one (oldest first), same ring. Omit when unknown. */
+  usual?: readonly number[];
+  /** `weeklyDigestOptInAt`: "Reading the Monday brief since August 2026". */
+  readerSince?: number | null;
+  /** The recipient address, shown masked in the footer ("Sent to v•••@…"). */
+  recipient?: string;
+}
+
+interface Facts {
+  days: DayCount[];
+  closest: ScoredIncident | null;
+  walkMin: number | null;
+}
+
+function factsFor(summary: DigestSummary): Facts {
+  const days = glanceDays(summary);
+  const closest = summary.scope === 'home'
+    ? summary.highlights.filter((i) => !i.contextOnly && measured(i) != null).sort((a, b) => measured(a)! - measured(b)!)[0] ?? null
+    : summary.scope === 'community' ? orderedHighlights(summary).find((i) => !i.contextOnly) ?? null : null;
+  const walkMin = closest && measured(closest) != null ? Math.max(1, Math.round(measured(closest)! / 80)) : null;
+  return { days, closest, walkMin };
+}
+
+function editionWord(summary: DigestSummary): string {
+  if (summary.scope === 'city') return 'Calgary edition';
+  const area = areaOf(summary);
+  return area ? `${area} edition` : 'Home edition';
+}
+
+function recordMasthead(summary: DigestSummary, o: { chip: string; issue?: string; ears?: { left?: paper.Ear; right?: paper.Ear }; register: 'safety' | 'both'; tabs?: paper.Tab[] }): string {
+  return paper.masthead({
+    register: o.register, date: longDate(summary.until), edition: editionWord(summary),
+    issue: o.issue, chip: o.chip, ears: o.ears, tabs: o.tabs,
+  });
+}
+
+function leftEar(summary: DigestSummary, facts: Facts): paper.Ear {
+  if (summary.quiet && summary.scope !== 'city') {
+    const run = quietRun(facts.days).length;
+    return { figure: String(run), label: run === 1 ? 'calm day' : 'calm days in a row' };
   }
+  const label = summary.scope === 'city' ? 'reports city-wide' : summary.scope === 'community' ? `reports in ${areaOf(summary) || 'your area'}` : 'reports near home this week';
+  return { figure: String(summary.total), label };
+}
 
-  lines.push(`${greeting(summary.until)}, ${name}.`, mondaySubline(summary), '');
-  const topics = categoriesNote((options.categories ?? []).map((c) => DIGEST_CATEGORY_LABEL[c]).filter(Boolean));
-  if (topics) lines.push(topics, '');
-  lines.push(...angleText(summary));
-
-  if (summary.quiet) {
-    lines.push(
-      'A quiet week.',
-      `Nothing was reported ${summary.ringLabel}. That is worth knowing too.`,
-    );
-    if (summary.highlights.length > 0) {
-      lines.push('', listHeading(summary).toUpperCase(), '');
-      for (const item of summary.highlights) {
-        const rail = (item.distanceM !== null
-          ? formatDigestDistance(item.distanceM)
-          : dayShort(item.incident.timestamp)).padEnd(9);
-        lines.push(`${rail}${item.incident.title}`, `${' '.repeat(9)}${itemSubtitle(item)}`, '');
-      }
-    }
+function glanceTiles(register: paper.Register, summary: DigestSummary, facts: Facts): paper.StatTile[] {
+  const tiles: paper.StatTile[] = [];
+  const where = summary.scope === 'city' ? 'reports across Calgary' : summary.scope === 'community' ? `reports in ${areaOf(summary) || 'your area'}` : 'reports near home';
+  if (summary.quiet && summary.scope !== 'city') {
+    tiles.push({ figure: String(quietRun(facts.days).length), label: `days with nothing ${summary.scope === 'community' ? `in ${areaOf(summary) || 'your area'}` : 'near home'}`, tone: 'navy' });
   } else {
-    lines.push(
-      `${summary.total} ${summary.total === 1 ? 'report' : 'reports'} ${summary.ringLabel}.`,
-    );
-    if (delta) lines.push(delta);
-    lines.push(
-      '',
-      summary.byCategory.map((c) => `${c.count} ${DIGEST_CATEGORY_LABEL[c.category].toLowerCase()}`).join('  ·  '),
-      '',
-      listHeading(summary).toUpperCase(),
-      '',
-    );
-    for (const item of summary.highlights) {
-      // The rail, kept as a left column so the text part scans the same way.
-      const rail = (item.distanceM !== null
-        ? formatDigestDistance(item.distanceM)
-        : dayShort(item.incident.timestamp)).padEnd(9);
-      lines.push(`${rail}${item.incident.title}`, `${' '.repeat(9)}${itemSubtitle(item)}`, '');
-    }
-    if (summary.total > summary.currentHighlightCount) {
-      lines.push(`${summary.total - summary.currentHighlightCount} more from this week on the map.`, '');
-    }
+    tiles.push({ figure: String(summary.total), label: where, tone: 'navy' });
   }
-
-  if (options.adminPreview) {
-    lines.push(
-      '',
-      `See it on the map: ${branding.origin}/map`,
-      '',
-      '--------------------------------------------------------------',
-      'Internal preview for CalgaryWatch administrators.',
-      'This test was not sent to subscribers.',
-      `Open the email planner: ${branding.origin}/admin`,
-    );
-    return lines.join('\n');
+  if (hasBaseline(summary)) tiles.push({ figure: signed(summary.delta), label: 'on last week', tone: 'card' });
+  const m = facts.closest ? measured(facts.closest) : null;
+  if (summary.scope === 'home' && m != null && !summary.quiet) {
+    const parts = paper.distanceParts(m).short.split(' ');
+    tiles.push({ figure: parts[0], unit: parts[1], label: 'to the closest one', tone: 'tint' });
+  } else if (summary.quiet && summary.scope === 'home') {
+    const ring = ringFigure(summary.ringLabel);
+    if (ring) tiles.push({ figure: ring.figure, unit: ring.unit, label: 'watched around home', tone: 'tint' });
+  } else if (!summary.quiet) {
+    const max = Math.max(0, ...facts.days.map((d) => d.count));
+    const busiest = facts.days.filter((d) => d.count === max);
+    if (max > 0 && busiest.length === 1) tiles.push({ figure: busiest[0].label, label: `the busiest day, with ${max}`, tone: 'tint' });
   }
+  return tiles.slice(0, register === 'events' ? 3 : 3);
+}
 
-  lines.push(
-    '',
-    `See it on the map: ${branding.origin}/map`,
-    '',
-    ...(options.offerThursday ? crossPromoText(branding.origin, 'thursday') : []),
-    '--------------------------------------------------------------',
-    'You are getting this because you turned on the Monday brief on',
-    'CalgaryWatch. It is built only from your saved area and public',
-    `reports on the map. Change what you get: ${branding.origin}/plans`,
-    '',
-    branding.senderName,
-    branding.mailingAddress,
-    branding.supportEmail,
-    '',
-    `Unsubscribe: ${unsubscribeUrl}`,
-    `Privacy: ${branding.origin}/privacy`,
-  );
-  return lines.join('\n');
+function usualBlock(summary: DigestSummary, usual: readonly number[] | undefined): string {
+  if (!usual || usual.length !== 3 || usual.some((n) => !Number.isFinite(n) || n < 0)) return '';
+  const low = Math.min(...usual);
+  const high = Math.max(...usual);
+  const city = summary.scope === 'city';
+  return usualRange({
+    title: `${city ? 'Calgary’s usual' : 'Your usual'}: ${low === high ? low : `${low} to ${high}`} a week`,
+    sentence: usualSentence(summary.total, low, high, city),
+    weeks: [
+      { label: '3 wks ago', count: usual[0] },
+      { label: '2 wks ago', count: usual[1] },
+      { label: 'Last week', count: usual[2] },
+      { label: 'This week', count: summary.total, current: true },
+    ],
+    low, high,
+  });
+}
+
+function conditionsBlock(summary: DigestSummary, facts: Facts, usual?: readonly number[]): string {
+  if (!facts.days.length) return '';
+  const levels = heatLevels(facts.days);
+  const where = summary.scope === 'city' ? 'across Calgary' : summary.scope === 'community' ? `in ${areaOf(summary) || 'your area'}` : 'near home';
+  const chipLabel = quietRunLabel(facts.days);
+  return paper.conditionsCard({
+    label: `Conditions ${where} · past ${facts.days.length} days, not a forecast`,
+    word: conditionsWord(summary, facts.days),
+    sentence: conditionsSentence(summary, facts.days),
+    days: facts.days.map((d, i) => ({ label: d.label, count: d.count, level: levels[i] })),
+  }).replace(/<\/td><\/tr><\/table>$/, `${chipLabel ? quietRunChip(chipLabel) : ''}${usual ? usualBlock(summary, usual) : ''}</td></tr></table>`);
+}
+
+function glanceSection(register: paper.Register, summary: DigestSummary, facts: Facts, o: { title?: string; meta?: string; usual?: readonly number[]; id?: string; extra?: string; noTiles?: boolean }): string {
+  const within = summary.scope === 'city' ? 'reports across the city' : summary.ringLabel.replace(/^within /, 'within ') + (summary.scope === 'home' ? ' of home' : '');
+  const inner = paper.sectionHead({ register, title: o.title ?? (summary.scope === 'city' ? 'Calgary’s week at a glance' : 'The week at a glance'), meta: o.meta ?? `${rangeLabel(facts.days)} · ${within}` })
+    + paper.spacer(18)
+    // The city front page already prints these figures; do not set them twice.
+    + (o.noTiles ? '' : paper.statTiles(register, glanceTiles(register, summary, facts)) + paper.spacer(14))
+    + conditionsBlock(summary, facts, o.usual)
+    + (o.extra ?? '');
+  return paper.sectionRow({ register, id: o.id ?? 'glance', inner });
 }
 
 /**
- * The welcome, as plain text.
- *
- * Kept in step with the HTML by construction: both read the same strings from
- * copy.ts, so a wording change lands in both parts or neither. A message whose
- * text alternative says something different from its HTML is worse than one
- * with no alternative at all.
+ * The report rows in the order the section says they are in: this week's
+ * first (home: nearest first, unmeasured last; community: newest first; city:
+ * highlight order), then older context rows (shown so a quiet week still has
+ * something to read), never mixed in. The HTML and the plain text both use
+ * this, so they list the same reports in the same order (QA round 2).
  */
-export function renderWelcomeText(options: {
-  summary: DigestSummary;
-  displayName?: string;
-  unsubscribeUrl: string;
-  branding: DigestBranding;
-  /** Not on the Thursday list: offer it once at the bottom. */
-  offerThursday?: boolean;
-}): string {
-  const { summary, unsubscribeUrl, branding } = options;
-  assertBrandingComplete(branding);
-  const name = firstName(options.displayName);
+function orderedHighlights(summary: DigestSummary): ScoredIncident[] {
+  const now = summary.highlights.filter((i) => !i.contextOnly);
+  if (summary.scope === 'home') {
+    now.sort((a, b) => (measured(a) ?? Infinity) - (measured(b) ?? Infinity));
+  } else if (summary.scope === 'community') {
+    now.sort((a, b) => b.incident.timestamp - a.incident.timestamp);
+  }
+  return [...now, ...summary.highlights.filter((i) => i.contextOnly)];
+}
 
-  const lines: string[] = [
-    'CALGARY WATCH',
-    dateRange(summary),
-    '',
-    `${greeting(summary.until)}, ${name}.`,
-    '',
-    ...WELCOME.paragraphs.flatMap((text) => [wrap(text), '']),
-    WELCOME.askHeading.toUpperCase(),
-    wrap(WELCOME.ask),
-    '',
-    WELCOME.thanks,
-    '',
-    `— ${WELCOME.signOff}`,
-    WELCOME.signOffRole,
-    '',
-    '--------------------------------------------------------------',
-    '',
-    WELCOME.sampleIntro,
-    '',
-    wrap(leadParagraph(summary)),
+/** "3 more came in this week": this week's reports the rows do not show. */
+function moreThanShown(summary: DigestSummary, shown: readonly ScoredIncident[]): number {
+  return Math.max(0, summary.total - shown.filter((i) => !i.contextOnly).length);
+}
+
+function reportsSection(register: paper.Register, summary: DigestSummary, facts: Facts, origin: string, o: { max: number; id?: string; half?: 'front' | 'back'; title?: string }): string {
+  const current = orderedHighlights(summary);
+  if (!current.length) return '';
+  const area = areaOf(summary);
+  const range = rangeLabel(facts.days).replace(/^(\w+), /, '').replace(/ to \w+, /, ' to ');
+  let head: string;
+  let meta: string;
+  if (summary.scope === 'home') {
+    head = o.title ?? 'Closest to home';
+    meta = `${spellCap(summary.total)} ${summary.total === 1 ? 'report' : 'reports'} came in ${summary.ringLabel} of home, ${range}. Nearest first.`;
+  } else if (summary.scope === 'community') {
+    head = o.title ?? `In ${area || 'your community'}`;
+    // ringLabel is "in Beltline": no "came in in Beltline" (QA round 2).
+    meta = `${spellCap(summary.total)} ${summary.total === 1 ? 'report' : 'reports'} ${/^in /.test(summary.ringLabel) ? summary.ringLabel : `came in ${summary.ringLabel}`}, ${range}. Newest first.`;
+  } else {
+    head = o.title ?? (summary.widenedToCity ? 'Elsewhere in Calgary' : 'Across Calgary');
+    meta = `${summary.total} ${summary.total === 1 ? 'report' : 'reports'} came in across the city, ${range}.`;
+  }
+  if (summary.contextHighlightCount > 0 && summary.total === 0) meta = 'Nothing came in this week. These are the most recent nearby reports worth knowing.';
+  let blocks = '';
+  let rows = current.slice(0, o.max);
+  const shownRows = rows;
+  const featured = facts.closest && rows.includes(facts.closest) ? facts.closest : null;
+  if (featured) {
+    const m = measured(featured);
+    blocks += paper.closestCard({
+      category: featured.incident.category as paper.CategoryKey,
+      categoryLabel: categoryWord(featured),
+      title: featured.incident.title,
+      href: mapHref(origin, featured),
+      ...(summary.scope === 'home' && m != null ? { metres: m, walk: `About a ${Math.max(1, Math.round(m / 80))}-minute walk.` } : { community: area || undefined }),
+      source: reportMeta(featured),
+    }) + paper.spacer(16);
+    rows = rows.filter((r) => r !== featured);
+  }
+  if (summary.scope === 'city' && summary.topAreas.length) {
+    const shown = summary.topAreas.reduce((n, a) => n + a.count, 0);
+    blocks += areaBars(summary.topAreas, {
+      title: 'Where reports came in',
+      intro: 'Busiest communities this week, by count.',
+      foot: summary.total > shown ? `${summary.total - shown} more came in elsewhere in the city.` : undefined,
+    }) + paper.spacer(16);
+  }
+  if (rows.length) blocks += paper.reportList(rows.map((r) => reportRowOptions(r, origin, summary)));
+  const centroidShown = summary.scope === 'home' && [featured, ...rows].some((r) => r && isCentroid(r));
+  if (centroidShown) blocks += para('City 311 reports are logged to the community centre, so we say “in your community” instead of a distance.', { muted: true, top: 14 });
+  const more = moreThanShown(summary, shownRows);
+  const moreLine = more > 0
+    ? para(paper.raw(`${escapeHtml(`${more} more came in this week.`)} ${paper.textLink('See them all on the map', `${origin}/map`)}`), { muted: true, top: 14 })
+    : '';
+  return paper.sectionRow({
+    register, half: o.half, top: 44, id: o.id,
+    inner: paper.sectionHead({ register, title: head, meta, half: o.half }) + paper.spacer(16) + blocks + moreLine,
+  });
+}
+
+function worthKnowingSection(register: paper.Register, summary: DigestSummary, facts: Facts): string {
+  const angles = digestAngles(summary, 3).filter((a) => !(a.id === 'closest' && facts.closest));
+  const lead = angles[0];
+  if (!lead) return '';
+  const tiles = lead.visual?.kind === 'segments'
+    ? lead.visual.parts.slice(0, 4).map((p) => ({ figure: String(p.count), label: p.label, lit: p.count > 0 && (p.tone === 'gold' || p.tone === 'coral') }))
+    : undefined;
+  return paper.sectionRow({ register, top: 28, inner: worthKnowing({ headline: lead.headline, body: lead.body, tiles }) });
+}
+
+function topicsLabel(categories?: readonly IncidentCategory[]): string {
+  const labels = (categories ?? []).map((c) => DIGEST_CATEGORY_LABEL[c]).filter(Boolean);
+  if (!labels.length) return 'All categories';
+  const list = labels.map((l, i) => (i ? l.toLowerCase() : l));
+  return list.length === 1 ? `${list[0]} only` : `${list.slice(0, -1).join(', ')} and ${list[list.length - 1]}`;
+}
+
+function mondayChips(summary: DigestSummary, origin: string, categories?: readonly IncidentCategory[]): CornerChip[] {
+  const area = areaOf(summary);
+  const chips: CornerChip[] = [];
+  if (summary.scope === 'city') chips.push({ label: 'Add your neighbourhood', href: `${origin}/plans#area`, tone: 'navy' });
+  else chips.push({ label: summary.scope === 'home' ? `Home: ${area || 'saved'}` : `Area: ${area}`, href: `${origin}/plans#area`, tone: 'navy', ariaLabel: `${summary.scope === 'home' ? `Home: ${area || 'saved'}` : `Area: ${area}`}, change your area` });
+  if (summary.scope === 'home') {
+    const ring = summary.ringLabel.replace(/^within/, 'Within');
+    chips.push({ label: ring, href: `${origin}/map?settings=alerts`, tone: 'white' });
+  }
+  chips.push({ label: topicsLabel(categories), href: `${origin}/map?settings=alerts`, tone: 'white', ariaLabel: `${topicsLabel(categories)}, change topics` });
+  return chips;
+}
+
+function mondayCorner(register: paper.Register, summary: DigestSummary, o: DigestOptions, extraGroups: { title: string; sub?: string; chips: CornerChip[] }[] = [], facts: string[] = []): string {
+  const { origin } = o.branding;
+  const area = areaOf(summary);
+  const lines = summary.scope === 'city' ? ['Calgary edition', 'Calgary, Alberta']
+    : summary.scope === 'home' ? [area ? `At home in ${area}` : 'At home', 'Calgary, Alberta'] : [`In ${area}`, 'Calgary, Alberta'];
+  const since = o.readerSince && o.readerSince > 1_000_000_000_000 ? [`Reading the Monday brief since ${monthYear(o.readerSince)}.`] : [];
+  return cornerCard({
+    register, name: firstName(o.displayName), lines,
+    facts: [...since, ...facts],
+    groups: [{ title: register === 'both' ? 'Monday brief' : 'What this brief is built from', sub: register === 'both' ? 'Safety near home, every Monday.' : 'Tap any one to change it.', chips: mondayChips(summary, origin, o.categories) }, ...extraGroups],
+    link: { label: 'See all your settings', href: `${origin}/plans` },
+    note: 'We never print your street address. Only you can see it, in your settings.',
+  });
+}
+
+function thursdayOffer(register: paper.Register, summary: DigestSummary, origin: string): string {
+  const area = areaOf(summary);
+  const thu = nextWeekday(summary.until, 'Thu');
+  return paper.sectionRow({
+    register, top: 44,
+    inner: paper.sectionHead({ register, title: 'The weekend section', meta: 'We also write a Thursday edition for the weekend ahead.' }) + paper.spacer(16)
+      + paper.ticketRow({
+        register, tone: 'navy', stub: { top: 'Thu', big: fmt(thu, { day: 'numeric' }), bottom: '8 am' },
+        title: 'The weekend section, every Thursday',
+        body: `Picks ${area ? `near ${area}` : 'across Calgary'} for the days ahead: live music, markets, free things, and one we’d go to ourselves.`,
+        meta: 'One email a week · stop any time',
+        action: { label: 'Add Thursdays', href: `${origin}/plans?email=thursday#emails`, ariaLabel: 'Add Thursdays: turn on Thursday picks' },
+      }),
+  });
+}
+
+function mondaySlip(summary: DigestSummary, o: { origin: string; unsubscribeUrl: string; thursdayOn: boolean; since?: number | null; folded?: boolean }): { since?: string; rows: paper.SlipRow[] } {
+  const area = areaOf(summary);
+  const desc = summary.scope === 'city' ? 'Mondays · all of Calgary, until you add your area'
+    : summary.scope === 'home' ? `Mondays · ${area ? `${area}, ` : ''}${summary.ringLabel} of home` : `Mondays · ${area}`;
+  return {
+    since: o.since && o.since > 1_000_000_000_000 ? `Reader since ${monthYear(o.since)}` : undefined,
+    rows: [
+      { name: 'The Monday brief', on: true, desc, links: [{ label: summary.scope === 'city' ? 'Add your area' : 'Change', href: `${o.origin}/plans#emails`, ariaLabel: `${summary.scope === 'city' ? 'Add your area' : 'Change'} for the Monday brief` }, { label: 'Stop', href: o.unsubscribeUrl, ariaLabel: 'Stop the Monday brief' }] },
+      o.thursdayOn
+        ? { name: 'Thursday picks', on: true, desc: o.folded ? 'Folded into your Monday email from next week' : 'Thursdays · picks for what you like, near home first', links: [{ label: 'Change', href: `${o.origin}/plans#emails`, ariaLabel: 'Change Thursday picks' }] }
+        : { name: 'Thursday picks', on: false, desc: 'Weekend plans picked for what you like, near home first.', links: [{ label: 'Turn on', href: `${o.origin}/plans?email=thursday#emails`, yellow: true, ariaLabel: 'Turn on Thursday picks' }] },
+    ],
+  };
+}
+
+const MONDAY_WHY = "You're getting the Monday brief because you turned it on at calgarywatch.ca. It's built from your saved area and public reports on the map, nothing else.";
+const MONDAY_WHY_CITY = "You're getting the Monday brief because you turned it on at calgarywatch.ca. It covers all of Calgary because there's no saved area on your account yet.";
+const ADMIN_WHY = 'Internal preview for CalgaryWatch administrators. This test was generated from the email planner and was not sent to subscribers.';
+
+function mondayFooter(register: paper.Register, summary: DigestSummary, o: DigestOptions): string {
+  const { origin } = o.branding;
+  if (o.adminPreview) {
+    return paper.footer({ register, branding: o.branding, why: ADMIN_WHY, links: [{ label: 'Open the email planner', href: `${origin}/admin`, yellow: true }] });
+  }
+  return paper.footer({
+    register, branding: o.branding,
+    why: summary.needsLocation ? MONDAY_WHY_CITY : MONDAY_WHY,
+    links: paper.footerLinks({ origin, unsubscribeUrl: o.unsubscribeUrl }),
+    recipient: maybeMask(o.recipient),
+    slip: mondaySlip(summary, { origin, unsubscribeUrl: o.unsubscribeUrl, thursdayOn: !o.offerThursday, since: o.readerSince }),
+  });
+}
+
+function bylineFor(summary: DigestSummary): { line1: string; line2: string } {
+  const sources = sourcesLine(summary.items);
+  const read = summary.quiet ? '1 min read' : '2 min read';
+  return {
+    line1: 'By your neighbours at CalgaryWatch',
+    line2: summary.quiet ? `${read} · Checked against Calgary Police, 311 and 511 Alberta` : `${read}${sources ? ` · From ${sources}` : ''}`,
+  };
+}
+
+function cityNotice(register: paper.Register, origin: string): string {
+  return paper.sectionRow({
+    register, top: 36,
+    inner: paper.noticeCard({
+      status: 'action', stamp: 'Calgary edition', level: 2,
+      title: 'Add your neighbourhood and next Monday is yours.',
+      body: locationPrompt({ needsLocation: true } as DigestSummary) ?? undefined,
+      pairs: [['You get now', 'Calgary, by community'], ['With an area', 'Your neighbourhood first, with distances from home']],
+      cta: { label: 'Add your neighbourhood', href: `${origin}/plans#area` },
+      smallPrint: ['Just the community name is enough. We never print your address.'],
+    }),
+  });
+}
+
+// ── Weather (paper/weather.ts, fetched once per run by the sender) ──────────
+
+/** A weather text block as lines; nothing at all when there is no weather. */
+function weatherTextLines(block: string): string[] {
+  return block ? block.split('\n') : [];
+}
+
+const WEEKEND_WEATHER_SOURCE = `Weather for Calgary, in °C. Lows are overnight. ${FORECAST_CREDIT} ${LICENCE_CREDIT}`;
+
+/** What the weather rules need to know about a pick. All-day listings have no start time: no line. */
+function pickFacts(i: PickItem): PickFacts | null {
+  if (isAllDay(i)) return null;
+  const start = Date.parse(i.start);
+  return Number.isFinite(start) ? { start, tags: i.tags, outdoorMarket: i.kind === 'market' ? i.outdoorMarket === true : undefined } : null;
+}
+
+/** The per-pick weather line (Thursday tickets), '' when the rules say nothing. */
+function pickWeather(weather: WeatherData | null | undefined, i: PickItem, o: { style?: 'pill' | 'line'; dress?: boolean; muted?: boolean } = {}): string {
+  const facts = weather?.forecast ? pickFacts(i) : null;
+  return facts ? renderWeather('events', weather, { slot: 'pick', pick: facts, style: o.style ?? 'line', dress: o.dress, muted: o.muted }) : '';
+}
+
+/** Plain-text twin of pickWeather, indented under the listing. */
+function pickWeatherText(weather: WeatherData | null | undefined, i: PickItem, o: { style?: 'pill' | 'line'; dress?: boolean } = {}): string[] {
+  const facts = weather?.forecast ? pickFacts(i) : null;
+  const line = facts ? renderWeatherText('events', weather, { slot: 'pick', pick: facts, style: o.style ?? 'line', dress: o.dress }) : '';
+  return line ? [paper.wrapText(`Weather: ${line.replace(/\s+/g, ' ').trim()}`, 70, '  ')] : [];
+}
+
+/** The Thursday planner with each day's forecast in its head, plus the source line. */
+function plannerWithWeather(plannerHtml: string, weather: WeatherData | null | undefined, at: number): string {
+  const withWx = injectPlannerWeather(plannerHtml, weather, plannerDates(weather, at));
+  return withWx === plannerHtml ? plannerHtml : withWx + para(WEEKEND_WEATHER_SOURCE, { muted: true, top: 10 });
+}
+
+/** Thursday plain text: the weekend days the planner shows, one line each. */
+function weekendWeatherText(weather: WeatherData | null | undefined, at: number, planner: boolean): string[] {
+  if (!planner || !weather?.forecast) return [];
+  const rows = forecastWeekend(weather.forecast, at)
+    .map((d) => ({ d, line: renderWeatherText('events', weather, { slot: 'planner-day', date: d.date }) }))
+    .filter((r) => r.line)
+    .map((r) => paper.wrapText(`${WEEKDAY_LONG[r.d.weekday]}: ${r.line}`));
+  return rows.length ? [paper.textHeading('Weekend Weather in Calgary'), ...rows, paper.wrapText(WEEKEND_WEATHER_SOURCE.replace('°C', 'degrees Celsius'))] : [];
+}
+
+// ── Monday brief ────────────────────────────────────────────────────────────
+
+export function renderDigestHtml(options: DigestOptions): string {
+  const { summary, branding } = options;
+  assertBrandingComplete(branding);
+  const { origin } = branding;
+  const register = paper.registerFor('digest');
+  const facts = factsFor(summary);
+  const contribution = contributionAppliesToScope(options.contribution, summary.scope) ? options.contribution : undefined;
+  const name = firstName(options.displayName);
+  const hl = mondayHeadline(summary, facts.days);
+  const deck = mondayDeck(summary, { closestWalkMin: summary.scope === 'home' ? facts.walkMin : null });
+  const city = summary.scope === 'city';
+  const caption = skyCaption(summary.until);
+  const coverKey = paper.coverFor('digest', { month: calMonth(summary.until), quiet: summary.quiet && !city, cityEdition: city })!;
+
+  const top = city
+    ? [
+      paper.frontPage({
+        headline: hl.text, highlight: hl.highlight,
+        facts: glanceTiles(register, summary, facts).slice(0, 3).map((tile) => ({ figure: tile.unit ? `${tile.figure} ${tile.unit}` : tile.figure, label: tile.label })),
+      }),
+      paper.headline({ register, salutation: salutation(summary.until, name), deck, byline: bylineFor(summary) }),
+    ]
+    : [paper.headline({ register, salutation: salutation(summary.until, name), text: hl.text, highlight: hl.highlight, deck, byline: bylineFor(summary) })];
+
+  const body = [
+    recordMasthead(summary, { register: 'safety', chip: 'The Monday brief', issue: issueNo(summary.weekKey), ears: { left: leftEar(summary, facts), right: { figure: 'Free', label: 'one email a week' } } }),
+    options.newLook ? newLookRow(register) : '',
+    noteRow(register, contribution),
+    ...top,
+    paper.cover({ register: 'safety', cover: coverKey, caption }),
+    glanceSection(register, summary, facts, { usual: options.usual, noTiles: city }),
+    renderWeather('safety', options.weather, { slot: 'week', now: summary.until, quiet: summary.quiet }),
+    reportsSection(register, summary, facts, origin, { max: 5 }),
+    summary.quiet ? '' : worthKnowingSection(register, summary, facts),
+    summary.needsLocation ? cityNotice(register, origin) : '',
+    paper.sectionRow({ register, top: 44, inner: paper.sectionHead({ register, title: summary.scope === 'city' ? 'Make it yours' : 'Yours this week', meta: summary.scope === 'city' ? 'This week you got the Calgary edition, because we don’t know your part of town yet.' : 'Kept for you from your own settings.' }) + paper.spacer(16) + mondayCorner(register, summary, options) }),
+    options.offerThursday ? thursdayOffer(register, summary, origin) : '',
+    paper.ctaRow({ register, label: 'See your week on the map', href: `${origin}/map`, tone: 'record', top: 44, aside: paper.raw(`Something happened on your block? ${paper.textLink('Add a report', `${origin}/map`)}`) }),
+    paper.signoff({ register, head: summary.quiet ? 'A quiet week. See you next Monday.' : 'See you next Monday.', body: `Next edition Monday, ${monthDay(nextWeekday(summary.until, 'Mon'))}. Hit reply, a real person reads it.` }),
+    mondayFooter(register, summary, options),
   ];
 
-  if (!summary.quiet || summary.highlights.length > 0) {
-    lines.push(
-      '',
-      summary.byCategory
-        .map((c) => `${c.count} ${DIGEST_CATEGORY_LABEL[c.category].toLowerCase()}`)
-        .join('  ·  '),
-      '',
-      listHeading(summary).toUpperCase(),
-      '',
-    );
-    for (const item of summary.highlights) {
-      const rail = (item.distanceM !== null
-        ? formatDigestDistance(item.distanceM)
-        : dayShort(item.incident.timestamp)).padEnd(9);
-      lines.push(`${rail}${item.incident.title}`, `${' '.repeat(9)}${itemSubtitle(item)}`, '');
-    }
-    if (summary.total > summary.currentHighlightCount) {
-      lines.push(`${summary.total - summary.currentHighlightCount} more from this week are on the map.`, '');
-    }
+  return withWeatherCss(paper.paperDocument({
+    title: digestSubject(summary),
+    preheader: contribution?.preheader?.trim() || `${hl.text} ${deck}`.slice(0, 140),
+    register, body, fontsOrigin: origin,
+  }));
+}
+
+// ── Plain text (A11Y.md spec) ───────────────────────────────────────────────
+
+function reportText(item: ScoredIncident, summary: DigestSummary, origin: string): string[] {
+  const m = summary.scope === 'home' ? measured(item) : null;
+  const where = m != null ? `${paper.distanceWords(m)} from home` : summary.scope === 'home' ? 'in your community' : item.incident.neighborhood ? `in ${displayAreaName(item.incident.neighborhood)}` : '';
+  const meta = reportMeta(item).replace(/ · /g, ', ');
+  return [
+    paper.textItem(`${item.incident.title}. ${categoryWord(item)}${where ? `, ${where}` : ''}. ${meta}.`),
+    paper.textLinkLine('Map', mapHref(origin, item), '  '),
+  ];
+}
+
+function glanceText(summary: DigestSummary, facts: Facts, usual?: readonly number[]): string[] {
+  const lines: string[] = [];
+  const where = summary.scope === 'city' ? 'across Calgary' : summary.scope === 'community' ? `in ${areaOf(summary) || 'your area'}` : 'near home';
+  lines.push(paper.textItem(`${summary.total} ${summary.total === 1 ? 'report' : 'reports'} ${where}, ${rangeLabel(facts.days)}.`));
+  if (hasBaseline(summary)) lines.push(paper.textItem(summary.delta === 0 ? 'The same as last week.' : `${Math.abs(summary.delta)} ${summary.delta > 0 ? 'more' : 'fewer'} than last week.`));
+  const m = facts.closest ? measured(facts.closest) : null;
+  if (summary.scope === 'home' && m != null) lines.push(paper.textItem(`The closest was ${paper.distanceWords(m)} from home.`));
+  if (facts.days.length) {
+    lines.push(paper.textItem(`Conditions: ${conditionsWord(summary, facts.days)}. ${conditionsSentence(summary, facts.days)}`));
+    lines.push(paper.textItem(`By day: ${facts.days.map((d) => `${d.label} ${d.count}`).join(', ')}.`));
   }
-
-  lines.push(
-    '',
-    `${CTA_LABEL}: ${branding.origin}/map`,
-    '',
-    ...(options.offerThursday ? crossPromoText(branding.origin, 'thursday') : []),
-    '--------------------------------------------------------------',
-    "You're getting this because you turned on the Monday brief on",
-    `CalgaryWatch. Change what you get: ${branding.origin}/plans`,
-    '',
-    branding.senderName,
-    branding.mailingAddress,
-    branding.supportEmail,
-    '',
-    `Unsubscribe: ${unsubscribeUrl}`,
-    `Privacy: ${branding.origin}/privacy`,
-  );
-  return lines.join('\n');
-}
-
-/** Hard-wraps a paragraph at 62 columns, the width the text part is set to. */
-function wrap(text: string, width = 62): string {
-  const out: string[] = [];
-  let line = '';
-  for (const word of text.split(/\s+/)) {
-    if (line && (line + ' ' + word).length > width) { out.push(line); line = word; }
-    else line = line ? `${line} ${word}` : word;
+  if (usual && usual.length === 3 && usual.every((n) => Number.isFinite(n) && n >= 0)) {
+    const low = Math.min(...usual);
+    const high = Math.max(...usual);
+    lines.push(paper.textItem(`${summary.scope === 'city' ? 'Calgary’s usual' : 'Your usual'}: ${low} to ${high} a week. ${usualSentence(summary.total, low, high, summary.scope === 'city')}`));
   }
-  if (line) out.push(line);
-  return out.join('\n');
+  return lines;
 }
 
-// ── Thursday events email ───────────────────────────────────────────────────
-//
-// The same letter as the Monday digest: same masthead, same navy page, same
-// CASL footer. Only the middle differs, and the footer says which list this is
-// so nobody confuses the two when deciding what to keep.
-
-const EVENTS_REASON = "You're getting this because you asked for Thursday event picks on your "
-  + 'CalgaryWatch plans page. They are chosen from your interests and saved area, nothing else. '
-  + 'The Monday neighbourhood email is a separate list.';
-
-function eventRow(item: PickItem, origin: string): string {
-  const sub = [item.venue || item.neighbourhood, pickDistance(item.distanceM), item.free ? 'Free' : null]
-    .filter(Boolean).join(' · ');
-  const tags = item.matched.filter((m) => m !== 'free').slice(0, 3).map((m) => interestLabel(m)).join(' · ');
-  return `
-  <tr><td style="padding-bottom:9px;">
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"
-           class="cw-card cw-stack" style="background:${C.card};border:1px solid ${C.line};border-radius:3px;">
-      <tr>
-        <td width="3" class="cw-edge" style="width:3px;background:${C.gold};font-size:0;line-height:0;">&nbsp;</td>
-        <td width="96" class="cw-rail" style="width:96px;background:${C.rail};border-right:1px solid ${C.line};
-                   padding:14px 8px;text-align:center;vertical-align:middle;">
-          <span class="cw-ink" style="font:700 11px/1.35 ${MONO};color:${C.ink};">
-            ${pickWhen(item.start).split(' · ').map(escapeHtml).join('<br>')}
-          </span>
-        </td>
-        <td style="padding:13px 16px;">
-          <a href="${escapeHtml(origin)}${escapeHtml(item.path)}"
-             style="font:700 15px/1.42 ${DISPLAY};color:${C.ink};text-decoration:none;">
-            ${escapeHtml(item.title)}
-          </a>
-          ${sub ? `<div class="cw-soft" style="font:400 12px/1.45 ${BODY};color:${C.soft};padding-top:6px;">${escapeHtml(sub)}</div>` : ''}
-          ${tags ? `<div style="font:700 10.5px/1.4 ${BODY};color:${C.bow};letter-spacing:.6px;text-transform:uppercase;padding-top:6px;">${escapeHtml(tags)}</div>` : ''}
-          ${item.lineup?.summary ? `<div class="cw-body" style="font:400 12.5px/1.45 ${BODY};color:${C.body};padding-top:6px;">${escapeHtml(item.lineup.summary)}</div>` : ''}
-          ${item.lineup?.note ? `<div style="font:italic 400 12.5px/1.45 ${BODY};color:${C.bow};padding-top:4px;">“${escapeHtml(item.lineup.note.slice(0, 180))}”</div>` : ''}
-        </td>
-      </tr>
-    </table>
-  </td></tr>`;
+function reportsText(summary: DigestSummary, facts: Facts, origin: string, max: number, title?: string): string[] {
+  if (!summary.highlights.length) return [];
+  const head = title ?? (summary.scope === 'home' ? 'Closest to Home' : summary.scope === 'community' ? `In ${areaOf(summary) || 'Your Community'}` : summary.widenedToCity ? 'Elsewhere in Calgary' : 'Across Calgary');
+  const lines = [paper.textHeading(head)];
+  if (summary.scope === 'city' && summary.topAreas.length) {
+    lines.push(paper.wrapText(`Where reports came in: ${summary.topAreas.map((a) => `${a.name} ${a.count}`).join(', ')}.`));
+  }
+  const rows = orderedHighlights(summary).slice(0, max);
+  for (const row of rows) lines.push(...reportText(row, summary, origin));
+  const more = moreThanShown(summary, rows);
+  if (more > 0) lines.push('', `${more} more came in this week.`, paper.textLinkLine('See them all on the map', `${origin}/map`));
+  return lines;
 }
 
-function eventSection(title: string, items: PickItem[], origin: string): string {
-  if (!items.length) return '';
-  return `
-  <tr><td style="padding:30px 36px 0;">
-    ${heading(title)}
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
-      ${items.map((i) => eventRow(i, origin)).join('')}
-    </table>
-  </td></tr>`;
+function footerText(o: { why: string; links: paper.FooterLink[]; branding: DigestBranding }): string[] {
+  return [paper.textFooter({ why: o.why, links: o.links, branding: o.branding })];
 }
 
-function plansButton(origin: string, reminderDay = 'Thursday'): string {
-  return `
-  <tr><td style="padding:24px 36px 0;">
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0">
-      <tr><td style="background:${C.button};border-radius:3px;">
-        <a href="${escapeHtml(origin)}/plans"
-           style="display:inline-block;padding:14px 26px;font:700 14px/1 ${BODY};color:${C.buttonInk};text-decoration:none;">
-          See all your plans&nbsp;→
-        </a>
-      </td></tr>
-    </table>
-    <div class="cw-soft" style="font:400 12.5px/1.5 ${BODY};color:${C.soft};padding-top:13px;">
-      Tap “I’m going” on any event to get a reminder here next ${reminderDay}.
-      <a href="${escapeHtml(origin)}/plans" style="color:${C.bow};text-decoration:none;font-weight:700;">Change your interests&nbsp;→</a>
-    </div>
-  </td></tr>`;
+export function renderDigestText(options: DigestOptions): string {
+  const { summary, branding } = options;
+  assertBrandingComplete(branding);
+  const { origin } = branding;
+  const facts = factsFor(summary);
+  const contribution = contributionAppliesToScope(options.contribution, summary.scope) ? options.contribution : undefined;
+  const hl = mondayHeadline(summary, facts.days);
+  const lines: string[] = [
+    paper.textMasthead(['The Monday brief', longDate(summary.until), editionWord(summary)]),
+    '',
+    ...(options.newLook ? newLookText() : []),
+    ...noteText(contribution),
+    salutation(summary.until, firstName(options.displayName)),
+    '',
+    hl.text,
+    paper.wrapText(mondayDeck(summary, { closestWalkMin: summary.scope === 'home' ? facts.walkMin : null })),
+    paper.textHeading('The Week at a Glance'),
+    ...glanceText(summary, facts, options.usual),
+    ...weatherTextLines(renderWeatherText('safety', options.weather, { slot: 'week', now: summary.until, quiet: summary.quiet })),
+    ...reportsText(summary, facts, origin, 5),
+  ];
+  const angle = summary.quiet ? undefined : digestAngles(summary, 3).filter((a) => !(a.id === 'closest' && facts.closest))[0];
+  if (angle) lines.push(paper.textHeading('Worth Knowing'), angle.headline, paper.wrapText(angle.body));
+  if (summary.needsLocation) lines.push(paper.textHeading('Add Your Neighbourhood'), paper.wrapText(locationPrompt(summary) ?? ''), paper.textLinkLine('Add your neighbourhood', `${origin}/plans#area`));
+  lines.push(paper.textHeading('Your Settings'), paper.wrapText(`Built from: ${mondayChips(summary, origin, options.categories).map((c) => c.label).join(', ')}.`), paper.textLinkLine('See all your settings', `${origin}/plans`));
+  if (options.offerThursday) {
+    lines.push(paper.textHeading('The Weekend Section'), paper.wrapText('We also write a Thursday edition for the weekend ahead: live music, markets, free things, and one we’d go to ourselves.'), paper.textLinkLine('Add Thursdays', `${origin}/plans?email=thursday#emails`));
+  }
+  lines.push('', paper.textLinkLine('See your week on the map', `${origin}/map`), paper.textLinkLine('Something happened on your block? Add a report', `${origin}/map`));
+  lines.push('', summary.quiet ? 'A quiet week. See you next Monday.' : 'See you next Monday.', paper.wrapText(`Next edition Monday, ${monthDay(nextWeekday(summary.until, 'Mon'))}. Hit reply, a real person reads it.`), 'The CalgaryWatch desk, Calgary');
+  if (options.adminPreview) {
+    lines.push('', paper.wrapText(ADMIN_WHY), paper.textLinkLine('Open the email planner', `${origin}/admin`));
+    return paper.textDocument(lines);
+  }
+  lines.push(...footerText({ why: summary.needsLocation ? MONDAY_WHY_CITY : MONDAY_WHY, links: paper.footerLinks({ origin, unsubscribeUrl: options.unsubscribeUrl }), branding }));
+  return paper.textDocument(lines);
 }
 
-/**
- * The first pick, given a cover of its own.
- *
- * A list of eight equal rows asks the reader to do the choosing. The top pick
- * is the one the ranking is most sure of, so it is set large with its reasons
- * spelled out, and the rest follow as the usual rows.
- */
-function heroPick(item: PickItem, origin: string, label = 'CW pick of the week'): string {
-  const where = [item.venue || item.neighbourhood, pickDistance(item.distanceM)].filter(Boolean).join(' · ');
-  const why = item.matched.filter((m) => m !== 'free').slice(0, 2).map((m) => interestLabel(m));
-  const reasons = [
-    why.length ? `Because you like ${why.join(' and ').toLowerCase()}` : '',
-    item.free ? 'Free' : '',
-    item.distanceM !== null && item.distanceM < 3000 ? 'Close to home' : '',
-  ].filter(Boolean);
-  return `
-  <tr><td style="padding:26px 36px 0;">
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"
-           class="cw-card cw-hero-pick" style="background:${C.card};border:1px solid ${C.line};border-radius:12px;">
-      <tr><td height="5" style="height:5px;background:${C.gold};font-size:0;line-height:0;border-radius:12px 12px 0 0;">&nbsp;</td></tr>
-      <tr><td style="padding:18px 20px 20px;">
-        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
-          <tr>
-            <td><span style="display:inline-block;padding:5px 9px;border-radius:999px;background:${C.gold};color:${C.buttonInk};font:700 10px/1 ${MONO};letter-spacing:1px;text-transform:uppercase;">${escapeHtml(label)}</span></td>
-            <td align="right" class="cw-ink" style="font:700 11.5px/1.3 ${MONO};color:${C.ink};">${escapeHtml(pickWhen(item.start))}</td>
-          </tr>
-        </table>
-        <a href="${escapeHtml(origin)}${escapeHtml(item.path)}" class="cw-hero-pick-title"
-           style="display:block;font:800 24px/1.15 ${DISPLAY};color:${C.ink};text-decoration:none;letter-spacing:-0.5px;padding-top:14px;">${escapeHtml(item.title)}</a>
-        ${where ? `<div class="cw-soft" style="font:400 13px/1.45 ${BODY};color:${C.soft};padding-top:6px;">${escapeHtml(where)}</div>` : ''}
-        ${item.summary ? p(escapeHtml(item.summary.slice(0, 220)), { top: 10, size: 14 }) : ''}
-        ${item.lineup?.summary ? p(escapeHtml(item.lineup.summary), { top: 8, size: 13.5 }) : ''}
-        ${reasons.length ? `<div style="padding-top:12px;">${reasons.map((r) => `<span style="display:inline-block;margin:0 6px 6px 0;padding:6px 10px;border-radius:999px;border:1px solid ${C.edge};font:600 11.5px/1 ${BODY};color:${C.bow};">${escapeHtml(r)}</span>`).join('')}</div>` : ''}
-        <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:10px;">
-          <tr><td style="background:${C.button};border-radius:999px;">
-            <a href="${escapeHtml(origin)}${escapeHtml(item.path)}" style="display:inline-block;padding:11px 18px;font:700 13px/1 ${BODY};color:${C.buttonInk};text-decoration:none;">See the details&nbsp;→</a>
-          </td></tr>
-        </table>
-      </td></tr>
-    </table>
-  </td></tr>`;
+// ── Welcome (first Monday email) ────────────────────────────────────────────
+
+export type WelcomeOptions = Omit<DigestOptions, 'contribution' | 'adminPreview'>;
+
+function welcomeRegister(o: WelcomeOptions): paper.Register {
+  return paper.registerFor('welcome', { safety: true, events: !o.offerThursday });
 }
 
-/** The next seven days of picks as a strip, plus two numbers worth knowing. */
-function picksGlanceBlock(picks: EventPicks, list: PickItem[], at: number): string {
-  const g = picksGlance(picks, list, at);
-  if (g.total < 2) return '';
-  const tile = (n: number, label: string) => `
-          <td width="50%" style="width:50%;padding:0 4px;">
-            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" class="cw-angle" style="background:${C.rail};border-radius:8px;">
-              <tr><td style="padding:10px 12px;">
-                <span class="cw-ink" style="font:800 22px/1 ${DISPLAY};color:${C.ink};">${n}</span>
-                <span class="cw-soft" style="font:600 10.5px/1.3 ${MONO};color:${C.soft};letter-spacing:.6px;text-transform:uppercase;">&nbsp;${escapeHtml(label)}</span>
-              </td></tr>
-            </table>
-          </td>`;
-  return `
-  <tr><td style="padding:22px 36px 0;">
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"
-           class="cw-card" style="background:${C.card};border:1px solid ${C.line};border-radius:10px;">
-      <tr><td style="padding:16px 18px 18px;">
-        <div style="font:700 10.5px/1 ${BODY};color:${C.gold};letter-spacing:1.9px;text-transform:uppercase;padding-bottom:16px;">Your next seven days</div>
-        ${dayStrip(g.days, 'Picks')}
-        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-top:16px;">
-          <tr>${tile(g.free, 'free to go')}${tile(g.nearby, 'within 3 km')}</tr>
-        </table>
-      </td></tr>
-    </table>
-  </td></tr>`;
+function welcomeHeadline(summary: DigestSummary, register: paper.Register): { text: string; highlight: string } {
+  const area = areaOf(summary);
+  const place = summary.scope === 'city' ? 'Calgary’s' : area ? `${area}${/s$/i.test(area) ? '’' : '’s'}` : 'Your';
+  const week = `${place} week`;
+  return register === 'both'
+    ? { text: `${week} lands every Monday, with your weekend folded in.`, highlight: week }
+    : { text: `${week} lands here every Monday at 9.`, highlight: week };
 }
 
-/**
- * The other list, offered once at the bottom — only to someone who isn't on
- * it. It links to the sign-up page with that email pre-ticked; nothing is
- * switched on from the email itself.
- */
-export function crossPromoHtml(origin: string, offer: 'monday' | 'thursday'): string {
-  const copy = offer === 'monday'
-    ? { day: 'Monday', title: 'What happened near home this week', body: 'A short recap of public safety reports within a walk, 3 km and 10 km of home.', cta: 'Add the Monday email' }
-    : { day: 'Thursday', title: 'Weekend picks for what you’re into', body: 'Up to eight events for the next ten days, near home first.', cta: 'Add Thursday picks' };
-  return `
-  <tr><td style="padding:24px 36px 0;">
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"
-           class="cw-card" style="background:${C.card};border:1px solid ${C.line};border-radius:3px;">
-      <tr><td style="padding:16px 18px;">
-        <div style="font:700 10.5px/1 ${BODY};color:${C.gold};letter-spacing:1.6px;text-transform:uppercase;">Also free · ${copy.day}</div>
-        <div class="cw-ink" style="font:700 16px/1.35 ${DISPLAY};color:${C.ink};padding-top:7px;">${escapeHtml(copy.title)}</div>
-        <div class="cw-body" style="font:400 13px/1.5 ${BODY};color:${C.body};padding-top:4px;">${escapeHtml(copy.body)}</div>
-        <a href="${escapeHtml(origin)}/plans?email=${offer}#emails" style="display:inline-block;margin-top:10px;font:700 13px/1 ${BODY};color:${C.bow};text-decoration:none;">${copy.cta}&nbsp;→</a>
-      </td></tr>
-    </table>
-  </td></tr>`;
+function setupNotice(register: paper.Register, summary: DigestSummary, o: WelcomeOptions): string {
+  const { origin } = o.branding;
+  const area = areaOf(summary);
+  const edit = (url: string, what: string) => paper.raw(`${escapeHtml(what)} ${paper.textLink('Edit', url, { ariaLabel: `Edit: ${what}` })}`);
+  const areaValue = summary.needsLocation ? 'Not set yet, so your Mondays cover all of Calgary.'
+    : summary.scope === 'home' ? `${area ? `${area}, ` : ''}${summary.ringLabel} of home` : area || 'Your community';
+  const pairs: [string, paper.Text][] = register === 'both'
+    ? [
+      ['Near home', edit(`${origin}/plans#area`, `${areaValue} · ${topicsLabel(o.categories)}`)],
+      // No picks in this first email (Thursday skips the week: coversEvents), so no "folded into this email" (QA round 2).
+      ['Out and about', edit(`${origin}/plans#interests`, 'Picks for what you like, folded in from next Monday')],
+      ['Arrives', 'Monday mornings, as one email'],
+    ]
+    : [
+      ['Area', edit(`${origin}/plans#area`, areaValue)],
+      ['Topics', edit(`${origin}/map?settings=alerts`, topicsLabel(o.categories))],
+      ['Arrives', 'Monday mornings'],
+      ['Thursday picks', paper.raw(`Not on. Weekend plans near you. ${paper.textLink('Add', `${origin}/plans?email=thursday#emails`, { ariaLabel: 'Add Thursday picks' })}`)],
+    ];
+  const place = summary.scope === 'city' ? 'all of Calgary' : area || 'your area';
+  return paper.sectionRow({
+    register, top: 36,
+    inner: paper.noticeCard({
+      status: 'received', stamp: 'Your first edition', level: 2,
+      title: register === 'both' ? `One paper, two sections, set to ${place}.` : `Your Mondays start today, set to ${place}.`,
+      body: `${register === 'both' ? 'Safety news near home up front, your picks after it.' : 'This is everything the brief is built from. Change any of it and next Monday follows.'} ${WELCOME.sources}`,
+      pairs,
+      smallPrint: ['We never print your address. Emails only ever say “home” or the community name.'],
+    }),
+  });
 }
 
-export function crossPromoText(origin: string, offer: 'monday' | 'thursday'): string[] {
-  return offer === 'monday'
-    ? ['ALSO FREE: THE MONDAY EMAIL', 'What happened near home this week.', `${origin}/plans?email=monday`, '']
-    : ['ALSO FREE: THURSDAY PICKS', 'Weekend picks for what you’re into, near home first.', `${origin}/plans?email=thursday`, ''];
+export function renderWelcomeHtml(options: WelcomeOptions): string {
+  const { summary, branding } = options;
+  assertBrandingComplete(branding);
+  const { origin } = branding;
+  const register = welcomeRegister(options);
+  const facts = factsFor(summary);
+  const name = firstName(options.displayName);
+  const hl = welcomeHeadline(summary, register);
+  const caption = skyCaption(summary.until);
+  // "Today in Calgary: high −2, mainly sunny." before the sunset, only from a real fetch (the sample below stays weather-free).
+  const todayWeather = renderWeatherText(register === 'both' ? 'both' : 'safety', options.weather, { slot: 'caption', now: summary.until });
+  const area = areaOf(summary);
+  const coverKey = paper.coverFor('welcome', { month: calMonth(summary.until), lists: { safety: true, events: register === 'both' } })!;
+  const masthead = register === 'both'
+    ? recordMasthead(summary, { register: 'both', chip: 'Your week', issue: 'Your first edition' })
+    : recordMasthead(summary, { register: 'safety', chip: 'The Monday brief', issue: 'Your first edition', ears: { left: { figure: 'No. 1', label: 'your first edition' }, right: { figure: 'Free', label: 'one email a week' } } });
+
+  const body = [
+    masthead,
+    paper.headline({
+      register, salutation: `Welcome, ${name}.`, text: hl.text, highlight: hl.highlight,
+      deck: WELCOME.paragraphs.join(' '),
+      byline: { line1: 'From your neighbours at CalgaryWatch', line2: WELCOME.reason },
+    }),
+    paper.cover({ register: register === 'both' ? 'both' : 'safety', cover: coverKey, caption: caption ? { lead: 'Your first edition.', rest: `It lands every Monday morning. ${todayWeather ? `${todayWeather} ` : ''}${caption.lead}` } : undefined }),
+    setupNotice(register, summary, options),
+    paper.sectionRow({ register, top: 36, inner: `<div class="cw-mut" style="font:700 15px/22px ${paper.FONT.body};color:#5D6678">${escapeHtml(WELCOME.sampleIntro)}</div>` }),
+    glanceSection(register, summary, facts, {
+      title: 'A week at a glance', top: undefined,
+      meta: `Real numbers for ${summary.scope === 'city' ? 'Calgary' : area || 'your area'}, ${rangeLabel(facts.days)}.`,
+      usual: options.usual,
+    } as Parameters<typeof glanceSection>[3]),
+    reportsSection(register, summary, facts, origin, { max: 3 }),
+    options.offerThursday ? thursdayOffer(register, summary, origin) : '',
+    paper.sectionRow({ register, top: 44, inner: paper.sectionHead({ register, title: 'Here’s what we know', meta: 'Everything your edition is built from, and nothing else. Wrong? Fix it in one tap.' }) + paper.spacer(16) + mondayCorner(register, summary, options, [], [`Your next Monday brief arrives ${monthDay(nextWeekday(summary.until, 'Mon'))}.`]) }),
+    paper.ctaRow({ register, label: 'See your week on the map', href: `${origin}/map`, tone: 'record', top: 44, aside: paper.raw(`Something happened on your block? ${paper.textLink('Add a report', `${origin}/map`)}`) }),
+    paper.signoff({ register, head: 'See you next Monday.', body: `Next edition Monday, ${monthDay(nextWeekday(summary.until, 'Mon'))}. ${WELCOME.ask}`, sig: WELCOME.signOff }),
+    paper.footer({
+      register, branding,
+      why: summary.needsLocation ? MONDAY_WHY_CITY : MONDAY_WHY,
+      links: paper.footerLinks({ origin, unsubscribeUrl: options.unsubscribeUrl }),
+      recipient: maybeMask(options.recipient),
+      slip: mondaySlip(summary, { origin, unsubscribeUrl: options.unsubscribeUrl, thursdayOn: !options.offerThursday, since: options.readerSince, folded: register === 'both' }),
+    }),
+  ];
+  return paper.paperDocument({
+    title: WELCOME.subject,
+    preheader: `${hl.text} ${WELCOME.paragraphs[0]}`.slice(0, 140),
+    register, body, fontsOrigin: origin,
+  });
 }
+
+export function renderWelcomeText(options: WelcomeOptions): string {
+  const { summary, branding } = options;
+  assertBrandingComplete(branding);
+  const { origin } = branding;
+  const register = welcomeRegister(options);
+  const facts = factsFor(summary);
+  const hl = welcomeHeadline(summary, register);
+  const lines: string[] = [
+    paper.textMasthead([register === 'both' ? 'Your week' : 'The Monday brief', longDate(summary.until), editionWord(summary), 'Your first edition']),
+    '',
+    `Welcome, ${firstName(options.displayName)}.`,
+    '',
+    hl.text,
+    ...WELCOME.paragraphs.map((p) => paper.wrapText(p)),
+    paper.wrapText(WELCOME.reason),
+    paper.textHeading('Your Mondays Start Today'),
+    paper.wrapText(WELCOME.sources),
+    paper.textItem(`Area: ${summary.needsLocation ? 'not set yet, so your Mondays cover all of Calgary' : areaOf(summary) || 'your area'}`),
+    paper.textItem(`Topics: ${topicsLabel(options.categories)}`),
+    paper.textItem('Arrives: Monday mornings'),
+    paper.textLinkLine('Change any of it', `${origin}/plans`),
+    paper.textHeading('A Week at a Glance'),
+    paper.wrapText(WELCOME.sampleIntro),
+    ...glanceText(summary, facts, options.usual),
+    ...reportsText(summary, facts, origin, 3),
+  ];
+  if (options.offerThursday) lines.push(paper.textHeading('The Weekend Section'), paper.wrapText('We also write a Thursday edition for the weekend ahead.'), paper.textLinkLine('Add Thursdays', `${origin}/plans?email=thursday#emails`));
+  lines.push('', paper.textLinkLine('See your week on the map', `${origin}/map`), '', 'See you next Monday.', paper.wrapText(`Next edition Monday, ${monthDay(nextWeekday(summary.until, 'Mon'))}. ${WELCOME.ask}`), WELCOME.signOff);
+  lines.push(...footerText({ why: summary.needsLocation ? MONDAY_WHY_CITY : MONDAY_WHY, links: paper.footerLinks({ origin, unsubscribeUrl: options.unsubscribeUrl }), branding }));
+  return paper.textDocument(lines);
+}
+
+// ── Thursday picks (the weekend section) ────────────────────────────────────
 
 export interface EventsEmailOptions {
   picks: EventPicks;
@@ -1735,16 +1059,20 @@ export interface EventsEmailOptions {
   at: number;
   /** This reader's first Thursday email: opens with a short hello. */
   first?: boolean;
-  /** Not on the Monday list: offer it once at the bottom. */
+  /** The one-time "new year, new look" hello (newLook.ts); the sender sets it from the week key. */
+  newLook?: boolean;
+  /** Fetched once per run (paper/weather.ts); undefined or a failed fetch = no weather, the email as before. */
+  weather?: WeatherData | null;
+  /** Not on the Monday list: offer it once. */
   offerMonday?: boolean;
+  /** `eventsDigestOptInAt`: "Getting Thursday picks since October 2026". */
+  readerSince?: number | null;
+  recipient?: string;
 }
 
-/** "Here's what's on near Beltline." in the brand yellow under the greeting. */
-function thursdaySubline(area: string): string {
-  return area && area !== 'home' ? `Here’s what’s on near ${displayAreaName(area)}.` : 'Here’s what’s on this week.';
-}
-
-const FIRST_HELLO = 'Welcome to Thursday picks. Each week, up to eight things for the next ten days, chosen from the interests you picked and every listing we’ve checked with its organizer. Tap “I’m going” on anything and it comes back here as a reminder.';
+const EVENTS_REASON = "You're getting Thursday picks because you asked for them on your CalgaryWatch plans page. "
+  + "They're chosen from your interests and saved area, nothing else. The Monday brief is a separate list.";
+const FIRST_HELLO = 'Welcome to Thursday picks. Each week, up to eight things for the next ten days, chosen from the interests you picked and listings we’ve checked. Tap “I’m going” on any listing and it comes back here as a reminder.';
 const FALLBACK_LINE = 'Nothing we’ve checked with an organizer matches your interests in the next ten days. Rather than send nothing, here’s what else is on.';
 const GOING_ONLY_LINE = 'No new picks matched this week, but here’s your reminder.';
 const NO_AREA_LINE = 'Tell us your neighbourhood and picks near home come first.';
@@ -1762,95 +1090,392 @@ export function eventsEmailContent(options: EventsEmailOptions) {
   };
 }
 
+const startOf = (i: PickItem) => Date.parse(i.start);
+/**
+ * No start time to print: a date-only listing, or one that starts at midnight
+ * and runs all day (or has no usable end). A 00:00 to 02:00 midnight screening
+ * keeps its time (QA round 2).
+ */
+const isAllDay = (i: PickItem) => {
+  if (i.dateOnly) return true;
+  if (fmt(startOf(i), { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) !== '00:00') return false;
+  const span = Date.parse(i.end) - Date.parse(i.start);
+  return !Number.isFinite(span) || span <= 0 || span >= 20 * 3_600_000;
+};
+const whenClock = (i: PickItem) => (isAllDay(i) ? 'All day' : clock(startOf(i)));
+/** A listing field cut to `max` characters at a word, with an ellipsis (listings are client-written and unbounded). */
+function clip(text: string, max: number): string {
+  const s = text.trim();
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max - 1);
+  const at = cut.lastIndexOf(' ');
+  return `${(at > max * 0.6 ? cut.slice(0, at) : cut).trimEnd()}…`;
+}
+const TITLE_MAX = 120;
+const venueOf = (i: PickItem) => clip(i.venue || i.organizer || (i.neighbourhood ? displayAreaName(i.neighbourhood) : '') || 'Calgary', 80);
+const titleOf = (i: PickItem) => clip(i.title, TITLE_MAX);
+/** Going stubs shown in full; the rest are counted and linked (QA round 2: the going list is uncapped, and each stub is ~1.8 KB). */
+const GOING_SHOWN = { events: 4, combined: 3 } as const;
+
+/** The Friday, Saturday and Sunday this email is about (the coming weekend, or the current one). */
+function weekendDays(at: number): number[] {
+  for (let i = 0; i < 7; i += 1) {
+    const t = at + i * DAY;
+    if (weekdayShort(t) === 'Fri') return [t, t + DAY, t + 2 * DAY];
+    if (i === 0 && (weekdayShort(t) === 'Sat' || weekdayShort(t) === 'Sun')) {
+      const back = weekdayShort(t) === 'Sat' ? 1 : 2;
+      return [t - back * DAY, t - (back - 1) * DAY, t - (back - 2) * DAY];
+    }
+  }
+  return [];
+}
+
+function reasonsFor(i: PickItem): string[] {
+  const why = i.matched.filter((m) => m !== 'free').slice(0, 1).map((m) => `Because you like ${interestLabel(m).toLowerCase()}`);
+  return why;
+}
+
+function pickMeta(i: PickItem, extra: string[] = []): paper.Text {
+  const bits = [venueOf(i), pickDistance(i.distanceM), i.free ? 'Free' : null, ...extra].filter(Boolean) as string[];
+  return bits.join(' · ');
+}
+
+function countdown(at: number, t: number): string {
+  const d = daysBetween(at, t);
+  if (d <= 0) return 'Today';
+  if (d === 1) return 'Tomorrow';
+  return `In ${d} days`;
+}
+
+/** "And 5 more plans saved": the going stubs past the cap, as one link. '' when none are hidden. */
+function goingMoreLink(hidden: number, origin: string): string {
+  if (hidden <= 0) return '';
+  return paper.spacer(12) + blockLink(`And ${hidden} more ${hidden === 1 ? 'plan' : 'plans'} saved. See all your plans`, `${origin}/plans`);
+}
+
+function heroTicket(i: PickItem, origin: string, weather = ''): string {
+  const t = startOf(i);
+  const metres = i.distanceM != null && i.distanceM >= 1000 ? i.distanceM : undefined;
+  return paper.ticketHero({
+    title: titleOf(i), venue: venueOf(i), metres, stamp: true,
+    body: i.summary ? i.summary.slice(0, 220) : undefined,
+    reasons: [...reasonsFor(i), ...(i.free ? ['Free'] : [])],
+    verified: Boolean(i.verified),
+    social: i.lineup?.summary || undefined,
+    stub: { day: longDayName(weekdayShort(t)), when: isAllDay(i) ? `${monthDay(t)}, all day` : `${monthDay(t)}, ${clock(t)}`, weather: weather || undefined },
+    rsvpHref: `${origin}${i.path}`,
+    note: 'Opens the listing. Tap “I’m going” there and it comes back here as a reminder.',
+  });
+}
+
+function goingTicket(i: PickItem, at: number, origin: string, register: paper.Register, weather = ''): string {
+  const t = startOf(i);
+  return paper.ticketRow({
+    register, tone: 'yellow',
+    stub: { big: countdown(at, t), bottom: `${weekdayShort(t)} ${whenClock(i)}` },
+    title: titleOf(i),
+    meta: `${longDate(t)}${isAllDay(i) ? '' : `, ${clock(t)}`} · ${venueOf(i)}`,
+    weather: weather || undefined,
+    action: { label: 'Directions and details', href: `${origin}${i.path}`, ariaLabel: `Directions and details for ${titleOf(i)}` },
+  });
+}
+
+function pickTicket(i: PickItem, origin: string, register: paper.Register, o: { dated?: boolean; going?: boolean; weather?: string } = {}): string {
+  const t = startOf(i);
+  const stub = o.dated
+    ? { top: weekdayShort(t), big: fmt(t, { day: 'numeric' }), bottom: whenClock(i) }
+    : { big: whenClock(i), bottom: isAllDay(i) ? undefined : weekdayShort(t) };
+  return paper.ticketRow({
+    register, tone: o.going ? 'yellow' : o.dated ? 'yellow' : 'tint', stub,
+    title: titleOf(i),
+    body: i.summary ? i.summary.slice(0, 160) : undefined,
+    meta: pickMeta(i, [...reasonsFor(i), ...(i.lineup?.summary ? [i.lineup.summary] : []), ...(o.going ? ['You’re going'] : [])]),
+    weather: o.weather || undefined,
+    action: o.going ? undefined : { label: 'I’m going', href: `${origin}${i.path}`, ariaLabel: `I’m going to ${titleOf(i)}: opens the listing` },
+  });
+}
+
+function plannerFor(at: number, list: PickItem[], going: PickItem[]): paper.PlannerDay[] {
+  const days = weekendDays(at);
+  const out: paper.PlannerDay[] = [];
+  const horizons = ['horizon-fri', 'horizon-sat', 'horizon-sun'] as const;
+  days.forEach((d, idx) => {
+    const key = dateKey(d);
+    const goingIds = new Set(going.map((g) => g.key));
+    const items = [...going, ...list.filter((p) => !goingIds.has(p.key))]
+      .filter((p) => dateKey(startOf(p)) === key)
+      .sort((a, b) => startOf(a) - startOf(b))
+      .slice(0, 4);
+    out.push({
+      day: weekdayShort(d), date: shortMonthDay(d), sunset: sunsetOn(d + 12 * HOUR) ?? undefined, horizon: horizons[idx],
+      entries: items.map((p) => ({ time: whenClock(p), title: p.title, note: p.free ? 'Free' : undefined, going: goingIds.has(p.key) })),
+    });
+  });
+  return out.some((d) => d.entries.length) ? out : [];
+}
+
+function byDayGroups(items: PickItem[], at: number): { head: string; meta: string; items: PickItem[] }[] {
+  const groups = new Map<string, PickItem[]>();
+  for (const i of [...items].sort((a, b) => startOf(a) - startOf(b))) {
+    const k = dateKey(startOf(i));
+    groups.set(k, [...(groups.get(k) ?? []), i]);
+  }
+  return [...groups.values()].map((group) => {
+    const t = startOf(group[0]);
+    const ahead = daysBetween(at, t);
+    const head = ahead >= 7 ? `Next ${longDayName(weekdayShort(t))}` : ahead <= 0 ? 'Today' : longDayName(weekdayShort(t));
+    const sunset = sunsetOn(t);
+    return { head, meta: `${monthDay(t)}${sunset ? ` · Sunset ${sunset}` : ''}`, items: group };
+  });
+}
+
+function eventsCorner(register: paper.Register, o: EventsEmailOptions): string {
+  const { origin } = o.branding;
+  const area = o.area && o.area !== 'home' ? displayAreaName(o.area) : '';
+  const chips: CornerChip[] = [
+    area ? { label: `Near ${area}`, href: `${origin}/plans#area`, tone: 'navy', ariaLabel: `Near ${area}, change your area` } : { label: 'Add your neighbourhood', href: `${origin}/plans#area`, tone: 'navy' },
+    ...o.interests.slice(0, 4).map((i): CornerChip => ({ label: interestLabel(i), href: `${origin}/plans#interests`, tone: 'interest', ariaLabel: `${interestLabel(i)}, change interests` })),
+    { label: 'Change interests', href: `${origin}/plans#interests`, tone: 'blue' },
+  ];
+  const since = o.readerSince && o.readerSince > 1_000_000_000_000 ? [`Getting Thursday picks since ${monthYear(o.readerSince)}.`] : [];
+  return cornerCard({
+    register, name: firstName(o.displayName),
+    lines: [area ? `Out and about near ${area}` : 'Out and about in Calgary', 'Calgary, Alberta'],
+    facts: since,
+    groups: [{ title: 'What your picks are built from', sub: 'Tap any one to change it.', chips }],
+  });
+}
+
 export function renderEventsHtml(options: EventsEmailOptions): string {
   const { picks, branding, at } = options;
   assertBrandingComplete(branding);
   const { origin } = branding;
+  const register = paper.registerFor(options.first ? 'events-welcome' : 'events');
   const c = eventsEmailContent(options);
-  // The hero is the strongest new pick. A fallback week has no "pick" — it is
-  // what else is on — so it keeps the plain list; a reminder-only week leads
-  // with the plan itself.
-  const hero = c.mode === 'picks' ? c.list[0] : c.mode === 'going-only' ? picks.going[0] : undefined;
-  const rest = c.mode === 'picks' ? c.list.slice(1) : c.list;
-  const going = c.mode === 'going-only' ? picks.going.slice(1) : picks.going;
   const area = options.area && options.area !== 'home' ? displayAreaName(options.area) : '';
-  const coverCopy = c.mode === 'fallback'
-    ? { title: 'Something different', sub: 'Nothing matched your interests, so here’s what else is on.', figure: { value: String(c.list.length), label: c.list.length === 1 ? 'thing on' : 'things on' } }
-    : c.mode === 'going-only'
-      ? { title: 'Don’t forget', sub: `You said you’re going to ${picks.going[0]?.title ?? 'something'}.`, figure: { value: String(picks.going.length), label: 'on your plans' } }
-      : { title: options.first ? 'Your first picks' : area ? `What’s on near ${area}` : 'Your next ten days', sub: area ? 'The next ten days, near home first' : 'The next ten days, across Calgary', figure: { value: String(c.list.length), label: c.list.length === 1 ? 'pick for you' : 'picks for you' } };
-  return shell({
+  const weekend = new Set(weekendDays(at).map(dateKey));
+  const weekendOnly = [...c.list, ...picks.going].every((p) => weekend.has(dateKey(startOf(p))));
+  const hl = thursdayHeadline({ area, mode: c.mode, weekendOnly });
+  const free = c.list.filter((i) => i.free).length;
+  const deck = picksDeck({ count: c.list.length, free, interests: options.interests.map((i) => interestLabel(i)), area, mode: c.mode });
+  const name = firstName(options.displayName);
+
+  const hero = c.mode === 'picks' ? c.list[0] : undefined;
+  const rest = c.list.filter((i) => i !== hero);
+  const markets = rest.filter((i) => i.kind === 'market');
+  const freeOnes = rest.filter((i) => i.kind !== 'market' && i.free);
+  const dated = rest.filter((i) => i.kind !== 'market' && !i.free);
+  const planner = plannerFor(at, c.list, picks.going);
+  const weekendWord = weekendOnly ? 'this weekend' : 'coming up';
+
+  // Weather on the tickets (paper/weather.ts): one line per qualifying pick,
+  // the one "Dress warm" only ever on the hero. Nothing at all without a forecast.
+  let ticketWeather = false;
+  const wx = (i: PickItem, o: { style?: 'pill' | 'line'; dress?: boolean } = {}): string => {
+    const html = pickWeather(options.weather, i, o);
+    if (html) ticketWeather = true;
+    return html;
+  };
+  const heroFacts = hero ? pickFacts(hero) : null;
+  const heroDress = Boolean(heroFacts && dressWarmIndex(options.weather?.forecast, [{ ...heroFacts, hero: true }]) === 0);
+  const plannerHtml = planner.length ? paper.weekendPlanner(planner) : '';
+  const plannerWx = planner.length ? plannerWithWeather(plannerHtml, options.weather, at) : '';
+  const plannerHasWeather = plannerWx !== plannerHtml;
+
+  const sections: string[] = [];
+  if (planner.length) {
+    const chips = [
+      { label: `${c.list.length} ${c.mode === 'fallback' ? (c.list.length === 1 ? 'thing on' : 'things on') : c.list.length === 1 ? 'pick for you' : 'picks for you'}` },
+      ...(free ? [{ label: `${free} free` }] : []),
+      ...(picks.going.length ? [{ label: `You’re going to ${picks.going.length}`, going: true }] : []),
+    ];
+    const sunsets = planner.map((d) => d.sunset).filter(Boolean);
+    sections.push(paper.sectionRow({
+      register, id: 'glance', top: 36,
+      inner: paper.sectionHead({ register, title: 'Your weekend at a glance', meta: sunsets.length ? `Sunset ${sunsets[0]} on Friday${sunsets[2] ? `, ${sunsets[2]} on Sunday` : ''}.` : undefined })
+        + paper.spacer(16) + paper.factChips(chips) + paper.spacer(10)
+        + plannerWx,
+    }));
+  }
+  if (options.first) {
+    sections.push(paper.sectionRow({
+      register, top: 36,
+      inner: paper.noticeCard({
+        status: 'received', stamp: 'Your first Thursday', level: 2, register,
+        title: 'Tap I’m going and it comes back to you.', body: FIRST_HELLO,
+        pairs: [['Picked for', options.interests.length ? options.interests.map((i) => interestLabel(i)).join(', ') : 'A bit of everything'], ['Arrives', 'Thursday mornings']],
+        smallPrint: [paper.raw(paper.textLink('Tune your interests', `${origin}/plans#interests`))],
+      }),
+    }));
+  }
+  if (!options.area) {
+    sections.push(paper.sectionRow({
+      register, top: 36,
+      inner: paper.noticeCard({
+        status: 'action', stamp: 'Calgary edition', level: 2, register,
+        title: NO_AREA_LINE, body: 'Just the community name is enough. We never print an address.',
+        cta: { label: 'Add your neighbourhood', href: `${origin}/plans#area` },
+      }),
+    }));
+  }
+  if (hero) {
+    sections.push(paper.sectionRow({
+      register, top: 44,
+      inner: paper.sectionHead({ register, title: 'Our pick of the week', meta: 'The one we’d go to, picked from what you told us you like.' }) + paper.spacer(16) + heroTicket(hero, origin, wx(hero, { style: 'pill', dress: heroDress })),
+    }));
+  }
+  if (picks.going.length) {
+    sections.push(paper.sectionRow({
+      register, top: 44,
+      inner: paper.sectionHead({ register, title: 'You’re going', meta: 'Saved when you tapped I’m going. Here are your stubs.' }) + paper.spacer(16)
+        + picks.going.slice(0, GOING_SHOWN.events).map((g) => goingTicket(g, at, origin, register, wx(g))).join(paper.spacer(12))
+        + goingMoreLink(picks.going.length - GOING_SHOWN.events, origin),
+    }));
+  }
+  if (c.mode === 'fallback' && dated.length) {
+    sections.push(paper.sectionRow({ register, top: 44, inner: paper.sectionHead({ register, title: 'Also on in Calgary', meta: FALLBACK_LINE }) }));
+  }
+  for (const g of byDayGroups(dated, at)) {
+    sections.push(paper.sectionRow({
+      register, top: 40,
+      inner: paper.sectionHead({ register, title: g.head, meta: g.meta, level: 3 }).replace(/font:800 32px\/35px/, 'font:800 44px/46px') + paper.spacer(16)
+        + g.items.map((i) => pickTicket(i, origin, register, { weather: wx(i) })).join(paper.spacer(12)),
+    }));
+  }
+  if (markets.length) {
+    sections.push(paper.sectionRow({
+      register, top: 44,
+      inner: paper.sectionHead({ register, title: weekendOnly ? 'Markets open this weekend' : 'Markets coming up' }) + paper.spacer(16)
+        + markets.map((i) => pickTicket(i, origin, register, { weather: wx(i) })).join(paper.spacer(12)),
+    }));
+  }
+  if (freeOnes.length) {
+    sections.push(paper.sectionRow({
+      register, top: 44,
+      inner: paper.sectionHead({ register, title: `Free ${weekendWord}` }) + paper.spacer(16)
+        + freeOnes.map((i) => paper.ticketRow({
+          register, tone: 'tint', stub: { big: 'Free', bottom: `${weekdayShort(startOf(i))} ${whenClock(i)}` },
+          title: titleOf(i), body: i.summary ? i.summary.slice(0, 160) : undefined, meta: pickMeta(i, reasonsFor(i)).toString().replace(/ · Free/, ''),
+          weather: wx(i) || undefined,
+          action: { label: 'I’m going', href: `${origin}${i.path}`, ariaLabel: `I’m going to ${titleOf(i)}: opens the listing` },
+        })).join(paper.spacer(12)),
+    }));
+  }
+  // The tickets carry weather but the planner did not (no weekend picks): credit the source once.
+  if (ticketWeather && !plannerHasWeather) sections.push(paper.sectionRow({ register, top: 16, inner: para(WEEKEND_WEATHER_SOURCE, { muted: true, top: 0 }) }));
+  if (c.mode === 'fallback') sections.push(paper.sectionRow({ register, top: 16, inner: blockLink('Everything on in Calgary', `${origin}/events`) }));
+  sections.push(paper.sectionRow({ register, top: 44, inner: eventsCorner(register, options) }));
+  if (options.offerMonday) {
+    const mon = nextWeekday(at, 'Mon');
+    sections.push(paper.sectionRow({
+      register, top: 44,
+      inner: paper.sectionHead({ register, title: 'The Monday brief', meta: 'We also write a short Monday edition about home.' }) + paper.spacer(16)
+        + paper.ticketRow({
+          register, tone: 'tint', stub: { top: 'Mon', big: fmt(mon, { day: 'numeric' }), bottom: '9 am' },
+          title: 'What happened near home, every Monday',
+          body: 'Public safety reports near home last week, closest first, in two minutes.',
+          meta: 'One email a week · stop any time',
+          action: { label: 'Add Mondays', href: `${origin}/plans?email=monday#emails`, ariaLabel: 'Add Mondays: turn on the Monday brief' },
+        }),
+    }));
+  }
+
+  const body = [
+    paper.masthead({ register: 'events', date: longDate(at), place: area || 'Calgary', chip: options.first ? 'Your first Thursday picks' : 'Thursday picks' }),
+    options.newLook ? newLookRow(register) : '',
+    paper.cover({ register: 'events', cover: paper.coverFor(options.first ? 'events-welcome' : 'events', { month: calMonth(at) })!, headline: hl.text, highlight: hl.highlight, deck }),
+    paper.headline({
+      register,
+      salutation: options.first ? `Welcome, ${name}. This is the weekend section.` : `Hi ${name}, the weekend’s nearly here.`,
+      deck: c.lead,
+      byline: { line1: 'Picked by your neighbours at CalgaryWatch', line2: options.interests.length ? `Chosen for ${englishList(options.interests.slice(0, 3).map((i) => interestLabel(i).toLowerCase()))}` : 'Chosen from listings we’ve checked' },
+    }),
+    ...sections,
+    paper.ctaRow({ register, label: 'See all your plans', href: `${origin}/plans`, tone: 'weekend', top: 44 }),
+    paper.signoff({ register, head: 'Have a good weekend.', body: `See you next Thursday, ${monthDay(nextWeekday(at, 'Thu'))}. Hit reply and tell us what you ended up going to, a real person reads it.` }),
+    paper.footer({
+      register, branding, why: EVENTS_REASON,
+      links: paper.footerLinks({ origin, unsubscribeUrl: options.unsubscribeUrl }),
+      recipient: maybeMask(options.recipient),
+      slip: {
+        since: options.readerSince && options.readerSince > 1_000_000_000_000 ? `Reader since ${monthYear(options.readerSince)}` : undefined,
+        rows: [
+          { name: 'Thursday picks', on: true, desc: `Thursdays · ${options.interests.length ? options.interests.slice(0, 3).map((i) => interestLabel(i).toLowerCase()).join(', ') : 'a bit of everything'}${area ? ` · near ${area} first` : ''}`, links: [{ label: 'Change', href: `${origin}/plans#emails`, ariaLabel: 'Change Thursday picks' }, { label: 'Stop', href: options.unsubscribeUrl, ariaLabel: 'Stop Thursday picks' }] },
+          options.offerMonday
+            ? { name: 'The Monday brief', on: false, desc: 'What was reported near home last week, in two minutes.', links: [{ label: 'Turn on', href: `${origin}/plans?email=monday#emails`, yellow: true, ariaLabel: 'Turn on the Monday brief' }] }
+            : { name: 'The Monday brief', on: true, desc: 'Mondays · what was reported near home', links: [{ label: 'Change', href: `${origin}/plans#emails`, ariaLabel: 'Change the Monday brief' }] },
+        ],
+      },
+    }),
+  ];
+  return withWeatherCss(paper.paperDocument({
     title: c.subject,
-    preheader: options.first ? 'Your first Thursday picks, chosen from what you’re into.' : c.lead,
-    inner: `
-    ${masthead(dateLabel(at), 'Thursday picks')}
-    ${cover({ tone: 'thursday', eyebrow: `Thursday picks · ${editionNo(digestWeekKey(at))}${area ? ` · ${area}` : ''}`, ...coverCopy })}
-    <tr><td style="padding:26px 36px 0;">
-      ${salutation(firstName(options.displayName), at)}
-      ${options.first ? p(escapeHtml(FIRST_HELLO), { top: 12 }) : ''}
-      ${p(escapeHtml(c.lead), { top: options.first ? 10 : 12 })}
-      ${!options.area ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" class="cw-card" style="background:${C.card};border:1px solid ${C.line};border-left:3px solid ${C.bow};border-radius:3px;margin-top:16px;"><tr><td style="padding:14px 16px;"><div class="cw-body" style="font:400 13px/1.55 ${BODY};color:${C.body};">${escapeHtml(NO_AREA_LINE)} <a href="${escapeHtml(origin)}/plans" style="color:${C.bow};font-weight:700;text-decoration:none;">Add it&nbsp;→</a></div></td></tr></table>` : ''}
-    </td></tr>
-    ${hero ? heroPick(hero, origin, c.mode === 'going-only' ? 'You’re going' : 'CW pick of the week') : ''}
-    ${picksGlanceBlock(picks, c.list, at)}
-    ${eventSection('You’re going', going, origin)}
-    ${eventSection(c.mode === 'picks' && hero ? 'More picked for you' : c.listTitle, rest, origin)}
-    ${c.mode === 'fallback' ? `<tr><td style="padding:0 36px;">${p(`<a href="${escapeHtml(origin)}/events" style="color:${C.bow};font-weight:700;text-decoration:none;">Everything on in Calgary&nbsp;→</a>`, { top: 6 })}</td></tr>` : ''}
-    ${plansButton(origin)}
-    ${options.offerMonday ? crossPromoHtml(origin, 'monday') : ''}
-    ${skylineRule()}
-    ${footer(options.unsubscribeUrl, branding, false, EVENTS_REASON)}`,
-  });
+    preheader: options.first ? `Your first Thursday picks. ${deck}` : `${hl.text} ${deck}`.slice(0, 140),
+    register, body, fontsOrigin: origin,
+  }));
+}
+
+function pickText(i: PickItem, origin: string): string[] {
+  const t = startOf(i);
+  const when = isAllDay(i) ? `${longDayName(weekdayShort(t))}, all day` : `${longDayName(weekdayShort(t))} ${clock(t)}`;
+  const where = [venueOf(i), i.distanceM != null ? pickDistance(i.distanceM)?.replace(/(\d+(?:\.\d+)?) km/, (_, n) => `${n} kilometres`).replace(/^In your area$/, 'in your area') : null, i.free ? 'Free' : null].filter(Boolean).join(', ');
+  return [
+    paper.textItem(`${when} · ${i.title} · ${where}${i.lineup?.summary ? ` · ${i.lineup.summary}` : ''}`),
+    paper.textLinkLine('Details and I’m going', `${origin}${i.path}`, '  '),
+  ];
 }
 
 export function renderEventsText(options: EventsEmailOptions): string {
   const { picks, branding, at } = options;
   assertBrandingComplete(branding);
+  const { origin } = branding;
   const c = eventsEmailContent(options);
-  const line = (i: PickItem) => [
-    `${pickWhen(i.start)}  ${i.title}`,
-    `   ${[i.venue || i.neighbourhood, pickDistance(i.distanceM), i.free ? 'Free' : null].filter(Boolean).join(' · ')}`,
-    ...(i.lineup?.summary ? [`   ${i.lineup.summary}`] : []),
-    ...(i.lineup?.note ? [`   "${i.lineup.note.slice(0, 180)}"`] : []),
-    `   ${branding.origin}${i.path}`,
+  const area = options.area && options.area !== 'home' ? displayAreaName(options.area) : '';
+  const weekend = new Set(weekendDays(at).map(dateKey));
+  const weekendOnly = [...c.list, ...picks.going].every((p) => weekend.has(dateKey(startOf(p))));
+  const hl = thursdayHeadline({ area, mode: c.mode, weekendOnly });
+  const name = firstName(options.displayName);
+  const lines: string[] = [
+    paper.textMasthead([options.first ? 'Your first Thursday picks' : 'Thursday picks', longDate(at), area || 'Calgary', 'The weekend section']),
     '',
+    ...(options.newLook ? newLookText() : []),
+    hl.text,
+    paper.wrapText(picksDeck({ count: c.list.length, free: c.list.filter((i) => i.free).length, interests: options.interests.map((i) => interestLabel(i)), area, mode: c.mode })),
+    '',
+    options.first ? `Welcome, ${name}. This is the weekend section.` : `Hi ${name}, the weekend’s nearly here.`,
+    paper.wrapText(c.lead),
   ];
-  const lines = [
-    'CALGARY WATCH',
-    `Thursday picks · ${dateLabel(at)}`,
-    '',
-    `${greeting(at)}, ${firstName(options.displayName)}.`,
-    '',
-    ...(options.first ? [wrap(FIRST_HELLO), ''] : []),
-    wrap(c.lead),
-    '',
-    ...(!options.area ? [wrap(`${NO_AREA_LINE} ${branding.origin}/plans`), ''] : []),
-  ];
-  if (picks.going.length) lines.push('YOU’RE GOING', '', ...picks.going.flatMap(line));
-  if (c.list.length) lines.push(c.listTitle.toUpperCase(), '', ...c.list.flatMap(line));
-  if (c.mode === 'fallback') lines.push(`Everything on in Calgary: ${branding.origin}/events`, '');
-  lines.push(`See all your plans: ${branding.origin}/plans`, '');
-  if (options.offerMonday) lines.push(...crossPromoText(branding.origin, 'monday'));
-  lines.push(
-    '--------------------------------------------------------------',
-    wrap(EVENTS_REASON),
-    '',
-    branding.senderName,
-    branding.mailingAddress,
-    branding.supportEmail,
-    '',
-    `Unsubscribe: ${options.unsubscribeUrl}`,
-    `Privacy: ${branding.origin}/privacy`,
-  );
-  return lines.join('\n');
+  if (options.first) lines.push('', paper.wrapText(FIRST_HELLO));
+  if (!options.area) lines.push('', paper.wrapText(NO_AREA_LINE), paper.textLinkLine('Add your neighbourhood', `${origin}/plans#area`));
+  const plannerText = weekendWeatherText(options.weather, at, plannerFor(at, c.list, picks.going).length > 0);
+  lines.push(...plannerText);
+  const heroItem = c.mode === 'picks' ? c.list[0] : undefined;
+  const heroFacts = heroItem ? pickFacts(heroItem) : null;
+  const heroDress = Boolean(heroFacts && dressWarmIndex(options.weather?.forecast, [{ ...heroFacts, hero: true }]) === 0);
+  let ticketWeather = false;
+  const withWx = (i: PickItem, o: { style?: 'pill' | 'line'; dress?: boolean } = {}): string[] => {
+    const wxLines = pickWeatherText(options.weather, i, o);
+    if (wxLines.length) ticketWeather = true;
+    const [item, ...rest] = pickText(i, origin);
+    return [item, ...wxLines, ...rest];
+  };
+  if (picks.going.length) {
+    lines.push(paper.textHeading('You’re Going'));
+    for (const g of picks.going) lines.push(...withWx(g));
+  }
+  if (c.list.length) {
+    lines.push(paper.textHeading(c.mode === 'fallback' ? 'Also On in Calgary' : 'Picked for You'));
+    for (const i of c.list) lines.push(...withWx(i, i === heroItem ? { style: 'pill', dress: heroDress } : {}));
+  }
+  if (ticketWeather && !plannerText.length) lines.push('', paper.wrapText(WEEKEND_WEATHER_SOURCE.replace('°C', 'degrees Celsius')));
+  if (c.mode === 'fallback') lines.push('', paper.textLinkLine('Everything on in Calgary', `${origin}/events`));
+  if (options.offerMonday) lines.push(paper.textHeading('The Monday Brief'), paper.wrapText('We also write a short Monday edition: what happened near home last week.'), paper.textLinkLine('Add Mondays', `${origin}/plans?email=monday#emails`));
+  lines.push('', paper.textLinkLine('See all your plans', `${origin}/plans`), '', 'Have a good weekend.', paper.wrapText(`See you next Thursday, ${monthDay(nextWeekday(at, 'Thu'))}. Hit reply and tell us what you ended up going to, a real person reads it.`), 'The CalgaryWatch desk, Calgary');
+  lines.push(...footerText({ why: EVENTS_REASON, links: paper.footerLinks({ origin, unsubscribeUrl: options.unsubscribeUrl }), branding }));
+  return paper.textDocument(lines);
 }
 
-// ── The combined "your week" email ──────────────────────────────────────────
-//
-// For readers on both lists. One Monday letter in two chapters: what happened
-// near home, then what's worth leaving the house for. It opens with the week
-// at a glance, three numbers, so the whole email is legible before a single
-// headline is read. The Thursday run skips anybody this email reached.
+// ── "Your week": both lists, the whole paper folded in the middle ──────────
 
 export interface CombinedEmailOptions {
   summary: DigestSummary;
@@ -1862,6 +1487,10 @@ export interface CombinedEmailOptions {
   displayName?: string;
   branding: DigestBranding;
   contribution?: DigestContribution;
+  /** The one-time "new year, new look" hello (newLook.ts); the sender sets it from the week key. */
+  newLook?: boolean;
+  /** Fetched once per run (paper/weather.ts); undefined or a failed fetch = no weather, the email as before. */
+  weather?: WeatherData | null;
   categories?: readonly IncidentCategory[];
   /** First combined email: explain once that two emails became one. */
   firstCombined?: boolean;
@@ -1869,6 +1498,9 @@ export interface CombinedEmailOptions {
   unsubscribeAllUrl: string;
   unsubscribeMondayUrl: string;
   unsubscribeEventsUrl: string;
+  usual?: readonly number[];
+  readerSince?: number | null;
+  recipient?: string;
 }
 
 export function combinedEmailContent(options: CombinedEmailOptions) {
@@ -1892,201 +1524,199 @@ export function combinedEmailContent(options: CombinedEmailOptions) {
   };
 }
 
-/** Three numbers across the top: reported, picked, going. Stacks on a phone. */
-function glance(options: CombinedEmailOptions, listed: number, fallback: boolean): string {
-  const { summary, picks } = options;
-  const delta = summary.widenedToCity || (summary.previousTotal === 0 && summary.total === 0) ? ''
-    : summary.delta === 0 ? 'Same as last week'
-      : `${summary.delta > 0 ? '+' : '&minus;'}${Math.abs(summary.delta)} vs last week`;
-  const next = picks.going[0];
-  const tiles = [
-    {
-      accent: summary.quiet ? C.bow : TONE.crime,
-      n: summary.total,
-      label: summary.scope === 'city' ? 'Reported in Calgary' : 'Reported nearby',
-      sub: summary.quiet ? 'A quiet week' : delta || 'Last seven days',
-    },
-    {
-      accent: C.gold,
-      n: listed,
-      label: fallback ? 'On this week' : 'Picks for you',
-      sub: 'Next seven days',
-    },
-    {
-      accent: C.bow,
-      n: picks.going.length,
-      label: 'You’re going',
-      sub: next ? `Next: ${escapeHtml(pickWhen(next.start).split(' · ')[0])}` : 'Tap “I’m going” to add',
-    },
-  ];
-  const cells = tiles.map((t, i) => `
-      <td width="33%" class="cw-tile" style="width:33.33%;vertical-align:top;padding:0 ${i === 2 ? 0 : 5}px 0 ${i === 0 ? 0 : 5}px;">
-        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"
-               class="cw-card" style="background:${C.card};border:1px solid ${C.line};border-radius:3px;">
-          <tr><td style="height:3px;background:${t.accent};font-size:0;line-height:0;border-radius:3px 3px 0 0;">&nbsp;</td></tr>
-          <tr><td class="cw-tile-in" style="padding:13px 14px 14px;">
-            <div class="cw-ink cw-tile-n" style="font:800 34px/1 ${DISPLAY};color:${t.n ? C.ink : C.soft};letter-spacing:-1px;">${t.n}</div>
-            <div class="cw-tile-l" style="font:700 10.5px/1.3 ${MONO};color:${t.accent};letter-spacing:.8px;text-transform:uppercase;padding-top:9px;">${t.label}</div>
-            <div class="cw-soft cw-tile-s" style="font:400 11.5px/1.4 ${BODY};color:${C.soft};padding-top:4px;">${t.sub}</div>
-          </td></tr>
-        </table>
-      </td>`).join('');
-  return `
-  <tr><td style="padding:24px 36px 0;">
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" class="cw-glance">
-      <tr>${cells}</tr>
-    </table>
-  </td></tr>`;
+function combinedFooterLinks(o: CombinedEmailOptions): paper.FooterLink[] {
+  const links = paper.footerLinks({ origin: o.branding.origin, unsubscribeUrl: o.unsubscribeAllUrl, unsubscribeLabel: 'Unsubscribe from both' });
+  return [...links, { label: 'Only stop safety reports', href: o.unsubscribeMondayUrl }, { label: 'Only stop event picks', href: o.unsubscribeEventsUrl }];
 }
 
-/** A chapter opener: numbered disc, title, and a mono line saying what it covers. */
-function chapter(n: number, title: string, meta: string): string {
-  return `
-  <tr><td style="padding:40px 36px 0;">
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
-      <tr>
-        <td width="46" style="width:46px;vertical-align:middle;">
-          <div style="width:34px;height:34px;border-radius:50%;background:${C.gold};text-align:center;
-                      font:700 13px/34px ${MONO};color:${C.buttonInk};">0${n}</div>
-        </td>
-        <td style="vertical-align:middle;">
-          <div class="cw-ink" style="font:800 23px/1.1 ${DISPLAY};color:${C.ink};letter-spacing:-0.4px;">${escapeHtml(title)}</div>
-          <div class="cw-soft" style="font:500 11px/1 ${MONO};color:${C.soft};letter-spacing:.8px;text-transform:uppercase;padding-top:7px;">${escapeHtml(meta)}</div>
-        </td>
-      </tr>
-    </table>
-    <div class="cw-hair" style="height:1px;background:${C.line};font-size:0;line-height:0;margin-top:16px;">&nbsp;</div>
-  </td></tr>`;
+/**
+ * What "Your week" can shed, in order, to stay under the Gmail clip
+ * (QA round 2: weather plus a long going list pushed plausible Jan 4 weeks
+ * past 100 KB, and a clipped email hides the footer's unsubscribe and
+ * address). The first step is the full email; each later step drops the
+ * least-read block first. The weekend forecast card repeats days 5 to 7 of the
+ * week card; the extra picks are all behind "See all N picks".
+ */
+interface CombinedFit { weekendWeather: boolean; morePicks: number; reports: number; weekWeather: boolean }
+const COMBINED_FITS: CombinedFit[] = [
+  { weekendWeather: true, morePicks: 3, reports: 3, weekWeather: true },
+  { weekendWeather: false, morePicks: 3, reports: 3, weekWeather: true },
+  { weekendWeather: false, morePicks: 2, reports: 3, weekWeather: true },
+  { weekendWeather: false, morePicks: 1, reports: 3, weekWeather: true },
+  { weekendWeather: false, morePicks: 0, reports: 3, weekWeather: true },
+  { weekendWeather: false, morePicks: 0, reports: 2, weekWeather: true },
+  { weekendWeather: false, morePicks: 0, reports: 2, weekWeather: false },
+];
+/** Headroom under the clip for what the ESP adds (MIME wrapping is not counted by Gmail, but keep a margin). */
+export const CLIP_TARGET_BYTES = paper.GMAIL_CLIP_BYTES - 1024;
+
+/**
+ * Send-time check (QA round 2): the renderers fit themselves under the clip,
+ * so this only fires on data no fixture has seen. The email still goes (a
+ * clipped email keeps its unsubscribe behind "View entire message"; a dropped
+ * one reaches nobody), but the run log says so.
+ */
+export function warnIfClipped(tag: string, uid: string, html: string): void {
+  const bytes = paper.htmlBytes(html);
+  if (bytes >= paper.GMAIL_CLIP_BYTES) console.warn(`[${tag}] WARNING ${uid}: HTML is ${bytes} bytes, over the Gmail clip (${paper.GMAIL_CLIP_BYTES}); the footer will be behind "View entire message"`);
 }
 
-function combinedFooter(options: CombinedEmailOptions): string {
-  const { branding } = options;
-  const link = (href: string, label: string, strong = false) =>
-    `<a href="${escapeHtml(href)}" style="color:${C.bow};${strong ? 'font-weight:700;text-decoration:underline;' : 'text-decoration:none;'}">${label}</a>`;
-  const dot = `<span style="color:${C.soft};">&nbsp;&nbsp;·&nbsp;&nbsp;</span>`;
-  return `
-  <tr><td style="padding:16px 36px 30px;">
-    ${p(`${escapeHtml(COMBINED_REASON)} Change what you get any time on ${link(`${branding.origin}/plans`, 'Your CalgaryWatch')}.`, { top: 4, color: C.soft, size: 12 })}
-    ${p(`<strong style="color:${C.body};">${escapeHtml(branding.senderName)}</strong><br>`
-      + `${escapeHtml(branding.mailingAddress)}<br>`
-      + link(`mailto:${branding.supportEmail}`, escapeHtml(branding.supportEmail)), { top: 15, color: C.soft, size: 12 })}
-    ${p(link(options.unsubscribeAllUrl, 'Unsubscribe from both', true)
-      + dot + link(options.unsubscribeMondayUrl, 'Only stop safety reports')
-      + dot + link(options.unsubscribeEventsUrl, 'Only stop event picks')
-      + dot + link(`${branding.origin}/privacy`, 'Privacy'), { top: 15, color: C.soft, size: 12 })}
-  </td></tr>`;
+/** The first rendering in `steps` that fits the clip budget (the last one if none does). */
+export function fitToClip<F>(steps: readonly F[], render: (fit: F) => string): string {
+  let html = '';
+  for (const step of steps) {
+    html = render(step);
+    if (paper.htmlBytes(html) < CLIP_TARGET_BYTES) return html;
+  }
+  return html;
 }
 
 export function renderCombinedHtml(options: CombinedEmailOptions): string {
+  return fitToClip(COMBINED_FITS, (fit) => combinedHtml(options, fit));
+}
+
+function combinedHtml(options: CombinedEmailOptions, fit: CombinedFit): string {
   const { summary, picks, branding } = options;
   assertBrandingComplete(branding);
   const { origin } = branding;
+  const register = paper.registerFor('combined');
   const c = combinedEmailContent(options);
+  const facts = factsFor(summary);
   const contribution = contributionAppliesToScope(options.contribution, summary.scope) ? options.contribution : undefined;
-  const where = summary.scope === 'city' ? 'Across Calgary' : displayAreaName(summary.areaName);
-  return shell({
-    title: c.subject,
-    preheader: contribution?.preheader?.trim() || c.lead,
-    inner: `
-    ${masthead(dateRange(summary), 'Your week')}
-    ${cover({
-      tone: 'week',
-      eyebrow: `Your week · ${editionNo(summary.weekKey)} · ${where}`,
-      title: c.subline.replace(/^Here’s /, '').replace(/\.$/, '').replace(/^./, (x) => x.toUpperCase()),
-      sub: picks.going.length ? `Next up: ${picks.going[0].title}` : 'Near home, then out and about',
-    })}
-    ${contributionBlock(contribution)}
-    <tr><td style="padding:26px 36px 0;">
-      ${salutation(firstName(options.displayName), summary.until)}
-      ${p(escapeHtml(c.lead), { top: 12 })}
-      ${options.firstCombined ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" class="cw-card" style="background:${C.card};border:1px solid ${C.line};border-left:3px solid ${C.gold};border-radius:3px;margin-top:16px;"><tr><td style="padding:13px 16px;"><div class="cw-body" style="font:400 13px/1.55 ${BODY};color:${C.body};">${escapeHtml(COMBINED_HELLO)}</div></td></tr></table>` : ''}
-    </td></tr>
-    ${glance(options, c.list.length, c.mode === 'fallback')}
+  const name = firstName(options.displayName);
+  const hl = combinedHeadline(summary, c.list.length, picks.going.length);
+  const caption = skyCaption(summary.until);
+  const at = summary.until;
 
-    ${chapter(1, 'Near home', `Last 7 days · ${where}`)}
-    <tr><td style="padding:16px 36px 0;">
-      ${p(escapeHtml(leadParagraph(summary)), { top: 0 })}
-      ${categoryLine(options.categories, origin)}
-      ${locationPromptBlock(summary, origin)}
-    </td></tr>
-    ${weekBand(summary)}
-    ${angleBlock(summary)}
-    ${topAreasBlock(summary)}
-    ${reportList(summary, origin)}
-    ${cta(origin, summary.quiet ? CTA_LABEL_QUIET : CTA_LABEL)}
-
-    ${chapter(2, 'Out & about', 'Next 7 days · Picked for you')}
-    <tr><td style="padding:16px 36px 0;">
-      ${p(escapeHtml(c.eventsLead), { top: 0 })}
-    </td></tr>
-    ${c.mode === 'picks' && c.list[0] ? heroPick(c.list[0], origin) : ''}
-    ${eventSection('You’re going', picks.going, origin)}
-    ${eventSection(c.mode === 'picks' && c.list[0] ? 'More picked for you' : c.listTitle, c.mode === 'picks' ? c.list.slice(1) : c.list, origin)}
-    ${c.mode === 'fallback' ? `<tr><td style="padding:0 36px;">${p(`<a href="${escapeHtml(origin)}/events" style="color:${C.bow};font-weight:700;text-decoration:none;">Everything on in Calgary&nbsp;→</a>`, { top: 6 })}</td></tr>` : ''}
-    ${plansButton(origin, 'Monday')}
-
-    ${skylineRule()}
-    ${combinedFooter(options)}`,
+  // Looking ahead: picks per weekend day, the going day marked.
+  const planner = plannerFor(at, c.list, picks.going);
+  const ahead = planner.length
+    ? glanceLabel('Looking ahead', `Your picks, ${shortDate(weekendDays(at)[0])} to ${shortDate(weekendDays(at)[2])}`)
+      + picksByDay(planner.map((d) => ({ day: d.day, count: d.entries.length, going: d.entries.some((e) => e.going) })))
+    : '';
+  const tiles: paper.StatTile[] = [
+    { figure: String(summary.total), label: summary.scope === 'city' ? 'reported in Calgary, past 7 days' : 'reported near home, past 7 days', tone: 'navy' },
+    { figure: String(c.list.length), label: c.mode === 'fallback' ? 'things on this week' : 'picks for you this week', tone: 'card' },
+    { figure: String(picks.going.length), label: picks.going.length === 1 ? `plan saved: ${weekdayShort(startOf(picks.going[0]))}, ${whenClock(picks.going[0])}` : picks.going.length ? 'plans saved' : 'plans saved so far', tone: 'tint' },
+  ];
+  const glance = paper.sectionRow({
+    register, id: 'glance', top: 40,
+    inner: paper.sectionHead({ register, title: 'Your week at a glance', meta: 'Near home last week, and the days ahead' }) + paper.spacer(18)
+      + paper.statTiles(register, tiles)
+      + glanceLabel('Looking back', `Reports ${summary.scope === 'city' ? 'across Calgary' : 'near home'}, ${rangeLabel(facts.days)}`)
+      + conditionsBlock(summary, facts)
+      + ahead,
   });
+
+  const hero = c.mode === 'picks' ? c.list[0] : undefined;
+  const more = c.list.filter((i) => i !== hero).slice(0, fit.morePicks);
+  const back: string[] = [];
+  // Fri to Sun forecast on its own night card, first thing in the back half
+  // (days 5 to 7 of a Monday forecast, so it stays stamped). '' without a forecast.
+  const weekendWx = fit.weekendWeather ? renderWeather('both', options.weather, { slot: 'weekend-row', now: at, labels: true, card: { title: 'The weekend ahead' } }) : '';
+  if (weekendWx) back.push(paper.sectionRow({ register, half: 'back', top: 36, inner: weekendWx }));
+  if (hero) back.push(paper.sectionRow({ register, half: 'back', top: 40, inner: paper.sectionHead({ register, half: 'back', title: 'Our pick of the week', meta: 'And more for the week, chosen from the things you told us you like.' }) + paper.spacer(16) + heroTicket(hero, origin) }));
+  if (picks.going.length) back.push(paper.sectionRow({ register, half: 'back', top: 36, inner: paper.sectionHead({ register, half: 'back', title: 'You’re going', level: 3 }) + paper.spacer(14) + picks.going.slice(0, GOING_SHOWN.combined).map((g) => goingTicket(g, at, origin, 'events')).join(paper.spacer(12)) + goingMoreLink(picks.going.length - GOING_SHOWN.combined, origin) }));
+  if (more.length) back.push(paper.sectionRow({ register, half: 'back', top: 24, inner: (c.mode === 'fallback' ? paper.sectionHead({ register, half: 'back', title: 'Also on in Calgary', level: 3 }) + paper.spacer(14) : '') + more.map((i) => pickTicket(i, origin, 'events', { dated: true })).join(paper.spacer(12)) }));
+  const moreCount = c.list.length - (hero ? 1 : 0) - more.length;
+  back.push(paper.sectionRow({ register, half: 'back', top: 12, inner: blockLink(c.mode === 'fallback' ? 'Everything on in Calgary' : moreCount > 0 ? `See all ${c.list.length} picks` : 'See everything on', `${origin}/${c.mode === 'fallback' ? 'events' : 'plans'}`) }));
+
+  const thursdayChips: CornerChip[] = [
+    ...options.interests.slice(0, 4).map((i): CornerChip => ({ label: interestLabel(i), href: `${origin}/plans#interests`, tone: 'interest', ariaLabel: `${interestLabel(i)}, change interests` })),
+    { label: 'Change interests', href: `${origin}/plans#interests`, tone: 'blue' },
+  ];
+
+  const body = [
+    recordMasthead(summary, {
+      register: 'both', chip: 'Your week', issue: issueNo(summary.weekKey),
+      ears: { left: { figure: String(summary.total), label: summary.scope === 'city' ? 'reports city-wide' : 'reports near home this week' }, right: { figure: String(c.list.length), label: c.mode === 'fallback' ? 'things on this week' : 'picks for the week' } },
+      tabs: [{ label: 'Near home', href: '#near-home', shape: 'record' }, { label: 'Out and about', href: '#out-and-about', shape: 'weekend' }, { label: 'Your plans', href: '#your-plans', shape: 'plans' }],
+    }),
+    options.newLook ? newLookRow(register) : '',
+    noteRow(register, contribution),
+    paper.headline({ register, salutation: salutation(summary.until, name), text: hl.text, highlight: hl.highlight, deck: c.lead, byline: { line1: 'By your neighbours at CalgaryWatch', line2: '3 min read · Near home first, then out and about' } }),
+    paper.cover({ register: 'both', cover: paper.coverFor('combined', { month: calMonth(at) })!, caption: caption ? { lead: caption.lead, rest: 'Safety news first, then your week, folded inside.' } : undefined }),
+    options.firstCombined ? paper.sectionRow({ register, top: 32, inner: paper.noticeCard({ status: 'received', stamp: 'Your first Your week', level: 2, title: 'Two emails became one.', body: COMBINED_HELLO }) }) : '',
+    glance,
+    fit.weekWeather ? renderWeather('both', options.weather, { slot: 'week', now: summary.until }) : '',
+    summary.highlights.length
+      ? reportsSection(register, summary, facts, origin, { max: fit.reports, id: 'near-home', title: summary.scope === 'home' ? 'Near home' : undefined })
+      : paper.sectionRow({ register, id: 'near-home', top: 40, inner: paper.sectionHead({ register, title: 'Near home', meta: leadParagraph(summary) }) }),
+    paper.spacer(0) && paper.sectionRow({ register, top: 0, bottom: 40, inner: '' }),
+    paper.fold({ deck: c.eventsLead, id: 'out-and-about' }),
+    ...back,
+    paper.sectionRow({
+      register, half: 'back', top: 44, id: 'your-plans',
+      inner: paper.sectionHead({ register, half: 'back', title: 'Yours, both halves', meta: 'Your plans, and the two lists this paper is built from.' }) + paper.spacer(16)
+        + mondayCorner(register, summary, { summary, branding, unsubscribeUrl: options.unsubscribeMondayUrl, categories: options.categories, displayName: options.displayName, readerSince: options.readerSince }, [{ title: 'Thursday picks', sub: 'Things to do, folded into this email.', chips: thursdayChips }]),
+    }),
+    paper.ctaRow({ register, label: 'See your week on the map', href: `${origin}/map`, tone: 'record', top: 44, aside: paper.raw(`Tap “I’m going” on any event to get a reminder here next Monday. ${paper.textLink('See all your plans', `${origin}/plans`)}`) }),
+    paper.signoff({ register, head: 'See you next Monday.', body: 'Have a good week in between. Hit reply, a real person reads it.' }),
+    paper.footer({
+      register, branding, why: COMBINED_REASON,
+      links: combinedFooterLinks(options),
+      recipient: maybeMask(options.recipient),
+      slip: {
+        since: options.readerSince && options.readerSince > 1_000_000_000_000 ? `Reader since ${monthYear(options.readerSince)}` : undefined,
+        rows: [
+          { name: 'The Monday brief', on: true, desc: mondaySlip(summary, { origin, unsubscribeUrl: options.unsubscribeMondayUrl, thursdayOn: true }).rows[0].desc, links: [{ label: 'Change', href: `${origin}/plans#emails`, ariaLabel: 'Change the Monday brief' }, { label: 'Stop', href: options.unsubscribeMondayUrl, ariaLabel: 'Stop the Monday brief' }] },
+          { name: 'Thursday picks', on: true, desc: 'Folded into this email, so no separate Thursday one', links: [{ label: 'Change', href: `${origin}/plans#emails`, ariaLabel: 'Change Thursday picks' }, { label: 'Stop', href: options.unsubscribeEventsUrl, ariaLabel: 'Stop Thursday picks' }] },
+        ],
+      },
+    }),
+  ];
+  return withWeatherCss(paper.paperDocument({
+    title: c.subject,
+    preheader: contribution?.preheader?.trim() || `${hl.text} ${c.lead}`.slice(0, 140),
+    register, body, fontsOrigin: origin,
+  }));
 }
 
 export function renderCombinedText(options: CombinedEmailOptions): string {
   const { summary, picks, branding } = options;
   assertBrandingComplete(branding);
+  const { origin } = branding;
   const c = combinedEmailContent(options);
-  const delta = deltaSentence(summary);
-  const rail = (item: ScoredIncident) => (item.distanceM !== null ? formatDigestDistance(item.distanceM) : dayShort(item.incident.timestamp)).padEnd(9);
-  const event = (i: PickItem) => [
-    `${pickWhen(i.start)}  ${i.title}`,
-    `   ${[i.venue || i.neighbourhood, pickDistance(i.distanceM), i.free ? 'Free' : null].filter(Boolean).join(' · ')}`,
-    ...(i.lineup?.summary ? [`   ${i.lineup.summary}`] : []),
-    ...(i.lineup?.note ? [`   "${i.lineup.note.slice(0, 180)}"`] : []),
-    `   ${branding.origin}${i.path}`,
+  const facts = factsFor(summary);
+  const contribution = contributionAppliesToScope(options.contribution, summary.scope) ? options.contribution : undefined;
+  const hl = combinedHeadline(summary, c.list.length, picks.going.length);
+  const lines: string[] = [
+    paper.textMasthead(['Your week', longDate(summary.until), editionWord(summary)]),
     '',
+    ...(options.newLook ? newLookText() : []),
+    ...noteText(contribution),
+    salutation(summary.until, firstName(options.displayName)),
+    '',
+    hl.text,
+    paper.wrapText(c.lead),
   ];
-  const lines = [
-    'CALGARYWATCH — YOUR WEEK',
-    dateRange(summary),
-    '',
-    `${greeting(summary.until)}, ${firstName(options.displayName)}.`,
-    c.subline,
-    '',
-    wrap(c.lead),
-    '',
-    ...(options.firstCombined ? [wrap(COMBINED_HELLO), ''] : []),
-    `${summary.total} reported ${summary.scope === 'city' ? 'in Calgary' : 'nearby'}  ·  ${c.list.length} ${c.mode === 'fallback' ? 'on this week' : 'picks for you'}  ·  ${picks.going.length} going`,
-    '',
-    '01  NEAR HOME',
-    '--------------------------------------------------------------',
-    wrap(leadParagraph(summary)),
-  ];
-  if (delta && !summary.quiet) lines.push(delta);
-  const topics = categoriesNote((options.categories ?? []).map((cat) => DIGEST_CATEGORY_LABEL[cat]).filter(Boolean));
-  if (topics) lines.push(topics);
-  lines.push('', ...angleText(summary));
-  if (summary.highlights.length) {
-    lines.push(listHeading(summary).toUpperCase(), '');
-    for (const item of summary.highlights) lines.push(`${rail(item)}${item.incident.title}`, `${' '.repeat(9)}${itemSubtitle(item)}`, '');
-  }
-  lines.push(`See it on the map: ${branding.origin}/map`, '', '02  OUT & ABOUT', '--------------------------------------------------------------', wrap(c.eventsLead), '');
-  if (picks.going.length) lines.push('YOU’RE GOING', '', ...picks.going.flatMap(event));
-  if (c.list.length) lines.push(c.listTitle.toUpperCase(), '', ...c.list.flatMap(event));
-  if (c.mode === 'fallback') lines.push(`Everything on in Calgary: ${branding.origin}/events`, '');
+  if (options.firstCombined) lines.push('', paper.wrapText(COMBINED_HELLO));
   lines.push(
-    `See all your plans: ${branding.origin}/plans`,
-    '',
-    '--------------------------------------------------------------',
-    wrap(COMBINED_REASON),
-    `Change what you get: ${branding.origin}/plans`,
-    '',
-    branding.senderName,
-    branding.mailingAddress,
-    branding.supportEmail,
-    '',
-    `Unsubscribe from both: ${options.unsubscribeAllUrl}`,
-    `Only stop safety reports: ${options.unsubscribeMondayUrl}`,
-    `Only stop event picks: ${options.unsubscribeEventsUrl}`,
-    `Privacy: ${branding.origin}/privacy`,
+    paper.textHeading('Your Week at a Glance'),
+    paper.textItem(`${summary.total} reported ${summary.scope === 'city' ? 'in Calgary' : 'near home'}, past 7 days`),
+    paper.textItem(`${c.list.length} ${c.mode === 'fallback' ? 'things on this week' : 'picks for you this week'}`),
+    paper.textItem(`${picks.going.length} ${picks.going.length === 1 ? 'plan' : 'plans'} saved`),
   );
-  return lines.join('\n');
+  if (facts.days.length) lines.push(paper.textItem(`Looking back: ${conditionsSentence(summary, facts.days)} By day: ${facts.days.map((d) => `${d.label} ${d.count}`).join(', ')}.`));
+  lines.push(...weatherTextLines(renderWeatherText('both', options.weather, { slot: 'week', now: summary.until })));
+  lines.push(...reportsText(summary, facts, origin, 3, 'Near Home'));
+  if (!summary.highlights.length) lines.push(paper.textHeading('Near Home'), paper.wrapText(leadParagraph(summary)));
+  lines.push(paper.textHeading('Out and About'), paper.wrapText(c.eventsLead));
+  lines.push(...weatherTextLines(renderWeatherText('both', options.weather, { slot: 'weekend-row', now: summary.until, card: { title: 'The Weekend Ahead' } })));
+  if (picks.going.length) {
+    lines.push(paper.textHeading('You’re Going'));
+    for (const g of picks.going) lines.push(...pickText(g, origin));
+  }
+  if (c.list.length) {
+    lines.push(paper.textHeading(c.mode === 'fallback' ? 'Also On in Calgary' : 'Picked for You'));
+    for (const i of c.list) lines.push(...pickText(i, origin));
+  }
+  if (c.mode === 'fallback') lines.push('', paper.textLinkLine('Everything on in Calgary', `${origin}/events`));
+  lines.push('', paper.textLinkLine('See your week on the map', `${origin}/map`), paper.textLinkLine('See all your plans', `${origin}/plans`));
+  lines.push('', 'See you next Monday.', paper.wrapText('Have a good week in between. Hit reply, a real person reads it.'), 'The CalgaryWatch desk, Calgary');
+  lines.push(...footerText({ why: COMBINED_REASON, links: combinedFooterLinks(options), branding }));
+  return paper.textDocument(lines);
 }
+
+/** For tests and previews: the helpers that decide what the glance shows. */
+export const __test = { glanceDays, factsFor, sourcesLine, reportMeta, weekendDays, countdown, clock, spell };

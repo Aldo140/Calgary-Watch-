@@ -7,6 +7,10 @@
  * older than 12 months are deleted (the privacy page says so).
  * Runs from ads-webinar-emails.yml (every 10 minutes).
  *
+ * Both emails are notice-register paper emails (scripts/digest/paper/notices.ts)
+ * with the lead-receipt cover as an inline cid attachment. Without
+ * DIGEST_MAILING_ADDRESS they go as the plain-text part alone, as before.
+ *
  *   ADMIN_ALERT_TO=a@b.c,...   Bcc on every lead
  *   FEATURE_LEADS_DRY_RUN=1    log only
  */
@@ -14,12 +18,23 @@ import { inventoryDatabase } from '../discovery/firebase';
 import { exitForQuota, isQuotaExhausted } from '../lib/quota.js';
 import { featureBySlug } from '../../src/lib/features';
 import { FEATURE_LEADS, leadEmailForBusiness, leadReceiptForReader, type FeatureLead } from '../../src/lib/featureLeads';
+import { noticeBranding, noticeMail } from '../digest/paper/notices.js';
+import { toResendAttachments } from '../digest/paper/assets.js';
+import type { InlineImage } from '../digest/send.js';
 
 const log = (m: string) => console.log(`[feature-leads] ${m}`);
 const admins = (process.env.ADMIN_ALERT_TO || 'aldo@calgarywatch.ca').split(',').map((s) => s.trim()).filter(Boolean);
 const dry = process.env.FEATURE_LEADS_DRY_RUN === '1';
 const FROM = 'CalgaryWatch <aldo@calgarywatch.ca>';
 const DAY = 24 * 60 * 60 * 1000;
+const identity = noticeBranding(process.env, { supportEmail: 'aldo@calgarywatch.ca' });
+
+/** The Resend body fields for a rendered notice: text always, HTML and cid images when complete. */
+const content = (m: { subject: string; text: string; html?: string; inline: InlineImage[] }) => ({
+  subject: m.subject, text: m.text,
+  ...(m.html ? { html: m.html } : {}),
+  ...(m.inline.length ? { attachments: toResendAttachments(m.inline) } : {}),
+});
 
 async function send(body: Record<string, unknown>, key: string) {
   const res = await fetch('https://api.resend.com/emails', {
@@ -43,15 +58,15 @@ async function run() {
     if (earlier.docs.some((e) => e.id !== d.id && e.get('status') === 'sent' && Math.abs(Number(e.get('createdAt')) - l.createdAt) < DAY)) {
       await d.ref.update({ status: 'duplicate' }); log(`${d.id}: duplicate`); continue;
     }
-    const biz = leadEmailForBusiness(f, l);
-    const receipt = leadReceiptForReader(f, l);
+    const biz = noticeMail(leadEmailForBusiness(f, l).spec, identity);
+    const receipt = noticeMail(leadReceiptForReader(f, l).spec, identity);
     if (dry) { log(`to ${f.leads.to}\n${biz.subject}\n${biz.text}\n---\nto ${l.email}\n${receipt.subject}\n${receipt.text}`); continue; }
     try {
-      const id = await send({ from: FROM, to: [f.leads.to], bcc: admins, reply_to: l.email, subject: biz.subject, text: biz.text }, `feature-lead-${d.id}`);
+      const id = await send({ from: FROM, to: [f.leads.to], bcc: admins, reply_to: l.email, ...content(biz) }, `feature-lead-${d.id}`);
       await d.ref.update({ status: 'sent', sentAt: Date.now(), sentTo: f.leads.to, resendId: id });
     } catch (e) { log(`${d.id}: business email failed: ${(e as Error).message}`); continue; }
     try {
-      await send({ from: FROM, to: [l.email], reply_to: 'aldo@calgarywatch.ca', subject: receipt.subject, text: receipt.text }, `feature-lead-receipt-${d.id}`);
+      await send({ from: FROM, to: [l.email], reply_to: 'aldo@calgarywatch.ca', ...content(receipt) }, `feature-lead-receipt-${d.id}`);
       await d.ref.update({ receiptAt: Date.now() });
     } catch (e) { log(`${d.id}: receipt failed: ${(e as Error).message}`); }
     log(`${d.id}: sent to ${f.leads.to}`);

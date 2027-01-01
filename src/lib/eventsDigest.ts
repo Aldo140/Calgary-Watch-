@@ -8,6 +8,7 @@
  * about a list.
  */
 
+import { subjectLine } from './emailSubject';
 import { isPlausibleEmail } from './digest';
 import { interestLabel, type EventInterestId, type EventPicks } from './eventPicks';
 
@@ -74,21 +75,42 @@ export function eventsEmailMode(picks: EventPicks, fallback: EventPicks | null):
 
 /** Subject line: the reader's first real pick, never a manufactured superlative. */
 export function eventsSubject(picks: EventPicks, interests: readonly EventInterestId[], opts: { mode?: EventsEmailMode; first?: boolean; fallbackCount?: number } = {}): string {
+  return subjectLine(eventsSubjectRaw(picks, interests, opts), DIGEST_SUBJECT_MAX);
+}
+
+/** A listing title as it goes in a subject: one line, bounded (titles are organizer-written). */
+export const subjectTitle = (title: string): string => subjectLine(title, 40);
+/** Bulk subject lines stay short enough to read in full on a phone (QA round 2: 122 characters with a long title). */
+export const DIGEST_SUBJECT_MAX = 100;
+
+function eventsSubjectRaw(picks: EventPicks, interests: readonly EventInterestId[], opts: { mode?: EventsEmailMode; first?: boolean; fallbackCount?: number }): string {
   const mode = opts.mode ?? eventsEmailMode(picks, null);
-  if (opts.first && mode === 'picks') return `Your first Thursday picks: ${picks.picks.length} things to do in Calgary`;
-  if (picks.going.length && mode !== 'fallback') return picks.picks.length
-    ? `You’re going to ${picks.going[0].title}, plus ${picks.picks.length} more pick${picks.picks.length === 1 ? '' : 's'}`
-    : `Reminder: you’re going to ${picks.going[0].title}`;
-  if (mode === 'fallback') return `Nothing matched your picks this week, but ${opts.fallbackCount ?? 'a few'} things are on`;
-  if (!picks.picks.length) return 'A quiet week for your picks in Calgary';
+  const n = picks.picks.length;
+  if (opts.first && mode === 'picks') return `Your first Thursday picks: ${n} ${n === 1 ? 'thing' : 'things'} to do in Calgary`;
+  if (picks.going.length && mode !== 'fallback') return n
+    ? `You’re going to ${subjectTitle(picks.going[0].title)}, plus ${n} more pick${n === 1 ? '' : 's'}`
+    : `Reminder: you’re going to ${subjectTitle(picks.going[0].title)}`;
+  if (mode === 'fallback') {
+    const count = opts.fallbackCount;
+    return count == null ? 'Nothing matched your picks this week, but a few things are on'
+      : `Nothing matched your picks this week, but ${count} ${count === 1 ? 'thing is' : 'things are'} on`;
+  }
+  if (!n) return 'A quiet week for your picks in Calgary';
   const lead = interests.length ? `${interestLabel(interests[0])} and more` : 'What’s on';
-  return `${lead}: ${picks.picks.length} Calgary pick${picks.picks.length === 1 ? '' : 's'} for this week`;
+  return `${lead}: ${n} Calgary pick${n === 1 ? '' : 's'} for this week`;
+}
+
+/** "live music, sports and family & kids": a list as a sentence reads it. */
+export function englishList(items: readonly string[]): string {
+  if (items.length <= 1) return items[0] ?? '';
+  return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
 }
 
 /** Sentence for the top of the email explaining why these were chosen. */
 export function eventsIntro(interests: readonly EventInterestId[], area: string): string {
+  const labels = interests.slice(0, 3).map((i) => interestLabel(i).toLowerCase());
   const what = interests.length
-    ? interests.slice(0, 3).map((i) => interestLabel(i).toLowerCase()).join(', ') + (interests.length > 3 ? ' and the rest of your picks' : '')
+    ? (interests.length > 3 ? `${labels.join(', ')} and the rest of your picks` : englishList(labels))
     : 'a bit of everything';
   return area
     ? `Chosen for ${what}, with things near ${area} given a head start. Listed by date.`

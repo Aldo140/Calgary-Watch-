@@ -55,3 +55,9 @@ test('perk countdown reads in days', () => {
   const n = { tone: 'perk' as const, label: '', line: '', at: at('2027-02-01T00:00:00-06:00'), verb: 'left' as const };
   assert.equal(nudgeWhen(n, now), '12 days left');
 });
+
+test('no class on a closed holiday', () => {
+  const now = at('2026-12-31T21:30:00-06:00'); // Thursday night, Jan 1 is a holiday
+  const n = scheduleNudge(CLUB_GRUPETTO, now)!;
+  assert.equal(nudgeWhen(n, now), 'starts Sat 7:30 am');
+});

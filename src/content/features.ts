@@ -59,7 +59,7 @@ export interface PubFeature {
   };
   /** Icon per perk, same order as perks. */
   /** Live schedule nudge (src/lib/featureClock.ts): today's deal with its closing time, or the next class start from `deals` times. */
-  clock?: { kind: 'deals'; opens: string; closes: string } | { kind: 'classes'; days: number[] };
+  clock?: { kind: 'deals'; opens: string; closes: string } | { kind: 'classes'; days: number[]; /** Calgary dates (YYYY-MM-DD) with no classes, e.g. stat holidays. */ closed?: string[] };
   perkIcons?: ('car' | 'target' | 'circle' | 'trophy' | 'moon' | 'smile' | 'wine' | 'gift' | 'users' | 'utensils' | 'beer' | 'sun' | 'shield' | 'flame' | 'heart' | 'bike' | 'gauge')[];
 }
 
@@ -436,7 +436,7 @@ export const CLUB_GRUPETTO: Feature = {
       { src: `${CG_IMG}/bike-row.webp`, alt: 'A row of PowerWatts bikes with red wheels and yellow bar tape, set up and ready for class', caption: 'Your bike, set up' },
     ],
     order: { label: 'Request a free trial', url: CG_JOIN },
-    clock: { kind: 'classes', days: [1, 2, 3, 4, 5, 6] },
+    clock: { kind: 'classes', days: [1, 2, 3, 4, 5, 6], closed: ['2027-01-01', '2027-02-15', '2027-03-26', '2027-05-24'] },
   },
   perk: {
     live: false,

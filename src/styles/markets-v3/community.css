@@ -83,8 +83,8 @@
 .mk3-community .is-on button.mk3c-date { background: var(--mk3-night); color: #fff; }
 .mk3-community .mk3c-date small { font-size: 11px; font-weight: 700; }
 .mk3-community .mk3c-date b { font: 800 24px/1 var(--c-display); }
-.mk3-community .mk3c-call { display: grid; gap: 3px; min-width: 0; }
-.mk3-community .mk3c-call a { font: 800 16.5px/1.18 var(--c-display); overflow-wrap: anywhere; padding: 3px 0; }
+.mk3-community .mk3c-call { display: grid; gap: 3px; padding-block: 6px 2px; min-width: 0; }
+.mk3-community .mk3c-call a { font: 800 16.5px/1.18 var(--c-display); overflow-wrap: anywhere; display: flex; align-items: center; min-height: 44px; margin-block: -6px -8px; }
 .mk3-community .mk3c-call a:hover { text-decoration: underline; }
 .mk3-community .mk3c-call span { font-size: 13px; color: #4f545c; }
 .mk3-community .mk3c-call em { display: flex; align-items: center; gap: 4px; font: 700 12.5px/1.2 Inter, sans-serif; color: var(--mk3-blue); }

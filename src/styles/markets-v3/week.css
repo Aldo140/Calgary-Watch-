@@ -42,7 +42,7 @@
 .mk3-week-temp { display: grid; justify-items: end; flex: none; font-family: Inter, sans-serif; }
 .mk3-week-temp b { font: 800 22px/1 var(--h-display, Inter); }
 .mk3-week-temp small { font-size: 13px; opacity: .7; }
-.mk3-week-temp em { display: none; font-style: normal; }
+.mk3-week-temp em { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; font-style: normal; }
 .mk3-week-chev { flex: none; opacity: .55; transition: transform .3s; }
 .mk3-week .is-open .mk3-week-chev { transform: rotate(180deg); opacity: 1; }
 
@@ -85,6 +85,7 @@
 @media (min-width: 900px) {
   .mk3-week { padding: 64px 28px 56px; }
   .mk3-week-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+  .mk3-week-head h2 { white-space: nowrap; }
   .mk3-week-picked { width: fit-content; }
   .mk3-week-picked span { flex: none; margin-right: 8px; }
   .mk3-week .mk3-week-days { gap: 8px; margin-top: 24px; padding: 14px; border-radius: 32px; background: var(--mk3-night); align-items: stretch; }
@@ -103,8 +104,8 @@
   .mk3-week-sum { font-size: 13px; opacity: .85; }
   .mk3-week .is-empty .mk3-week-sum { opacity: .65; }
   .mk3-week button .mk3-week-sum { padding: 5px 10px; border-radius: 999px; background: var(--mk3-yellow); color: var(--mk3-night); font-weight: 800; opacity: 1; }
-  .mk3-week-temp { justify-items: center; grid-template-columns: auto auto; justify-content: center; align-items: baseline; column-gap: 6px; order: -1; }
-  .mk3-week-temp em { display: block; grid-column: 1 / -1; font-size: 12px; opacity: .75; margin-top: 3px; }
+  .mk3-week-temp { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: 6px; order: -1; }
+  .mk3-week-temp em { position: static; width: auto; height: auto; clip-path: none; white-space: normal; flex-basis: 100%; font-size: 12px; opacity: .75; margin-top: 3px; }
   .mk3-week h3 .mk3-week-date { order: -2; }
   .mk3-week-panel { padding: 0 6px 8px; }
   .mk3-week-why { font-size: 12px; padding-inline: 4px; }

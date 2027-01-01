@@ -101,13 +101,14 @@ export function MarketsMorning({ ctx }: { ctx: MarketsCtx }) {
   const mode: MorningMode = picked ?? (roughDay || winter ? 'cold' : 'parking');
   const need = NEEDS.find(n => n.id === mode)!;
 
-  /** Matching markets with dates coming up; if there are none, year-round ones that match, flagged as undated. */
+  /** Matching markets with dates coming up; if there are none, non-holiday ones that match, flagged as undated. */
   const matches = useMemo(() => {
     const all = everyMarket
       .map(market => ({ market, why: need.why(market), next: nextOpen(market, occurrences, now) }))
       .filter(x => !!x.why);
     const dated = all.filter(x => x.next).sort((a, b) => Date.parse(a.next!.start) - Date.parse(b.next!.start));
-    return dated.length ? dated : all.filter(x => season(x.market) === 'Year-round');
+    // A finished holiday market is no help; a seasonal or year-round one still is.
+    return dated.length ? dated : all.filter(x => season(x.market) !== 'Holiday');
   }, [everyMarket, occurrences, now, need]);
   const [more, setMore] = useState(false);
   const shown = more ? matches : matches.slice(0, 3);

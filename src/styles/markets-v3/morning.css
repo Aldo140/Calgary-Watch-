@@ -84,7 +84,7 @@
 .mk3-morning .mk3m-guide li { padding: 12px 14px; border-radius: 14px; background: #fff; font-size: 14px; line-height: 1.5; }
 .mk3-morning .mk3m-guide .mk3m-link { color: var(--mk3-ink); }
 .mk3-morning .mk3m-hoods { padding: 0; overflow: hidden; }
-.mk3-morning .mk3m-map { display: block; width: 100%; height: 170px; border-bottom: 2px solid var(--mk3-ink); }
+.mk3-morning .mk3m-map { display: block; width: 100%; height: auto; aspect-ratio: 300 / 152; border-bottom: 2px solid var(--mk3-ink); }
 .mk3-morning .mk3m-hoods > div { display: grid; gap: 14px; padding: 20px; }
 .mk3-morning .mk3m-pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .mk3-morning .mk3m-pills a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--mk3-night); color: #fff; font-weight: 600; font-size: 14px; }
@@ -112,19 +112,22 @@
 @media (min-width: 900px) {
   .mk3-morning { padding: 96px 32px 104px; }
   .mk3-morning .mk3m-wrap {
-    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-    grid-template-areas: 'head weather' 'planner weather' 'planner pack' 'around around';
-    grid-template-rows: auto auto 1fr auto;
-    gap: 28px; align-items: start;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-areas: 'head weather' 'planner planner' 'pack pack' 'around around';
+    gap: 28px;
   }
-  .mk3-morning .mk3m-head { grid-area: head; align-self: end; padding-bottom: 8px; }
+  .mk3-morning .mk3m-head { grid-area: head; align-self: center; }
   .mk3-morning .mk3m-weather { grid-area: weather; }
   .mk3-morning .mk3m-planner { grid-area: planner; padding: 32px; }
-  .mk3-morning .mk3m-pack { grid-area: pack; }
+  .mk3-morning .mk3m-pack { grid-area: pack; grid-template-columns: 260px minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 32px; padding: 28px 32px; }
+  .mk3-morning .mk3m-pack > h3 { grid-column: 1; font-size: 34px; }
+  .mk3-morning .mk3m-tote { grid-column: 1; width: 210px; }
+  .mk3-morning .mk3m-count { grid-column: 1; }
+  .mk3-morning .mk3m-pack ul { grid-column: 2; grid-row: 1 / -1; align-self: center; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .mk3-morning .mk3m-planner-head h3 { font-size: 34px; }
-  .mk3-morning .mk3m-scene { width: 200px; }
+  .mk3-morning .mk3m-scene { width: 168px; }
   .mk3-morning .mk3m-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .mk3-morning .mk3m-results { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  .mk3-morning .mk3m-results { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
   .mk3-morning .mk3m-results li { grid-template-rows: auto auto 1fr auto; }
   .mk3-morning .mk3m-more { width: auto; padding: 0 28px; }
   .mk3-morning .mk3m-around { grid-area: around; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; margin-top: 28px; }

@@ -63,9 +63,9 @@ export function MakerTable({ category, sign }: { category: VendorCategory; sign:
       <path d="M10 42L38 14h284l28 28z" fill="#1554d1" />
       {Array.from({ length: 10 }, (_, i) => <path key={i} d={`M${10 + i * 34} 42h34v18a17 14 0 0 1-34 0z`} fill={i % 2 ? '#fff' : '#1554d1'} />)}
       <g key={sign ? sign.title + sign.date : 'none'} className="mk3a-sign">
-        <rect x="62" y="76" width="236" height="58" rx="10" fill="#0b1633" />
-        <text x="180" y="101" textAnchor="middle" fill="#fff" fontSize="17" fontWeight="800">{sign ? (sign.title.length > 24 ? `${sign.title.slice(0, 23)}…` : sign.title) : 'Your table'}</text>
-        <text x="180" y="122" textAnchor="middle" fill="#ffdf4f" fontSize="14" fontWeight="700">{sign ? `${sign.day}, ${sign.date}` : 'Dates coming'}</text>
+        <rect x="62" y="66" width="236" height="58" rx="10" fill="#0b1633" />
+        <text x="180" y="91" textAnchor="middle" fill="#fff" fontSize="17" fontWeight="800">{sign ? (sign.title.length > 24 ? `${sign.title.slice(0, 23)}…` : sign.title) : 'Your table'}</text>
+        <text x="180" y="112" textAnchor="middle" fill="#ffdf4f" fontSize="14" fontWeight="700">{sign ? `${sign.day}, ${sign.date}` : 'Dates coming'}</text>
       </g>
       <g key={category}>
         {GOODS[category].map((g, i) => <g key={i} transform={`translate(${72 + i * 88} 170)`}><g className="mk3a-good" style={{ ['--i' as string]: i }}>{g}</g></g>)}

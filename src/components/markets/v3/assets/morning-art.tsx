@@ -113,12 +113,12 @@ export function MorningTote({ packed, className }: { packed: readonly PackId[]; 
   );
 }
 
-const QUAD: Record<string, [number, number]> = { NW: [70, 52], NE: [230, 52], SW: [70, 148], SE: [230, 148] };
+const QUAD: Record<string, [number, number]> = { NW: [70, 58], NE: [230, 58], SW: [70, 146], SE: [230, 146] };
 
 /** Map fragment split the Calgary way (Centre Street and the Bow); dots mark quadrants that have a market neighbourhood. */
 export function MorningHoodMap({ quadrants, className }: { quadrants: readonly string[]; className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 300 200" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">
+    <svg className={className} viewBox="0 24 300 152" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">
       <rect width="300" height="200" fill="#dfe8fb" />
       <path d="M0 40h300M0 160h300M50 0v200M250 0v200M100 0l40 200" stroke="#fff" strokeWidth="6" fill="none" />
       <path d="M0 72C70 60 90 112 150 100s90 26 150 10" stroke={CYAN} strokeWidth="12" fill="none" />

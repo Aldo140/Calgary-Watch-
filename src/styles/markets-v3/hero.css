@@ -111,7 +111,7 @@
 .mk3h-card.has-photo .mk3h-card-main { grid-template-columns: 1fr 76px; column-gap: 12px; }
 .mk3h-card.has-photo .mk3h-card-main > :not(.mk3h-photo) { grid-column: 1; }
 .mk3h-photo { grid-column: 2; grid-row: 1 / span 3; margin: 8px 0 0; }
-.mk3h-photo img { display: block; width: 76px; height: 76px; object-fit: cover; border-radius: 14px; border: 2px solid #151515; }
+.mk3h-photo img { display: block; width: 76px; height: 76px; object-fit: contain; background: #0b1633; border-radius: 14px; border: 2px solid #151515; }
 .mk3h-photo figcaption { margin-top: 4px; font: 500 10px/1.2 Inter, sans-serif; color: #5c6270; }
 .mk3h-card-title { margin: 8px 0 0; font: 800 25px/1.02 'Bricolage Grotesque', Inter, sans-serif; letter-spacing: -.035em; color: var(--hx-ink); text-wrap: balance; }
 .mk3h-card-title a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }

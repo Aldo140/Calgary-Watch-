@@ -63,6 +63,14 @@ export const CATEGORY = {
 } as const;
 export type CategoryKey = keyof typeof CATEGORY;
 
+/** A neutral tile for a category the kit does not know (legacy `gas`, a missing field). */
+const CATEGORY_FALLBACK = { bg: '#DCE3EE', fg: '#2A3A55', label: 'Report' } as const;
+
+/** Category tokens with a fallback: report data is user-written and can carry legacy or missing categories. */
+export function categoryTokens(category: string | null | undefined): { bg: string; fg: string; label: string } {
+  return (category && Object.prototype.hasOwnProperty.call(CATEGORY, category) ? CATEGORY[category as CategoryKey] : null) ?? CATEGORY_FALLBACK;
+}
+
 /** Other chips. */
 export const CHIP = {
   interest: { bg: '#E6EEFB', fg: '#1554D1' },

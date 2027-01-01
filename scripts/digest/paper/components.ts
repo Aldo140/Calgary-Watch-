@@ -21,7 +21,7 @@
  * tracked uppercase labels, no remote images, one h1 per email.
  */
 
-import { CATEGORY, CHIP, FONT, HEAT, INK, tokensFor, groundFor, type CategoryKey } from './tokens.js';
+import { CATEGORY, CHIP, FONT, HEAT, INK, categoryTokens, tokensFor, groundFor, type CategoryKey } from './tokens.js';
 import type { Register } from './register.js';
 import { COVERS, coverCid, type CoverKey, type MarkKey } from './assets.js';
 import { distance as distanceHtml, distanceWords, esc, font, href, highlight, img, markImg, raw, spacer, t, table, twin, type Text } from './html.js';
@@ -44,7 +44,7 @@ export type ChipTone = keyof typeof CHIP | CategoryKey | 'white';
 /** A word chip. Status is always a word, never colour alone. */
 export function chip(label: Text, tone: ChipTone = 'interest', options: { cls?: string } = {}): string {
   const c = tone === 'white' ? { bg: '#FFFFFF', fg: INK.navy }
-    : (CHIP as Record<string, { bg: string; fg: string }>)[tone] ?? (CATEGORY as Record<string, { bg: string; fg: string }>)[tone];
+    : (CHIP as Record<string, { bg: string; fg: string }>)[tone] ?? categoryTokens(tone);
   const keep = tone === 'going' || tone === 'action' ? ' cw-keep' : '';
   const rec = tone === 'editionRecord' ? ' cw-chip-rec' : tone === 'white' ? ' cw-card cw-navy' : '';
   return `<span class="cw-chip${keep}${rec}${options.cls ? ` ${options.cls}` : ''}" style="display:inline-block;background:${c.bg};color:${c.fg};${font(800, 13, 15)};padding:8px 13px;border-radius:999px;border:1px solid transparent;mso-line-height-rule:exactly">${t(label)}</span>`;
@@ -52,7 +52,7 @@ export function chip(label: Text, tone: ChipTone = 'interest', options: { cls?: 
 
 /** Category word tile for report rows (category in words, not colour). */
 export function categoryChip(category: CategoryKey, label?: string): string {
-  return chip(label ?? CATEGORY[category].label, category);
+  return chip(label ?? categoryTokens(category).label, category);
 }
 
 export type ButtonTone = 'record' | 'weekend' | 'night' | 'stop';
@@ -75,6 +75,9 @@ export interface ButtonOptions {
  * in dark. Night (on a navy block): yellow pill. Stop: blue "Open the map".
  */
 export function button(options: ButtonOptions): string {
+  // The pill colour lives on the VML roundrect (Outlook) and on the link
+  // (everyone else), never on the cell: Outlook paints a cell background
+  // square, behind the rounded corners (QA round 2).
   const { label, tone } = options;
   if (options.ariaLabel && !options.ariaLabel.startsWith(label)) {
     throw new Error(`paper kit: aria-label "${options.ariaLabel}" must start with the visible label "${label}"`);
@@ -87,7 +90,7 @@ export function button(options: ButtonOptions): string {
   const link = href(options.href);
   const arrow = options.arrow === false ? '' : '&nbsp;&rarr;';
   const aria = options.ariaLabel ? ` aria-label="${esc(options.ariaLabel)}"` : '';
-  return `${table({ cls: full ? '' : 'cw-btnw', width: full ? '100%' : 'auto' })}<tr><td align="center" class="cw-cell-${cls}" bgcolor="${bg}" style="border-radius:999px;background:${bg}">`
+  return `${table({ cls: full ? '' : 'cw-btnw', width: full ? '100%' : 'auto' })}<tr><td align="center" class="cw-cell-${cls}" style="border-radius:999px">`
     + `<!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="${link}" style="height:56px;v-text-anchor:middle;width:${width}px;" arcsize="50%" stroke="f" fillcolor="${bg}"><w:anchorlock/><center style="color:${fg};font-family:Arial,sans-serif;font-size:17px;font-weight:bold;">${esc(label)}</center></v:roundrect><![endif]-->`
     + `<!--[if !mso]><!-- --><a href="${link}"${aria} class="cw-btn cw-btn-${cls}" style="display:${full ? 'block' : 'inline-block'};background:${bg};color:${fg};${font(800, 17, 22)};padding:17px 24px;border-radius:999px;text-align:center;text-decoration:none;border:2px solid transparent">${esc(label)}${arrow}</a><!--<![endif]-->`
     + `</td></tr></table>`;
@@ -205,7 +208,7 @@ export function masthead(options: MastheadOptions): string {
 
   // safety + both: the record masthead
   const plate = `<tr><td class="cw-px" style="padding:30px 36px 0">${table()}<tr>${ear('left', options.ears?.left)}`
-    + `<td align="center" valign="bottom" style="padding:0 4px">${twin('lockup-record', 300, { alt: 'CalgaryWatch', cls: 'cw-lock', style: 'margin:0 auto;max-width:100%;', altStyle: `${lockAlt(40, INK.navy)};` })}</td>`
+    + `<td align="center" valign="bottom" style="padding:0 4px">${twin('lockup-record', 300, { alt: 'CalgaryWatch', cls: 'cw-lock', style: 'margin:0 auto;max-width:100%;', altStyle: `${lockAlt(34, INK.navy)};` })}</td>`
     + `${ear('right', options.ears?.right)}</tr></table></td></tr>`;
   const folio = `<tr><td class="cw-px" style="padding:18px 36px 0">${table({ bg: INK.tint, cls: 'cw-tint cw-stack', style: 'border-radius:10px;border:1px solid transparent' })}<tr>`
     + `<td align="left" valign="middle" style="padding:10px 8px 10px 10px">${chip(options.chip, 'editionRecord')}</td>`
@@ -464,8 +467,17 @@ export function conditionsCard(options: ConditionsOptions): string {
   }).join('<td width="1.5%" style="width:1.5%;font-size:0;line-height:0">&nbsp;</td>');
   return `${table({ bg: '#FFFFFF', cls: 'cw-card', style: 'border-radius:14px;border:1px solid transparent' })}<tr><td style="padding:22px 20px 20px">`
     + `<div class="cw-mut" style="${font(600, 13, 18)};color:${INK.muted}">${esc(options.label)}</div>`
-    + `${table({ cls: 'cw-stack' })}<tr><td valign="bottom" style="padding-top:8px"><div class="cw-ink cw-word" style="${font(800, 88, 80, DC)};letter-spacing:-0.8px;color:${INK.ink}">${esc(options.word)}</div></td>`
-    + `<td valign="bottom" width="52%" class="cw-wsent" style="width:52%;padding:0 0 4px 18px"><div class="cw-navy" style="${font(800, 21, 26, D)};letter-spacing:-0.4px;color:${INK.navy}">${esc(options.sentence)}</div></td></tr></table>`
+    // Fluid hybrid (QA round 2): two inline blocks that sit side by side in
+    // the 488 px card and stack on a phone with no media query at all, so a
+    // client that strips <style> no longer renders the sheet 533 px wide.
+    // Outlook (no inline-block) gets the same two cells from a ghost table.
+    + `<div style="font-size:0;line-height:0;padding-top:8px">`
+    + `<!--[if mso]><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td valign="bottom" width="48%"><![endif]-->`
+    + `<div class="cw-wcol" style="display:inline-block;vertical-align:bottom;width:100%;max-width:230px"><div class="cw-ink cw-word" style="${font(800, 88, 80, DC)};letter-spacing:-0.8px;color:${INK.ink}">${esc(options.word)}</div></div>`
+    + `<!--[if mso]></td><td valign="bottom" width="52%"><![endif]-->`
+    + `<div class="cw-wsent" style="display:inline-block;vertical-align:bottom;width:100%;max-width:250px;box-sizing:border-box;padding:0 0 4px 18px"><div class="cw-navy" style="${font(800, 21, 26, D)};letter-spacing:-0.4px;color:${INK.navy}">${esc(options.sentence)}</div></div>`
+    + `<!--[if mso]></td></tr></table><![endif]-->`
+    + `</div>`
     + spacer(14)
     + `<div role="img" aria-label="Condition scale: ${esc(options.word)}, step ${step + 1} of 5, from Calm to Busy" style="font-size:0;line-height:0;margin-left:-10px">${ladder}</div>`
     + spacer(20)
@@ -490,13 +502,13 @@ export interface PlannerDay {
 export function weekendPlanner(days: PlannerDay[]): string {
   const col = (d: PlannerDay) => {
     const entries = d.entries.map((e) => e.going
-      ? `<tr><td style="padding:4px 6px">${table({ bg: INK.yellow, cls: 'cw-keep cw-tile', style: 'border-radius:10px;border:1px solid transparent' })}<tr><td style="padding:9px 9px 10px">`
+      ? `<tr><td class="cw-pl-gw" style="padding:4px 6px">${table({ bg: INK.yellow, cls: 'cw-keep cw-tile', style: 'border-radius:10px;border:1px solid transparent' })}<tr><td class="cw-pl-go" style="padding:9px 9px 10px">`
         + `<div style="${font(800, 13, 16)};color:${INK.navy};padding-bottom:4px">You’re going</div>`
         + `<div style="${font(800, 16, 19, D)};color:${INK.navy}">${esc(e.time)}</div>`
-        + `<div style="${font(700, 14, 18)};color:${INK.navy};padding-top:2px">${esc(e.title)}</div></td></tr></table></td></tr>`
-      : `<tr><td style="padding:10px 12px">`
+        + `<div class="cw-pl-t" style="${font(700, 14, 18)};color:${INK.navy};padding-top:2px">${esc(e.title)}</div></td></tr></table></td></tr>`
+      : `<tr><td class="cw-pl-e" style="padding:10px 12px">`
         + `<div class="cw-navy" style="${font(800, 16, 19, D)};color:${INK.navy}">${esc(e.time)}</div>`
-        + `<div class="cw-navy" style="${font(700, 14, 18)};color:${INK.navy};padding-top:2px">${esc(e.title)}</div>`
+        + `<div class="cw-navy cw-pl-t" style="${font(700, 14, 18)};color:${INK.navy};padding-top:2px">${esc(e.title)}</div>`
         + (e.note ? `<div class="cw-mut" style="${font(600, 13, 17)};color:${INK.muted};padding-top:2px">${esc(e.note)}</div>` : '')
         + `</td></tr>`).join('');
     const horizon = d.horizon
@@ -581,13 +593,13 @@ export interface ReportRowOptions {
 export function reportRow(options: ReportRowOptions): string {
   const where = options.metres != null ? distanceHtml(options.metres) : options.community ? raw(esc(options.community)) : undefined;
   const spoken = options.metres != null ? `. ${distanceWords(options.metres)}` : options.community ? `. ${options.community}` : '';
-  const c = CATEGORY[options.category];
+  const c = categoryTokens(options.category);
   const label = options.categoryLabel ?? c.label;
   return `${table()}<tr>`
-    + `<td valign="top" width="72" style="width:72px;padding:18px 0 12px">${table({ width: 'auto', bg: c.bg, cls: 'cw-tile', style: 'border-radius:10px;border:1px solid transparent' })}<tr><td align="center" valign="middle" height="44" style="height:44px;min-width:62px;padding:0 9px;${font(800, 13, 16)};color:${c.fg}">${esc(label)}</td></tr></table></td>`
-    + `<td valign="top" style="padding:18px 0 12px 14px"><a href="${href(options.href)}" aria-label="${esc(`${options.title}. ${label}${spoken}. See it on the map`)}" class="cw-navy" style="display:block;${font(800, 18, 23, D)};letter-spacing:-0.2px;color:${INK.navy};text-decoration:none">${esc(options.title)}</a>`
+    + `<td valign="top" width="72" class="cw-rr-tile" style="width:72px;padding:18px 0 12px">${table({ width: 'auto', bg: c.bg, cls: 'cw-tile', style: 'border-radius:10px;border:1px solid transparent' })}<tr><td align="center" valign="middle" height="44" class="cw-rr-word" style="height:44px;min-width:62px;padding:0 9px;${font(800, 13, 16)};color:${c.fg}">${esc(label)}</td></tr></table></td>`
+    + `<td valign="top" class="cw-rr-main" style="padding:18px 0 12px 14px"><a href="${href(options.href)}" aria-label="${esc(`${options.title}. ${label}${spoken}. See it on the map`)}" class="cw-navy cw-rr-title" style="display:block;${font(800, 18, 23, D)};letter-spacing:-0.2px;color:${INK.navy};text-decoration:none">${esc(options.title)}</a>`
     + `<div class="cw-mut" style="${font(600, 13, 19)};color:${INK.muted};padding-top:4px">${esc(options.meta)}</div></td>`
-    + (where ? `<td valign="top" align="right" class="cw-navy" style="padding:18px 0 12px 10px;${font(800, 16, 20, D)};color:${INK.navy};white-space:nowrap">${t(where)}</td>` : '')
+    + (where ? `<td valign="top" align="right" class="cw-navy cw-rr-where" style="padding:18px 0 12px 10px;${font(800, 16, 20, D)};color:${INK.navy};white-space:nowrap">${t(where)}</td>` : '')
     + `</tr></table>`;
 }
 
@@ -626,8 +638,8 @@ export interface TicketHeroOptions {
   social?: string;
   /** "Photo: courtesy of ..." */
   credit?: string;
-  /** Stub: "Saturday", "January 9, 7:30 pm", "Doors 6:45 pm · All ages". */
-  stub: { day: string; when: string; extra?: string };
+  /** Stub: "Saturday", "January 9, 7:30 pm", "Doors 6:45 pm · All ages". `weather` is trusted HTML from weatherRender (the pick pill), printed under the when line. */
+  stub: { day: string; when: string; extra?: string; weather?: string };
   rsvpHref: string;
   /** Under the button. */
   note?: string;
@@ -640,7 +652,7 @@ export function ticketHero(options: TicketHeroOptions): string {
       + img({ cid: options.photo.cid, width: options.photo.width, height: options.photo.height, alt: options.photo.alt, style: `width:100%;max-width:${options.photo.width}px;border-radius:24px 24px 0 0`, altStyle: `${font(600, 15, 22)};color:${INK.paper}` })
       + `</td></tr>` : '';
   const stamp = options.stamp
-    ? `<td align="right" valign="top" width="86" style="width:86px;padding-left:10px">${markImg('stamp-cw-pick', 76, { alt: 'CW pick' })}</td>` : '';
+    ? `<td align="right" valign="top" width="86" class="cw-hero-stamp" style="width:86px;padding-left:10px">${markImg('stamp-cw-pick', 76, { alt: 'CW pick', cls: 'cw-hero-stampimg' })}</td>` : '';
   const chips = [...(options.reasons ?? []).map((r) => chip(r, 'interest')), ...(options.verified ? [chip('Checked with organizer', 'ok')] : [])]
     .map((c) => c.replace('padding:8px 13px', 'padding:6px 12px;margin:0 6px 6px 0')).join('');
   const radiusTop = options.photo ? '0' : '24px 24px 0 0';
@@ -654,7 +666,7 @@ export function ticketHero(options: TicketHeroOptions): string {
     + `<a href="${href(options.rsvpHref)}" aria-label="${esc(`I’m going to ${options.title}, ${options.stub.day} ${options.stub.when}`)}" style="display:block;padding:15px 26px;${font(800, 17, 20)};color:#FFFFFF;border-radius:999px;text-decoration:none">I’m going</a></td></tr></table>`;
   return `${table({ cls: 'cw-tile', style: 'border-radius:24px;border-collapse:separate' })}${photo}`
     + `<tr><td bgcolor="#FFFFFF" class="cw-card" style="background:#FFFFFF;padding:24px 28px;border-radius:${radiusTop}">${table()}<tr><td valign="top">`
-    + `<h3 class="cw-navy" style="margin:0;${font(800, 34, 35, D)};letter-spacing:-1.2px;color:${INK.navy}">${esc(options.title)}</h3>`
+    + `<h3 class="cw-navy cw-hero-h" style="margin:0;${font(800, 34, 35, D)};letter-spacing:-1.2px;color:${INK.navy}">${esc(options.title)}</h3>`
     + `<p class="cw-mut" style="margin:8px 0 0;${font(600, 15, 22)};color:${INK.muted}">${esc(options.venue)}${options.metres != null ? ` · ${t(distanceHtml(options.metres))} from home` : ''}</p></td>${stamp}</tr></table>`
     + (options.body ? `<p class="cw-body" style="margin:10px 0 0;${font(400, 17, 26)};color:${INK.body}">${esc(options.body)}</p>` : '')
     + (chips ? `<div style="padding-top:16px;font-size:0;line-height:0">${chips}</div>` : '')
@@ -666,6 +678,7 @@ export function ticketHero(options: TicketHeroOptions): string {
     + `<p style="margin:2px 0 0;${font(800, 34, 36, D)};letter-spacing:-1.2px;color:${INK.navy}">${esc(options.stub.day)}</p>`
     + `<p style="margin:2px 0 0;${font(800, 18, 24)};color:${INK.navy}">${esc(options.stub.when)}</p>`
     + (options.stub.extra ? `<p style="margin:4px 0 0;${font(600, 15, 22)};color:${INK.body}">${esc(options.stub.extra)}</p>` : '')
+    + (options.stub.weather ?? '')
     + `</td><td align="right" valign="middle" style="padding-left:16px">${stubBtn}</td></tr></table>`
     + (options.note ? `<p style="margin:14px 0 0;${font(600, 14, 20)};color:${INK.navy}">${esc(options.note)}</p>` : '')
     + `</td></tr><tr><td align="center" bgcolor="${INK.yellow}" style="background:${INK.yellow};padding:10px 28px 22px;border-radius:0 0 24px 24px;font-size:0;line-height:0">${markImg('stub-skyline', 380, { style: 'width:100%;max-width:380px;margin:0 auto' })}</td></tr></table>`;
@@ -682,6 +695,8 @@ export interface TicketRowOptions {
   meta?: Text;
   /** The action link ("I'm going" or "Add Thursdays"). */
   action?: { label: string; href: string; ariaLabel?: string };
+  /** Trusted HTML from weatherRender (the pick line), printed under the meta line. */
+  weather?: string;
   register?: Register;
 }
 
@@ -704,6 +719,7 @@ export function ticketRow(options: TicketRowOptions): string {
     + `<p class="cw-navy" style="margin:0;${font(800, 19, 24, D)};letter-spacing:-0.3px;color:${INK.navy}">${esc(options.title)}</p>`
     + (options.body ? `<p class="cw-body" style="margin:6px 0 0;${font(400, 16, 25)};color:${INK.body}">${esc(options.body)}</p>` : '')
     + (options.meta ? `<p class="cw-mut" style="margin:6px 0 0;${font(600, 14, 20)};color:${INK.muted}">${t(options.meta)}</p>` : '')
+    + (options.weather ?? '')
     + `${action}</td>`;
   return `${table({ bg: '#FFFFFF', cls: 'cw-card', style: `border-radius:${r}px;border-collapse:separate;table-layout:fixed;border:1px solid transparent` })}<tr>${stub}${info}</tr></table>`;
 }

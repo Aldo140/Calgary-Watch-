@@ -44,16 +44,16 @@ import {
   type DigestInlineToken,
 } from '../../src/lib/digestPlanner.js';
 import type { IncidentCategory } from '../../src/types/index.js';
-import { eventsEmailMode, eventsIntro, eventsSubject } from '../../src/lib/eventsDigest.js';
+import { englishList, eventsEmailMode, eventsIntro, eventsSubject } from '../../src/lib/eventsDigest.js';
 import { interestLabel, pickDistance, type EventInterestId, type EventPicks, type PickItem } from '../../src/lib/eventPicks.js';
 import { calgaryDateTimeFormat } from '../../src/lib/calgaryTz.js';
-import { digestAngles, weekDays, type DayCount } from '../../src/lib/digestInsights.js';
+import { digestAngles, glanceWeekDays, weekDays, type DayCount } from '../../src/lib/digestInsights.js';
 import { sunTimes } from '../../src/lib/sky.js';
 import * as paper from './paper/index.js';
 import { newLookRow, newLookText } from './newLook.js';
-import type { WeatherData } from './paper/weather.js';
-import { weekendDays as forecastWeekend, WEEKDAY_LONG } from './paper/weather.js';
-import { injectPlannerWeather, plannerDates, renderWeather, renderWeatherText, withWeatherCss } from './paper/weatherRender.js';
+import type { PickFacts, WeatherData } from './paper/weather.js';
+import { dressWarmIndex, weekendDays as forecastWeekend, WEEKDAY_LONG } from './paper/weather.js';
+import { FORECAST_CREDIT, LICENCE_CREDIT, injectPlannerWeather, plannerDates, renderWeather, renderWeatherText, withWeatherCss } from './paper/weatherRender.js';
 import {
   areaBars, blockLink, cornerCard, editorNote, glanceLabel, para, picksByDay, quietRunChip, usualRange, worthKnowing,
   type CornerChip,
@@ -225,9 +225,18 @@ const sunsetOn = (t: number): string | null => {
   return s ? clock(s.set) : null;
 };
 
+const HONORIFIC = /^(dr|mr|mrs|ms|mx|prof|rev)\.?$/i;
+/**
+ * The name the greeting uses. Never an email address, never a lone initial,
+ * and never a trailing full stop the greeting would double ("Dr..").
+ * "Dr. Smith" stays "Dr. Smith" (QA round 2).
+ */
 function firstName(displayName: string | undefined): string {
-  const first = (displayName ?? '').trim().split(/\s+/)[0];
-  return first && first.length <= 30 ? first : 'neighbour';
+  const words = (displayName ?? '').trim().split(/\s+/).filter(Boolean);
+  if (!words.length || words.some((w) => w.includes('@'))) return 'neighbour';
+  const name = HONORIFIC.test(words[0]) && words[1] ? `${words[0].replace(/\.?$/, '.')} ${words[1]}` : words[0];
+  const clean = name.replace(/[.,;:!]+$/, '');
+  return clean.replace(/\./g, '').length >= 2 && clean.length <= 30 ? clean : 'neighbour';
 }
 
 /** "2026-W33" → "No. 33": the edition number. */
@@ -299,11 +308,7 @@ function reportRowOptions(item: ScoredIncident, origin: string, summary: DigestS
 
 /** The measured week as Calgary days, a partial edge day with nothing in it dropped (7 columns, honestly). */
 export function glanceDays(summary: DigestSummary): DayCount[] {
-  const days = weekDays(summary);
-  if (days.length <= 7) return days;
-  if (days[days.length - 1].count === 0) return days.slice(0, -1);
-  if (days[0].count === 0) return days.slice(1);
-  return days;
+  return glanceWeekDays(summary);
 }
 
 function heatLevels(days: DayCount[]): (0 | 1 | 2 | 3)[] {
@@ -436,7 +441,7 @@ function factsFor(summary: DigestSummary): Facts {
   const days = glanceDays(summary);
   const closest = summary.scope === 'home'
     ? summary.highlights.filter((i) => !i.contextOnly && measured(i) != null).sort((a, b) => measured(a)! - measured(b)!)[0] ?? null
-    : summary.scope === 'community' ? summary.highlights.find((i) => !i.contextOnly) ?? null : null;
+    : summary.scope === 'community' ? orderedHighlights(summary).find((i) => !i.contextOnly) ?? null : null;
   const walkMin = closest && measured(closest) != null ? Math.max(1, Math.round(measured(closest)! / 80)) : null;
   return { days, closest, walkMin };
 }
@@ -529,10 +534,30 @@ function glanceSection(register: paper.Register, summary: DigestSummary, facts: 
   return paper.sectionRow({ register, id: o.id ?? 'glance', inner });
 }
 
+/**
+ * The report rows in the order the section says they are in: this week's
+ * first (home: nearest first, unmeasured last; community: newest first; city:
+ * highlight order), then older context rows (shown so a quiet week still has
+ * something to read), never mixed in. The HTML and the plain text both use
+ * this, so they list the same reports in the same order (QA round 2).
+ */
+function orderedHighlights(summary: DigestSummary): ScoredIncident[] {
+  const now = summary.highlights.filter((i) => !i.contextOnly);
+  if (summary.scope === 'home') {
+    now.sort((a, b) => (measured(a) ?? Infinity) - (measured(b) ?? Infinity));
+  } else if (summary.scope === 'community') {
+    now.sort((a, b) => b.incident.timestamp - a.incident.timestamp);
+  }
+  return [...now, ...summary.highlights.filter((i) => i.contextOnly)];
+}
+
+/** "3 more came in this week": this week's reports the rows do not show. */
+function moreThanShown(summary: DigestSummary, shown: readonly ScoredIncident[]): number {
+  return Math.max(0, summary.total - shown.filter((i) => !i.contextOnly).length);
+}
+
 function reportsSection(register: paper.Register, summary: DigestSummary, facts: Facts, origin: string, o: { max: number; id?: string; half?: 'front' | 'back'; title?: string }): string {
-  // This week's reports first; older context rows (shown so a quiet week
-  // still has something to read) after them, never mixed in by distance.
-  const current = [...summary.highlights.filter((i) => !i.contextOnly), ...summary.highlights.filter((i) => i.contextOnly)];
+  const current = orderedHighlights(summary);
   if (!current.length) return '';
   const area = areaOf(summary);
   const range = rangeLabel(facts.days).replace(/^(\w+), /, '').replace(/ to \w+, /, ' to ');
@@ -543,7 +568,8 @@ function reportsSection(register: paper.Register, summary: DigestSummary, facts:
     meta = `${spellCap(summary.total)} ${summary.total === 1 ? 'report' : 'reports'} came in ${summary.ringLabel} of home, ${range}. Nearest first.`;
   } else if (summary.scope === 'community') {
     head = o.title ?? `In ${area || 'your community'}`;
-    meta = `${spellCap(summary.total)} ${summary.total === 1 ? 'report' : 'reports'} came in ${summary.ringLabel}, ${range}. Newest first.`;
+    // ringLabel is "in Beltline": no "came in in Beltline" (QA round 2).
+    meta = `${spellCap(summary.total)} ${summary.total === 1 ? 'report' : 'reports'} ${/^in /.test(summary.ringLabel) ? summary.ringLabel : `came in ${summary.ringLabel}`}, ${range}. Newest first.`;
   } else {
     head = o.title ?? (summary.widenedToCity ? 'Elsewhere in Calgary' : 'Across Calgary');
     meta = `${summary.total} ${summary.total === 1 ? 'report' : 'reports'} came in across the city, ${range}.`;
@@ -551,6 +577,7 @@ function reportsSection(register: paper.Register, summary: DigestSummary, facts:
   if (summary.contextHighlightCount > 0 && summary.total === 0) meta = 'Nothing came in this week. These are the most recent nearby reports worth knowing.';
   let blocks = '';
   let rows = current.slice(0, o.max);
+  const shownRows = rows;
   const featured = facts.closest && rows.includes(facts.closest) ? facts.closest : null;
   if (featured) {
     const m = measured(featured);
@@ -575,7 +602,7 @@ function reportsSection(register: paper.Register, summary: DigestSummary, facts:
   if (rows.length) blocks += paper.reportList(rows.map((r) => reportRowOptions(r, origin, summary)));
   const centroidShown = summary.scope === 'home' && [featured, ...rows].some((r) => r && isCentroid(r));
   if (centroidShown) blocks += para('City 311 reports are logged to the community centre, so we say “in your community” instead of a distance.', { muted: true, top: 14 });
-  const more = summary.total - summary.currentHighlightCount;
+  const more = moreThanShown(summary, shownRows);
   const moreLine = more > 0
     ? para(paper.raw(`${escapeHtml(`${more} more came in this week.`)} ${paper.textLink('See them all on the map', `${origin}/map`)}`), { muted: true, top: 14 })
     : '';
@@ -646,7 +673,7 @@ function thursdayOffer(register: paper.Register, summary: DigestSummary, origin:
   });
 }
 
-function mondaySlip(summary: DigestSummary, o: { origin: string; unsubscribeUrl: string; thursdayOn: boolean; since?: number | null }): { since?: string; rows: paper.SlipRow[] } {
+function mondaySlip(summary: DigestSummary, o: { origin: string; unsubscribeUrl: string; thursdayOn: boolean; since?: number | null; folded?: boolean }): { since?: string; rows: paper.SlipRow[] } {
   const area = areaOf(summary);
   const desc = summary.scope === 'city' ? 'Mondays · all of Calgary, until you add your area'
     : summary.scope === 'home' ? `Mondays · ${area ? `${area}, ` : ''}${summary.ringLabel} of home` : `Mondays · ${area}`;
@@ -655,7 +682,7 @@ function mondaySlip(summary: DigestSummary, o: { origin: string; unsubscribeUrl:
     rows: [
       { name: 'The Monday brief', on: true, desc, links: [{ label: summary.scope === 'city' ? 'Add your area' : 'Change', href: `${o.origin}/plans#emails`, ariaLabel: `${summary.scope === 'city' ? 'Add your area' : 'Change'} for the Monday brief` }, { label: 'Stop', href: o.unsubscribeUrl, ariaLabel: 'Stop the Monday brief' }] },
       o.thursdayOn
-        ? { name: 'Thursday picks', on: true, desc: 'Thursdays · picks for what you like, near home first', links: [{ label: 'Change', href: `${o.origin}/plans#emails`, ariaLabel: 'Change Thursday picks' }] }
+        ? { name: 'Thursday picks', on: true, desc: o.folded ? 'Folded into your Monday email from next week' : 'Thursdays · picks for what you like, near home first', links: [{ label: 'Change', href: `${o.origin}/plans#emails`, ariaLabel: 'Change Thursday picks' }] }
         : { name: 'Thursday picks', on: false, desc: 'Weekend plans picked for what you like, near home first.', links: [{ label: 'Turn on', href: `${o.origin}/plans?email=thursday#emails`, yellow: true, ariaLabel: 'Turn on Thursday picks' }] },
     ],
   };
@@ -709,7 +736,27 @@ function weatherTextLines(block: string): string[] {
   return block ? block.split('\n') : [];
 }
 
-const WEEKEND_WEATHER_SOURCE = 'Weather for Calgary, in °C. Forecast: Open-Meteo.';
+const WEEKEND_WEATHER_SOURCE = `Weather for Calgary, in °C. Lows are overnight. ${FORECAST_CREDIT} ${LICENCE_CREDIT}`;
+
+/** What the weather rules need to know about a pick. All-day listings have no start time: no line. */
+function pickFacts(i: PickItem): PickFacts | null {
+  if (isAllDay(i)) return null;
+  const start = Date.parse(i.start);
+  return Number.isFinite(start) ? { start, tags: i.tags, outdoorMarket: i.kind === 'market' ? i.outdoorMarket === true : undefined } : null;
+}
+
+/** The per-pick weather line (Thursday tickets), '' when the rules say nothing. */
+function pickWeather(weather: WeatherData | null | undefined, i: PickItem, o: { style?: 'pill' | 'line'; dress?: boolean; muted?: boolean } = {}): string {
+  const facts = weather?.forecast ? pickFacts(i) : null;
+  return facts ? renderWeather('events', weather, { slot: 'pick', pick: facts, style: o.style ?? 'line', dress: o.dress, muted: o.muted }) : '';
+}
+
+/** Plain-text twin of pickWeather, indented under the listing. */
+function pickWeatherText(weather: WeatherData | null | undefined, i: PickItem, o: { style?: 'pill' | 'line'; dress?: boolean } = {}): string[] {
+  const facts = weather?.forecast ? pickFacts(i) : null;
+  const line = facts ? renderWeatherText('events', weather, { slot: 'pick', pick: facts, style: o.style ?? 'line', dress: o.dress }) : '';
+  return line ? [paper.wrapText(`Weather: ${line.replace(/\s+/g, ' ').trim()}`, 70, '  ')] : [];
+}
 
 /** The Thursday planner with each day's forecast in its head, plus the source line. */
 function plannerWithWeather(plannerHtml: string, weather: WeatherData | null | undefined, at: number): string {
@@ -801,7 +848,7 @@ function glanceText(summary: DigestSummary, facts: Facts, usual?: readonly numbe
     lines.push(paper.textItem(`Conditions: ${conditionsWord(summary, facts.days)}. ${conditionsSentence(summary, facts.days)}`));
     lines.push(paper.textItem(`By day: ${facts.days.map((d) => `${d.label} ${d.count}`).join(', ')}.`));
   }
-  if (usual && usual.length === 3) {
+  if (usual && usual.length === 3 && usual.every((n) => Number.isFinite(n) && n >= 0)) {
     const low = Math.min(...usual);
     const high = Math.max(...usual);
     lines.push(paper.textItem(`${summary.scope === 'city' ? 'Calgary’s usual' : 'Your usual'}: ${low} to ${high} a week. ${usualSentence(summary.total, low, high, summary.scope === 'city')}`));
@@ -816,9 +863,9 @@ function reportsText(summary: DigestSummary, facts: Facts, origin: string, max: 
   if (summary.scope === 'city' && summary.topAreas.length) {
     lines.push(paper.wrapText(`Where reports came in: ${summary.topAreas.map((a) => `${a.name} ${a.count}`).join(', ')}.`));
   }
-  const rows = summary.highlights.slice(0, max);
+  const rows = orderedHighlights(summary).slice(0, max);
   for (const row of rows) lines.push(...reportText(row, summary, origin));
-  const more = summary.total - summary.currentHighlightCount;
+  const more = moreThanShown(summary, rows);
   if (more > 0) lines.push('', `${more} more came in this week.`, paper.textLinkLine('See them all on the map', `${origin}/map`));
   return lines;
 }
@@ -891,7 +938,8 @@ function setupNotice(register: paper.Register, summary: DigestSummary, o: Welcom
   const pairs: [string, paper.Text][] = register === 'both'
     ? [
       ['Near home', edit(`${origin}/plans#area`, `${areaValue} · ${topicsLabel(o.categories)}`)],
-      ['Out and about', edit(`${origin}/plans#interests`, 'Picks for what you like, folded into this email')],
+      // No picks in this first email (Thursday skips the week: coversEvents), so no "folded into this email" (QA round 2).
+      ['Out and about', edit(`${origin}/plans#interests`, 'Picks for what you like, folded in from next Monday')],
       ['Arrives', 'Monday mornings, as one email'],
     ]
     : [
@@ -922,6 +970,8 @@ export function renderWelcomeHtml(options: WelcomeOptions): string {
   const name = firstName(options.displayName);
   const hl = welcomeHeadline(summary, register);
   const caption = skyCaption(summary.until);
+  // "Today in Calgary: high −2, mainly sunny." before the sunset, only from a real fetch (the sample below stays weather-free).
+  const todayWeather = renderWeatherText(register === 'both' ? 'both' : 'safety', options.weather, { slot: 'caption', now: summary.until });
   const area = areaOf(summary);
   const coverKey = paper.coverFor('welcome', { month: calMonth(summary.until), lists: { safety: true, events: register === 'both' } })!;
   const masthead = register === 'both'
@@ -935,7 +985,7 @@ export function renderWelcomeHtml(options: WelcomeOptions): string {
       deck: WELCOME.paragraphs.join(' '),
       byline: { line1: 'From your neighbours at CalgaryWatch', line2: WELCOME.reason },
     }),
-    paper.cover({ register: register === 'both' ? 'both' : 'safety', cover: coverKey, caption: caption ? { lead: 'Your first edition.', rest: `It lands every Monday morning. ${caption.lead}` } : undefined }),
+    paper.cover({ register: register === 'both' ? 'both' : 'safety', cover: coverKey, caption: caption ? { lead: 'Your first edition.', rest: `It lands every Monday morning. ${todayWeather ? `${todayWeather} ` : ''}${caption.lead}` } : undefined }),
     setupNotice(register, summary, options),
     paper.sectionRow({ register, top: 36, inner: `<div class="cw-mut" style="font:700 15px/22px ${paper.FONT.body};color:#5D6678">${escapeHtml(WELCOME.sampleIntro)}</div>` }),
     glanceSection(register, summary, facts, {
@@ -953,7 +1003,7 @@ export function renderWelcomeHtml(options: WelcomeOptions): string {
       why: summary.needsLocation ? MONDAY_WHY_CITY : MONDAY_WHY,
       links: paper.footerLinks({ origin, unsubscribeUrl: options.unsubscribeUrl }),
       recipient: maybeMask(options.recipient),
-      slip: mondaySlip(summary, { origin, unsubscribeUrl: options.unsubscribeUrl, thursdayOn: !options.offerThursday, since: options.readerSince }),
+      slip: mondaySlip(summary, { origin, unsubscribeUrl: options.unsubscribeUrl, thursdayOn: !options.offerThursday, since: options.readerSince, folded: register === 'both' }),
     }),
   ];
   return paper.paperDocument({
@@ -1041,9 +1091,31 @@ export function eventsEmailContent(options: EventsEmailOptions) {
 }
 
 const startOf = (i: PickItem) => Date.parse(i.start);
-const isAllDay = (i: PickItem) => fmt(startOf(i), { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) === '00:00';
+/**
+ * No start time to print: a date-only listing, or one that starts at midnight
+ * and runs all day (or has no usable end). A 00:00 to 02:00 midnight screening
+ * keeps its time (QA round 2).
+ */
+const isAllDay = (i: PickItem) => {
+  if (i.dateOnly) return true;
+  if (fmt(startOf(i), { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) !== '00:00') return false;
+  const span = Date.parse(i.end) - Date.parse(i.start);
+  return !Number.isFinite(span) || span <= 0 || span >= 20 * 3_600_000;
+};
 const whenClock = (i: PickItem) => (isAllDay(i) ? 'All day' : clock(startOf(i)));
-const venueOf = (i: PickItem) => i.venue || i.organizer || (i.neighbourhood ? displayAreaName(i.neighbourhood) : '') || 'Calgary';
+/** A listing field cut to `max` characters at a word, with an ellipsis (listings are client-written and unbounded). */
+function clip(text: string, max: number): string {
+  const s = text.trim();
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max - 1);
+  const at = cut.lastIndexOf(' ');
+  return `${(at > max * 0.6 ? cut.slice(0, at) : cut).trimEnd()}…`;
+}
+const TITLE_MAX = 120;
+const venueOf = (i: PickItem) => clip(i.venue || i.organizer || (i.neighbourhood ? displayAreaName(i.neighbourhood) : '') || 'Calgary', 80);
+const titleOf = (i: PickItem) => clip(i.title, TITLE_MAX);
+/** Going stubs shown in full; the rest are counted and linked (QA round 2: the going list is uncapped, and each stub is ~1.8 KB). */
+const GOING_SHOWN = { events: 4, combined: 3 } as const;
 
 /** The Friday, Saturday and Sunday this email is about (the coming weekend, or the current one). */
 function weekendDays(at: number): number[] {
@@ -1075,43 +1147,51 @@ function countdown(at: number, t: number): string {
   return `In ${d} days`;
 }
 
-function heroTicket(i: PickItem, origin: string): string {
+/** "And 5 more plans saved": the going stubs past the cap, as one link. '' when none are hidden. */
+function goingMoreLink(hidden: number, origin: string): string {
+  if (hidden <= 0) return '';
+  return paper.spacer(12) + blockLink(`And ${hidden} more ${hidden === 1 ? 'plan' : 'plans'} saved. See all your plans`, `${origin}/plans`);
+}
+
+function heroTicket(i: PickItem, origin: string, weather = ''): string {
   const t = startOf(i);
   const metres = i.distanceM != null && i.distanceM >= 1000 ? i.distanceM : undefined;
   return paper.ticketHero({
-    title: i.title, venue: venueOf(i), metres, stamp: true,
+    title: titleOf(i), venue: venueOf(i), metres, stamp: true,
     body: i.summary ? i.summary.slice(0, 220) : undefined,
     reasons: [...reasonsFor(i), ...(i.free ? ['Free'] : [])],
     verified: Boolean(i.verified),
     social: i.lineup?.summary || undefined,
-    stub: { day: longDayName(weekdayShort(t)), when: isAllDay(i) ? `${monthDay(t)}, all day` : `${monthDay(t)}, ${clock(t)}` },
+    stub: { day: longDayName(weekdayShort(t)), when: isAllDay(i) ? `${monthDay(t)}, all day` : `${monthDay(t)}, ${clock(t)}`, weather: weather || undefined },
     rsvpHref: `${origin}${i.path}`,
     note: 'Opens the listing. Tap “I’m going” there and it comes back here as a reminder.',
   });
 }
 
-function goingTicket(i: PickItem, at: number, origin: string, register: paper.Register): string {
+function goingTicket(i: PickItem, at: number, origin: string, register: paper.Register, weather = ''): string {
   const t = startOf(i);
   return paper.ticketRow({
     register, tone: 'yellow',
     stub: { big: countdown(at, t), bottom: `${weekdayShort(t)} ${whenClock(i)}` },
-    title: i.title,
+    title: titleOf(i),
     meta: `${longDate(t)}${isAllDay(i) ? '' : `, ${clock(t)}`} · ${venueOf(i)}`,
-    action: { label: 'Directions and details', href: `${origin}${i.path}`, ariaLabel: `Directions and details for ${i.title}` },
+    weather: weather || undefined,
+    action: { label: 'Directions and details', href: `${origin}${i.path}`, ariaLabel: `Directions and details for ${titleOf(i)}` },
   });
 }
 
-function pickTicket(i: PickItem, origin: string, register: paper.Register, o: { dated?: boolean; going?: boolean } = {}): string {
+function pickTicket(i: PickItem, origin: string, register: paper.Register, o: { dated?: boolean; going?: boolean; weather?: string } = {}): string {
   const t = startOf(i);
   const stub = o.dated
     ? { top: weekdayShort(t), big: fmt(t, { day: 'numeric' }), bottom: whenClock(i) }
     : { big: whenClock(i), bottom: isAllDay(i) ? undefined : weekdayShort(t) };
   return paper.ticketRow({
     register, tone: o.going ? 'yellow' : o.dated ? 'yellow' : 'tint', stub,
-    title: i.title,
+    title: titleOf(i),
     body: i.summary ? i.summary.slice(0, 160) : undefined,
     meta: pickMeta(i, [...reasonsFor(i), ...(i.lineup?.summary ? [i.lineup.summary] : []), ...(o.going ? ['You’re going'] : [])]),
-    action: o.going ? undefined : { label: 'I’m going', href: `${origin}${i.path}`, ariaLabel: `I’m going to ${i.title}: opens the listing` },
+    weather: o.weather || undefined,
+    action: o.going ? undefined : { label: 'I’m going', href: `${origin}${i.path}`, ariaLabel: `I’m going to ${titleOf(i)}: opens the listing` },
   });
 }
 
@@ -1188,6 +1268,20 @@ export function renderEventsHtml(options: EventsEmailOptions): string {
   const planner = plannerFor(at, c.list, picks.going);
   const weekendWord = weekendOnly ? 'this weekend' : 'coming up';
 
+  // Weather on the tickets (paper/weather.ts): one line per qualifying pick,
+  // the one "Dress warm" only ever on the hero. Nothing at all without a forecast.
+  let ticketWeather = false;
+  const wx = (i: PickItem, o: { style?: 'pill' | 'line'; dress?: boolean } = {}): string => {
+    const html = pickWeather(options.weather, i, o);
+    if (html) ticketWeather = true;
+    return html;
+  };
+  const heroFacts = hero ? pickFacts(hero) : null;
+  const heroDress = Boolean(heroFacts && dressWarmIndex(options.weather?.forecast, [{ ...heroFacts, hero: true }]) === 0);
+  const plannerHtml = planner.length ? paper.weekendPlanner(planner) : '';
+  const plannerWx = planner.length ? plannerWithWeather(plannerHtml, options.weather, at) : '';
+  const plannerHasWeather = plannerWx !== plannerHtml;
+
   const sections: string[] = [];
   if (planner.length) {
     const chips = [
@@ -1200,7 +1294,7 @@ export function renderEventsHtml(options: EventsEmailOptions): string {
       register, id: 'glance', top: 36,
       inner: paper.sectionHead({ register, title: 'Your weekend at a glance', meta: sunsets.length ? `Sunset ${sunsets[0]} on Friday${sunsets[2] ? `, ${sunsets[2]} on Sunday` : ''}.` : undefined })
         + paper.spacer(16) + paper.factChips(chips) + paper.spacer(10)
-        + plannerWithWeather(paper.weekendPlanner(planner), options.weather, at),
+        + plannerWx,
     }));
   }
   if (options.first) {
@@ -1227,14 +1321,15 @@ export function renderEventsHtml(options: EventsEmailOptions): string {
   if (hero) {
     sections.push(paper.sectionRow({
       register, top: 44,
-      inner: paper.sectionHead({ register, title: 'Our pick of the week', meta: 'The one we’d go to, picked from what you told us you like.' }) + paper.spacer(16) + heroTicket(hero, origin),
+      inner: paper.sectionHead({ register, title: 'Our pick of the week', meta: 'The one we’d go to, picked from what you told us you like.' }) + paper.spacer(16) + heroTicket(hero, origin, wx(hero, { style: 'pill', dress: heroDress })),
     }));
   }
   if (picks.going.length) {
     sections.push(paper.sectionRow({
       register, top: 44,
       inner: paper.sectionHead({ register, title: 'You’re going', meta: 'Saved when you tapped I’m going. Here are your stubs.' }) + paper.spacer(16)
-        + picks.going.map((g) => goingTicket(g, at, origin, register)).join(paper.spacer(12)),
+        + picks.going.slice(0, GOING_SHOWN.events).map((g) => goingTicket(g, at, origin, register, wx(g))).join(paper.spacer(12))
+        + goingMoreLink(picks.going.length - GOING_SHOWN.events, origin),
     }));
   }
   if (c.mode === 'fallback' && dated.length) {
@@ -1244,14 +1339,14 @@ export function renderEventsHtml(options: EventsEmailOptions): string {
     sections.push(paper.sectionRow({
       register, top: 40,
       inner: paper.sectionHead({ register, title: g.head, meta: g.meta, level: 3 }).replace(/font:800 32px\/35px/, 'font:800 44px/46px') + paper.spacer(16)
-        + g.items.map((i) => pickTicket(i, origin, register)).join(paper.spacer(12)),
+        + g.items.map((i) => pickTicket(i, origin, register, { weather: wx(i) })).join(paper.spacer(12)),
     }));
   }
   if (markets.length) {
     sections.push(paper.sectionRow({
       register, top: 44,
       inner: paper.sectionHead({ register, title: weekendOnly ? 'Markets open this weekend' : 'Markets coming up' }) + paper.spacer(16)
-        + markets.map((i) => pickTicket(i, origin, register)).join(paper.spacer(12)),
+        + markets.map((i) => pickTicket(i, origin, register, { weather: wx(i) })).join(paper.spacer(12)),
     }));
   }
   if (freeOnes.length) {
@@ -1260,11 +1355,14 @@ export function renderEventsHtml(options: EventsEmailOptions): string {
       inner: paper.sectionHead({ register, title: `Free ${weekendWord}` }) + paper.spacer(16)
         + freeOnes.map((i) => paper.ticketRow({
           register, tone: 'tint', stub: { big: 'Free', bottom: `${weekdayShort(startOf(i))} ${whenClock(i)}` },
-          title: i.title, body: i.summary ? i.summary.slice(0, 160) : undefined, meta: pickMeta(i, reasonsFor(i)).toString().replace(/ · Free/, ''),
-          action: { label: 'I’m going', href: `${origin}${i.path}`, ariaLabel: `I’m going to ${i.title}: opens the listing` },
+          title: titleOf(i), body: i.summary ? i.summary.slice(0, 160) : undefined, meta: pickMeta(i, reasonsFor(i)).toString().replace(/ · Free/, ''),
+          weather: wx(i) || undefined,
+          action: { label: 'I’m going', href: `${origin}${i.path}`, ariaLabel: `I’m going to ${titleOf(i)}: opens the listing` },
         })).join(paper.spacer(12)),
     }));
   }
+  // The tickets carry weather but the planner did not (no weekend picks): credit the source once.
+  if (ticketWeather && !plannerHasWeather) sections.push(paper.sectionRow({ register, top: 16, inner: para(WEEKEND_WEATHER_SOURCE, { muted: true, top: 0 }) }));
   if (c.mode === 'fallback') sections.push(paper.sectionRow({ register, top: 16, inner: blockLink('Everything on in Calgary', `${origin}/events`) }));
   sections.push(paper.sectionRow({ register, top: 44, inner: eventsCorner(register, options) }));
   if (options.offerMonday) {
@@ -1290,7 +1388,7 @@ export function renderEventsHtml(options: EventsEmailOptions): string {
       register,
       salutation: options.first ? `Welcome, ${name}. This is the weekend section.` : `Hi ${name}, the weekend’s nearly here.`,
       deck: c.lead,
-      byline: { line1: 'Picked by your neighbours at CalgaryWatch', line2: options.interests.length ? `Chosen for ${options.interests.slice(0, 3).map((i) => interestLabel(i).toLowerCase()).join(', ')}` : 'Chosen from listings we’ve checked' },
+      byline: { line1: 'Picked by your neighbours at CalgaryWatch', line2: options.interests.length ? `Chosen for ${englishList(options.interests.slice(0, 3).map((i) => interestLabel(i).toLowerCase()))}` : 'Chosen from listings we’ve checked' },
     }),
     ...sections,
     paper.ctaRow({ register, label: 'See all your plans', href: `${origin}/plans`, tone: 'weekend', top: 44 }),
@@ -1320,7 +1418,7 @@ export function renderEventsHtml(options: EventsEmailOptions): string {
 function pickText(i: PickItem, origin: string): string[] {
   const t = startOf(i);
   const when = isAllDay(i) ? `${longDayName(weekdayShort(t))}, all day` : `${longDayName(weekdayShort(t))} ${clock(t)}`;
-  const where = [venueOf(i), i.distanceM != null ? pickDistance(i.distanceM)?.replace(/(\d+(?:\.\d+)?) km/, (_, n) => `${n} kilometres`) : null, i.free ? 'Free' : null].filter(Boolean).join(', ');
+  const where = [venueOf(i), i.distanceM != null ? pickDistance(i.distanceM)?.replace(/(\d+(?:\.\d+)?) km/, (_, n) => `${n} kilometres`).replace(/^In your area$/, 'in your area') : null, i.free ? 'Free' : null].filter(Boolean).join(', ');
   return [
     paper.textItem(`${when} · ${i.title} · ${where}${i.lineup?.summary ? ` · ${i.lineup.summary}` : ''}`),
     paper.textLinkLine('Details and I’m going', `${origin}${i.path}`, '  '),
@@ -1349,15 +1447,27 @@ export function renderEventsText(options: EventsEmailOptions): string {
   ];
   if (options.first) lines.push('', paper.wrapText(FIRST_HELLO));
   if (!options.area) lines.push('', paper.wrapText(NO_AREA_LINE), paper.textLinkLine('Add your neighbourhood', `${origin}/plans#area`));
-  lines.push(...weekendWeatherText(options.weather, at, plannerFor(at, c.list, picks.going).length > 0));
+  const plannerText = weekendWeatherText(options.weather, at, plannerFor(at, c.list, picks.going).length > 0);
+  lines.push(...plannerText);
+  const heroItem = c.mode === 'picks' ? c.list[0] : undefined;
+  const heroFacts = heroItem ? pickFacts(heroItem) : null;
+  const heroDress = Boolean(heroFacts && dressWarmIndex(options.weather?.forecast, [{ ...heroFacts, hero: true }]) === 0);
+  let ticketWeather = false;
+  const withWx = (i: PickItem, o: { style?: 'pill' | 'line'; dress?: boolean } = {}): string[] => {
+    const wxLines = pickWeatherText(options.weather, i, o);
+    if (wxLines.length) ticketWeather = true;
+    const [item, ...rest] = pickText(i, origin);
+    return [item, ...wxLines, ...rest];
+  };
   if (picks.going.length) {
     lines.push(paper.textHeading('You’re Going'));
-    for (const g of picks.going) lines.push(...pickText(g, origin));
+    for (const g of picks.going) lines.push(...withWx(g));
   }
   if (c.list.length) {
     lines.push(paper.textHeading(c.mode === 'fallback' ? 'Also On in Calgary' : 'Picked for You'));
-    for (const i of c.list) lines.push(...pickText(i, origin));
+    for (const i of c.list) lines.push(...withWx(i, i === heroItem ? { style: 'pill', dress: heroDress } : {}));
   }
+  if (ticketWeather && !plannerText.length) lines.push('', paper.wrapText(WEEKEND_WEATHER_SOURCE.replace('°C', 'degrees Celsius')));
   if (c.mode === 'fallback') lines.push('', paper.textLinkLine('Everything on in Calgary', `${origin}/events`));
   if (options.offerMonday) lines.push(paper.textHeading('The Monday Brief'), paper.wrapText('We also write a short Monday edition: what happened near home last week.'), paper.textLinkLine('Add Mondays', `${origin}/plans?email=monday#emails`));
   lines.push('', paper.textLinkLine('See all your plans', `${origin}/plans`), '', 'Have a good weekend.', paper.wrapText(`See you next Thursday, ${monthDay(nextWeekday(at, 'Thu'))}. Hit reply and tell us what you ended up going to, a real person reads it.`), 'The CalgaryWatch desk, Calgary');
@@ -1419,7 +1529,53 @@ function combinedFooterLinks(o: CombinedEmailOptions): paper.FooterLink[] {
   return [...links, { label: 'Only stop safety reports', href: o.unsubscribeMondayUrl }, { label: 'Only stop event picks', href: o.unsubscribeEventsUrl }];
 }
 
+/**
+ * What "Your week" can shed, in order, to stay under the Gmail clip
+ * (QA round 2: weather plus a long going list pushed plausible Jan 4 weeks
+ * past 100 KB, and a clipped email hides the footer's unsubscribe and
+ * address). The first step is the full email; each later step drops the
+ * least-read block first. The weekend forecast card repeats days 5 to 7 of the
+ * week card; the extra picks are all behind "See all N picks".
+ */
+interface CombinedFit { weekendWeather: boolean; morePicks: number; reports: number; weekWeather: boolean }
+const COMBINED_FITS: CombinedFit[] = [
+  { weekendWeather: true, morePicks: 3, reports: 3, weekWeather: true },
+  { weekendWeather: false, morePicks: 3, reports: 3, weekWeather: true },
+  { weekendWeather: false, morePicks: 2, reports: 3, weekWeather: true },
+  { weekendWeather: false, morePicks: 1, reports: 3, weekWeather: true },
+  { weekendWeather: false, morePicks: 0, reports: 3, weekWeather: true },
+  { weekendWeather: false, morePicks: 0, reports: 2, weekWeather: true },
+  { weekendWeather: false, morePicks: 0, reports: 2, weekWeather: false },
+];
+/** Headroom under the clip for what the ESP adds (MIME wrapping is not counted by Gmail, but keep a margin). */
+export const CLIP_TARGET_BYTES = paper.GMAIL_CLIP_BYTES - 1024;
+
+/**
+ * Send-time check (QA round 2): the renderers fit themselves under the clip,
+ * so this only fires on data no fixture has seen. The email still goes (a
+ * clipped email keeps its unsubscribe behind "View entire message"; a dropped
+ * one reaches nobody), but the run log says so.
+ */
+export function warnIfClipped(tag: string, uid: string, html: string): void {
+  const bytes = paper.htmlBytes(html);
+  if (bytes >= paper.GMAIL_CLIP_BYTES) console.warn(`[${tag}] WARNING ${uid}: HTML is ${bytes} bytes, over the Gmail clip (${paper.GMAIL_CLIP_BYTES}); the footer will be behind "View entire message"`);
+}
+
+/** The first rendering in `steps` that fits the clip budget (the last one if none does). */
+export function fitToClip<F>(steps: readonly F[], render: (fit: F) => string): string {
+  let html = '';
+  for (const step of steps) {
+    html = render(step);
+    if (paper.htmlBytes(html) < CLIP_TARGET_BYTES) return html;
+  }
+  return html;
+}
+
 export function renderCombinedHtml(options: CombinedEmailOptions): string {
+  return fitToClip(COMBINED_FITS, (fit) => combinedHtml(options, fit));
+}
+
+function combinedHtml(options: CombinedEmailOptions, fit: CombinedFit): string {
   const { summary, picks, branding } = options;
   assertBrandingComplete(branding);
   const { origin } = branding;
@@ -1453,10 +1609,14 @@ export function renderCombinedHtml(options: CombinedEmailOptions): string {
   });
 
   const hero = c.mode === 'picks' ? c.list[0] : undefined;
-  const more = c.list.filter((i) => i !== hero).slice(0, 3);
+  const more = c.list.filter((i) => i !== hero).slice(0, fit.morePicks);
   const back: string[] = [];
+  // Fri to Sun forecast on its own night card, first thing in the back half
+  // (days 5 to 7 of a Monday forecast, so it stays stamped). '' without a forecast.
+  const weekendWx = fit.weekendWeather ? renderWeather('both', options.weather, { slot: 'weekend-row', now: at, labels: true, card: { title: 'The weekend ahead' } }) : '';
+  if (weekendWx) back.push(paper.sectionRow({ register, half: 'back', top: 36, inner: weekendWx }));
   if (hero) back.push(paper.sectionRow({ register, half: 'back', top: 40, inner: paper.sectionHead({ register, half: 'back', title: 'Our pick of the week', meta: 'And more for the week, chosen from the things you told us you like.' }) + paper.spacer(16) + heroTicket(hero, origin) }));
-  if (picks.going.length) back.push(paper.sectionRow({ register, half: 'back', top: 36, inner: paper.sectionHead({ register, half: 'back', title: 'You’re going', level: 3 }) + paper.spacer(14) + picks.going.map((g) => goingTicket(g, at, origin, 'events')).join(paper.spacer(12)) }));
+  if (picks.going.length) back.push(paper.sectionRow({ register, half: 'back', top: 36, inner: paper.sectionHead({ register, half: 'back', title: 'You’re going', level: 3 }) + paper.spacer(14) + picks.going.slice(0, GOING_SHOWN.combined).map((g) => goingTicket(g, at, origin, 'events')).join(paper.spacer(12)) + goingMoreLink(picks.going.length - GOING_SHOWN.combined, origin) }));
   if (more.length) back.push(paper.sectionRow({ register, half: 'back', top: 24, inner: (c.mode === 'fallback' ? paper.sectionHead({ register, half: 'back', title: 'Also on in Calgary', level: 3 }) + paper.spacer(14) : '') + more.map((i) => pickTicket(i, origin, 'events', { dated: true })).join(paper.spacer(12)) }));
   const moreCount = c.list.length - (hero ? 1 : 0) - more.length;
   back.push(paper.sectionRow({ register, half: 'back', top: 12, inner: blockLink(c.mode === 'fallback' ? 'Everything on in Calgary' : moreCount > 0 ? `See all ${c.list.length} picks` : 'See everything on', `${origin}/${c.mode === 'fallback' ? 'events' : 'plans'}`) }));
@@ -1478,9 +1638,9 @@ export function renderCombinedHtml(options: CombinedEmailOptions): string {
     paper.cover({ register: 'both', cover: paper.coverFor('combined', { month: calMonth(at) })!, caption: caption ? { lead: caption.lead, rest: 'Safety news first, then your week, folded inside.' } : undefined }),
     options.firstCombined ? paper.sectionRow({ register, top: 32, inner: paper.noticeCard({ status: 'received', stamp: 'Your first Your week', level: 2, title: 'Two emails became one.', body: COMBINED_HELLO }) }) : '',
     glance,
-    renderWeather('both', options.weather, { slot: 'week', now: summary.until }),
+    fit.weekWeather ? renderWeather('both', options.weather, { slot: 'week', now: summary.until }) : '',
     summary.highlights.length
-      ? reportsSection(register, summary, facts, origin, { max: 3, id: 'near-home', title: summary.scope === 'home' ? 'Near home' : undefined })
+      ? reportsSection(register, summary, facts, origin, { max: fit.reports, id: 'near-home', title: summary.scope === 'home' ? 'Near home' : undefined })
       : paper.sectionRow({ register, id: 'near-home', top: 40, inner: paper.sectionHead({ register, title: 'Near home', meta: leadParagraph(summary) }) }),
     paper.spacer(0) && paper.sectionRow({ register, top: 0, bottom: 40, inner: '' }),
     paper.fold({ deck: c.eventsLead, id: 'out-and-about' }),
@@ -1542,6 +1702,7 @@ export function renderCombinedText(options: CombinedEmailOptions): string {
   lines.push(...reportsText(summary, facts, origin, 3, 'Near Home'));
   if (!summary.highlights.length) lines.push(paper.textHeading('Near Home'), paper.wrapText(leadParagraph(summary)));
   lines.push(paper.textHeading('Out and About'), paper.wrapText(c.eventsLead));
+  lines.push(...weatherTextLines(renderWeatherText('both', options.weather, { slot: 'weekend-row', now: summary.until, card: { title: 'The Weekend Ahead' } })));
   if (picks.going.length) {
     lines.push(paper.textHeading('You’re Going'));
     for (const g of picks.going) lines.push(...pickText(g, origin));

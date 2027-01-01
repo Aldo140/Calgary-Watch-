@@ -10,7 +10,7 @@
  * with nothing true to say is simply not called.
  */
 
-import { CATEGORY, FONT, INK, type CategoryKey } from './tokens.js';
+import { CATEGORY, categoryTokens, FONT, INK, type CategoryKey } from './tokens.js';
 import type { Register } from './register.js';
 import { esc, font, href, spacer, t, table, twin, markImg, type Text } from './html.js';
 import { chip } from './components.js';
@@ -225,7 +225,7 @@ export function blockLink(label: string, url: string, options: { ariaLabel?: str
  * A category word as the record uses it in running meta (no colour alone):
  * exported so the text part and the HTML agree on the word.
  */
-export const categoryWord = (category: CategoryKey): string => CATEGORY[category].label;
+export const categoryWord = (category: CategoryKey): string => categoryTokens(category).label;
 
 /** Byline mark keyed by register (re-exported for senders that build their own byline rows). */
 export const bylineMark = (register: Register): string => twin(register === 'events' ? 'byline-weekend' : register === 'both' ? 'byline-blend' : 'byline-record', register === 'both' ? 98 : 56);

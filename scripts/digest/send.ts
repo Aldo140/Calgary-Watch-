@@ -86,7 +86,8 @@ export function loadSenderConfig(env: NodeJS.ProcessEnv = process.env): SenderCo
   }
   return {
     apiKey,
-    from: env.DIGEST_FROM ?? 'Calgary Watch <digest@calgarywatch.ca>',
+    // GitHub passes an unset `vars.X` as "", which `??` does not catch.
+    from: env.DIGEST_FROM?.trim() || 'Calgary Watch <digest@calgarywatch.ca>',
     replyTo: env.DIGEST_INBOUND_ADDRESS?.trim() || env.DIGEST_REPLY_TO?.trim() || env.DIGEST_SUPPORT_EMAIL?.trim(),
     inboundAddress: env.DIGEST_INBOUND_ADDRESS?.trim() || undefined,
     supportEmail: env.DIGEST_SUPPORT_EMAIL ?? 'hello@calgarywatch.ca',
@@ -94,11 +95,22 @@ export function loadSenderConfig(env: NodeJS.ProcessEnv = process.env): SenderCo
     testRecipient: env.DIGEST_TEST_EMAIL?.trim() || undefined,
     // Default 50: high enough for the current list, low enough that a bug in
     // the recipient query cannot mail the whole database before anyone looks.
-    limit: Number(env.DIGEST_LIMIT ?? '50'),
+    limit: positiveInt(env.DIGEST_LIMIT, 50),
     allowlist: (env.DIGEST_ALLOWLIST ?? '')
       .split(',').map((a) => a.trim().toLowerCase()).filter(Boolean),
-    throttleMs: Number(env.DIGEST_THROTTLE_MS ?? '600'),
+    throttleMs: nonNegativeInt(env.DIGEST_THROTTLE_MS, 600),
   };
+}
+
+/** A whole number >= 1 from an env var; blank, 0, negative or junk falls back (an unset repo var is ""). */
+export function positiveInt(value: string | undefined, fallback: number): number {
+  const n = Number(value?.trim() || NaN);
+  return Number.isInteger(n) && n >= 1 ? n : fallback;
+}
+
+function nonNegativeInt(value: string | undefined, fallback: number): number {
+  const n = Number(value?.trim() || NaN);
+  return Number.isInteger(n) && n >= 0 ? n : fallback;
 }
 
 /**

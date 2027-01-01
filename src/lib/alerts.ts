@@ -123,14 +123,24 @@ export function selectAlerts(input: {
   prefs: AlertPreferences;
   since: number;
   now: number;
+  /**
+   * Cursor for everything but emergencies, when it is older than `since`: an
+   * emergency sent during quiet hours moves `since` to that send, but the
+   * neighbourhood reports quiet hours held are still owed (QA round 2).
+   */
+  reportsSince?: number;
 }): Incident[] {
   const { incidents, prefs, since, now } = input;
+  const reportsSince = Math.min(since, input.reportsSince ?? since);
   const quiet = isWithinQuietHours(prefs, now);
 
   return incidents.filter((i) => {
-    if (i.timestamp <= since || i.timestamp > now) return false;
+    if (i.timestamp > now) return false;
+    // Staged examples read as real events (the digest drops them too: digest.ts isMailable).
+    if (i.data_source === 'demo') return false;
 
-    if (i.category === 'emergency') return prefs.emergencyAlways;
+    if (i.category === 'emergency') return i.timestamp > since && prefs.emergencyAlways;
+    if (i.timestamp <= reportsSince) return false;
     if (quiet) return false;
     if (!isCommunityFacingIncident(i)) return false;
     if (prefs.categories.length > 0 && !prefs.categories.includes(i.category)) return false;

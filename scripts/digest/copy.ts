@@ -21,6 +21,8 @@
 
 import { displayAreaName, type DigestSummary } from '../../src/lib/digest.js';
 import { calgaryDateTimeFormat } from '../../src/lib/calgaryTz.js';
+import { subjectLine } from '../../src/lib/emailSubject.js';
+import { DIGEST_SUBJECT_MAX, englishList, subjectTitle } from '../../src/lib/eventsDigest.js';
 
 const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 
@@ -62,9 +64,9 @@ export function leadParagraph(summary: DigestSummary): string {
   if (summary.quiet) {
     return summary.scope === 'city'
       ? `No public reports came in anywhere in Calgary this week. That is unusual `
-        + `enough that it may be us rather than the city — we're looking.`
+        + `enough that it may be us rather than the city, and we're looking.`
       : `Nothing was reported ${summary.ringLabel} this week. `
-        + `Quiet weeks get sent too — it's worth knowing when nothing happened.`;
+        + `Quiet weeks get sent too. It's worth knowing when nothing happened.`;
   }
 
   const lead = (() => {
@@ -83,7 +85,7 @@ export function leadParagraph(summary: DigestSummary): string {
         const shown = Math.min(summary.highlights.length, count);
         if (summary.widenedToCity) {
           return `Your own area was quiet this week, so this one covers the whole `
-            + `city — ${count} ${count === 1 ? 'report' : 'reports'} in all, `
+            + `city: ${count} ${count === 1 ? 'report' : 'reports'} in all, `
             + `with the ${shown} most useful safety reports below.`;
         }
         return `Calgary saw ${count} public ${count === 1 ? 'report' : 'reports'} this `
@@ -115,7 +117,7 @@ export function locationPrompt(summary: DigestSummary): string | null {
   if (!summary.needsLocation) return null;
   return `This one covers the whole city, because your account doesn't have a `
     + `neighbourhood on it yet. Add one and next Monday's will be about your `
-    + `blocks instead — how close each report was, and whether your week was `
+    + `blocks instead: how close each report was, and whether your week was `
     + `busier than usual.`;
 }
 
@@ -216,14 +218,18 @@ function areaOf(summary: DigestSummary): string {
 
 /** Subject: both halves, the most personal thing first. */
 export function combinedSubject(f: CombinedFacts): string {
+  return subjectLine(combinedSubjectRaw(f), DIGEST_SUBJECT_MAX);
+}
+
+function combinedSubjectRaw(f: CombinedFacts): string {
   const area = areaOf(f.summary);
   const head = area ? `Your week in ${area}` : f.summary.scope === 'city' ? 'Your Calgary week' : 'Your week';
   const n = f.summary.total;
   const crime = f.summary.quiet ? 'all quiet' : `${n} ${n === 1 ? 'report' : 'reports'}${f.summary.scope === 'city' ? '' : ' nearby'}`;
   if (f.going.length) {
     return f.summary.quiet
-      ? `${head}: all quiet, and you’re going to ${f.going[0]}`
-      : `${head}: you’re going to ${f.going[0]}, plus ${crime}`;
+      ? `${head}: all quiet, and you’re going to ${subjectTitle(f.going[0])}`
+      : `${head}: you’re going to ${subjectTitle(f.going[0])}, plus ${crime}`;
   }
   const events = f.listed
     ? `${f.listed} ${f.fallback ? (f.listed === 1 ? 'thing' : 'things') + ' on' : f.listed === 1 ? 'pick for you' : 'picks for you'}`
@@ -399,7 +405,7 @@ export function thursdayHeadline(o: { area: string; mode: 'picks' | 'fallback' |
 export function picksDeck(o: { count: number; free: number; interests: string[]; area: string; mode: string }): string {
   if (o.mode === 'going-only') return 'No new picks matched this week, so here is what you said you’re going to.';
   if (o.mode === 'fallback') return `Nothing we’ve checked matched your interests, so here ${o.count === 1 ? 'is one thing' : `are ${spell(o.count)} things`} on anyway.`;
-  const what = o.interests.length ? ` for ${o.interests.slice(0, 2).join(' and ').toLowerCase()}` : '';
+  const what = o.interests.length ? ` for ${englishList(o.interests.slice(0, 3)).toLowerCase()}` : '';
   const free = o.free ? `, ${o.free === o.count ? (o.count === 1 ? 'and it’s free' : 'all of them free') : `${spell(o.free)} of them free`}` : '';
   return `${spellCap(o.count)} ${o.count === 1 ? 'pick' : 'picks'}${what}${free}${o.area ? ', near home first' : ''}.`;
 }

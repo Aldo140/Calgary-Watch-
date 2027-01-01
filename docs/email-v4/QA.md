@@ -149,3 +149,103 @@ emails in the manifest, 6 of them new).
 - **No end-to-end dry run against Firestore** was possible here. Run one with credentials before the
   first live send: `DIGEST_DRY_RUN=1` for weekly, events and alerts, plus `DIGEST_TEST_EMAIL` for a
   real inbox check in Gmail, Apple Mail and Outlook.
+
+## QA round 2 (2027-01-01, before the Jan 4 and Jan 7 sends)
+
+Six specialist passes (segmentation, edge data, compliance, client rendering, workflows,
+copy and brand) each added a test file that pins what they found as `todo` tests. Every finding
+below was reproduced from its test before it was fixed. After each fix the `todo` was removed, so the
+test now guards it. No test was weakened. Four older tests that recorded the old buggy behaviour
+were updated to expect the fixed behaviour; they are listed under "Tests changed". Nothing was pushed,
+no email was sent, and nothing was written to production Firestore.
+
+New test files: `tests/email-v4-e2e.test.ts` (real send scripts against an in-memory Firestore,
+`tests/fixtures/email-v4-e2e/`), `tests/email-v4-fuzz.test.ts`, `tests/email-deliverability.test.ts`,
+`tests/email-client-rendering.test.ts` (headless Chrome), `tests/email-runtime-workflows.test.ts`,
+`tests/email-copy-brand-qa.test.ts`.
+
+### Segmentation (end-to-end senders)
+
+| # | Finding | Status |
+|---|---|---|
+| F1 major | A reader on both lists got "Your week" on Monday, then turned Monday off, and got Thursday picks and a second new-look note | Fixed: `events.ts` always reads Monday's send record (not only while Monday is on) |
+| F3 major | An unset `DIGEST_LIMIT` arrives as `""`, which gave a cap of 0, so Thursday and alerts mailed nobody | Fixed: `send.ts` `positiveInt()` treats blank, 0 or junk as 50. An unset `DIGEST_FROM` now uses the default From instead of `""` |
+| F6 major | The alert run cap counted readers with nothing to send, so reader 51 onwards never got an alert | Fixed: `alerts/send.ts` counts emails, not accounts, and logs the readers the cap held back |
+| F5 minor | Demo (sample) reports were emailed as real alerts | Fixed: `selectAlerts` drops `data_source: 'demo'`, the same rule the digest uses |
+| F4 | An emergency sent during quiet hours moved the cursor past the reports quiet hours were holding, so those were never sent | Fixed: a new `alertHeldSince` keeps the older cursor for non-emergency reports until a send outside quiet hours. `selectAlerts({ reportsSince })` |
+| F7 | A first-time alert reader (no cursor yet) lost quiet-night reports older than 6 h | Fixed: a reader with no cursor gets one started on a live run, even when nothing is sent |
+| F2, F8 | Subjects read "1 things are on" and "1 things to do" | Fixed: `eventsSubject` pluralises correctly |
+| F9 | An address-only reader's subject ended "— Your Area" | Fixed: the placeholder area is left out ("A quiet week near home" / "N reports near you this week") |
+| F10 | A reader who had just left Thursday was offered "Add Thursdays" again | Fixed: `weekly.ts` does not offer it once `eventsDigestUnsubscribedAt` is set |
+
+### Edge data (fuzz)
+
+| # | Finding | Status |
+|---|---|---|
+| F1 **blocker** | A report with the legacy category `gas` (allowed by `firestore.rules`), or with no category, crashed the Monday brief, welcome and "Your week" for everyone near it | Fixed: `tokens.ts` `categoryTokens()` falls back to a neutral "Report" tile. It is used by `chip`, `categoryChip`, `reportRow` and `categoryWord`. The rules are unchanged on purpose: `gas` is a legacy category pinned by `tests/rules-contract.test.ts` |
+| F9, F10 major | With weather, "Your week" reached 100.5 to 114.6 KB and Thursday with 20 going reached 108.7 KB, past the Gmail clip | Fixed. (1) At most 4 going stubs on Thursday and 3 in "Your week", then one "And N more plans saved" link. (2) "Your week" fits itself under the clip (`fitToClip`, `COMBINED_FITS`). In order, it drops the weekend forecast card (which repeats days 5 to 7), then the extra picks, then one report row, and only then the week forecast. (3) Listing titles are cut at 120 characters and venues at 80. (4) `warnIfClipped` logs any send that is still over. Plausible Jan 4 weeks now measure 96 to 98.5 KB, and Thursday with 20 going measures 80 KB |
+| F2 major | 3 reports from 02:00 on the send Monday were reported as "Seven days in a row with nothing… from all week" | Fixed: `glanceWeekDays()` in `digestInsights.ts` is the one seven-column week. The streak and busiest-day angles use it too. When both partial Mondays have reports, they fold into one column |
+| F3 to F8 minor | Newlines and bidi characters from form fields reached subjects. Unbounded going titles in subjects. A midnight show was labelled "all day". `NaN` distances or usual counts printed "NaN". The alert renderer was not capped | Fixed: `src/lib/emailSubject.ts` `subjectLine()` is used by the claim, vendor, lead, pick and Thursday/combined subjects. `sanitizeSubject` strips U+202A-202E and related characters. Going titles in a subject stop at 40 characters, and the subject at 100. "All day" now means date-only, or a midnight start lasting 20 h or more. `pickDistance` guards non-finite values, and so does the plain-text "usual" line. `renderAlertEmail` shows at most 5 reports |
+
+### Compliance and deliverability
+
+| # | Finding | Status |
+|---|---|---|
+| 1 major | "Your week" could be clipped by Gmail, which hides the CASL footer | Fixed (see edge F9 above). The 3-going plus opening-note case the pass flagged (106.6 KB) now passes |
+| 2 major | Replies to the Thursday new-look note never reached the reply inbox | Fixed: Thursday's Reply-To is `sender.replyTo` (the inbound inbox first), and `events-digest.yml` now passes `DIGEST_INBOUND_ADDRESS` |
+| 3 major | `sync-replies.ts` opened the default Firestore database, while `weekly.ts` writes `replyToken` to `VITE_FIRESTORE_DATABASE_ID` | Fixed: it now opens the same database, and `sync-email-replies.yml` passes the secret. The alert sender was aligned the same way, because it reads the same `users` |
+| minor | Subject length with real event titles (122 characters) | Fixed (max 100) |
+| setup | `DIGEST_FROM` must be the verified @calgarywatch.ca sender, not Resend's temporary one | Not checkable here (repo variables API returned 403). **Check in repo settings before Monday** |
+
+### Client rendering
+
+| # | Finding | Status |
+|---|---|---|
+| 2 major | Words split mid-word at 360 and 320: the pick-of-the-week headline ("Bridgelan/d"), the alert "CalgaryWatch" wordmark, report-row titles, planner columns, weather day cells and notices | Fixed with phone-only rules. At 480 px or less: hero headline 28 px with a smaller stamp, alert wordmark 20 px. At 360 px or less: report tile 56 px with 16 px titles, tighter planner cells, wordmark 17 px with a smaller siren, a narrower weather bar, smaller notice aside, calendar stub and URL bar. The test now passes at 320 and 360 in every email |
+| 1 major | With no `<style>` (Gmail app with a non-Google account), Monday and combined rendered 533 px wide | Mostly fixed. The main cause was the conditions strip, which held the sheet at 533 px. It is now a fluid-hybrid pair (inline blocks, and a ghost table for Outlook) that stacks with no media query. Fixed-width images also get `max-width:100%`. Sideways scroll at 390 went from 143 px to at most 29 px. A new test guards the 30 px ceiling. **Still open (todo kept):** the 64 px welcome headline word, the pick stub with "Saturday" next to its button, and the emergency alert's 48 px headline (50 px) still need their media queries. Fixing them means smaller desktop type or a layout rewrite, which is too risky three days before launch |
+| minor | Images off: the 40 px nameplate alt text overflowed at 320 | Fixed: the alt text is 34 px and `.cw-lock` is fluid (`width:100%;max-width:280px`) |
+| minor | Outlook: the cell behind the VML pill had a `bgcolor`, which squares off the corners | Fixed: the colour lives only on the roundrect and the link. `contrast.ts` now reads VML `fillcolor`, so the audit still judges the Outlook label against its real fill |
+| open | Whether Gmail web rejects the whole head stylesheet over `[data-ogsc]` or `a[x-apple-data-detectors]` | Not verifiable offline. Check with one `DIGEST_TEST_EMAIL` send to a Gmail web inbox |
+
+### Workflows and runtime
+
+| # | Finding | Status |
+|---|---|---|
+| 1 major | No workflow passed `DIGEST_WEATHER`, so the kill switch could not be flipped from repo settings | Fixed in `weekly-digest.yml`, `events-digest.yml` and `incident-alerts.yml` |
+| 2 major | The Monday cron has started 5 to 21 h late. On a Tuesday, "The week ahead" looked at next week and disappeared | Partly fixed: `weekAheadDays` treats Tuesday as a late Monday (this week, from today), with a test. The lateness itself is GitHub's and cannot be fixed in code. If 9:00 matters, trigger from an external scheduler (`workflow_dispatch`) or start the cron earlier |
+| 3 major | The 20 s weather budget threw away warnings that had already arrived | Fixed: `loadRunWeather` keeps each part as it lands |
+| minor | Just after 00:00 UTC the Datamart fallback had only one empty hour folder to try | Fixed: the fallback wraps to the previous day's 23 and 22 folders |
+| open | `incident-alerts.yml` is **manual-only** (its schedule is commented out). "Alerts hourly" is not true until a maintainer enables it | Not changed (a deliberate gate in the workflow) |
+
+### Copy, brand and facts
+
+| # | Finding | Status |
+|---|---|---|
+| 1, 2 major | "Nearest first." and "Newest first." were not true of the rows | Fixed: `orderedHighlights()` sorts home by distance and community by time, with context rows last |
+| 3 major | "came in in Beltline" | Fixed ("Four reports in Beltline, …") |
+| 4 major | The plain text listed different reports, in a different order, from the HTML | Fixed: both use `orderedHighlights()` |
+| 5 major | Combined "Near home" said four and showed three, with no "more" line | Fixed: `moreThanShown()` counts the rows actually shown |
+| 6 major | A 5 am report was "came in Sat morning" in its row but Overnight in the tile. The copy said "6 p.m. and 6 a.m.". Porch-light advice appeared for a water main break | Fixed: the tiles use the rows' hours (overnight before 5, evening from 5 pm), "5 pm and 5 am", the advice only shows when most after-dark reports are crime, and a tie is never called "mostly" |
+| 7 major | The welcome for both lists promised picks "folded into this email" | Copy fixed ("folded in from next Monday", and the footer slip says the same). **Product decision for Aldo:** by design (`coversEvents`, pinned in `plans.test.ts`) a new both-lists reader gets no picks in week 1. Thursday skips them |
+| 8 major | The warm-up callout said "11 degrees up on Thursday" | Fixed: "11 degrees warmer than Thursday" (WEATHER.md and `emailWeather.test.ts` updated to the new copy) |
+| minor | "Dr.." in the greeting, or an email address used as the name | Fixed in `firstName()` |
+| minor | ", In your area" mid-line | Fixed |
+| minor | Interest lists had no "and" | Fixed: `englishList()`. The pass's regex also rejected its own good example, so it was corrected to flag only the missing "and" |
+| minor | Em dashes in quiet and city body copy | Fixed |
+| minor | An emergency alert was signed off "These are reports, not police confirmations." | Fixed: official alerts close with "This one is an official alert, quoted as issued." |
+| open | The Monday subject keeps its em dash ("… this week — Beltline") | Not fixed (todo kept). It is the approved subject format, pinned by `tests/digest.test.ts`, and no written rule bans em dashes in subjects. Aldo's call |
+
+### Tests changed (they recorded the old behaviour)
+
+- `email-deliverability.test.ts`: `DIGEST_FROM=""` and `DIGEST_LIMIT=""` now expect the defaults. The Thursday Reply-To mirror follows `events.ts`.
+- `email-weather-wiring.test.ts`: the "all-day fair" fixture is now a date-only listing (`schedulePrecision: 'date'`). A bare 00:00 start with a 2 h end is a real midnight show.
+- `emailWeather.test.ts`: the new warm-up wording.
+- `email-copy-brand-qa.test.ts`: the interest-list regex (see above).
+
+### Final checks (round 2)
+
+- `npm test`: **2835 tests, 2833 pass, 0 fail, 2 todo** (the no-`<style>` residual and the Monday subject em dash, both above)
+- `npx tsc --noEmit`: 0 errors
+- `npm run digest:contrast`: 2561 text nodes, all legible, exit 0
+- `npm run build`: exit 0 (28 described previews in `dist/email-previews/`)
+- `scripts/digest/preview.ts`: 28 previews. The largest raw HTML is `combined-weather.html` at 99,476 bytes, under the 102,400-byte clip

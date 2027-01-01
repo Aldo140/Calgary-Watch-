@@ -17,7 +17,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { buildDigestSummary, digestSubject, unsubscribeUrl, type DigestRecipient } from '../../src/lib/digest.js';
 import { WELCOME } from './copy.js';
 import { inlineForPreview } from './paper/index.js';
-import { parseOpenMeteo } from './paper/weather.js';
+import { parseCityPageJson } from './paper/weather.js';
 import { weatherImages } from './paper/weatherRender.js';
 import { digestAngles } from '../../src/lib/digestInsights.js';
 import { combinedEmailContent, eventsEmailContent, renderCombinedHtml, renderCombinedText, renderDigestHtml, renderDigestText, renderEventsHtml, renderEventsText, renderWelcomeHtml, renderWelcomeText, type DigestBranding } from './render.js';
@@ -344,7 +344,7 @@ for (const [name, options] of COMBINED_CASES) {
 {
   const MON = Date.UTC(2027, 0, 11, 15);
   const THU = Date.UTC(2027, 0, 14, 14);
-  const forecast = parseOpenMeteo(JSON.parse(readFileSync('tests/fixtures/weather/open-meteo-sample-week-2027-01-11.json', 'utf8')), { now: MON });
+  const forecast = parseCityPageJson(JSON.parse(readFileSync('tests/fixtures/weather/eccc-citypage-sample-week-2027-01-11.json', 'utf8')), { now: MON });
   const weather = { forecast, warnings: [], normals: { high: -3, low: -15 } };
   const shift = MON - NOW;
   const wxSummary = buildDigestSummary({ incidents: SAMPLE.map((i) => ({ ...i, timestamp: i.timestamp + shift })), profile: PROFILE, home: HOME, now: MON });

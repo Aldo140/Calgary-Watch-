@@ -100,6 +100,28 @@ export function weekDays(summary: Pick<DigestSummary, 'since' | 'until' | 'items
   return days;
 }
 
+/**
+ * The measured week as seven Calgary day columns.
+ *
+ * `weekDays` touches eight calendar days (the window starts and ends on a
+ * Monday morning). An empty partial edge day is dropped; when both partial
+ * edge days have reports they are the same weekday, so they fold into one
+ * column at the end. Every count is kept, and the email never shows or talks
+ * about an eighth day (QA round 2: "seven days in a row with nothing" next to
+ * "three reports near home").
+ */
+export function glanceWeekDays(summary: Pick<DigestSummary, 'since' | 'until' | 'items'>): DayCount[] {
+  const days = weekDays(summary);
+  if (days.length <= 7) return days;
+  const first = days[0];
+  const last = days[days.length - 1];
+  if (last.count === 0) return days.slice(0, -1);
+  if (first.count === 0) return days.slice(1);
+  const rest = days.slice(1, -1);
+  if (first.label === last.label) return [...rest, { ...last, count: last.count + first.count }];
+  return [{ ...days[1], count: days[1].count + first.count }, ...days.slice(2)];
+}
+
 /** Longest run of consecutive days with nothing reported, and where it sits. */
 function longestQuietRun(days: DayCount[]): { length: number; from: number; to: number } {
   let best = { length: 0, from: -1, to: -1 };
@@ -162,24 +184,31 @@ export function digestAngles(summary: DigestSummary, max = 3): DigestAngle[] {
 
   // ── When it happened ──────────────────────────────────────────────────────
   if (total >= 3) {
+    // The same hours the report rows use for "came in Sat morning"
+    // (render.ts partOfDay: overnight before 5, evening and night from 5 pm),
+    // so a row and a tile never disagree about one report (QA round 2).
     const parts = [
-      { label: 'Overnight', from: 0, to: 6, tone: 'soft' as const },
-      { label: 'Morning', from: 6, to: 12, tone: 'gold' as const },
-      { label: 'Afternoon', from: 12, to: 18, tone: 'bow' as const },
-      { label: 'Evening', from: 18, to: 24, tone: 'coral' as const },
+      { label: 'Overnight', from: 0, to: 5, tone: 'soft' as const },
+      { label: 'Morning', from: 5, to: 12, tone: 'gold' as const },
+      { label: 'Afternoon', from: 12, to: 17, tone: 'bow' as const },
+      { label: 'Evening', from: 17, to: 24, tone: 'coral' as const },
     ].map((p) => ({ ...p, count: items.filter((i) => { const h = hourOf(i.incident.timestamp); return h >= p.from && h < p.to; }).length }));
     const after = parts[0].count + parts[3].count;
     const top = parts.reduce((a, b) => (a.count >= b.count ? a : b));
+    const tied = parts.filter((p) => p.count === top.count).length > 1;
     const share = top.count / total;
+    const dark = items.filter((i) => { const h = hourOf(i.incident.timestamp); return h < 5 || h >= 17; });
+    // Porch-light advice only when the after-dark reports are mostly crime, not a water main break.
+    const advice = dark.filter((i) => i.incident.category === 'crime').length * 2 > dark.length ? ' A porch light and a locked car still do a lot.' : '';
     if (after / total >= 0.6) {
       out.push({
         id: 'clock', kicker: 'When it happened',
         headline: 'Mostly after dark',
-        body: `${after === total ? `All ${say(total)}` : `${sayCap(after)} of ${say(total)}`} reports came in between 6 p.m. and 6 a.m. A porch light and a locked car still do a lot.`,
+        body: `${after === total ? `All ${say(total)}` : `${sayCap(after)} of ${say(total)}`} reports came in between 5 pm and 5 am.${advice}`,
         score: 40 + Math.round((after / total) * 30),
         visual: { kind: 'segments', parts: parts.map(({ label, count, tone }) => ({ label, count, tone })) },
       });
-    } else if (share >= 0.5) {
+    } else if (share >= 0.5 && !tied) {
       out.push({
         id: 'clock', kicker: 'When it happened',
         headline: `Mostly in the ${top.label.toLowerCase()}`,
@@ -191,7 +220,7 @@ export function digestAngles(summary: DigestSummary, max = 3): DigestAngle[] {
   }
 
   // ── A run of quiet days ───────────────────────────────────────────────────
-  const days = weekDays(summary);
+  const days = glanceWeekDays(summary);
   const run = longestQuietRun(days);
   if (run.length >= 3 && total > 0) {
     const span = run.length === 7 ? 'all week' : `${days[run.from].label} to ${days[run.to].label}`;

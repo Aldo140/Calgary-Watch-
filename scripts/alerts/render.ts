@@ -33,6 +33,8 @@ import { calgaryDateTimeFormat, CALGARY_TZ } from '../../src/lib/calgaryTz.js';
 import * as paper from '../digest/paper/index.js';
 import type { InlineImage, OutgoingEmail } from '../digest/send.js';
 import { validateImages } from '../digest/images.js';
+import { NO_WEATHER, type WeatherWarning } from '../digest/paper/weather.js';
+import { renderWeather, renderWeatherText, withWeatherCss } from '../digest/paper/weatherRender.js';
 
 const { INK, NIGHT, FONT, CATEGORY, esc, t, raw, font, table, href, markImg, spacer } = paper;
 const D = FONT.display;
@@ -66,6 +68,12 @@ export interface AlertRenderContext {
   nearby?: Incident[];
   /** Origin serving /fonts/email (condensed headline face). */
   fontsOrigin?: string;
+  /**
+   * ECCC alerts for the City of Calgary zone, fetched once per run at send
+   * time (paper/weather.ts). Only a warning or watch in effect prints, as one
+   * "Also in effect" card; null, [] or advisories print nothing.
+   */
+  weatherWarnings?: WeatherWarning[] | null;
 }
 
 // ---------------------------------------------------------------------------
@@ -88,6 +96,8 @@ export function sanitizeSubject(s: string): string {
     return code < 0x20 || code === 0x7f ? ' ' : ch;
   })
     .join('')
+    // Bidi overrides and invisible format characters (a title can carry U+202E to fake "gnp.exe").
+    .replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
   return clean.length > 150 ? `${clean.slice(0, 147)}...` : clean;
@@ -316,12 +326,12 @@ function band(o: BandOptions): string {
   const chipInk = o.resolved ? INK.navy : INK.redInk;
   const safety = esc(o.safety).replace('Call 911', '<a href="tel:911" style="color:#FFFFFF;text-decoration:underline">Call 911</a>');
   const right = o.emergency
-    ? `<td align="right" valign="middle" width="76" style="width:76px">${markImg('stop-siren', 72, { alt: '' })}</td>`
+    ? `<td align="right" valign="middle" width="76" class="cw-al-siren" style="width:76px">${markImg('stop-siren', 72, { alt: '', cls: 'cw-al-sirenimg' })}</td>`
     : `<td align="right" valign="middle" class="cw-hide-m" style="${font(600, 15, 20)};color:#FFFFFF">${esc(o.clock)}</td>`;
   return `<tr><td class="cw-px" style="padding:20px 20px 0">${table({ bg, cls, style: 'border-radius:14px;border:1px solid transparent' })}`
     + `<tr><td class="cw-al-bp" style="padding:24px 32px 0">${table()}<tr><td valign="middle" style="font-size:0;line-height:0">${table({ width: 'auto' })}<tr>`
     + `<td valign="middle" width="48" style="width:48px">${markImg('stop-emblem-white', 38, { style: 'width:38px' })}</td>`
-    + `<td valign="middle" style="${font(800, 23, '1', D)};letter-spacing:-0.8px;color:#FFFFFF">CalgaryWatch</td></tr></table></td>${right}</tr></table></td></tr>`
+    + `<td valign="middle" class="cw-al-wm" style="${font(800, 23, '1', D)};letter-spacing:-0.8px;color:#FFFFFF">CalgaryWatch</td></tr></table></td>${right}</tr></table></td></tr>`
     + `<tr><td class="cw-al-bp" style="padding:22px 32px 0"><span class="cw-al-chip" style="display:inline-block;background:#FFFFFF;color:${chipInk};${font(800, 14, '1')};padding:8px 13px;border-radius:999px;vertical-align:middle;border:1px solid transparent">${esc(o.chip)}</span>`
     + `<span style="display:inline-block;vertical-align:middle;padding:6px 0 6px 10px;${font(700, 16, 20)};color:#FFFFFF">${t(o.ago)}</span></td></tr>`
     + `<tr><td class="cw-al-bp" style="padding:16px 32px 0"><h1 class="cw-xl-stop cw-al-hl" style="margin:0;${font(800, 48, 48, DC)};letter-spacing:-0.2px;color:#FFFFFF;mso-line-height-rule:exactly">${esc(o.headline)}</h1></td></tr>`
@@ -436,11 +446,15 @@ function alsoSection(o: { title: string; intro: string; rows: AlsoRow[] }): stri
 export const ALERT_CSS = paper.minifyCss(`
 @media only screen and (max-width:480px){
 .cw-al-bp{padding-left:22px!important;padding-right:22px!important}
+.cw-al-wm{font-size:20px!important;letter-spacing:-0.6px!important}
 .cw-al-cp{padding:20px 18px!important}
 .cw-al-col{padding:0 0 18px!important}
 }
 @media only screen and (max-width:360px){
 .cw-al-hl{font-size:32px!important;line-height:34px!important}
+.cw-al-wm{font-size:17px!important;letter-spacing:-0.4px!important}
+.cw-al-siren{width:60px!important}
+.cw-al-sirenimg{width:56px!important;height:auto!important}
 .cw-al-big{font-size:34px!important;line-height:36px!important}
 }
 @media only screen and (max-width:300px){
@@ -479,8 +493,12 @@ export const ALERT_CSS = paper.minifyCss(`
 // The email
 // ---------------------------------------------------------------------------
 
-export function renderAlertEmail(alerts: Incident[], now: number, origin: string, ctx: AlertRenderContext = {}): RenderedAlert {
-  if (alerts.length === 0) throw new Error('renderAlertEmail: no alerts to render');
+/** Reports one alert email lists (the sender caps at 5 too; the renderer holds the clip budget on its own). */
+export const MAX_ALERTS_SHOWN = 5;
+
+export function renderAlertEmail(allAlerts: Incident[], now: number, origin: string, ctx: AlertRenderContext = {}): RenderedAlert {
+  if (allAlerts.length === 0) throw new Error('renderAlertEmail: no alerts to render');
+  const alerts = allAlerts.slice(0, MAX_ALERTS_SHOWN);
   const o = origin.replace(/\/$/, '');
   const settingsUrl = `${o}/map?settings=alerts`;
   const mapUrl = (i: Incident) => `${o}/map?i=${encodeURIComponent(i.id)}`;
@@ -593,6 +611,12 @@ export function renderAlertEmail(alerts: Incident[], now: number, origin: string
   }
   if (!emergency && prefs && prefs.categories.includes(lead.category)) chips.push(TOPIC[lead.category]);
   if (!emergency && q && q.startHour !== q.endHour) chips.push(`Quiet ${quietWords(q)}`);
+  // ── Environment Canada warning / watch in effect for Calgary (nothing otherwise)
+  const wxData = { ...NO_WEATHER, warnings: ctx.weatherWarnings ?? null };
+  const wxCard = renderWeather('stoppress', wxData, { slot: 'alert', inner: true });
+  if (wxCard) body.push(row(wxCard, '24px 20px 0'));
+  const wxText = renderWeatherText('stoppress', wxData, { slot: 'alert' });
+
   body.push(whyCard({ sentence, chips, settingsUrl }));
 
   // ── Also in this alert / also near you
@@ -620,7 +644,7 @@ export function renderAlertEmail(alerts: Incident[], now: number, origin: string
 
   // ── CTA + stop line
   body.push(row(paper.button({ label: 'Open the map', href: mapUrl(lead), tone: 'stop', full: false, arrow: false }), '24px 20px 0'));
-  body.push(paper.signoff({ register: 'stoppress', head: 'These are reports, not police confirmations.' }));
+  body.push(paper.signoff({ register: 'stoppress', head: signoffLine(emergency && !isCommunityFacingIncident(lead)) }));
 
   // ── Footer
   const zonesDesc = prefs?.zones.length
@@ -643,12 +667,13 @@ export function renderAlertEmail(alerts: Incident[], now: number, origin: string
 
   let html = paper.paperDocument({ title: subject, preheader: preheaderText, register: 'stoppress', body, fontsOrigin: ctx.fontsOrigin });
   html = html.replace('</style></head>', `${ALERT_CSS}</style></head>`);
+  html = withWeatherCss(html);
   const inline = paper.paperImages(html);
 
   // ── Plain text: headline, what to do, where, how far, facts, why, link, footer.
   const text = renderText({
     lead, title, safety, where, whereNote, measure, fromWords, pairs, sentence, held, q, came, resolved, quote: emergency && !isCommunityFacingIncident(lead) ? quote : '',
-    also: alerts.slice(1), nearby: emergency ? [] : alsoNearby, now, ctx, mapUrl, settingsUrl, why, links, chipWord, agoText,
+    also: alerts.slice(1), nearby: emergency ? [] : alsoNearby, now, ctx, mapUrl, settingsUrl, why, links, chipWord, agoText, wxText,
   });
 
   return { subject, html, text, unsubscribeUrl: settingsUrl, preheader: preheaderText, inline, variant };
@@ -667,6 +692,13 @@ interface TextInput {
   pairs: [string, string, string?][]; sentence: string; held: boolean; q: QuietHours | null; came: string; resolved: boolean; quote: string;
   also: Incident[]; nearby: Incident[]; now: number; ctx: AlertRenderContext; mapUrl: (i: Incident) => string; settingsUrl: string;
   why: string; links: paper.FooterLink[]; chipWord: string; agoText: string;
+  /** The Environment Canada line ('' when nothing is in effect). */
+  wxText: string;
+}
+
+/** An official alert is quoted as issued; a community report is not a police confirmation (QA round 2). */
+function signoffLine(official: boolean): string {
+  return official ? 'This one is an official alert, quoted as issued.' : 'These are reports, not police confirmations.';
 }
 
 function renderText(x: TextInput): string {
@@ -695,6 +727,7 @@ function renderText(x: TextInput): string {
   }
   blocks.push('');
   for (const [k, v, note] of x.pairs) blocks.push(paper.textItem(`${k}: ${v}${note ? `, ${note}` : ''}.`));
+  if (x.wxText) blocks.push('', x.wxText);
   blocks.push(paper.textHeading('Why you got this'));
   blocks.push(w(x.sentence));
   blocks.push(paper.textLinkLine('Change what you get alerts about', x.settingsUrl));
@@ -712,7 +745,7 @@ function renderText(x: TextInput): string {
   blocks.push('');
   blocks.push(paper.textLinkLine('Open the map', x.mapUrl(x.lead)));
   blocks.push('');
-  blocks.push('These are reports, not police confirmations.');
+  blocks.push(signoffLine(Boolean(x.quote)));
   if (x.ctx.branding) {
     blocks.push(paper.textFooter({ why: x.why, links: x.links, branding: x.ctx.branding }));
   } else {

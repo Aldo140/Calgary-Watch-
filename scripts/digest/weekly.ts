@@ -63,7 +63,7 @@ import { buildDigestAudienceForecast, normalizeDigestContribution, type DigestCo
 import { aggregateFeedback, type IncidentFeedback } from '../../src/lib/feedback.js';
 import { resolveHomeLocation, type HomeLocation } from '../../src/hooks/useHomeLocation.js';
 import { looksLikeStreetAddress } from '../../src/lib/homeArea.js';
-import { assertBrandingComplete, combinedEmailContent, renderCombinedHtml, renderCombinedText, renderDigestHtml, renderDigestText, renderWelcomeHtml, renderWelcomeText, type DigestBranding } from './render.js';
+import { assertBrandingComplete, combinedEmailContent, renderCombinedHtml, renderCombinedText, renderDigestHtml, renderDigestText, renderWelcomeHtml, renderWelcomeText, warnIfClipped, type DigestBranding } from './render.js';
 import { normalizeInterests, type EventInterestId, type Point } from '../../src/lib/eventPicks.js';
 import { allUnsubscribeUrl, eventsConsentRefusal, eventsUnsubscribeUrl } from '../../src/lib/eventsDigest.js';
 import { loadInventory, processEventsUnsubscribes, readerPicks, withLineups, type Inventory } from './eventsShared.js';
@@ -155,6 +155,7 @@ async function processUnsubscribes(db: Firestore): Promise<number> {
 type Loaded = DigestRecipient & {
   _address: string;
   _eventsOn: boolean;
+  _eventsLeftAt: number | null;
   _eventsConsentOk: boolean;
   _interests: EventInterestId[];
   _combinedIntroSentAt: number | null;
@@ -199,6 +200,8 @@ async function loadRecipients(db: Firestore): Promise<Loaded[]> {
       // Already on the Thursday list? Then the Monday email doesn't offer it,
       // and (with valid consent) it becomes the combined "your week" email.
       _eventsOn: d.eventsDigestOptIn === true,
+      // Left Thursday on purpose (email link or web settings)? Then Monday does not offer it back (QA round 2).
+      _eventsLeftAt: typeof d.eventsDigestUnsubscribedAt === 'number' ? d.eventsDigestUnsubscribedAt : null,
       _eventsConsentOk: eventsConsentRefusal({
         uid: doc.id,
         email: typeof d.email === 'string' ? d.email : undefined,
@@ -529,6 +532,7 @@ async function run(): Promise<void> {
         };
         const content = combinedEmailContent(combined);
         const combinedHtml = renderCombinedHtml(combined);
+        warnIfClipped('digest', profile.uid, combinedHtml);
         const result = await sendDigestEmail({
           to: profile.email!.trim(),
           subject: content.subject,
@@ -586,7 +590,7 @@ async function run(): Promise<void> {
         // Welcome readers' first email is already a hello; "new look" is for returning readers.
         newLook: !isFirstEmail && newLook,
         weather,
-        offerThursday: !profile._eventsOn,
+        offerThursday: !profile._eventsOn && profile._eventsLeftAt == null,
         categories: isFirstEmail ? undefined : profile.digestCategories,
         usual,
         readerSince,
@@ -594,6 +598,7 @@ async function run(): Promise<void> {
       };
 
       const html = render(shared);
+      warnIfClipped('digest', profile.uid, html);
       const email = {
         to: profile.email!.trim(),
         subject: isFirstEmail ? WELCOME.subject : digestSubject(summary),

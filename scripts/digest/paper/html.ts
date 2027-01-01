@@ -82,7 +82,7 @@ export interface ImageOptions {
 export function img(options: ImageOptions): string {
   const altStyle = options.altStyle ?? `${font(600, 15, 22)};color:#13213B`;
   return `<img src="cid:${esc(options.cid)}" width="${options.width}" height="${options.height}" alt="${esc(options.alt)}"`
-    + `${options.cls ? ` class="${options.cls}"` : ''} style="display:block;border:0;width:${options.width}px;height:auto;${altStyle};${options.style ?? ''}">`;
+    + `${options.cls ? ` class="${options.cls}"` : ''} style="display:block;border:0;width:${options.width}px;max-width:100%;height:auto;${altStyle};${options.style ?? ''}">`;
 }
 
 /**
@@ -92,7 +92,8 @@ export function img(options: ImageOptions): string {
  */
 export function twin(key: MarkKey, width: number, options: { alt?: string; cls?: string; style?: string; altStyle?: string; fluid?: boolean } = {}): string {
   const night = `${key}-night` as MarkKey;
-  const fluid = options.fluid ? 'width:100%;max-width:' : 'width:';
+  // Fixed images still shrink with the column when a client strips <style> (QA round 2: a 528 px cover held the sheet at 533 px).
+  const fluid = options.fluid ? 'width:100%;max-width:' : 'max-width:100%;width:';
   const mk = (k: MarkKey, cls: string, hidden: boolean) => {
     const h = markHeight(k, width);
     const classes = [cls, options.cls].filter(Boolean).join(' ');

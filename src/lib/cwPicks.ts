@@ -1,3 +1,4 @@
+import { subjectLine } from './emailSubject';
 import { calgaryDateTimeFormat } from './calgaryTz';
 import { noticeDate } from './claimApprovalEmail';
 import type { NoticeSpec } from '../../scripts/digest/paper/notices';
@@ -301,7 +302,7 @@ export function followupEmail(
   const origin = opts.origin ?? 'https://calgarywatch.ca';
   const link = `${origin}${reviewPath(followupId, key, f.list, f.place)}`;
   const what = opts.listLabel ? opts.listLabel.toLowerCase() : 'local companies';
-  const subject = `How did ${f.placeName} do?`;
+  const subject = subjectLine(`How did ${f.placeName} do?`);
   const when = typeof f.createdAt === 'number' ? `On ${noticeDate(f.createdAt)}` : 'A week ago';
   const spec: NoticeSpec = {
     kind: 'pick-followup',

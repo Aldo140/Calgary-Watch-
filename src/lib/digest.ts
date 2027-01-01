@@ -347,6 +347,10 @@ export interface DigestSummary {
 }
 
 /** Community names arrive in four house styles; display them in one. */
+/** The home scope's stand-in area name for a reader with an address but no community. */
+const PLACEHOLDER_AREA = 'your area';
+const placeholderArea = (summary: { areaName: string }) => summary.areaName.trim().toLowerCase() === PLACEHOLDER_AREA;
+
 export function displayAreaName(value: string): string {
   return value.trim().replace(/\b[\w']+/g, (w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
 }
@@ -539,7 +543,7 @@ export function buildDigestSummary(options: {
       if (inRing.length > 0 || contextInRing.length > 0 || i === rings.length - 1) {
         return finish({
           scope: 'home',
-          areaName: savedArea || 'your area',
+          areaName: savedArea || PLACEHOLDER_AREA,
           ringLabel: rings[i].label,
           items: inRing,
           highlightPool: contextInRing,
@@ -685,7 +689,7 @@ export function digestSubject(summary: DigestSummary): string {
   if (summary.quiet) {
     return summary.scope === 'city'
       ? 'A quiet week across Calgary'
-      : `A quiet week in ${displayAreaName(summary.areaName)}`;
+      : placeholderArea(summary) ? 'A quiet week near home' : `A quiet week in ${displayAreaName(summary.areaName)}`;
   }
 
   switch (summary.scope) {
@@ -694,7 +698,8 @@ export function digestSubject(summary: DigestSummary): string {
       // to say "near you" — the body was made honest about this and the subject
       // was not, which shipped "50 reports near you" to somebody whose location
       // we do not know. The subject line is the half most people read.
-      return `${summary.total} ${noun} near you this week — ${displayAreaName(summary.areaName)}`;
+      // Address-only readers have no community name: no "— Your Area" (QA round 2).
+      return placeholderArea(summary) ? `${summary.total} ${noun} near you this week` : `${summary.total} ${noun} near you this week — ${displayAreaName(summary.areaName)}`;
     case 'community':
       return `${summary.total} ${noun} in ${displayAreaName(summary.areaName)} this week`;
     case 'city':

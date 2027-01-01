@@ -12,6 +12,7 @@
  * transactional message they asked for): nothing is collected silently, the
  * box starts unticked, and the business can only use it to answer the request.
  */
+import { subjectLine } from './emailSubject';
 import type { Feature, FeatureLeads } from '../content/features';
 import { noticeDate, noticeStamp } from './claimApprovalEmail';
 import type { NoticeSpec, Rich } from '../../scripts/digest/paper/notices';
@@ -89,7 +90,7 @@ const whenCalgary = (ms: number) => new Date(ms).toLocaleString('en-CA', { timeZ
 export function leadEmailForBusiness(f: Feature, l: FeatureLead, opts: { now?: number } = {}): { subject: string; spec: NoticeSpec } {
   const leads = f.leads!;
   const first = l.name.split(' ')[0];
-  const subject = `${leads.subjectLead ?? 'New request'} from ${l.name} (via CalgaryWatch)`;
+  const subject = subjectLine(`${leads.subjectLead ?? 'New request'} from ${l.name} (via CalgaryWatch)`);
   const spec: NoticeSpec = {
     kind: 'feature-lead',
     subject,
@@ -123,7 +124,7 @@ export function leadEmailForBusiness(f: Feature, l: FeatureLead, opts: { now?: n
 export function leadReceiptForReader(f: Feature, l: FeatureLead, opts: { now?: number } = {}): { subject: string; spec: NoticeSpec } {
   const leads = f.leads!;
   const reply = leads.replyTime ? `, ${leads.replyTime}` : '';
-  const subject = `Your request went to ${f.name}`;
+  const subject = subjectLine(`Your request went to ${f.name}`);
   const spec: NoticeSpec = {
     kind: 'feature-lead',
     subject,

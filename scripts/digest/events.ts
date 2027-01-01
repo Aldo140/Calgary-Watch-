@@ -30,7 +30,7 @@ import { eventsConsentRefusal, eventsSendId, eventsUnsubscribeUrl, type EventsDi
 import { loadInventory, processEventsUnsubscribes, readerPicks, withLineups } from './eventsShared.js';
 import { isNewLookWeek } from './newLook.js';
 import { loadRunWeather } from './runWeather.js';
-import { assertBrandingComplete, eventsEmailContent, renderEventsHtml, renderEventsText, type DigestBranding } from './render.js';
+import { assertBrandingComplete, eventsEmailContent, renderEventsHtml, renderEventsText, warnIfClipped, type DigestBranding } from './render.js';
 import { digestImages } from './art.js';
 import { loadSenderConfig, sendDigestEmail, sleep } from './send.js';
 
@@ -152,7 +152,10 @@ async function run() {
     // for both lists. One email beats two that overlap. A redirected test
     // still sends, so the Thursday format can always be proofed.
     let mondayHadNewLook = false;
-    if (profile._mondayOn && !sender.testRecipient) {
+    // Read Monday's record even when Monday is off now: a reader who got the
+    // combined email and then left Monday in web settings already has this
+    // week's picks and hello (QA round 2).
+    if (!sender.testRecipient) {
       const monday = (await db.collection('digest_sends').doc(digestSendId(profile.uid, weekKey)).get()).data();
       mondayHadNewLook = monday?.status === 'sent' && monday.newLook === true;
       if (monday?.status === 'sent' && (monday.kind === 'combined' || monday.coversEvents === true)) {
@@ -203,15 +206,17 @@ async function run() {
       };
       const content = eventsEmailContent(shared);
       const html = renderEventsHtml(shared);
+      warnIfClipped('events', profile.uid, html);
       const email = {
         to: profile.email!.trim(),
         subject: content.subject,
         html,
         text: renderEventsText(shared),
         unsubscribeUrl,
-        // Replies go to a person, not the Monday reply-routing inbox (whose
-        // per-send tokens only exist for the Monday ledger).
-        replyTo: process.env.DIGEST_REPLY_TO?.trim() || process.env.DIGEST_SUPPORT_EMAIL?.trim() || undefined,
+        // The new-look note asks for replies, so they go to the reply inbox
+        // sync-replies reads (the plain address: per-send tokens only exist
+        // for the Monday ledger), then DIGEST_REPLY_TO, then support (QA round 2).
+        replyTo: sender.replyTo || undefined,
         // Exactly the covers and marks this body references.
         inline: digestImages(html),
       };

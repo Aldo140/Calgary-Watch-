@@ -12,14 +12,21 @@ no "forecast unavailable".
 
 | Source | URL | Used for |
 |---|---|---|
-| Open-Meteo | `api.open-meteo.com/v1/forecast`, `timezone=America/Edmonton`, `forecast_days=8`, daily + hourly | all numbers, sky words |
+| ECCC city page (GeoMet JSON, primary) | `api.weather.gc.ca/collections/citypageweather-realtime/items/ab-52?f=json` | 7-day period forecast (high/low, abbreviated text, icon, POP from the words, wind, wind chill), 24 hourly rows, sunrise/sunset, normals |
+| ECCC city page (Datamart XML, fallback) | `dd.weather.gc.ca/today/citypage_weather/AB/{HH}/` listing, newest `*_MSC_CitypageWeather_s0000047_en.xml` (current UTC hour, then up to 2 back) | same fields, same parser output |
 | ECCC alerts | `api.weather.gc.ca/collections/weather-alerts/items?feature_id=fea1-1961` (City of Calgary zone only) | warning / watch / advisory rows |
-| ECCC city page | `api.weather.gc.ca/collections/citypageweather-realtime/items/ab-52` | normals line |
 
-Verified live with curl on 2027-01-01 (offset `-21600`, 7+ daily rows, 168+ hourly rows;
-`feature_id` filter really filters). Validation: HTTP 200 + JSON content type, `utc_offset_seconds === -21600`
-(else one retry with `Etc/GMT+6`), consecutive dates starting on the Calgary date, known WMO codes,
-temps -55..45, low <= high, % 0..100. Bad single days are dropped; under 5 days is `null`.
+The forecast moved off Open-Meteo on 2027-01-01 (its free plan is non-commercial). The website's own
+Open-Meteo use is untouched. Credit: "Forecast: Environment Canada." plus "Contains information licensed
+under the Open Government Licence - Canada." The old `citypage_weather/xml/AB/s0000047_e.xml` path is 404.
+
+Verified live with curl on 2027-01-01 (13 day/night periods ending on a day, so the last day has no
+low; 24 hourly rows; `feature_id` filter really filters). Validation: site id is ab-52 / s0000047,
+issue time not in the future and no older than 18 h (some GeoMet items were weeks stale; a stale page
+falls through to Datamart), dates from the period weekday labels, known icon codes, temps -55..45,
+% 0..100. A night low can be above the day's high (kept, drawn honestly). Bad single periods are
+dropped (gaps allowed); under 5 days is `null`. JSON and XML of the same issue parse identically
+(tested).
 Each request: 5 s timeout (ref'd timer), one retry after 2 s on 429 / 5xx / network error. Worst case
 about 12 s per source, all three in parallel.
 
@@ -33,10 +40,8 @@ console.log(`weather: ${weather.requests} requests, forecast ${wxData.forecast ?
 ```
 
 - One run, one fetch per source, shared by every reader (the promises are cached).
-- The city point (51.0447, -114.0719) is the default and what every email uses (PLAN.md section 3).
-  `weather.forecast(homePoint)` exists for a later per-area version: it snaps to a ~5 km cell
-  (`snapToGrid`, 0.05 deg lat x 0.07 deg lng) so a raw home never reaches a URL and neighbours share
-  one request. Do not use per-reader points in v1: the section is labelled "Calgary".
+- One city forecast for every email (ECCC has one Calgary page); the section is labelled "Calgary".
+  No reader location ever reaches a URL.
 - `createWeatherRun({ enabled: false, ... })` makes no requests (dry runs, kill switch).
 - Helpers: `weekAheadDays(forecast, now)` (Mon to Sun), `weekendDays(forecast, now)` (Fri to Sun,
   or what is left of it), `forecastForEvent(forecast, startMs)`, `pickGetsWeather(forecast, pick)`,
@@ -99,13 +104,13 @@ Always labelled Calgary, never the reader's area. Shows ECCC warnings, watches a
    `renderWeather('events', wxData, { slot: 'planner-day', date })`.
 2. Hero stub (S6): `renderWeather('events', wxData, { slot: 'pick', pick, style: 'pill', dress: i === dressAt, dressNoun: 'show' })`
    where `dressAt = dressWarmIndex(wxData.forecast, picksInEmailOrder)` (at most one "Dress warm" per email).
-   The kit's `ticketHero` has no raw slot in the stub yet: needs `stub.weather?: RawHtml` after `stub.extra`.
+   Wired: `ticketHero` stub has `weather?` (after `extra`); `ticketRow` has `weather?` (after `meta`).
 3. Going stubs / day tickets: `style: 'line'` (add `onYellow: true` on a yellow stub). `ticketRow({ meta })`
    already takes a raw `Text`, so `meta: paper.join(metaText, paper.raw(line))` works today.
 4. Indoor chip: `renderWeather('events', null, { slot: 'indoor-chip', tags })`, only tag `indoor`.
 Pick facts: `tags` from the listing; markets `outdoorMarket: !isIndoor(market)`; `outsideCity` for
 Cochrane, Okotoks, Canmore and the like. The line shows only for outdoor-tagged, outdoor markets, or
-starts at/after sunset, and only when hourly data covers the start.
+starts at/after sunset. Data: the hourly row within 24 h, else the ECCC day/night period. All-day picks get none.
 
 **Welcome, events (Thursday first edition)** - exactly as Thursday first.
 
@@ -131,17 +136,19 @@ statements and no warning render nothing. Fetch warnings at send time (not from 
 ## Copy rules (generated, PLAN.md 4)
 
 Read line, first rule that fires, then up to `maxFacts - 1` callouts:
-cold snap (low <= −20 or feels <= −25): "Coldest Wednesday: low −24, feels like −31." /
-warm-up (high +8 or more day over day, above 0, dominant wind 225-315): "Warming to 2 on Friday, 11 degrees up on Thursday, with west winds." /
+cold snap (low <= −20 or wind chill <= −25): "Coldest Wednesday night: low −24, wind chill −31." /
+warm-up (high +8 or more day over day, above 0, dominant wind 225-315): "Warming to 2 on Friday, 11 degrees warmer than Thursday, with west winds." /
 snow (>= 5 cm): "Most snow Saturday, about 6 cm." / wind (gusts >= 60): "Gusts to 70 km/h on Thursday." /
 otherwise "Highs −7 to 4 all week, snow Saturday." Never the word "chinook".
-Note: the approved mock said "Coldest Wednesday night"; Open-Meteo's daily low is the calendar day's minimum
-(usually early morning), so the copy says "Coldest Wednesday".
+ECCC lows are the overnight period's, so the copy says "Wednesday night" (matches the approved mock);
+a day-only wind chill reads "Coldest Tuesday: wind chill −28." Wind chill is ECCC's own figure, never computed.
 Precip % shown at 30 % or more; cm at 2 cm or more. Temperatures whole degrees with a real minus sign.
-Source line credits only what was fetched ("Forecast: Open-Meteo", ECCC for warnings / normals).
+Source line: normals, then "Temperatures in °C. Lows are overnight. Forecast: Environment Canada. Contains
+information licensed under the Open Government Licence - Canada." Stamps use ECCC's issue time.
 
 ## Open items for Aldo (from PLAN.md)
 
-- Open-Meteo's free tier is non-commercial. Either take the paid plan (switch `OPEN_METEO_URL` to
-  `customer-api.open-meteo.com` with the key) or move the forecast to ECCC. Not decided here.
-- ECCC whole-section fallback when Open-Meteo fails is not built (v1 simply omits the section).
+- Resolved 2027-01-01: the email forecast is ECCC (GeoMet, Datamart fallback). If both fail the
+  section is omitted.
+- Per-pick lines: hourly row when the start is within 24 h, otherwise the day/night period (night from
+  sunset, previous night before 6 am). All-day picks get no line.

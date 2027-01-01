@@ -81,7 +81,7 @@ const MOBILE = `
 .cw-stat{font-size:38px!important;line-height:38px!important}
 .cw-word{font-size:76px!important;line-height:70px!important}
 .cw-deck{font-size:17px!important;line-height:26px!important}
-.cw-lock{width:280px!important;height:auto!important}
+.cw-lock{width:100%!important;max-width:280px!important;height:auto!important}
 .cw-lock-h{width:168px!important;height:auto!important}
 .cw-flagpad{padding:0!important}
 .cw-flag,.cw-flag img{border-radius:0!important}
@@ -101,9 +101,29 @@ const MOBILE = `
 .cw-slip-main{padding:14px 16px 0!important}
 
 .cw-stack>tbody>tr>td.cw-wsent{padding:8px 0 0!important}
+.cw-wsent,.cw-wcol{max-width:none!important}
+.cw-wsent{padding:8px 0 0!important}
+.cw-hero-h{font-size:28px!important;line-height:30px!important;letter-spacing:-0.8px!important}
+.cw-hero-stamp{width:60px!important;padding-left:8px!important}
+.cw-hero-stampimg{width:56px!important;height:auto!important}
 
 }
 @media only screen and (max-width:360px){
+.cw-aside{width:64px!important;padding-left:8px!important}
+.cw-aside img{width:64px!important;height:auto!important}
+.cw-cal-stub{width:68px!important;padding:12px 4px!important}
+.cw-cal-day{font-size:34px!important;line-height:36px!important}
+.cw-cal-info{padding:12px!important}
+.cw-urlbar{font-size:12px!important}
+.cw-rr-tile{width:56px!important}
+.cw-rr-word{min-width:44px!important;padding:0 6px!important;font-size:12px!important}
+.cw-rr-main{padding-left:10px!important}
+.cw-rr-title{font-size:16px!important;line-height:21px!important}
+.cw-rr-where{font-size:14px!important;padding-left:6px!important}
+.cw-pl-gw{padding:4px 2px!important}
+.cw-pl-go{padding:7px 5px 8px!important}
+.cw-pl-e{padding:8px 6px!important}
+.cw-pl-t{font-size:13px!important;line-height:17px!important}
 .cw-nrow,.cw-nrow>tbody,.cw-nrow>tbody>tr{display:block!important;width:100%!important}
 .cw-nrow>tbody>tr>td{display:block!important;width:100%!important;text-align:left!important;padding:0 0 10px!important}
 img{max-width:100%!important}

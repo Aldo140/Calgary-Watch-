@@ -9,6 +9,7 @@
  *
  * Pure, so the rules are tested without Firestore or Resend.
  */
+import { subjectLine } from './emailSubject';
 import type { Market, MarketOccurrence } from '../types/discovery';
 import { MARKET_TYPES, dayKey, isIndoor } from './marketDays';
 import { VENDOR_CATEGORIES, type ApplicationDraft, type VendorApplication } from './markets';
@@ -234,7 +235,7 @@ export function vendorConfirmationEmail(
       ...(ctx.marketUrl ? [' To be safe, it’s worth applying through their own site too: ', { a: ctx.marketUrl.replace(/^https?:\/\//, '').replace(/\/$/, ''), href: ctx.marketUrl }, '.'] : []),
     ];
   const dates = (a.availability ?? '').replace(/\s+/g, ' ').trim();
-  const subject = `We got your application for ${a.marketTitle}`;
+  const subject = subjectLine(`We got your application for ${a.marketTitle}`);
   const spec: NoticeSpec = {
     kind: 'vendor',
     subject,
@@ -276,7 +277,7 @@ export type AlertRow = Pick<VendorApplication, 'marketTitle' | 'businessName' | 
 /** One email to CalgaryWatch per run, listing every new application. Unclaimed markets are called out: nobody else sees those. */
 export function vendorAdminAlertEmail(rows: readonly AlertRow[]): { subject: string; text: string; html: string } {
   const orphan = rows.filter((r) => !r.hasOrganizer).length;
-  const subject = `[CalgaryWatch] ${rows.length} new vendor application${rows.length === 1 ? '' : 's'}${rows.length === 1 ? `: ${rows[0].businessName} for ${rows[0].marketTitle}` : ''}${orphan ? ` (${orphan} with no organizer)` : ''}`;
+  const subject = subjectLine(`[CalgaryWatch] ${rows.length} new vendor application${rows.length === 1 ? '' : 's'}${rows.length === 1 ? `: ${rows[0].businessName} for ${rows[0].marketTitle}` : ''}${orphan ? ` (${orphan} with no organizer)` : ''}`);
   const block = (r: AlertRow) => [
     `${r.businessName} → ${r.marketTitle}`,
     r.hasOrganizer ? 'Organizer runs this market on CalgaryWatch: they see it in Market HQ.' : 'NO ORGANIZER on CalgaryWatch: nobody else sees this. Forward it to the market, or invite them to claim.',

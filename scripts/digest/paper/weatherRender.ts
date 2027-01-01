@@ -26,10 +26,10 @@ import { esc, font, href } from './html.js';
 import { sectionHead, sectionRow } from './components.js';
 import { wrapText, textHeading, textLinkLine } from './text.js';
 import {
-  ECCC_WARNINGS_PAGE, MIN_WEEK_DAYS, MONTH_LONG, MONTH_SHORT, WEEKDAY_LONG,
-  blockWarnings, calgaryClock, calgaryDate, dayOn, forecastForEvent, majorWarnings, pickGetsWeather, skyFor,
+  DRESS_WARM_AT, ECCC_WARNINGS_PAGE, MIN_WEEK_DAYS, MONTH_LONG, MONTH_SHORT, WEEKDAY_LONG,
+  blockWarnings, calgaryClock, calgaryDate, dayOn, eventFeels, forecastForEvent, majorWarnings, pickGetsWeather,
   taggedIndoor, weekAheadDays, weekdayOf, weekendDays,
-  type DayForecast, type EventWeather, type GlyphKey, type HourForecast, type PickFacts, type PrecipKind,
+  type DayForecast, type EventWeather, type GlyphKey, type PickFacts, type PrecipKind,
   type WeatherData, type WeatherWarning, type Weekday,
 } from './weather.js';
 
@@ -41,17 +41,17 @@ export type WeatherSlot =
   /** Record "The week ahead" block, a full body row. Registers: safety, both (front half). */
   | { slot: 'week'; now: number; /** Facts shown: the read line plus up to maxFacts-1 callouts. Default 3 (safety), 1 (both). */ maxFacts?: number; quiet?: boolean; title?: string; stamp?: string }
   /** Fri/Sat/Sun row for the night side of the blend S4 card, a fragment. Register: both. */
-  | { slot: 'weekend-row'; now: number; labels?: boolean; stamp?: string }
+  | { slot: 'weekend-row'; now: number; labels?: boolean; stamp?: string; /** Wrap the row in its own night card with this heading (for a page without a night S4 card). */ card?: { title: string } }
   /** Weather for one yellow planner day head, a fragment. Registers: events, both. */
   | { slot: 'planner-day'; date: string }
   /** Per-pick line, a fragment. `style` pill = hero stub; line = going stubs and day tickets. Registers: events, both. */
   | { slot: 'pick'; pick: PickFacts; style?: 'pill' | 'line'; dress?: boolean; dressNoun?: string; muted?: boolean; /** Line on a yellow stub (stays yellow in dark mode): keep the ink text. */ onYellow?: boolean }
   /** "Indoor" chip from tags only, a fragment. Registers: events, both. Not weather data: rendered from the tags alone. */
   | { slot: 'indoor-chip'; tags?: string[] }
-  /** S2 caption sentence for welcome emails, an escaped inline string. Registers: safety, both, notice. */
+  /** S2 caption sentence for welcome emails ("Today in Calgary: high −2, mainly sunny."), an escaped inline string. Registers: safety, both, notice. */
   | { slot: 'caption'; now: number }
   /** ECCC warning / watch card for instant alerts, a full body row. Register: stoppress. */
-  | { slot: 'alert'; top?: number; bottom?: number };
+  | { slot: 'alert'; top?: number; bottom?: number; /** Just the card(s), for a page with its own row padding (the alert email). */ inner?: boolean };
 
 const SLOT_REGISTERS: Record<WeatherSlot['slot'], Register[]> = {
   week: ['safety', 'both'],
@@ -68,6 +68,9 @@ const SLOT_REGISTERS: Record<WeatherSlot['slot'], Register[]> = {
 // ---------------------------------------------------------------------------
 
 const MINUS = '\u2212';
+/** The attribution every forecast carries (ECCC data, Open Government Licence - Canada). */
+export const FORECAST_CREDIT = 'Forecast: Environment Canada.';
+export const LICENCE_CREDIT = 'Contains information licensed under the Open Government Licence - Canada.';
 const NBSP = '&nbsp;';
 /** −14 with a real minus sign. */
 export const temp = (v: number): string => (v < 0 ? `${MINUS}${Math.abs(v)}` : String(v === 0 ? 0 : v));
@@ -159,6 +162,8 @@ export const WEATHER_CSS = [
   `[data-ogsb] .wx-zebra{background:${NIGHT.block}!important}[data-ogsb] .wx-pill{background:${INK.navy}!important}[data-ogsc] .wx-pink{color:${NIGHT.ink}!important}`,
   '@media (forced-colors:active){.wx-fill{background:CanvasText!important;forced-color-adjust:none}.wx-track{border:1px solid CanvasText!important}.wx-chip,.wx-pill{border:1px solid CanvasText!important}}',
   '@media only screen and (max-width:480px){.wx-read{font-size:24px!important;line-height:27px!important}.wx-cpad{padding-left:14px!important;padding-right:14px!important}.wx-barcell{width:30%!important}}',
+  // QA round 2: at 320 the day cell was 45 px and split "Sunny" / "Chance" mid-word.
+  '@media only screen and (max-width:360px){.wx-barcell{width:14%!important}}',
   '@media only screen and (max-width:300px){.wx-row,.wx-row>tbody,.wx-row>tbody>tr{display:block!important;width:100%!important}'
   + '.wx-row>tbody>tr>td{display:block!important;width:auto!important;text-align:left!important}'
   + 'td.wx-nz,.wx-row>tbody>tr>td.wx-nz{display:none!important}.wx-z{display:block!important;max-height:none!important;overflow:visible!important}}',
@@ -178,6 +183,10 @@ export type FactKind = 'cold' | 'warm' | 'snow' | 'wind' | 'range';
 
 export interface WeekFact {
   kind: FactKind;
+  /** The short line the day's row prints under the sky word ("wind chill −31"), when the fact has one. */
+  sub?: string;
+  /** Cold snap about the night: the row highlights that day's low. */
+  lowNight?: boolean;
   /** Chip label for a callout. */
   label: string;
   /** The sentence in three parts: before, the highlighted fact, after. */
@@ -194,11 +203,18 @@ export function weekFacts(days: DayForecast[]): WeekFact[] {
   const facts: WeekFact[] = [];
   if (!days.length) return facts;
 
-  const cold = days.filter((d) => d.low <= -20 || (d.feelsLow != null && d.feelsLow <= -25))
-    .sort((a, b) => a.low - b.low || (a.feelsLow ?? a.low) - (b.feelsLow ?? b.low))[0];
-  if (cold) {
-    const feels = cold.feelsLow != null && cold.low - cold.feelsLow >= 3 ? `, feels like ${temp(cold.feelsLow)}` : '';
-    facts.push({ kind: 'cold', label: 'Cold snap', parts: [`Coldest ${WEEKDAY_LONG[cold.weekday]}: low `, temp(cold.low), `${feels}.`], glyph: 'snow', date: cold.date });
+  // ECCC pairs each day with the night after it: the low is that night's, so the copy says "night".
+  const coldNight = (d: DayForecast) => d.low !== null && (d.low <= -20 || (d.windChillNight !== null && d.windChillNight <= -25));
+  const coldDay = (d: DayForecast) => d.windChillDay !== null && d.windChillDay <= -25;
+  const chill = (d: DayForecast) => Math.min(d.windChillNight ?? 99, d.windChillDay ?? 99, d.low ?? 99, d.high);
+  const cold = days.filter((d) => coldNight(d) || coldDay(d)).sort((a, b) => (a.low ?? a.high) - (b.low ?? b.high) || chill(a) - chill(b))[0];
+  if (cold && coldNight(cold)) {
+    const low = cold.low as number;
+    const wc = cold.windChillNight !== null && low - cold.windChillNight >= 3 ? `wind chill ${temp(cold.windChillNight)}` : '';
+    facts.push({ kind: 'cold', label: 'Cold snap', parts: [`Coldest ${WEEKDAY_LONG[cold.weekday]} night: low `, temp(low), `${wc ? `, ${wc}` : ''}.`], glyph: 'snow', date: cold.date, sub: wc || undefined, lowNight: true });
+  } else if (cold) {
+    const wc = temp(cold.windChillDay as number);
+    facts.push({ kind: 'cold', label: 'Cold snap', parts: [`Coldest ${WEEKDAY_LONG[cold.weekday]}: wind chill `, wc, '.'], glyph: 'snow', date: cold.date, sub: `wind chill ${wc}` });
   }
 
   let warm: { d: DayForecast; prev: DayForecast; jump: number } | null = null;
@@ -211,7 +227,7 @@ export function weekFacts(days: DayForecast[]): WeekFact[] {
   if (warm) {
     facts.push({
       kind: 'warm', label: 'Warm-up', glyph: 'chinook', date: warm.d.date,
-      parts: ['Warming to ', `${temp(warm.d.high)} on ${WEEKDAY_LONG[warm.d.weekday]}`, `, ${warm.jump} degrees up on ${WEEKDAY_LONG[warm.prev.weekday]}, with west winds.`],
+      parts: ['Warming to ', `${temp(warm.d.high)} on ${WEEKDAY_LONG[warm.d.weekday]}`, `, ${warm.jump} degrees warmer than ${WEEKDAY_LONG[warm.prev.weekday]}, with west winds.`],
     });
   }
 
@@ -224,7 +240,8 @@ export function weekFacts(days: DayForecast[]): WeekFact[] {
   if (!facts.length) {
     const highs = days.map((d) => d.high);
     const lo = Math.min(...highs), hi = Math.max(...highs);
-    const wet = days.find((d) => popShown(d.precipChance) && (d.precipChance as number) >= 50);
+    // A day whose own words are rain or snow, not just a chance of it.
+    const wet = days.find((d) => d.sky.precip !== null && (d.precipChance === null || d.precipChance >= 50));
     const tail = wet ? `, ${precipWord(wet.sky.precip, wet.high)} ${WEEKDAY_LONG[wet.weekday]}` : '';
     const span = days.length === 7 ? 'all week' : 'this week';
     facts.push(lo === hi
@@ -239,9 +256,7 @@ const normalsPeriod = (d: DayForecast) => `${d.dayOfMonth <= 10 ? 'early ' : d.d
 function sourceLine(data: WeatherData, first: DayForecast | undefined, withNormals: boolean): string {
   const parts: string[] = [];
   if (withNormals && data.normals && first) parts.push(`Normal for ${normalsPeriod(first)}: high ${temp(data.normals.high)}, low ${temp(data.normals.low)}.`);
-  parts.push('Temperatures in °C. Forecast: Open-Meteo.');
-  const w = data.warnings !== null, n = withNormals && data.normals !== null;
-  if (w || n) parts.push(`${w && n ? 'Warnings and normals' : w ? 'Warnings' : 'Normals'}: Environment and Climate Change Canada.`);
+  parts.push('Temperatures in °C. Lows are overnight.', FORECAST_CREDIT, LICENCE_CREDIT);
   return parts.join(' ');
 }
 
@@ -266,27 +281,32 @@ function warningCard(w: WeatherWarning): string {
     + '</td></tr></table>';
 }
 
+/** The bar's ends: the low and the high in either order (a warming night can sit above the day's high), or just the high. */
+const barEnds = (d: DayForecast): [number, number] => [Math.min(d.low ?? d.high, d.high), Math.max(d.low ?? d.high, d.high)];
+
 function dayRow(d: DayForecast, index: number, scale: { min: number; span: number }, facts: WeekFact[]): string {
-  const coldDay = facts.some((f) => f.kind === 'cold' && f.date === d.date);
+  const coldFact = facts.find((f) => f.kind === 'cold' && f.date === d.date);
+  const coldDay = coldFact?.lowNight === true && d.low !== null;
   const zebra = index % 2 === 0;
-  const left = Math.round(((d.low - scale.min) / scale.span) * 100);
-  const fill = Math.max(8, Math.round(((d.high - d.low) / scale.span) * 100));
+  const [lo, hi] = barEnds(d);
+  const left = Math.round(((lo - scale.min) / scale.span) * 100);
+  const fill = Math.max(8, Math.round(((hi - lo) / scale.span) * 100));
   const lead = Math.min(left, 100 - fill);
   const right = Math.max(0, 100 - lead - fill);
   const sky = esc(d.sky.word) + (popShown(d.precipChance) ? `, ${d.precipChance}${NBSP}%` : '');
   const sub = [
     cmShown(d.snowCm) ? `about ${cm(d.snowCm)}${NBSP}cm` : '',
-    coldDay && d.feelsLow != null && d.low - d.feelsLow >= 3 ? `feels like ${temp(d.feelsLow)}` : '',
+    coldFact?.sub ?? '',
   ].filter(Boolean).join(' · ');
-  const low = coldDay ? `<span class="cw-hl" style="${HL}">${temp(d.low)}</span>` : temp(d.low);
+  const low = d.low === null ? '' : coldDay ? `<span class="cw-hl" style="${HL}">${temp(d.low)}</span>` : temp(d.low);
   const track = (w: number, r: string) => `<td class="wx-track" height="8" width="${w}%" style="background:#EBE6DA;font-size:0;line-height:0;border-radius:${r}">&nbsp;</td>`;
   return `<tr><td${zebra ? ' bgcolor="#F7F4EC" class="wx-zebra"' : ''} style="${zebra ? 'background:#F7F4EC;' : ''}border-radius:8px;padding:0"><table ${TABLE} width="100%" class="wx-row"><tr>`
     + `<td class="wx-nz" width="30" valign="middle" style="width:30px;padding:8px 10px">${glyph(d.sky.glyph, 30)}</td>`
     + `<td valign="middle" style="padding:8px 8px 8px 0"><div style="white-space:nowrap"><span class="cw-ink" style="${font(800, 15, 19, B)};color:${INK.navy}">${d.weekday}</span> <span class="cw-mut" style="${font(600, 13, 19, B)};color:${INK.muted}">${d.dayOfMonth}</span></div>`
     + `<div class="cw-body" style="${font(600, 13, 17, B)};color:${INK.body}">${sky}</div>`
     + (sub ? `<div class="cw-ink" style="${font(800, 13, 17, B)};color:${INK.navy}">${sub}</div>` : '')
-    + `<!--[if !mso]><!--><div class="wx-z cw-ink" style="display:none;max-height:0;overflow:hidden;${font(800, 15, 20, B)};color:${INK.navy}">High ${temp(d.high)}, low ${temp(d.low)}</div><!--<![endif]--></td>`
-    + `<td class="wx-nz" align="right" width="40" valign="middle" style="width:40px;padding:8px 0;white-space:nowrap"><span style="${SR}">low </span><span class="${coldDay ? 'cw-ink' : 'cw-mut'}" style="${font(800, 20, 22, DC)};color:${coldDay ? INK.navy : INK.muted}">${low}</span></td>`
+    + `<!--[if !mso]><!--><div class="wx-z cw-ink" style="display:none;max-height:0;overflow:hidden;${font(800, 15, 20, B)};color:${INK.navy}">High ${temp(d.high)}${d.low !== null ? `, low ${temp(d.low)}` : ''}</div><!--<![endif]--></td>`
+    + `<td class="wx-nz" align="right" width="40" valign="middle" style="width:40px;padding:8px 0;white-space:nowrap">${low ? `<span style="${SR}">low </span>` : ''}<span class="${coldDay ? 'cw-ink' : 'cw-mut'}" style="${font(800, 20, 22, DC)};color:${coldDay ? INK.navy : INK.muted}">${low}</span></td>`
     + `<td class="wx-barcell wx-nz" width="40%" valign="middle" aria-hidden="true" style="width:40%;padding:8px"><table ${TABLE} width="100%"><tr>`
     + (lead > 0 ? track(lead, '4px 0 0 4px') : '')
     + `<td class="wx-fill" height="8" width="${fill}%" style="background:${INK.navy};font-size:0;line-height:0;border-radius:4px">&nbsp;</td>`
@@ -310,7 +330,7 @@ function weekModel(register: Register, data: WeatherData, o: Extract<WeatherSlot
   if (!data.forecast || days.length < MIN_WEEK_DAYS) return null;
   const facts = weekFacts(days);
   const max = Math.max(1, o.maxFacts ?? (register === 'both' || o.quiet ? 1 : 3));
-  const at = data.forecast.fetchedAt;
+  const at = data.forecast.issuedAt;
   const stamp = o.stamp ?? (register === 'both' ? `Forecast as of ${WEEKDAY_LONG[weekdayOf(calgaryDate(at))]} ${clockTime(at)}` : `Forecast as of ${clockTime(at, { compact: false })}`);
   return {
     days, facts, shown: facts.slice(0, max),
@@ -324,8 +344,8 @@ function weekHtml(register: Register, data: WeatherData, o: Extract<WeatherSlot,
   const m = weekModel(register, data, o);
   if (!m) return '';
   const [read, ...callouts] = m.shown;
-  const min = Math.min(...m.days.map((d) => d.low));
-  const max = Math.max(...m.days.map((d) => d.high));
+  const min = Math.min(...m.days.map((d) => barEnds(d)[0]));
+  const max = Math.max(...m.days.map((d) => barEnds(d)[1]));
   const scale = { min, span: Math.max(1, max - min) };
   const readHtml = `<div role="heading" aria-level="3" class="cw-ink wx-read" style="${font(800, 26, 29, DC)};letter-spacing:-0.3px;color:${INK.ink};padding:0 0 12px">`
     + `${esc(read.parts[0])}<span class="cw-hl" style="${HL}">${esc(read.parts[1])}</span>${esc(read.parts[2])}</div>`;
@@ -351,42 +371,75 @@ function plannerDayHtml(data: WeatherData, date: string): string {
   if (!d) return '';
   return `<table ${TABLE} style="margin-top:10px"><tr><td width="28" valign="middle" style="width:28px">${glyph(d.sky.glyph, 28, 'colour')}</td>`
     + `<td valign="middle" style="padding-left:6px"><span style="${SR}">High </span><span style="${font(800, 24, 24, D)};letter-spacing:-0.6px;color:${INK.navy}">${temp(d.high)}</span></td></tr></table>`
-    + `<div style="${font(600, 13, 17, B)};color:#3B3410;padding-top:5px">Low ${temp(d.low)}<br>${esc(d.sky.word)}${popShown(d.precipChance) ? `, ${d.precipChance}${NBSP}%` : ''}</div>`
+    + `<div style="${font(600, 13, 17, B)};color:#3B3410;padding-top:5px">${d.low !== null ? `Low ${temp(d.low)}<br>` : ''}${esc(d.sky.word)}${popShown(d.precipChance) ? `, ${d.precipChance}${NBSP}%` : ''}</div>`
     + (cmShown(d.snowCm) ? `<div style="${font(800, 13, 17, B)};color:${INK.navy};padding-top:2px">About ${cm(d.snowCm)}${NBSP}cm</div>` : '');
 }
 
 function weekendRowHtml(data: WeatherData, o: Extract<WeatherSlot, { slot: 'weekend-row' }>): string {
   const days = weekendDays(data.forecast, o.now);
   if (!data.forecast || !days.length) return '';
-  const at = data.forecast.fetchedAt;
+  const at = data.forecast.issuedAt;
   const stamp = o.stamp ?? `Forecast for those days, as of ${WEEKDAY_LONG[weekdayOf(calgaryDate(at))]} ${clockTime(at)}`;
   const cells = days.map((d) => `<td align="center" valign="top" width="32%" style="width:32%">`
     + (o.labels !== false ? `<div style="${font(800, 13, 16, B)};color:#FFFFFF;padding-bottom:4px">${d.weekday}</div>` : '')
     + `<table ${TABLE} align="center"><tr><td width="28" valign="middle" style="width:28px">${glyph(d.sky.glyph, 28, 'colour')}</td>`
     + `<td valign="middle" style="padding-left:6px"><span style="${SR}">${WEEKDAY_LONG[d.weekday]}, high </span><span style="${font(800, 22, 24, D)};color:#FFFFFF">${temp(d.high)}</span></td></tr></table>`
-    + `<div style="${font(600, 13, 17, B)};color:${INK.onNavy};padding-top:4px">Low ${temp(d.low)}<br>${esc(d.sky.word)}${popShown(d.precipChance) ? `, ${d.precipChance}${NBSP}%` : ''}</div></td>`)
+    + `<div style="${font(600, 13, 17, B)};color:${INK.onNavy};padding-top:4px">${d.low !== null ? `Low ${temp(d.low)}<br>` : ''}${esc(d.sky.word)}${popShown(d.precipChance) ? `, ${d.precipChance}${NBSP}%` : ''}</div></td>`)
     .join('<td width="2%" style="width:2%;font-size:0;line-height:0">&nbsp;</td>');
-  return `<div style="${font(600, 13, 18, B)};color:${INK.onNavy};padding:14px 0 8px">${esc(stamp)}</div>`
+  const row = `<div style="${font(600, 13, 18, B)};color:${INK.onNavy};padding:14px 0 8px">${esc(stamp)}</div>`
     + `<table ${TABLE} width="100%" class="cw-stack-z"><tr>${cells}</tr></table>`
     + '<div style="height:6px;line-height:6px;font-size:0" aria-hidden="true">&nbsp;</div>';
+  if (!o.card) return row;
+  // Its own night card (the night stays night in dark mode; the text is white / onNavy on it).
+  return `<table ${TABLE} width="100%" bgcolor="${INK.night}" class="wx-night" style="background:${INK.night};border-radius:14px;border:1px solid transparent"><tr><td style="padding:16px 18px 14px">`
+    + `<div role="heading" aria-level="3" style="${font(800, 30, 32, D)};color:#FFFFFF">${esc(o.card.title)}</div>`
+    + row
+    + `<div style="${font(600, 13, 18, B)};color:${INK.onNavy};padding-top:6px">Temperatures in °C. ${FORECAST_CREDIT}</div>`
+    + '</td></tr></table>';
 }
 
-interface PickModel { ew: EventWeather; hour: HourForecast; time: string; feels: string; precip: string; glyph: GlyphKey }
+interface PickBit { html: string; text: string }
+interface PickModel {
+  ew: EventWeather;
+  /** "−7 at 7:30 pm" (ECCC hourly, next 24 hours) or "Friday night: low −11" (the period forecast). */
+  lead: string;
+  /** The pill's bold line: "At 7:30 pm: −7" or the same period lead. */
+  pillLead: string;
+  bits: PickBit[];
+  /** What the reader dresses for: wind chill, else the temperature. */
+  feels: number;
+  time: string;
+  glyph: GlyphKey;
+}
+
+const capFirst = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 
 function pickModel(data: WeatherData, pick: PickFacts): PickModel | null {
   const ew = pickGetsWeather(data.forecast, pick);
-  if (!ew || !ew.hour) return null;
-  const hour = ew.hour;
-  const night = ew.day.sunset != null && ew.day.sunrise != null && (hour.at >= ew.day.sunset || hour.at < ew.day.sunrise);
-  const sky = hour.code != null ? skyFor(hour.code, { night }) : null;
-  const pop = hour.precipChance;
-  const precip = popShown(pop) ? `, ${precipWord(sky?.precip ?? null, hour.temp)} ${chance(pop)}` : '';
-  const glyphKey: GlyphKey = popShown(pop) ? (precipWord(sky?.precip ?? null, hour.temp) === 'snow' ? 'snow' : 'rain') : sky?.glyph ?? 'cloud';
-  return {
-    ew, hour, glyph: glyphKey, precip,
-    time: clockTime(pick.start),
-    feels: hour.feels != null && Math.abs(hour.feels - hour.temp) >= 3 ? `feels like ${temp(hour.feels)}` : '',
-  };
+  const feels = eventFeels(ew);
+  if (!ew || feels === null) return null;
+  const time = clockTime(pick.start);
+  const chill = (wc: number | null, t: number): PickBit[] => (wc !== null && t - wc >= 3 ? [{ html: `wind chill ${temp(wc)}`, text: `wind chill ${temp(wc)}` }] : []);
+  if (ew.hour) {
+    const h = ew.hour;
+    const pop = h.precipChance;
+    const kind = precipWord(h.sky?.precip ?? null, h.temp);
+    const bits = [...chill(h.windChill, h.temp), ...(popShown(pop) ? [{ html: esc(`${kind} ${chance(pop)}`), text: `${kind} ${chance(pop)}` }] : [])];
+    return {
+      ew, time, feels, bits,
+      lead: `${temp(h.temp)} at ${time}`,
+      pillLead: `At ${time}: ${temp(h.temp)}`,
+      glyph: popShown(pop) ? (kind === 'snow' ? 'snow' : 'rain') : h.sky?.glyph ?? 'cloud',
+    };
+  }
+  const p = ew.period!;
+  const label = `${WEEKDAY_LONG[p.weekday]}${p.part === 'night' ? ' night' : ''}: ${p.part === 'night' ? 'low' : 'high'} ${temp(p.temp)}`;
+  const pop = popShown(p.precipChance) ? p.precipChance : null;
+  const bits: PickBit[] = [
+    { html: esc(lowerFirst(p.sky.word)) + (pop !== null ? `, ${pop}${NBSP}%` : ''), text: lowerFirst(p.sky.word) + (pop !== null ? `, ${pop} per cent` : '') },
+    ...chill(p.windChill, p.temp),
+  ];
+  return { ew, time, feels, bits, lead: label, pillLead: label, glyph: p.sky.glyph };
 }
 
 function pickHtml(data: WeatherData, o: Extract<WeatherSlot, { slot: 'pick' }>): string {
@@ -395,15 +448,15 @@ function pickHtml(data: WeatherData, o: Extract<WeatherSlot, { slot: 'pick' }>):
   if ((o.style ?? 'line') === 'line') {
     const colour = o.muted ? INK.muted : INK.body;
     return `<table ${TABLE} style="margin-top:8px"><tr><td width="24" valign="middle" style="width:24px">${glyph(m.glyph, 24, 'colour')}</td>`
-      + `<td valign="middle"${o.onYellow ? '' : ' class="cw-body"'} style="padding-left:8px;${font(800, 14, 18, B)};color:${o.onYellow ? INK.navy : colour}">${temp(m.hour.temp)} at ${esc(m.time)}`
-      + (m.feels ? `<br><span style="font-weight:600">${m.feels}</span>` : '') + (m.precip ? `<br><span style="font-weight:600">${esc(m.precip.slice(2))}</span>` : '') + '</td></tr></table>';
+      + `<td valign="middle"${o.onYellow ? '' : ' class="cw-body"'} style="padding-left:8px;${font(800, 14, 18, B)};color:${o.onYellow ? INK.navy : colour}">${esc(m.lead)}`
+      + m.bits.map((b) => `<br><span style="font-weight:600">${capFirst(b.html)}</span>`).join('') + '</td></tr></table>';
   }
-  const rest = `${m.feels ? `, ${m.feels}` : ''}${esc(m.precip)}.`;
-  const dressOk = o.dress === true && (m.hour.feels ?? m.hour.temp) <= -15;
+  const rest = `${m.bits.map((b) => `, ${b.html}`).join('')}.`;
+  const dressOk = o.dress === true && m.feels <= DRESS_WARM_AT;
   const shortTime = m.time.replace(/ (am|pm)$/, '');
   const main = dressOk
-    ? `<strong>Dress warm for ${o.dressNoun ? `the ${esc(shortTime)} ${esc(o.dressNoun)}` : esc(m.time)}.</strong><br>${temp(m.hour.temp)} at ${esc(m.time)}${rest}`
-    : `<strong>At ${esc(m.time)}: ${temp(m.hour.temp)}</strong>${rest}`;
+    ? `<strong>Dress warm for ${o.dressNoun ? `the ${esc(shortTime)} ${esc(o.dressNoun)}` : esc(m.time)}.</strong><br>${esc(m.lead)}${rest}`
+    : `<strong>${esc(m.pillLead)}</strong>${rest}`;
   return `<table ${TABLE} style="margin-top:12px;border-collapse:separate"><tr><td bgcolor="#FFFFFF" class="wx-pill" style="background:#FFFFFF;border-radius:14px;border:1px solid transparent;padding:8px 14px 8px 8px">`
     + `<table ${TABLE}><tr><td width="30" valign="middle" style="width:30px">${glyph(m.glyph, 30, 'colour')}</td>`
     + `<td valign="middle" class="wx-pink" style="padding-left:8px;${font(600, 14, 19, B)};color:${INK.navy}">${main}</td></tr></table></td></tr></table>`;
@@ -414,8 +467,12 @@ const indoorChipHtml = (tags: string[] | undefined): string => (taggedIndoor(tag
   : '');
 
 function captionText(data: WeatherData, now: number): string {
-  const d = dayOn(data.forecast, calgaryDate(now));
-  return d ? `Today in Calgary: high ${temp(d.high)}, ${lowerFirst(d.sky.word)}.` : '';
+  const today = calgaryDate(now);
+  const d = dayOn(data.forecast, today);
+  if (d) return `Today in Calgary: high ${temp(d.high)}, ${lowerFirst(d.sky.word)} (Environment Canada).`;
+  // An afternoon forecast starts with "Tonight": say that rather than nothing.
+  const tonight = data.forecast?.periods.find((p) => p.part === 'night' && p.date === today);
+  return tonight ? `Tonight in Calgary: low ${temp(tonight.temp)}, ${lowerFirst(tonight.sky.word)} (Environment Canada).` : '';
 }
 
 function alertHtml(data: WeatherData, o: Extract<WeatherSlot, { slot: 'alert' }>): string {
@@ -429,7 +486,7 @@ function alertHtml(data: WeatherData, o: Extract<WeatherSlot, { slot: 'alert' }>
       + `<div style="${font(700, 15, 22, B)};padding-top:6px"><a class="cw-lnk" href="${href(ECCC_WARNINGS_PAGE)}" style="color:${INK.blue};text-decoration:underline;display:inline-block;padding:10px 0">Read the ${w.type} on weather.gc.ca</a></div>`
       + '</td></tr></table>';
   }).join('');
-  return sectionRow({ register: 'stoppress', inner: cards, top: o.top ?? 12, bottom: o.bottom ?? 0 });
+  return o.inner ? cards : sectionRow({ register: 'stoppress', inner: cards, top: o.top ?? 12, bottom: o.bottom ?? 0 });
 }
 
 // ---------------------------------------------------------------------------
@@ -477,7 +534,7 @@ export function renderWeatherText(register: Register, data: WeatherData | null |
             popShown(d.precipChance) ? `${d.precipChance} per cent` : '',
             cmShown(d.snowCm) ? `about ${cm(d.snowCm)} centimetres` : '',
           ].filter(Boolean).join(', ');
-          return wrapText(`${d.weekday} ${d.dayOfMonth}: high ${temp(d.high)}, low ${temp(d.low)}. ${d.sky.word}${extra ? `, ${extra}` : ''}.`, 70, '  ');
+          return wrapText(`${d.weekday} ${d.dayOfMonth}: high ${temp(d.high)}${d.low !== null ? `, low ${temp(d.low)}` : ''}. ${d.sky.word}${extra ? `, ${extra}` : ''}.`, 70, '  ');
         });
         return [
           textHeading(m.title),
@@ -492,20 +549,21 @@ export function renderWeatherText(register: Register, data: WeatherData | null |
       case 'weekend-row': {
         const days = weekendDays(data.forecast, opts.now);
         if (!data.forecast || !days.length) return '';
-        return days.map((d) => wrapText(`${WEEKDAY_LONG[d.weekday]}: high ${temp(d.high)}, low ${temp(d.low)}. ${d.sky.word}${popShown(d.precipChance) ? `, ${d.precipChance} per cent` : ''}.`)).join('\n');
+        const rows = days.map((d) => wrapText(`${WEEKDAY_LONG[d.weekday]}: high ${temp(d.high)}${d.low !== null ? `, low ${temp(d.low)}` : ''}. ${d.sky.word}${popShown(d.precipChance) ? `, ${d.precipChance} per cent` : ''}.`));
+        return opts.card ? [textHeading(opts.card.title), ...rows, wrapText(`Temperatures in degrees Celsius. ${FORECAST_CREDIT}`)].join('\n') : rows.join('\n');
       }
       case 'planner-day': {
         const d = dayOn(data.forecast, opts.date);
         if (!d) return '';
-        return wrapText(`High ${temp(d.high)}, low ${temp(d.low)}. ${d.sky.word}${popShown(d.precipChance) ? `, ${d.precipChance} per cent` : ''}${cmShown(d.snowCm) ? `, about ${cm(d.snowCm)} centimetres` : ''}.`);
+        return wrapText(`High ${temp(d.high)}${d.low !== null ? `, low ${temp(d.low)}` : ''}. ${d.sky.word}${popShown(d.precipChance) ? `, ${d.precipChance} per cent` : ''}${cmShown(d.snowCm) ? `, about ${cm(d.snowCm)} centimetres` : ''}.`);
       }
       case 'pick': {
         const m = pickModel(data, opts.pick);
         if (!m) return '';
-        const dressOk = opts.style === 'pill' && opts.dress === true && (m.hour.feels ?? m.hour.temp) <= -15;
+        const dressOk = opts.style === 'pill' && opts.dress === true && m.feels <= DRESS_WARM_AT;
         const shortTime = m.time.replace(/ (am|pm)$/, '');
         const lead = dressOk ? `Dress warm for ${opts.dressNoun ? `the ${shortTime} ${opts.dressNoun}` : m.time}. ` : '';
-        return wrapText(`${lead}${temp(m.hour.temp)} at ${m.time}${m.feels ? `, ${m.feels}` : ''}${m.precip}.`);
+        return wrapText(`${lead}${m.lead}${m.bits.map((b) => `, ${b.text}`).join('')}.`);
       }
       case 'caption': return captionText(data, opts.now);
       case 'alert': {

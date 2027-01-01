@@ -21,7 +21,7 @@ import type { Incident } from '../../src/types/index.js';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseOpenMeteo } from './paper/weather.js';
+import { parseCityPageJson } from './paper/weather.js';
 
 const NOW = Date.UTC(2026, 7, 17, 15);
 const HOME = { lat: 51.0447, lng: -114.0719 };
@@ -160,7 +160,7 @@ for (const testCase of CASES) {
   const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
   const MON = Date.UTC(2027, 0, 11, 15);
   const THU = Date.UTC(2027, 0, 14, 14);
-  const forecast = parseOpenMeteo(JSON.parse(readFileSync(join(root, 'tests/fixtures/weather/open-meteo-sample-week-2027-01-11.json'), 'utf8')), { now: MON });
+  const forecast = parseCityPageJson(JSON.parse(readFileSync(join(root, 'tests/fixtures/weather/eccc-citypage-sample-week-2027-01-11.json'), 'utf8')), { now: MON });
   const weather = { forecast, warnings: [], normals: { high: -3, low: -15 } };
   const ev = (id: string, title: string, start: number): Event => ({
     kind: 'event', id, slug: id, title, summary: '', description: '', categories: [], tags: [],

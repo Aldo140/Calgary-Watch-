@@ -53,6 +53,7 @@ jobs:
         run: npx tsx scripts/alerts/send.ts
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          VITE_FIRESTORE_DATABASE_ID: ${{ secrets.VITE_FIRESTORE_DATABASE_ID }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           DIGEST_SUPPORT_EMAIL: ${{ vars.DIGEST_SUPPORT_EMAIL }}
           # CASL sender identity for the footer (same repo vars as the digest);
@@ -62,6 +63,8 @@ jobs:
           DIGEST_REPLY_TO: ${{ vars.DIGEST_REPLY_TO }}
           DIGEST_FROM: ${{ vars.DIGEST_FROM }}
           DIGEST_LIMIT: ${{ vars.DIGEST_LIMIT }}
+          # Kill switch: set the repo variable to "off" to drop weather from every email.
+          DIGEST_WEATHER: ${{ vars.DIGEST_WEATHER }}
           # SAFETY: while this repo variable is set, only these addresses can be
           # mailed — a run reaches nobody else even if the query is wrong.
           DIGEST_ALLOWLIST: ${{ vars.DIGEST_ALLOWLIST }}

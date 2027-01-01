@@ -18,6 +18,7 @@
  * with the claim-approved cover and the approval seal as cid attachments.
  */
 
+import { subjectLine } from './emailSubject';
 import { VERIFICATION_PRIORITY_ENABLED } from './verified';
 import { calgaryDateTimeFormat } from './calgaryTz';
 import type { NoticeSpec } from '../../scripts/digest/paper/notices';
@@ -148,7 +149,7 @@ export function approvalEmail(
   const searches = opts.stats?.searches;
   const spec: NoticeSpec = {
     kind: 'claim',
-    subject: `${title} is now verified on CalgaryWatch`,
+    subject: subjectLine(`${title} is now verified on CalgaryWatch`),
     preheader: 'The Verified mark is on your page, and your account is now a business account.',
     desk: 'For businesses',
     date: noticeDate(now),

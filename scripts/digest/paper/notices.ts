@@ -173,15 +173,15 @@ function docket(spec: NoticeSpec): string {
   if (!spec.aside) return head;
   const art = spec.aside === 'seal-approved' ? twin('seal-approved', 96, { cls: 'cw-seal' }) : twin('postmark-cw-pick', 120);
   const width = spec.aside === 'seal-approved' ? 96 : 120;
-  return `${table()}<tr><td valign="top">${head}</td><td valign="top" align="right" width="${width}" style="width:${width}px;padding-left:12px">${art}</td></tr></table>`;
+  return `${table()}<tr><td valign="top">${head}</td><td valign="top" align="right" width="${width}" class="cw-aside" style="width:${width}px;padding-left:12px">${art}</td></tr></table>`;
 }
 
 function calendar(b: Extract<NoticeBlock, { type: 'calendar' }>): string {
-  const stub = `<td valign="middle" align="center" width="92" bgcolor="${INK.navy}" class="cw-stub cw-tint" style="width:92px;background:${INK.navy};border-radius:9px 0 0 9px;padding:16px 8px;text-align:center">`
+  const stub = `<td valign="middle" align="center" width="92" bgcolor="${INK.navy}" class="cw-stub cw-tint cw-cal-stub" style="width:92px;background:${INK.navy};border-radius:9px 0 0 9px;padding:16px 8px;text-align:center">`
     + p('', `${font(800, 14, 18)};color:${INK.cyan}`, esc(b.weekday))
-    + p('', `${font(800, 44, 46, D)};letter-spacing:-1.5px;color:#FFFFFF`, esc(b.day))
+    + p('cw-cal-day', `${font(800, 44, 46, D)};letter-spacing:-1.5px;color:#FFFFFF`, esc(b.day))
     + p('', `${font(600, 13, 18)};color:#FFFFFF`, esc(b.month)) + `</td>`;
-  const info = `<td valign="middle" style="padding:16px 18px">`
+  const info = `<td valign="middle" class="cw-cal-info" style="padding:16px 18px">`
     + p('cw-navy', `${font(800, 18, 23, D)};letter-spacing:-0.3px;color:${INK.navy}`, esc(b.title))
     + p('cw-body', `margin-top:8px;${font(600, 15, 21)};color:${INK.body}`, esc(b.when))
     + p('cw-mut', `margin-top:2px;${font(400, 15, 21)};color:${INK.muted}`, esc(b.where)) + `</td>`;
@@ -220,7 +220,7 @@ function preview(b: Extract<NoticeBlock, { type: 'preview' }>): string {
   const bare = b.url.replace(/^https?:\/\//, '');
   const cut = bare.lastIndexOf('/');
   const urlHtml = cut > 0 ? `${esc(bare.slice(0, cut + 1))}<span style="color:#FFFFFF">${esc(bare.slice(cut + 1))}</span>` : esc(bare);
-  const bar = `${table()}<tr><td valign="middle" style="${font(600, 13, 20)};color:${INK.onNavy};padding:4px 6px 12px;word-break:break-all"><a href="${href(b.url)}" style="color:${INK.onNavy};text-decoration:none">${urlHtml}</a></td>`
+  const bar = `${table()}<tr><td valign="middle" class="cw-urlbar" style="${font(600, 13, 20)};color:${INK.onNavy};padding:4px 6px 12px;word-break:break-all"><a href="${href(b.url)}" style="color:${INK.onNavy};text-decoration:none">${urlHtml}</a></td>`
     + `<td align="right" valign="middle" width="52" style="width:52px;padding:0 4px 12px 0">${chip('Live', 'approved').replace('padding:8px 13px', 'padding:5px 10px')}</td></tr></table>`;
   const pills = b.empty.map((l) => `<a href="${href(l.href)}"${l.ariaLabel ? ` aria-label="${esc(l.ariaLabel)}"` : ''} class="cw-card cw-lnk" style="display:inline-block;background:#FFFFFF;color:${INK.blue};border:1px solid #B9CBF2;${font(800, 14, 14)};padding:15px 13px;border-radius:999px;text-decoration:none;margin:0 6px 8px 0">${esc(l.label)}</a>`).join('');
   const own = b.empty.length

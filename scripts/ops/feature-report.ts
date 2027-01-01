@@ -38,7 +38,7 @@ const table = (head: [string, string], rows: [string, number][]) =>
 const uniq = (xs: (string | undefined)[]) => new Set(xs.filter(Boolean)).size;
 
 interface View { timestamp: number; path: string; referrer?: string; utm_source?: string; utm_campaign?: string; traffic_source?: string; sessionId?: string }
-interface Ev { name: string; ts: number; at?: string; link?: string; sid?: string }
+interface Ev { name: string; ts: number; at?: string; link?: string; sid?: string; code?: string; nudge?: string }
 
 /** The pages that carry this business: feature, /local profile, its listings, and the Gift Guide if it has a pick. */
 async function pages(): Promise<{ path: string; label: string }[]> {
@@ -74,6 +74,9 @@ async function main() {
   const linkClicks = of('feature_link_click');
   const cardClicks = of('feature_card_click');
   const cardSeen = of('feature_card_seen');
+  const perkClaims = of('feature_perk_claim');
+  const perkOpens = of('feature_perk_open');
+  const liveTaps = linkClicks.filter(e => e.link === 'live-pill').length + cardClicks.filter(e => e.nudge).length;
 
   const lines = [
     `# ${feature.name}: CalgaryWatch holiday push report`,
@@ -87,6 +90,8 @@ async function main() {
     `- **${featureViews.length}** of those on the holiday feature page itself`,
     `- **${cardSeen.length}** times the Featured card was shown around the site, and **${cardClicks.length}** taps on it`,
     `- **${linkClicks.length}** taps out to tickets, the website, phone or socials, from **${uniq(linkClicks.map(e => e.sid))}** sessions`,
+    ...(liveTaps ? [`- **${liveTaps}** of the taps came from the live "on now / next class" countdown`] : []),
+    ...(perkClaims.length || perkOpens.length ? [`- **${perkClaims.length}** reader perk passes claimed (each has its own CW- code to match at the counter), opened again **${perkOpens.length}** times`] : []),
     '',
     '## Views by page',
     '',
@@ -96,6 +101,7 @@ async function main() {
     '',
     table(['Link', 'Taps'], count(linkClicks, e => [e.link, e.at].filter(Boolean).join(' · '))),
     '',
+    ...(perkClaims.length ? ['## Perk passes claimed', '', table(['Day', 'Passes'], count(perkClaims, e => day.format(new Date(e.ts)))), '', `Codes: ${perkClaims.map(e => e.code).filter(Boolean).join(', ')}`, ''] : []),
     '## Featured card',
     '',
     table(['Placement (shown)', 'Times'], count(cardSeen, e => e.at ?? '')),

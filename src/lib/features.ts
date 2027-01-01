@@ -33,8 +33,8 @@ export function trackFeatureLink(f: Feature, link: string, at: FeaturePlacement 
   // Only the feature page itself loads the pixel; trackPixel is a no-op everywhere else.
   if (at === 'page') trackPixel('Contact', { content_name: f.slug, content_category: link.slice(0, 32) });
 }
-export function trackFeatureCard(f: Feature, at: Exclude<FeaturePlacement, 'page'>): void {
-  logProductEvent('feature_card_click', { feature: f.slug, at, sid: sessionId() });
+export function trackFeatureCard(f: Feature, at: Exclude<FeaturePlacement, 'page'>, nudge?: string): void {
+  logProductEvent('feature_card_click', { feature: f.slug, at, sid: sessionId(), ...(nudge ? { nudge } : {}) });
 }
 export function trackFeatureSeen(f: Feature, at: Exclude<FeaturePlacement, 'page'>): void {
   const key = `cw-feature-seen:${f.slug}:${at}`;

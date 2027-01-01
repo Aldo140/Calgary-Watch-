@@ -36,7 +36,10 @@ export type ProductEventName =
   | 'feature_card_click'
   | 'feature_card_seen'
   /** Call or Website on a service list (src/lib/cwPicks.ts): `list`, `place` key, `via`, `contact`, `followup` yes/no. Never the reader. */
-  | 'pick_contact';
+  | 'pick_contact'
+  /** A reader opened a Feature's perk pass (src/components/feature/PerkPass.tsx): `feature`, `code` (random pass code, not the reader). First open is a claim. */
+  | 'feature_perk_claim'
+  | 'feature_perk_open';
 
 /** Keys that could identify a place or a person, dropped unconditionally. */
 const FORBIDDEN_KEYS = new Set(['address', 'description', 'title', 'email', 'name', 'lat', 'lng']);

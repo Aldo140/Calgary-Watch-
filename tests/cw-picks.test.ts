@@ -10,7 +10,12 @@ import { PICK_CHECKS, PICKS, type CwPick, type PickCheck } from '../src/content/
 import { LOCAL_SERVICES } from '../src/data/localServices';
 import { allShelves, askFor, buildFollowup, buildReview, followupEmail, newReviewKey, placeFromLink, placeKey, reviewPath, serviceForQuery, shelfFor, telHref, validEmail } from '../src/lib/cwPicks';
 import { sanitizeEventProps } from '../src/lib/productEvents';
+import { renderNotice } from '../scripts/digest/paper/notices.ts';
+import { validateImages } from '../scripts/digest/images.ts';
 import type { DiscoveryEntity } from '../src/types/discovery';
+
+const BRAND = { senderName: 'CalgaryWatch', mailingAddress: '1 Main St, Calgary AB', supportEmail: 'aldo@calgarywatch.ca', origin: 'https://calgarywatch.ca' };
+const flat = (t: string) => t.replace(/[ \n]+/g, ' ');
 
 const plumbers = BEST_CATEGORIES.find(c => c.slug === 'plumbers')!;
 const NOW = Date.parse('2026-11-12T18:00:00Z');
@@ -137,10 +142,19 @@ describe('reviews', () => {
     for (const text of ['call me 403 555 1234', 'email me at x@y.ca', 'see https://spam.example']) assert.equal(typeof buildReview({ ...base, hired: 'yes', stars: 1, text }), 'string', text);
   });
   it('the email links to a page that names the company', () => {
-    const mail = followupEmail({ email: 'a@b.ca', placeName: 'Knight Plumbing', list: 'plumbing', place: 'knight-plumbing' }, 'abcdefghij1234567890', 'A'.repeat(24), { listLabel: 'Plumbers' });
+    const spec = followupEmail({ email: 'a@b.ca', placeName: 'Knight Plumbing', list: 'plumbing', place: 'knight-plumbing', createdAt: Date.parse('2026-12-21T18:00:00Z'), contact: 'call' }, 'abcdefghij1234567890', 'A'.repeat(24), { listLabel: 'Plumbers' });
+    const mail = renderNotice(spec.spec, BRAND);
     assert.match(mail.text, /calgarywatch\.ca\/review\?f=abcdefghij1234567890&k=A{24}&l=plumbing&p=knight-plumbing/);
+    assert.match(mail.html, /href="https:\/\/calgarywatch\.ca\/review\?f=abcdefghij1234567890&amp;k=A{24}&amp;l=plumbing&amp;p=knight-plumbing&amp;hired=yes"/);
+    assert.match(mail.html, /&amp;hired=no"/);
     assert.match(mail.subject, /Knight Plumbing/);
-    assert.match(mail.text, /only email/);
+    assert.equal(spec.to, 'a@b.ca');
+    assert.match(flat(mail.text), /only email/);
+    assert.match(flat(mail.text), /On Monday, December 21 you contacted Knight Plumbing/);
+    assert.match(mail.text, /How: You called them/);
+    assert.deepEqual(validateImages(mail.html, mail.inline), []);
+    assert.ok(mail.inline.some((i) => i.cid === 'cw-paper-cover-pick-followup'));
+    assert.doesNotMatch(mail.html, /Change what you get|Unsubscribe/, 'one email, no list, no cross-sell');
     const url = new URL(`https://x${reviewPath('abcdefghij1234567890', 'A'.repeat(24), 'plumbing', 'knight-plumbing')}`);
     assert.equal(placeFromLink(url.searchParams.get('l')!, url.searchParams.get('p')!)?.contender.name, 'Knight Plumbing');
     assert.equal(placeFromLink('plumbing', 'nobody'), null);

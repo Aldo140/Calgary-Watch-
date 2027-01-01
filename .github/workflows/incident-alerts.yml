@@ -55,6 +55,10 @@ jobs:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           DIGEST_SUPPORT_EMAIL: ${{ vars.DIGEST_SUPPORT_EMAIL }}
+          # CASL sender identity for the footer (same repo vars as the digest);
+          # scripts/alerts/send.ts refuses to start without them.
+          DIGEST_SENDER_NAME: ${{ vars.DIGEST_SENDER_NAME }}
+          DIGEST_MAILING_ADDRESS: ${{ vars.DIGEST_MAILING_ADDRESS }}
           DIGEST_REPLY_TO: ${{ vars.DIGEST_REPLY_TO }}
           DIGEST_FROM: ${{ vars.DIGEST_FROM }}
           DIGEST_LIMIT: ${{ vars.DIGEST_LIMIT }}

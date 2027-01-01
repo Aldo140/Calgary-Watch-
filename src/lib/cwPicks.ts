@@ -1,4 +1,6 @@
 import { calgaryDateTimeFormat } from './calgaryTz';
+import { noticeDate } from './claimApprovalEmail';
+import type { NoticeSpec } from '../../scripts/digest/paper/notices';
 import { BEST_CATEGORIES, type BestPlace } from '../content/bestOf';
 import { sourceOf } from './bestOf';
 import { PICK_CHECKS, PICKS, type CwPick, type PickCheck } from '../content/cwPicks';
@@ -283,42 +285,57 @@ export function buildReview(input: Omit<PickReview, 'createdAt' | 'status' | 'te
 
 // ─── The email ──────────────────────────────────────────────────────────────
 
-export interface FollowupEmail { to: string; subject: string; text: string; html: string }
+export interface FollowupEmail { to: string; subject: string; spec: NoticeSpec }
 
-const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
-
-/** The one email a follow-up sends. Plain, short, one question. */
-export function followupEmail(f: Pick<PickFollowup, 'email' | 'placeName' | 'list' | 'place'>, followupId: string, key: string, opts: { origin?: string; listLabel?: string; mailingAddress?: string } = {}): FollowupEmail {
+/**
+ * The one email a follow-up sends. Plain, short, one question, split into the
+ * two answers (the review page asks the rest). A notice-register spec with the
+ * pick-followup cover and the CW pick postmark; scripts/digest/paper/notices.ts
+ * renders it. One email, no cross-sell.
+ */
+export function followupEmail(
+  f: Pick<PickFollowup, 'email' | 'placeName' | 'list' | 'place'> & Partial<Pick<PickFollowup, 'createdAt' | 'contact'>>,
+  followupId: string, key: string,
+  opts: { origin?: string; listLabel?: string; now?: number } = {},
+): FollowupEmail {
   const origin = opts.origin ?? 'https://calgarywatch.ca';
   const link = `${origin}${reviewPath(followupId, key, f.list, f.place)}`;
-  const what = opts.listLabel ? opts.listLabel.toLowerCase() : 'a local company';
+  const what = opts.listLabel ? opts.listLabel.toLowerCase() : 'local companies';
   const subject = `How did ${f.placeName} do?`;
-  const lines = [
-    'Hi,',
-    '',
-    `A week ago you contacted ${f.placeName} from CalgaryWatch’s list of ${what}, and asked us to check in.`,
-    '',
-    'Did you hire them, and how did it go? It takes 30 seconds:',
-    link,
-    '',
-    'Your answer goes to us first. We read every one, and they decide which company earns the CalgaryWatch Pick. We never publish your name or email.',
-    '',
-    'This is the only email you’ll get about it. We delete your address once you answer, or in 60 days.',
-    '',
-    'Thanks for helping neighbours find good people,',
-    'CalgaryWatch',
-    ...(opts.mailingAddress ? ['', opts.mailingAddress] : []),
-  ];
-  const html = `<div style="font:16px/1.55 -apple-system,Segoe UI,Roboto,sans-serif;color:#10213a;max-width:560px">
-<p>Hi,</p>
-<p>A week ago you contacted <b>${esc(f.placeName)}</b> from CalgaryWatch’s list of ${esc(what)}, and asked us to check in.</p>
-<p><b>Did you hire them, and how did it go?</b> It takes 30 seconds.</p>
-<p><a href="${esc(link)}" style="display:inline-block;background:#0d2a4f;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:700">Tell us how it went</a></p>
-<p style="color:#4a5b72;font-size:14px">Your answer goes to us first. We read every one, and they decide which company earns the CalgaryWatch Pick. We never publish your name or email. This is the only email you’ll get about it, and we delete your address once you answer, or in 60 days.</p>
-<p>Thanks for helping neighbours find good people,<br>CalgaryWatch</p>
-${opts.mailingAddress ? `<p style="color:#8090a5;font-size:12px">${esc(opts.mailingAddress)}</p>` : ''}
-</div>`;
-  return { to: f.email, subject, text: lines.join('\n'), html };
+  const when = typeof f.createdAt === 'number' ? `On ${noticeDate(f.createdAt)}` : 'A week ago';
+  const spec: NoticeSpec = {
+    kind: 'pick-followup',
+    subject,
+    preheader: 'You asked us to check in. It takes 30 seconds.',
+    desk: 'CW picks',
+    date: noticeDate(opts.now ?? Date.now()),
+    status: 'reminder',
+    stamp: 'You asked us to check in',
+    title: subject,
+    body: [`${when} you contacted ${f.placeName} from CalgaryWatch’s list of ${what}, and asked us to check in. Did you hire them, and how did it go? It takes 30 seconds.`],
+    pairs: [
+      ['Company', f.placeName],
+      ...(opts.listLabel ? [['List', opts.listLabel] as [string, string]] : []),
+      ...(f.contact ? [['How', f.contact === 'call' ? 'You called them' : 'You went to their website'] as [string, string]] : []),
+    ],
+    blocks: [{
+      type: 'answers', tiles: [
+        { label: 'I hired them', action: 'Rate the job', href: `${link}&hired=yes`, ariaLabel: `I hired them: rate the job ${f.placeName} did` },
+        { label: 'I didn’t', action: 'Tell us why', href: `${link}&hired=no`, ariaLabel: `I didn’t hire ${f.placeName}: tell us why` },
+      ],
+    }],
+    smallPrint: [
+      'Your answer goes to us first. We read every one, and they decide which company earns the CalgaryWatch Pick. We never publish your name or email.',
+      'This is the only email you’ll get about it. We delete your address once you answer, or in 60 days.',
+    ],
+    signoff: { head: 'Thanks for telling us.', body: 'Your answer helps neighbours find good people, and shapes what we pick next.' },
+    footer: {
+      why: 'You’re getting this one email because you asked us to check in after contacting a company from CalgaryWatch. It isn’t a mailing list and we won’t follow up again about it.',
+      links: 'privacy',
+      recipient: f.email,
+    },
+  };
+  return { to: f.email, subject, spec };
 }
 
 // ─── Concierge ──────────────────────────────────────────────────────────────

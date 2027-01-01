@@ -10,13 +10,18 @@
 import {
   buildDigestSummary, unsubscribeUrl, type DigestRecipient,
 } from '../../src/lib/digest.js';
-import { renderCombinedHtml, renderDigestHtml, renderWelcomeHtml, type DigestBranding } from './render.js';
+import { renderCombinedHtml, renderDigestHtml, renderEventsHtml, renderWelcomeHtml, type DigestBranding } from './render.js';
 import { buildEventPicks } from '../../src/lib/eventPicks.js';
 import type { Event } from '../../src/types/discovery.js';
 import { auditContrast } from './contrast.js';
 import { validateImages } from './images.js';
-import { letterheadImages, welcomeImages } from './art.js';
+import { digestImages } from './art.js';
+import { GMAIL_CLIP_BYTES, htmlBytes } from './paper/index.js';
 import type { Incident } from '../../src/types/index.js';
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parseOpenMeteo } from './paper/weather.js';
 
 const NOW = Date.UTC(2026, 7, 17, 15);
 const HOME = { lat: 51.0447, lng: -114.0719 };
@@ -76,6 +81,41 @@ const CASES: Array<{ name: string; profile: DigestRecipient; home: typeof HOME |
 let failures = 0;
 let checked = 0;
 
+function check(label: string, html: string, scope: string): void {
+  const findings = auditContrast(html);
+  checked += findings.length;
+  const bad = findings.filter((f) => !f.passes);
+
+  // Images are validated against the attachments this exact message ships.
+  const attached = digestImages(html);
+  const imageProblems = validateImages(html, attached);
+  if (htmlBytes(html) >= GMAIL_CLIP_BYTES) {
+    failures += 1;
+    console.log(`  FAIL  ${label.padEnd(34)} ${Math.round(htmlBytes(html) / 1024)} KB of HTML, Gmail clips at ${Math.round(GMAIL_CLIP_BYTES / 1024)} KB`);
+  }
+  if (imageProblems.length > 0) {
+    failures += imageProblems.length;
+    console.log(`  FAIL  ${label.padEnd(34)} ${imageProblems.length} image problem(s)`);
+    for (const problem of imageProblems) {
+      console.log(`          [${problem.kind}] ${problem.detail}`);
+    }
+  }
+
+  if (bad.length === 0) {
+    console.log(`  ${imageProblems.length === 0 ? 'PASS' : '    '}  ${label.padEnd(34)} `
+      + `${findings.length} text nodes, ${(html.match(/<img\s/gi) ?? []).length} images, `
+      + `scope=${scope}`);
+  } else {
+    failures += bad.length;
+    console.log(`  FAIL  ${label.padEnd(34)} ${bad.length} of ${findings.length} below AA`);
+    for (const f of bad.sort((x, y) => x.ratio - y.ratio)) {
+      console.log(`          ${f.ratio.toFixed(2)}:1 (needs ${f.required}) `
+        + `${f.colour} on ${f.background} @${f.fontPx}px${f.bold ? ' bold' : ''}`);
+      console.log(`          "${f.text}"`);
+    }
+  }
+}
+
 for (const testCase of CASES) {
   const summary = buildDigestSummary({
     incidents: INCIDENTS, profile: testCase.profile, home: testCase.home, now: NOW,
@@ -100,38 +140,45 @@ for (const testCase of CASES) {
     summary, picks, interests: [], area: 'Beltline', displayName: 'Aldo', branding: BRANDING, firstCombined: true,
     unsubscribeAllUrl: shared.unsubscribeUrl, unsubscribeMondayUrl: shared.unsubscribeUrl, unsubscribeEventsUrl: shared.unsubscribeUrl,
   });
+  const thursday = renderEventsHtml({
+    picks, interests: [], area: 'Beltline', displayName: 'Aldo', branding: BRANDING, at: NOW,
+    unsubscribeUrl: shared.unsubscribeUrl,
+  });
   for (const [kind, html] of [
-    ['digest', renderDigestHtml(shared)], ['welcome', renderWelcomeHtml(shared)], ['combined', combined],
+    ['digest', renderDigestHtml(shared)], ['welcome', renderWelcomeHtml(shared)], ['combined', combined], ['thursday', thursday],
   ] as const) {
-    const findings = auditContrast(html);
-    checked += findings.length;
-    const bad = findings.filter((f) => !f.passes);
-    const label = `${testCase.name} / ${kind}`;
+    check(`${testCase.name} / ${kind}`, html, summary.scope);
+  }
+}
 
-    // Images are validated against the attachments this exact message ships.
-    const attached = kind === 'welcome' ? welcomeImages() : letterheadImages();
-    const imageProblems = validateImages(html, attached);
-    if (imageProblems.length > 0) {
-      failures += imageProblems.length;
-      console.log(`  FAIL  ${label.padEnd(34)} ${imageProblems.length} image problem(s)`);
-      for (const problem of imageProblems) {
-        console.log(`          [${problem.kind}] ${problem.detail}`);
-      }
-    }
-
-    if (bad.length === 0) {
-      console.log(`  ${imageProblems.length === 0 ? 'PASS' : '    '}  ${label.padEnd(34)} `
-        + `${findings.length} text nodes, ${(html.match(/<img\s/gi) ?? []).length} images, `
-        + `scope=${summary.scope}`);
-    } else {
-      failures += bad.length;
-      console.log(`  FAIL  ${label.padEnd(34)} ${bad.length} of ${findings.length} below AA`);
-      for (const f of bad.sort((x, y) => x.ratio - y.ratio)) {
-        console.log(`          ${f.ratio.toFixed(2)}:1 (needs ${f.required}) `
-          + `${f.colour} on ${f.background} @${f.fontPx}px${f.bold ? ' bold' : ''}`);
-        console.log(`          "${f.text}"`);
-      }
-    }
+// The one-time new-look hello and the weather sections, in every weekly
+// email that carries them. Weather uses the SAMPLE forecast fixture (Jan 11
+// 2027), so the week and the send line up; nothing here is a real forecast.
+{
+  const profile = CASES[0].profile;
+  const unsub = unsubscribeUrl(BRANDING.origin, profile.uid, 'a'.repeat(32));
+  const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+  const MON = Date.UTC(2027, 0, 11, 15);
+  const THU = Date.UTC(2027, 0, 14, 14);
+  const forecast = parseOpenMeteo(JSON.parse(readFileSync(join(root, 'tests/fixtures/weather/open-meteo-sample-week-2027-01-11.json'), 'utf8')), { now: MON });
+  const weather = { forecast, warnings: [], normals: { high: -3, low: -15 } };
+  const ev = (id: string, title: string, start: number): Event => ({
+    kind: 'event', id, slug: id, title, summary: '', description: '', categories: [], tags: [],
+    sources: [{ name: 'Organizer', url: 'https://example.org', kind: 'official' }], status: 'published', verification: 'source-feed', updatedAt: '2027-01-10',
+    start: new Date(start).toISOString(), end: new Date(start + 2 * H).toISOString(),
+    timezone: 'America/Edmonton', pricing: 'free', organizer: 'Org', address: 'Calgary', venue: 'Central Library', neighbourhood: 'Downtown',
+  } as Event);
+  for (const [when, thursdayAt, wx, tag] of [[NOW, NOW, undefined, 'new look'], [MON, THU, weather, 'weather + new look']] as const) {
+    const summary = buildDigestSummary({ incidents: INCIDENTS.map((i) => ({ ...i, timestamp: i.timestamp - NOW + when })), profile, home: HOME, now: when });
+    const entities = [ev('a', 'Storytime', thursdayAt + 30 * H), ev('b', 'Jazz night', thursdayAt + 37 * H), ev('c', 'Night market', thursdayAt + 56 * H)];
+    const picksAt = (now: number, days: number) => buildEventPicks({ entities, occurrences: [], interests: [], goingIds: new Set(['a']), homeArea: 'Beltline', now: new Date(now), days, limit: 5 });
+    const base = { displayName: 'Aldo', branding: BRANDING, newLook: true, weather: wx };
+    check(`${tag} / digest`, renderDigestHtml({ ...base, summary, unsubscribeUrl: unsub }), summary.scope);
+    check(`${tag} / combined`, renderCombinedHtml({
+      ...base, summary, picks: picksAt(when, 7), interests: [], area: 'Beltline',
+      unsubscribeAllUrl: unsub, unsubscribeMondayUrl: unsub, unsubscribeEventsUrl: unsub,
+    }), summary.scope);
+    check(`${tag} / thursday`, renderEventsHtml({ ...base, picks: picksAt(thursdayAt, 10), interests: [], area: 'Beltline', at: thursdayAt, unsubscribeUrl: unsub }), summary.scope);
   }
 }
 

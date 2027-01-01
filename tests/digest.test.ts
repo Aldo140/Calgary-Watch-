@@ -44,7 +44,7 @@ import {
 import { WELCOME, leadParagraph, listHeading, locationPrompt, spell, spellCap } from '../scripts/digest/copy.js';
 import { contrastFailures, contrastRatio, requiredRatio } from '../scripts/digest/contrast.js';
 import { pngSize, validateImages } from '../scripts/digest/images.js';
-import { letterheadImages, welcomeImages } from '../scripts/digest/art.js';
+import { digestImages, letterheadImages } from '../scripts/digest/art.js';
 import { loadSenderConfig, unsubscribeHeaders } from '../scripts/digest/send.js';
 import type { Incident } from '../src/types/index.js';
 import {
@@ -299,7 +299,7 @@ describe('weekly email planner', () => {
     const options = { summary, contribution, unsubscribeUrl: unsubscribeUrl(BRANDING.origin, 'u1', 'a'.repeat(32)), branding: BRANDING };
     assert.ok(!renderDigestHtml(options).includes('City readers only'));
     assert.ok(!renderDigestText(options).includes('City readers only'));
-    assert.ok(renderDigestHtml(options).includes('Morning,'), 'the standard digest must remain');
+    assert.match(renderDigestHtml(options), /Good (morning|afternoon|evening), /, 'the standard digest must remain');
   });
 
   it('renders the planned note before the standard greeting and escapes admin input', () => {
@@ -318,7 +318,7 @@ describe('weekly email planner', () => {
       unsubscribeUrl: unsubscribeUrl(BRANDING.origin, 'u1', 'a'.repeat(32)),
       branding: BRANDING,
     });
-    assert.ok(html.indexOf('&lt;This week&gt;') < html.indexOf('Morning,'));
+    assert.ok(html.indexOf('&lt;This week&gt;') < html.search(/Good (morning|afternoon|evening),/));
     assert.ok(!html.includes('<This week>'));
 
     const text = renderDigestText({
@@ -327,7 +327,7 @@ describe('weekly email planner', () => {
       unsubscribeUrl: unsubscribeUrl(BRANDING.origin, 'u1', 'a'.repeat(32)),
       branding: BRANDING,
     });
-    assert.ok(text.indexOf('<This week>') < text.indexOf('Morning,'));
+    assert.ok(text.indexOf('<This week>') < text.search(/Good (morning|afternoon|evening),/));
   });
 
   it('renders structured formatting, attribution and CTA in HTML and plain text', () => {
@@ -624,15 +624,20 @@ describe('rendering', () => {
         // exactly how this broke the first time.
         assert.match(img, /src="cid:/, `${label}: images must be inline parts`);
         assert.ok(!/src="https?:/.test(img), `${label}: no remote image`);
-        // Decorative, because the wordmark beside it is live text — a reader
-        // with images off must still get a masthead, not an empty box.
-        assert.match(img, /alt=""/, `${label}: letterhead art is decorative`);
+        // Every image has an alt: empty for decoration, words for the
+        // lockup, so a reader with images off still gets a masthead.
+        assert.match(img, /alt="[^"]*"/, `${label}: every image needs alt`);
         assert.match(img, /width="\d+"/, `${label}: images need explicit width`);
       }
-      assert.match(html, /CALGARY<span[^>]*>WATCH<\/span>/, `${label} needs a live-text wordmark`);
-      assert.ok(html.includes('src="cid:cw-logo"'), `${label} needs the primary Calgary Watch logo`);
+      // The lockup's alt text is the brand name, set in the brand face.
+      assert.match(html, /<img[^>]*cw-paper-lockup[^>]*alt="CalgaryWatch"/, `${label} needs the CalgaryWatch lockup`);
+      assert.deepEqual(validateImages(html, digestImages(html)), [], `${label}: ships exactly the art it shows`);
       assert.ok(!/<script/i.test(html), `${label} must have no script`);
-      assert.ok(!/<link\s/i.test(html), `${label} must have no external stylesheet`);
+      // The one stylesheet link is the web-font request (Inter + Bricolage,
+      // the site's own faces); everything that lays the email out is inline.
+      for (const link of html.match(/<link\s[^>]*>/gi) ?? []) {
+        assert.match(link, /href="https:\/\/fonts\.googleapis\.com\//, `${label}: only the font stylesheet may be linked`);
+      }
     }
   });
   });
@@ -738,7 +743,8 @@ describe('the first email', () => {
 
   it('is signed by the team, not by one person', () => {
     const html = renderWelcomeHtml(shared);
-    assert.ok(html.includes('Your neighbours at CalgaryWatch'));
+    assert.match(html, /neighbours at CalgaryWatch/);
+    assert.ok(html.includes(WELCOME.signOff));
     // A single name promises one pair of hands answering every reply.
     assert.ok(!/—\s*Aldo/.test(html), 'must not be signed with an individual name');
   });
@@ -1017,23 +1023,24 @@ describe('images', () => {
   };
 
   it('the weekly digest ships exactly the art it shows', () => {
-    const problems = validateImages(renderDigestHtml(shared), letterheadImages());
+    const html = renderDigestHtml(shared);
+    const problems = validateImages(html, digestImages(html));
     assert.deepEqual(problems, [], problems.map((p) => `${p.kind}: ${p.detail}`).join('; '));
   });
 
   it('the welcome ships exactly the art it shows', () => {
-    const problems = validateImages(renderWelcomeHtml(shared), welcomeImages());
+    const html = renderWelcomeHtml(shared);
+    const problems = validateImages(html, digestImages(html));
     assert.deepEqual(problems, [], problems.map((p) => `${p.kind}: ${p.detail}`).join('; '));
   });
 
-  it('does not put the welcome-only art on every weekly digest', () => {
-    // The emblem and the three step icons are ~85 KB. Shipping them weekly to
-    // every subscriber, in a message that never shows them, is the kind of
-    // waste nobody notices because nothing visibly breaks.
-    const weeklyCids = letterheadImages().map((i) => i.cid);
-    assert.ok(!weeklyCids.includes('cw-emblem'));
-    assert.ok(!weeklyCids.some((c) => c.startsWith('cw-step-')));
-    assert.ok(welcomeImages().length > letterheadImages().length);
+  it('derives the parts from the HTML, so nothing unseen is attached', () => {
+    // The old welcome shipped ~85 KB of step icons; deriving the list from the
+    // body means a message can only carry what it references.
+    const html = renderDigestHtml(shared);
+    const cids = new Set([...html.matchAll(/src="cid:([^"]+)"/g)].map((m) => m[1]));
+    assert.deepEqual(new Set(digestImages(html).map((i) => i.cid)), cids);
+    assert.throws(() => digestImages('<img src="cid:not-kit-art" width="1" height="1" alt="">'));
   });
 
   it('catches a cid that is referenced but not attached', () => {
@@ -1119,6 +1126,10 @@ describe('subject lines', () => {
 // ── The artwork must carry its own contrast ─────────────────────────────────
 
 describe('artwork is opaque', () => {
+  const paperShared = {
+    summary: buildDigestSummary({ incidents: [incident({ id: 'a', ...at(150) })], profile: PROFILE, home: HOME, now: NOW }),
+    unsubscribeUrl: unsubscribeUrl(BRANDING.origin, 'u1', 'a'.repeat(32)), branding: BRANDING,
+  };
   /** Every pixel's alpha, straight out of the PNG. */
   function isFullyOpaque(base64: string): boolean {
     const buf = Buffer.from(base64, 'base64');
@@ -1134,18 +1145,20 @@ describe('artwork is opaque', () => {
     // dark ink on a now-dark page, invisible. CSS cannot rescue it either: the
     // clients that force dark are the ones that strip the <style> block. An
     // image's own pixels are the one thing no mail client repaints.
-    for (const image of welcomeImages()) {
+    for (const image of [...digestImages(renderDigestHtml(paperShared)), ...digestImages(renderWelcomeHtml(paperShared))]) {
       assert.ok(isFullyOpaque(image.base64),
         `${image.filename} still has an alpha channel and can vanish on a dark page`);
     }
   });
 
   it('keeps the whole payload small enough to be welcome in an inbox', () => {
-    const bytes = welcomeImages().reduce((n, i) => n + Buffer.from(i.base64, 'base64').length, 0);
-    assert.ok(bytes < 300_000, `letterhead is ${Math.round(bytes / 1024)} KB`);
+    for (const html of [renderDigestHtml(paperShared), renderWelcomeHtml(paperShared)]) {
+      const bytes = digestImages(html).reduce((n, i) => n + Buffer.from(i.base64, 'base64').length, 0);
+      assert.ok(bytes < 300_000, `inline art is ${Math.round(bytes / 1024)} KB`);
+    }
   });
 
-  it('the weekly digest carries only the two marks it shows', () => {
+  it('the legacy letterhead (still used by older proofs) stays two small marks', () => {
     const bytes = letterheadImages().reduce((n, i) => n + Buffer.from(i.base64, 'base64').length, 0);
     assert.equal(letterheadImages().length, 2);
     assert.ok(bytes < 200_000, `weekly letterhead is ${Math.round(bytes / 1024)} KB`);

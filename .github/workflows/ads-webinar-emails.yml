@@ -78,4 +78,6 @@ jobs:
           VITE_FIRESTORE_DATABASE_ID: ${{ secrets.VITE_FIRESTORE_DATABASE_ID }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           ADMIN_ALERT_TO: ${{ vars.FEATURE_LEADS_BCC || 'aldo@calgarywatch.ca' }}
+          # Without it the lead emails fall back to plain text (noticeBranding).
+          DIGEST_MAILING_ADDRESS: ${{ vars.DIGEST_MAILING_ADDRESS }}
           FEATURE_LEADS_DRY_RUN: ${{ inputs.dry_run && '1' || '' }}

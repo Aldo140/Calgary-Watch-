@@ -8,6 +8,11 @@
  * sign-up from the same address is marked 'duplicate' and gets nothing.
  * One admin email per run lists the new sign-ups with every answer.
  *
+ * Every email is a notice-register paper email (scripts/digest/paper/notices.ts):
+ * webinar cover, desk seal and footer art go as inline cid attachments, and the
+ * confirmation also attaches the .ics calendar file. The footer identity is
+ * WEBINAR_BRANDING (Arctos Launchpad's address), so it is always complete.
+ *
  *   WEBINAR_DRY_RUN=1          render and log, send and change nothing
  *   WEBINAR_SAMPLE_TO=a@b.c    send all four emails to that address now, nothing else
  *   WEBINAR_RESCHEDULE=1       after a date change: cancel every scheduled email
@@ -17,9 +22,11 @@
 import { inventoryDatabase } from '../discovery/firebase';
 import { exitForQuota, isQuotaExhausted } from '../lib/quota.js';
 import {
-  ADS_WEBINAR_SIGNUPS, WEBINAR, adminAlertEmail, confirmationEmail, followupEmail, reminderDayBefore, reminderHourBefore,
+  ADS_WEBINAR_SIGNUPS, WEBINAR, WEBINAR_BRANDING, adminAlertEmail, confirmationEmail, followupEmail, icsFile, reminderDayBefore, reminderHourBefore,
   type WebinarEmail, type WebinarSignup,
 } from '../../src/lib/adsWebinar.js';
+import { renderNotice } from '../digest/paper/notices.js';
+import { toResendAttachments } from '../digest/paper/assets.js';
 
 const log = (m: string) => console.log(`[webinar:emails] ${m}`);
 const FROM = 'Aldo Ortiz, Arctos Launchpad <aldo@calgarywatch.ca>';
@@ -42,10 +49,21 @@ async function resend(path: string, body?: unknown, idem?: string): Promise<any>
   return json;
 }
 
+/** The Resend body for one email: paper HTML, text part, cid images, and the .ics on the confirmation. */
+function resendBody(m: WebinarEmail): Record<string, unknown> {
+  const r = renderNotice(m.spec, { ...WEBINAR_BRANDING });
+  const attachments = [
+    ...toResendAttachments(r.inline),
+    ...(m.ics ? [{ filename: 'ads-webinar.ics', content: Buffer.from(icsFile(), 'utf8').toString('base64'), content_type: 'text/calendar; charset=utf-8; method=PUBLISH' }] : []),
+  ];
+  return { subject: r.subject, text: r.text, html: r.html, attachments };
+}
+
 async function send(m: WebinarEmail, idem: string): Promise<string> {
-  if (dry) { log(`DRY ${m.sendAt ?? 'now'} · ${m.subject}`); return 'dry'; }
+  const rendered = resendBody(m); // render even on a dry run, so a broken email fails here
+  if (dry) { log(`DRY ${m.sendAt ?? 'now'} · ${m.subject} · ${(rendered.attachments as unknown[]).length} attachments`); return 'dry'; }
   const body = await resend('/emails', {
-    from: FROM, to: [m.to], reply_to: REPLY_TO, subject: m.subject, text: m.text, html: m.html,
+    from: FROM, to: [m.to], reply_to: REPLY_TO, ...rendered, subject: m.subject,
     ...(m.sendAt ? { scheduled_at: m.sendAt } : {}),
     headers: { 'List-Unsubscribe': `<mailto:${REPLY_TO}?subject=stop>` },
   }, idem);

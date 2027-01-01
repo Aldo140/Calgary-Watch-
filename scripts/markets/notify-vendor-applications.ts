@@ -17,6 +17,12 @@
  * Applications made before VENDOR_MAIL_START (the ones sent before vendor
  * accounts existed) and anything older than 14 days are never mailed.
  *
+ * The vendor confirmation is the notice-register paper email
+ * (scripts/digest/paper/notices.ts), cover and seals as inline cid
+ * attachments, with the application id as its reference. Without
+ * DIGEST_MAILING_ADDRESS it goes as the plain-text part alone. The admin alert
+ * stays a plain internal email.
+ *
  *   ADMIN_ALERT_TO=a@b.c,d@e.f   admin recipients (default jorti104@mtroyal.ca)
  *   VENDOR_MAIL_DRY_RUN=1        render and log, send and record nothing
  */
@@ -31,6 +37,9 @@ import {
   VENDOR_MAIL_LOOKBACK_MS, VENDOR_MAIL_START, needsAdminAlert, needsConfirmation, vendorAdminAlertEmail, vendorConfirmationEmail,
   type AlertRow, type ApplicationContext, type ApplicationMailState,
 } from '../../src/lib/vendorAccount.js';
+import { noticeBranding, noticeMail } from '../digest/paper/notices.js';
+import { toResendAttachments } from '../digest/paper/assets.js';
+import type { InlineImage } from '../digest/send.js';
 
 const log = (m: string) => console.log(`[markets:vendor-applications] ${m}`);
 const recipients = (process.env.ADMIN_ALERT_TO || 'jorti104@mtroyal.ca').split(',').map((s) => s.trim()).filter(Boolean);
@@ -40,11 +49,15 @@ type IndexEntity = { id: string; kind: string; slug: string; title: string; orga
 const index = JSON.parse(readFileSync(new URL('../../src/generated/discovery-index.json', import.meta.url), 'utf8')) as { entities: IndexEntity[] };
 const byId = new Map(index.entities.map((e) => [e.id, e]));
 
-async function send(to: string[], mail: { subject: string; text: string; html: string }, key: string): Promise<string> {
+async function send(to: string[], mail: { subject: string; text: string; html?: string; inline?: InlineImage[] }, key: string): Promise<string> {
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'content-type': 'application/json', 'Idempotency-Key': key },
-    body: JSON.stringify({ from: FROM, to, reply_to: 'aldo@calgarywatch.ca', subject: mail.subject, text: mail.text, html: mail.html }),
+    body: JSON.stringify({
+      from: FROM, to, reply_to: 'aldo@calgarywatch.ca', subject: mail.subject, text: mail.text,
+      ...(mail.html ? { html: mail.html } : {}),
+      ...(mail.inline?.length ? { attachments: toResendAttachments(mail.inline) } : {}),
+    }),
   });
   const body = await res.json().catch(() => ({})) as { id?: string; message?: string };
   if (!res.ok || !body.id) throw new Error(`Resend ${res.status}: ${body.message ?? 'rejected'}`);
@@ -94,11 +107,12 @@ async function run() {
   };
 
   if (!dry && !process.env.RESEND_API_KEY) { log(`No RESEND_API_KEY; ${confirm.length} confirmation(s) and ${alert.length} alert(s) waiting.`); return; }
-  const address = process.env.DIGEST_MAILING_ADDRESS ?? '';
+  const identity = noticeBranding(process.env, { supportEmail: 'aldo@calgarywatch.ca' });
+  if (confirm.length && !identity.complete) log('No DIGEST_MAILING_ADDRESS: confirmations go as plain text only.');
 
   // Vendor confirmations: one email each.
   for (const x of confirm) {
-    const mail = vendorConfirmationEmail(x.a, context(x.a.marketId), address);
+    const mail = noticeMail(vendorConfirmationEmail(x.a, context(x.a.marketId), { reference: x.id }).spec, identity);
     if (dry) { log(`dry run → ${x.a.email}: ${mail.subject}\n${mail.text}`); continue; }
     if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(x.a.email)) { await x.ref.update({ confirmationStatus: 'skipped' }); continue; }
     if (!(await lock(db, x.ref, 'confirmationStatus'))) continue;

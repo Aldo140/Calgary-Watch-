@@ -16,6 +16,9 @@
  *   RESEND_API_KEY             — Resend key (omit with DIGEST_DRY_RUN=1)
  *   DIGEST_DRY_RUN=1           — render and log, transmit nothing
  *   DIGEST_TEST_EMAIL          — redirect every message to this address
+ *   DIGEST_MAILING_ADDRESS, DIGEST_SENDER_NAME, DIGEST_SUPPORT_EMAIL
+ *                              — CASL sender identity for the footer; the run
+ *                                refuses to start without them (as the digest does)
  *   ALERT_ONLY_UID / ALERT_ONLY_EMAIL — restrict the run to one account
  *   ALERT_LOOKBACK_HOURS       — window for a first run / missing cursor (default 6)
  *
@@ -30,7 +33,10 @@ import type { Firestore } from 'firebase-admin/firestore';
 import type { Incident } from '../../src/types/index.js';
 import { selectAlerts, alertPushContent } from '../../src/lib/alerts.js';
 import { readAlertPreferences, type AlertProfileFields } from '../../src/lib/alertProfile.js';
-import { renderAlertEmail } from './render.js';
+import type { AlertPreferences } from '../../src/lib/alerts.js';
+import { resolveHomeLocation, type HomeLocation } from '../../src/hooks/useHomeLocation.js';
+import { alertOutgoingEmail, pickNearby } from './render.js';
+import { assertPaperBranding, type Branding } from '../digest/paper/index.js';
 import { loadSenderConfig, sendDigestEmail, sleep, type OutgoingEmail } from '../digest/send.js';
 
 const ORIGIN = 'https://calgarywatch.ca';
@@ -58,6 +64,8 @@ interface AlertRecipient {
   profile: Record<string, unknown>;
   alertLastSentAt: number | null;
   pushTokens: string[];
+  /** Saved street address, geocoded in memory (never stored) for "400 m from home". */
+  address: string;
 }
 
 async function loadAlertRecipients(db: Firestore): Promise<AlertRecipient[]> {
@@ -77,6 +85,7 @@ async function loadAlertRecipients(db: Firestore): Promise<AlertRecipient[]> {
         profile: d,
         alertLastSentAt: typeof d.alertLastSentAt === 'number' ? d.alertLastSentAt : null,
         pushTokens: Array.isArray(d.pushTokens) ? d.pushTokens.filter((t: unknown): t is string => typeof t === 'string') : [],
+        address: typeof d.address === 'string' ? d.address.trim() : '',
       };
     })
     .filter((r) => r.email && r.profile.alertsEnabled === true)
@@ -106,8 +115,32 @@ async function loadRecentIncidents(db: Firestore, now: number, earliestSince: nu
   });
 }
 
-function renderAlert(recipient: AlertRecipient, alerts: Incident[], now: number): OutgoingEmail {
-  return { to: recipient.email, ...renderAlertEmail(alerts, now, ORIGIN) };
+/**
+ * The stop-press email for one reader. Home is geocoded only for readers who
+ * are actually getting an alert this run, once per address (in memory, never
+ * written anywhere), the same way the weekly digest does it. A failed lookup
+ * just drops the distance line.
+ */
+async function renderAlert(
+  recipient: AlertRecipient,
+  alerts: Incident[],
+  incidents: Incident[],
+  prefs: AlertPreferences,
+  now: number,
+  branding: Branding,
+  geocode: Map<string, HomeLocation | null>,
+): Promise<OutgoingEmail> {
+  let home: HomeLocation | null = null;
+  if (recipient.address) {
+    if (!geocode.has(recipient.address)) {
+      geocode.set(recipient.address, await resolveHomeLocation(recipient.address).catch(() => null));
+    }
+    home = geocode.get(recipient.address) ?? null;
+  }
+  const nearby = pickNearby({ incidents, alerts, prefs, now, home });
+  return alertOutgoingEmail(recipient.email, alerts, now, ORIGIN, {
+    branding, prefs, home, nearby, recipient: recipient.email, fontsOrigin: ORIGIN,
+  });
 }
 
 /**
@@ -143,6 +176,15 @@ async function sendPush(recipient: AlertRecipient, alerts: Incident[], dryRun: b
 
 async function run(): Promise<void> {
   const config = loadSenderConfig(process.env);
+  const branding: Branding = {
+    mailingAddress: process.env.DIGEST_MAILING_ADDRESS ?? '',
+    senderName: process.env.DIGEST_SENDER_NAME ?? '',
+    supportEmail: process.env.DIGEST_SUPPORT_EMAIL ?? '',
+    origin: ORIGIN,
+  };
+  // Every alert carries the sender identity and mailing address in its footer.
+  // Fail once, clearly, before any document is read (dry runs included).
+  assertPaperBranding(branding);
   if (config.dryRun) console.log('[alerts] DRY RUN — nothing will be transmitted');
 
   const db = initFirebase();
@@ -159,6 +201,7 @@ async function run(): Promise<void> {
   let sent = 0;
   let failed = 0;
   let cursorFailures = 0;
+  const geocode = new Map<string, HomeLocation | null>();
   for (const recipient of recipients.slice(0, config.limit)) {
     const prefs = readAlertPreferences(recipient.profile as AlertProfileFields);
     if (!prefs.enabled) continue;
@@ -168,7 +211,15 @@ async function run(): Promise<void> {
     const alerts = selectAlerts({ incidents, prefs, since, now }).slice(0, 5);
     if (alerts.length === 0) continue;
 
-    const email = config.testRecipient ? { ...renderAlert(recipient, alerts, now), to: config.testRecipient } : renderAlert(recipient, alerts, now);
+    let email: OutgoingEmail;
+    try {
+      email = await renderAlert(recipient, alerts, incidents, prefs, now, branding, geocode);
+    } catch (error) {
+      failed += 1;
+      console.warn(`[alerts] render refused ${recipient.uid}: ${error instanceof Error ? error.message : String(error)}`);
+      continue;
+    }
+    if (config.testRecipient) email = { ...email, to: config.testRecipient };
     const result = await sendDigestEmail(email, config);
     if (result.ok && !result.skipped) {
       sent += 1;

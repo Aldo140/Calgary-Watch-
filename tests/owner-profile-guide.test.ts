@@ -65,6 +65,7 @@ test('the publish confirmation speaks plainly and lists changes without raw fiel
 import { profileProgress, fieldLabel as label } from '../src/lib/ownerProfileGuide';
 import { eventWhen } from '../src/components/entity/OwnerEventPreview';
 import { approvalEmail } from '../src/lib/claimApprovalEmail';
+import { noticePlain } from '../scripts/digest/paper/notices';
 
 test('page progress counts filled sections and names the one next thing to do', () => {
   const p = profileProgress({ title: 'Shop', summary: 'Hi', description: 'About', phone: '1', email: 'a@b.ca', website: 'https://a.ca', address: 'x' });
@@ -85,8 +86,9 @@ test('event times read like a poster', () => {
 });
 
 test('the approval email points owners at finishing their page, in plain words', () => {
-  const m = approvalEmail({ entityId: 'biz-x', entityTitle: 'X', entityPath: '/local/x', name: 'Pat', accountEmail: 'p@x.ca', workEmail: 'p@x.ca' }, { mailingAddress: '' });
-  assert.match(m.text, /Finish your page\./);
+  const { spec } = approvalEmail({ entityId: 'biz-x', entityTitle: 'X', entityPath: '/local/x', name: 'Pat', accountEmail: 'p@x.ca', workEmail: 'p@x.ca' });
+  const m = { text: noticePlain(spec, { senderName: 'CalgaryWatch', mailingAddress: '', supportEmail: 'aldo@calgarywatch.ca', origin: 'https://calgarywatch.ca' }).replace(/[ \n]+/g, ' ') };
+  assert.match(m.text, /Finish your page: https:\/\/calgarywatch\.ca\/claim\/biz-x/);
   assert.match(m.text, /preview first/);
   assert.doesNotMatch(m.text, /explicitly linked|per business|admin approval/);
 });

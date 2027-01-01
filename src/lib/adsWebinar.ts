@@ -12,6 +12,10 @@
  * re-schedules them when WEBINAR.id changes (see the script).
  */
 
+import { calgaryDateTimeFormat } from './calgaryTz';
+import { noticeDate, noticeTime } from './claimApprovalEmail';
+import type { NoticeBlock, NoticeSpec, Rich } from '../../scripts/digest/paper/notices';
+
 export const ADS_WEBINAR_SIGNUPS = 'ads_webinar_signups';
 export const ADS_WEBINAR_CONSENT = 'ads-webinar-v1';
 
@@ -89,7 +93,6 @@ export type WebinarSignup = {
   scheduledFor?: string;
 };
 
-export type WebinarEmail = { to: string; subject: string; text: string; html: string; sendAt?: string };
 
 const clean = (s: unknown, max: number) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
 
@@ -179,87 +182,164 @@ export function livePhase(now = Date.now()): 'early' | 'open' | 'ended' {
 }
 
 // ── Emails ────────────────────────────────────────────────────────────────
+//
+// Each email is a notice-register NoticeSpec (plain data; this module is also
+// in the web bundle, so the kit is a type-only import). scripts/webinar/send-emails.ts
+// renders it with scripts/digest/paper/notices.ts: webinar cover, calendar ticket,
+// desk seal, all as inline cid attachments; the confirmation also carries the
+// .ics file for Apple and Outlook calendars.
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const first = (name: string) => clean(name, 80).split(' ')[0] || 'there';
 
-function shell(paragraphs: string[], button?: { label: string; href: string }): string {
-  const body = paragraphs.map((p) => `<p style="margin:0 0 16px;font:16px/1.6 Georgia,'Times New Roman',serif;color:#0d1b1e">${p}</p>`).join('');
-  const cta = button
-    ? `<p style="margin:8px 0 24px"><a href="${esc(button.href)}" style="display:inline-block;background:#c4531c;color:#fff8ee;text-decoration:none;font:600 15px/1 Arial,sans-serif;padding:14px 22px;border-radius:4px">${esc(button.label)}</a></p>`
-    : '';
-  return `<!doctype html><html><body style="margin:0;background:#f1ebdf"><div style="max-width:560px;margin:0 auto;padding:32px 24px">
-<p style="margin:0 0 24px;font:600 11px/1 'Courier New',monospace;letter-spacing:.14em;text-transform:uppercase;color:#9f3f0e">Arctos Launchpad · Free ads webinar</p>
-${body}${cta}
-<p style="margin:32px 0 0;font:12px/1.6 Arial,sans-serif;color:#5b6466">You are getting this because you signed up at calgarywatch.ca/ads-webinar. Reply "stop" and you will not hear from us again.<br>${esc(WEBINAR.mailingAddress)}</p>
-</div></body></html>`;
+/** Sender identity for the footer (CASL): the webinar is run by Arctos Launchpad with CalgaryWatch. */
+export const WEBINAR_BRANDING = {
+  senderName: 'Arctos Launchpad and CalgaryWatch',
+  mailingAddress: WEBINAR.mailingAddress,
+  supportEmail: 'aldo@calgarywatch.ca',
+  origin: 'https://calgarywatch.ca',
+} as const;
+
+export type WebinarEmail = { to: string; subject: string; spec: NoticeSpec; sendAt?: string; /** Attach icsFile() (the confirmation). */ ics?: boolean };
+
+const startMs = () => Date.parse(WEBINAR.start);
+const part = (opts: Intl.DateTimeFormatOptions) => calgaryDateTimeFormat('en-CA', opts).format(startMs()).replace(/\.$/, '');
+/** "noon", or "2:30 pm". */
+const startWord = () => { const t = noticeTime(startMs()); return t === '12:00 pm' ? 'noon' : t; };
+const liveBare = WEBINAR.liveUrl.replace('https://', '');
+
+/** The session ticket every email but the follow-up carries. */
+function session(links: boolean): NoticeBlock[] {
+  const when = (WEBINAR.whenLabel.split(' · ')[1] ?? WEBINAR.whenLabel).replace(/\s*\((Calgary time)\)/, ', $1');
+  return [
+    {
+      type: 'calendar', weekday: part({ weekday: 'short' }), day: part({ day: 'numeric' }), month: part({ month: 'short' }),
+      title: WEBINAR.title, when, where: `${WEBINAR.where} · with ${WEBINAR.host}`,
+      links: links ? [{ label: 'Add to Google Calendar', href: googleCalendarUrl() }] : undefined,
+      linkNote: links ? 'open the attached .ics for Apple or Outlook' : undefined,
+    },
+  ];
 }
 
-const textFooter = `\n\n--\nYou are getting this because you signed up at calgarywatch.ca/ads-webinar. Reply "stop" and you will not hear from us again.\n${WEBINAR.mailingAddress}`;
-
-/** Paragraph strings may carry <a>/<strong>; text drops the tags. */
-const toText = (p: string) => p.replace(/<a [^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g, '$2 ($1)').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
-
-function mail(to: string, subject: string, paragraphs: string[], button?: { label: string; href: string }, sendAt?: string): WebinarEmail {
-  const text = paragraphs.map(toText).join('\n\n') + (button ? `\n\n${button.label}: ${button.href}` : '') + textFooter;
-  return { to, subject, text, html: shell(paragraphs, button), sendAt };
+function spec(s: Pick<WebinarSignup, 'email'>, o: Omit<NoticeSpec, 'kind' | 'desk' | 'date' | 'footer' | 'signoff' | 'textSignature'>, sendAt?: string): NoticeSpec {
+  return {
+    kind: 'webinar',
+    desk: 'Advertising',
+    date: noticeDate(sendAt ? Date.parse(sendAt) : Date.now()),
+    ...o,
+    signoff: { head: 'Questions? Just reply.', body: 'A real person reads every reply, usually within a working day.', sig: 'Aldo Ortiz, Arctos Launchpad' },
+    textSignature: ['Aldo Ortiz', 'Arctos Launchpad and CalgaryWatch'],
+    footer: {
+      why: `You are getting this because you signed up at calgarywatch.ca/ads-webinar for ${WEBINAR.title}, a free live session. Reply "stop" and you will not hear from us again.`,
+      links: 'privacy',
+      recipient: s.email,
+    },
+  };
 }
 
 export function confirmationEmail(s: Pick<WebinarSignup, 'name' | 'email' | 'business' | 'question'>): WebinarEmail {
-  const q = s.question
-    ? `You asked: "${esc(s.question)}". I've added it to my list, so I'll cover it live or answer it right after.`
-    : `If there's one thing you want answered live, just reply to this email and I'll fit it in.`;
-  return mail(s.email, `You're in: free ads webinar, ${WEBINAR.whenShort}`, [
-    `Hi ${esc(first(s.name))},`,
-    `Thanks for signing up${s.business ? ` for ${esc(s.business)}` : ''}. You have a seat at <strong>${esc(WEBINAR.title)}</strong>, ${esc(WEBINAR.whenLabel)}, ${esc(WEBINAR.where)}.`,
-    `In one hour I'll set up ads live in a real Calgary business's ad account: picking the goal and budget, building a Google Search campaign, a Facebook and Instagram ad, and the tracking that tells you what's working. You'll leave with a launch checklist you can use on your own business.`,
-    q,
-    `Your join link is <a href="${WEBINAR.liveUrl}">${WEBINAR.liveUrl.replace('https://', '')}</a>. I'll send a reminder the day before and again an hour before. <a href="${esc(googleCalendarUrl())}">Add it to Google Calendar</a>.`,
-    `Know another Calgary owner who'd get something out of this? Forward this email, or send them <a href="${WEBINAR.pageUrl}?via=friend">${WEBINAR.pageUrl.replace('https://', '')}</a>. It's free for them too.`,
-    `See you there,<br>Aldo Ortiz<br>Arctos Launchpad and CalgaryWatch`,
-  ], { label: 'Save the join link', href: WEBINAR.liveUrl });
+  const subject = `You're in: free ads webinar, ${WEBINAR.whenShort}`;
+  const day = part({ weekday: 'long' });
+  return {
+    to: s.email, subject, ics: true,
+    spec: spec(s, {
+      subject,
+      preheader: `${WEBINAR.whenLabel}, ${WEBINAR.where}. Add it to your calendar.`,
+      status: 'received',
+      stamp: 'Your seat is saved',
+      title: `You’re in. ${day} at ${startWord()}, we set up ads live.`,
+      body: [`Thanks for signing up${s.business ? ` for ${s.business}` : ''}, ${first(s.name)}. One hour, a real Calgary business’s ad account, and a launch checklist you can use on your own.`],
+      blocks: [
+        ...session(true),
+        s.question
+          ? { type: 'kv', pairs: [['You asked', [{ b: `“${s.question}”` }, ' I’ll cover it live or answer it right after.']]] }
+          : { type: 'para', text: 'If there’s one thing you want answered live, just reply to this email and I’ll fit it in.' },
+      ],
+      cta: { label: 'Save the join link', href: WEBINAR.liveUrl },
+      ctaNote: [['Reminders come the day before and an hour before. Join link: ', { a: liveBare, href: WEBINAR.liveUrl }]],
+    }),
+  };
 }
 
 export function reminderDayBefore(s: Pick<WebinarSignup, 'name' | 'email'>): WebinarEmail {
-  const sendAt = new Date(Date.parse(WEBINAR.start) - 24 * 3_600_000).toISOString();
-  return mail(s.email, `Tomorrow at noon: setting up ads live`, [
-    `Hi ${esc(first(s.name))},`,
-    `Quick reminder: the free ads webinar is tomorrow, ${esc(WEBINAR.whenLabel)}.`,
-    `To get the most out of it, have your Google and Meta (Facebook) logins handy if you have them, and think of the one service or product you'd most like more customers for. We'll use that as your example while I build mine.`,
-    `Join here: <a href="${WEBINAR.liveUrl}">${WEBINAR.liveUrl.replace('https://', '')}</a>`,
-    `Something came up? No problem. The session isn't recorded, but reply to this email and I'll set up a short one on one call to walk you through the basics for your business.`,
-    `Aldo`,
-  ], { label: 'Join link', href: WEBINAR.liveUrl }, sendAt);
+  const sendAt = new Date(startMs() - 24 * 3_600_000).toISOString();
+  const subject = `Tomorrow at ${startWord()}: setting up ads live`;
+  return {
+    to: s.email, subject, sendAt,
+    spec: spec(s, {
+      subject,
+      preheader: 'Have your logins handy and pick one thing to sell.',
+      status: 'reminder',
+      stamp: `Tomorrow · ${noticeDate(startMs())}`,
+      title: `Tomorrow at ${startWord()}, we set up ads live.`,
+      blocks: [
+        ...session(false),
+        { type: 'heading', text: 'To get the most out of it', level: 3 },
+        {
+          type: 'steps', steps: [
+            { title: 'Have your logins handy', body: 'Google and Meta (Facebook), if you have them.' },
+            { title: 'Pick one thing to sell', body: 'The one service or product you’d most like more customers for. We’ll use it as your example while I build mine.' },
+          ],
+        },
+      ],
+      cta: { label: 'Open the join link', href: WEBINAR.liveUrl },
+      smallPrint: ['Something came up? The session isn’t recorded, but reply to this email and I’ll set up a short one on one call to walk you through the basics for your business.'],
+    }, sendAt),
+  };
 }
 
 export function reminderHourBefore(s: Pick<WebinarSignup, 'name' | 'email'>): WebinarEmail {
-  const sendAt = new Date(Date.parse(WEBINAR.start) - 60 * 60_000).toISOString();
-  return mail(s.email, `Starting in one hour: free ads webinar`, [
-    `Hi ${esc(first(s.name))},`,
-    `We start in an hour, at noon Calgary time. The room opens 15 minutes early.`,
-    `<a href="${WEBINAR.liveUrl}">Join the webinar</a>`,
-    `Aldo`,
-  ], { label: 'Join now', href: WEBINAR.liveUrl }, sendAt);
+  const sendAt = new Date(startMs() - 60 * 60_000).toISOString();
+  const subject = 'Starting in one hour: free ads webinar';
+  const opens = noticeTime(startMs() - WEBINAR.doorsOpenMs);
+  return {
+    to: s.email, subject, sendAt,
+    spec: spec(s, {
+      subject,
+      preheader: `The room opens at ${opens}, Calgary time.`,
+      status: 'reminder',
+      stamp: 'Starts in one hour',
+      title: `We start at ${startWord()}. The room opens at ${opens.replace(/ [ap]m$/, '')}.`,
+      blocks: session(false),
+      cta: { label: 'Join now', href: WEBINAR.liveUrl },
+      ctaNote: [['Join link: ', { a: liveBare, href: WEBINAR.liveUrl }, ...(/Google Meet/.test(WEBINAR.where) ? ['. Google Meet opens in your browser; no download needed.'] : [])]],
+    }, sendAt),
+  };
 }
 
 /**
  * The day-after note: a one on one rundown offer (the session is not recorded), then one paid next step.
  * No promised results; ad spend is always paid by the business to Google/Meta.
+ * Status "Follow-up", not "Replay": there is no recording to link.
  */
 export function followupEmail(s: Pick<WebinarSignup, 'name' | 'email' | 'business' | 'budget'>): WebinarEmail {
   const sendAt = new Date(Date.parse(WEBINAR.end) + 22 * 3_600_000).toISOString();
   const fresh = s.budget === 'Not spending on ads yet' || s.budget === 'Not sure yet';
-  return mail(s.email, `After the ads session: a one on one rundown`, [
-    `Hi ${esc(first(s.name))},`,
-    `Thanks for signing up for yesterday's ads session. We didn't record it, so whether you watched live or not, I'd be glad to meet one on one and give you a basic rundown for your business, so you can see if ads are a good fit. We don't take on every business, so that call is where we find out if yours would actually benefit.`,
-    fresh
-      ? `If you'd rather not build your first campaign alone, we can do it with you. <strong>Ads Launch, $349 one time:</strong> we set up one Google Search or Facebook and Instagram campaign in your own account, connect the tracking so you can see calls and enquiries, and check it with you two weeks in. Your ad budget stays yours and is paid straight to Google or Meta.`
-      : `Since you're already running ads, the quickest win is usually a second pair of eyes. <strong>Ads Tune-up, $349 one time:</strong> we go through your current campaigns, fix targeting, keywords and tracking, and walk you through what changed. Your ad budget stays yours and is paid straight to Google or Meta.`,
-    `If you want us to keep an eye on it after that, monthly care is $99 a month: we check it weekly, adjust, and send you a short plain-English note. Cancel any time.`,
-    `Attendees who book before January 15 get the setup for $299. Just reply "ads" and tell me a good time to talk${s.business ? ` about ${esc(s.business)}` : ''}.`,
-    `Aldo Ortiz<br>Arctos Launchpad`,
-    `P.S. If the ads are the easy part and it's the posts, newsletter and website updates that keep slipping, our Online Assistant plan handles those for you from $199 a month (you approve everything, month to month). Just reply "assistant".`,
-  ], undefined, sendAt);
+  const subject = 'After the ads session: a one on one rundown';
+  const offer: [string, Rich] = fresh
+    ? ['Ads Launch', [{ b: '$349 one time.' }, ' We set up one Google Search or Facebook and Instagram campaign in your own account, connect the tracking, and check it with you two weeks in.']]
+    : ['Ads Tune-up', [{ b: '$349 one time.' }, ' We go through your current campaigns, fix targeting, keywords and tracking, and walk you through what changed.']];
+  return {
+    to: s.email, subject, sendAt,
+    spec: spec(s, {
+      subject,
+      preheader: 'A basic rundown for your business, so you can see if ads are a good fit.',
+      status: 'follow-up',
+      stamp: noticeDate(Date.parse(sendAt)),
+      title: 'We didn’t record it, so let’s do a one on one rundown.',
+      body: [`Thanks for signing up for yesterday’s session, ${first(s.name)}. Whether you watched live or not, I’d be glad to meet and give you a basic rundown for your business, so you can see if ads are a good fit.`],
+      pairs: [
+        offer,
+        ['Monthly care', [{ b: '$99 a month.' }, ' Checked weekly and adjusted, with a short plain-English note. Cancel any time.']],
+        ['If you attended', [{ b: '$299 setup' }, ' when you book before January 15.']],
+      ],
+      cta: { label: 'Reply “ads” to book a time', href: `mailto:${WEBINAR_BRANDING.supportEmail}?subject=ads`, ariaLabel: `Reply “ads” to book a time${s.business ? ` to talk about ${s.business}` : ''}` },
+      smallPrint: [
+        'Your ad budget is always yours, paid straight to Google or Meta. We don’t take on every business; the call is where we find out.',
+        'P.S. If the ads are the easy part and it’s the posts, newsletter and website updates that keep slipping, our Online Assistant plan handles those for you from $199 a month (you approve everything, month to month). Just reply “assistant”.',
+      ],
+    }, sendAt),
+  };
 }
 
 export function adminAlertEmail(rows: WebinarSignup[], to: string[], total: number): { to: string[]; subject: string; text: string; html: string } {

@@ -12,10 +12,15 @@
  *    VERIFICATION_PRIORITY_ENABLED, and starts with the next site build.
  * No guarantee wording, ever (docs/verified-listings.md).
  *
- * Pure, so the copy is tested without Firestore or Resend.
+ * Pure, so the copy is tested without Firestore or Resend. The email is a
+ * NoticeSpec (plain data, type-only import: this module is also in the web
+ * bundle); scripts/digest/paper/notices.ts renders it in the notice register
+ * with the claim-approved cover and the approval seal as cid attachments.
  */
 
 import { VERIFICATION_PRIORITY_ENABLED } from './verified';
+import { calgaryDateTimeFormat } from './calgaryTz';
+import type { NoticeSpec } from '../../scripts/digest/paper/notices';
 
 export const SITE = 'https://calgarywatch.ca';
 
@@ -39,7 +44,6 @@ export interface ApprovalEmailClaim {
   approvalEmailStatus?: ApprovalEmailStatus;
 }
 
-export interface ApprovalEmail { to: string[]; subject: string; text: string; html: string }
 
 /** True when this approved claim still needs its approval email. */
 export function needsApprovalEmail(c: ApprovalEmailClaim, since = APPROVAL_EMAILS_SINCE): boolean {
@@ -59,55 +63,141 @@ export function approvalRecipients(c: Pick<ApprovalEmailClaim, 'accountEmail' | 
 }
 
 const firstName = (name: string) => name.trim().split(/\s+/)[0]?.replace(/[^\p{L}\p{M}'’-]/gu, '') || '';
-const esc = (s: string) => s.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]!));
+/** "Dana M." from "Dana Morales": the key/value panel never prints a full surname. */
+const shortName = (name: string) => {
+  const parts = name.trim().split(/\s+/).map((x) => x.replace(/[^\p{L}\p{M}'’-]/gu, '')).filter(Boolean);
+  if (!parts.length) return '';
+  return parts.length > 1 ? `${parts[0]} ${parts[parts.length - 1][0].toUpperCase()}.` : parts[0];
+};
+
+// ---------------------------------------------------------------------------
+// Calgary dates for the lifecycle notices (shared by vendorAccount, featureLeads,
+// cwPicks and adsWebinar). Calgary is UTC-6 all year (calgaryTz.ts).
+
+const dayFmt = () => calgaryDateTimeFormat('en-CA', { weekday: 'long', month: 'long', day: 'numeric' });
+const timeFmt = () => calgaryDateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+
+/** "Friday, January 1" in Calgary. */
+export function noticeDate(ms: number): string {
+  return dayFmt().format(ms);
+}
+/** "10:42 am" in Calgary. */
+export function noticeTime(ms: number): string {
+  return timeFmt().format(ms).replace(/\s*AM$/i, ' am').replace(/\s*PM$/i, ' pm').replace(/\u202f/g, ' ');
+}
+/** "Friday, January 1 · 10:42 am": the filed line on a notice. */
+export const noticeStamp = (ms: number): string => `${noticeDate(ms)} · ${noticeTime(ms)}`;
+
+// ---------------------------------------------------------------------------
+// The email
+
+/** What the published listing shows today, from src/generated/discovery-index.json. */
+export interface ApprovalListing {
+  /** Shown above the name in the preview, e.g. the neighbourhood. */
+  kicker?: string;
+  /** Public fields that are empty today; each becomes an Add pill for the owner. */
+  missing: Array<'hours' | 'phone' | 'website' | 'photos'>;
+}
+
+/** Owner stats; each shows only at 5 or more (no reach estimates, ever). */
+export interface ApprovalStats { views?: number; searches?: { count: number; term: string } }
+
+export interface ApprovalEmail { to: string[]; subject: string; spec: NoticeSpec }
+
+const COUNT = ['No', 'One', 'Two', 'Three', 'Four'];
+
+/** The empty public fields of an index entity (the preview's owner-only strip). */
+export function missingListingFields(e: { hours?: unknown; phone?: unknown; website?: unknown; images?: unknown[]; image?: unknown } | undefined | null): ApprovalListing['missing'] {
+  if (!e) return [];
+  const out: ApprovalListing['missing'] = [];
+  const empty = (v: unknown) => v === undefined || v === null || (typeof v === 'string' && !v.trim()) || (Array.isArray(v) && !v.length) || (typeof v === 'object' && !Array.isArray(v) && !Object.keys(v as object).length);
+  if (empty(e.hours)) out.push('hours');
+  if (empty(e.phone)) out.push('phone');
+  if (empty(e.website)) out.push('website');
+  if (empty(e.images) && empty(e.image)) out.push('photos');
+  return out;
+}
 
 export function approvalEmail(
-  c: Pick<ApprovalEmailClaim, 'entityId' | 'entityTitle' | 'entityPath' | 'name' | 'accountEmail' | 'workEmail'>,
-  opts: { mailingAddress: string; priorityEnabled?: boolean },
+  c: Pick<ApprovalEmailClaim, 'entityId' | 'entityTitle' | 'entityPath' | 'name' | 'accountEmail' | 'workEmail'> & { reviewedAt?: number | null },
+  opts: { priorityEnabled?: boolean; listing?: ApprovalListing | null; stats?: ApprovalStats; replyTo?: string; now?: number } = {},
 ): ApprovalEmail {
   const title = c.entityTitle.trim() || 'your listing';
   const listingUrl = `${SITE}${c.entityPath.startsWith('/') ? c.entityPath : `/${c.entityPath}`}`;
   const claimUrl = `${SITE}/claim/${encodeURIComponent(c.entityId)}`;
+  const plansUrl = `${SITE}/plans`;
   const priority = opts.priorityEnabled ?? VERIFICATION_PRIORITY_ENABLED;
   const hi = firstName(c.name);
+  const who = shortName(c.name);
+  const to = approvalRecipients(c);
+  const reply = opts.replyTo ?? 'aldo@calgarywatch.ca';
+  const now = opts.now ?? Date.now();
 
-  const changes: Array<{ lead: string; body: string; url?: string }> = [
-    { lead: 'Verified mark.', body: `${title} now shows “Verified · Confirmed by the organization” on CalgaryWatch.`, url: listingUrl },
-    { lead: 'Business account.', body: 'Your CalgaryWatch account is now a business account. Your dashboard keeps your page and events in one place.', url: `${SITE}/plans` },
-    ...(priority ? [{ lead: 'More weight in recommendations.', body: 'Verified listings are given more weight when we surface relevant listings and recommendations across CalgaryWatch. It’s a modest nudge that starts with the next site update, usually within a day, not a fixed spot.' }] : []),
-    { lead: 'Finish your page.', body: 'Add your hours, phone, links and any offers or events. It takes about five minutes, you see a preview first, and your changes go live as soon as you publish, with no waiting for approval. You can publish once a week; if you need something changed in between, just reply and we’ll do it. We add photos for you, so send any you’d like on your page.', url: claimUrl },
-  ];
+  const missing = opts.listing?.missing ?? [];
+  const rows = missing.filter((m) => m !== 'photos');
+  const pill: Record<ApprovalListing['missing'][number], { label: string; href: string }> = {
+    hours: { label: 'Add hours', href: claimUrl },
+    phone: { label: 'Add phone', href: claimUrl },
+    website: { label: 'Add website', href: claimUrl },
+    photos: { label: 'Send photos', href: `mailto:${reply}?subject=${encodeURIComponent(`Photos for ${title}`)}` },
+  };
+  const emptyNote = rows.length
+    ? `${COUNT[rows.length] ?? rows.length} ${rows.length === 1 ? 'row is' : 'rows are'} empty, so neighbours don’t see ${rows.length === 1 ? 'it' : 'them'} yet.`
+    : 'No photos yet. We add them for you.';
 
-  const subject = `${title} is now verified on CalgaryWatch`;
-  const intro = `Great news: your claim for ${title} is approved, and the listing is now verified on CalgaryWatch. Here’s what that means for you:`;
-  const outro = 'Thanks for being part of CalgaryWatch. If anything looks off or you’d like a hand, just reply to this email. A real person reads every one.';
-  const sig = ['Aldo Ortiz', 'Founder, CalgaryWatch', SITE.replace('https://', '')];
-  const footer = `You’re getting this because you claimed ${title} on CalgaryWatch. CalgaryWatch${opts.mailingAddress ? `, ${opts.mailingAddress}` : ''}.`;
-
-  const text = [
-    `Hi${hi ? ` ${hi}` : ''},`,
-    '',
-    intro,
-    '',
-    ...changes.flatMap((x) => [`- ${x.lead} ${x.body}${x.url ? `\n  ${x.url}` : ''}`]),
-    '',
-    outro,
-    '',
-    ...sig,
-    '',
-    '--',
-    footer,
-  ].join('\n');
-
-  const p = 'margin:0 0 14px';
-  const html = `<div style="font:15px/1.6 -apple-system,Segoe UI,Arial,sans-serif;color:#151515;max-width:560px">`
-    + `<p style="${p}">Hi${hi ? ` ${esc(hi)}` : ''},</p>`
-    + `<p style="${p}">${esc(intro)}</p>`
-    + `<ul style="margin:0 0 14px;padding-left:20px">${changes.map((x) => `<li style="margin:0 0 8px"><strong>${esc(x.lead)}</strong> ${esc(x.body)}${x.url ? ` <a href="${esc(x.url)}" style="color:#0b6e7a">${esc(x.url.replace('https://', ''))}</a>` : ''}</li>`).join('')}</ul>`
-    + `<p style="${p}">${esc(outro)}</p>`
-    + `<p style="${p}">${sig.map(esc).join('<br>')}</p>`
-    + `<p style="margin:24px 0 0;font-size:12px;color:#666">${esc(footer)}</p>`
-    + `</div>`;
-
-  return { to: approvalRecipients(c), subject, text, html };
+  const searches = opts.stats?.searches;
+  const spec: NoticeSpec = {
+    kind: 'claim',
+    subject: `${title} is now verified on CalgaryWatch`,
+    preheader: 'The Verified mark is on your page, and your account is now a business account.',
+    desk: 'For businesses',
+    date: noticeDate(now),
+    status: 'approved',
+    stamp: typeof c.reviewedAt === 'number' ? noticeStamp(c.reviewedAt) : undefined,
+    aside: 'seal-approved',
+    title: `${title} is now verified on CalgaryWatch.`,
+    body: [`Great news${hi ? `, ${hi}` : ''}. We checked your claim by hand and approved it. The Verified mark is already on your page, and your account is now a business account.`],
+    pairs: [
+      ['Listing', title],
+      ...(who ? [['Claimed by', who] as [string, string]] : []),
+      ['Shows as', 'Verified · Confirmed by the organization'],
+      ['Account', 'Business account'],
+      ...(priority ? [['In results', 'A modest nudge, from the next site update'] as [string, string]] : []),
+    ],
+    smallPrint: priority
+      ? ['Verified listings are given more weight when we surface relevant listings and recommendations across CalgaryWatch. It’s a modest nudge that starts with the next site update, usually within a day, not a fixed spot.']
+      : undefined,
+    after: [
+      { type: 'heading', text: 'How neighbours see it now', meta: 'Your page on calgarywatch.ca, as neighbours see it today.' },
+      {
+        type: 'preview', url: listingUrl, kicker: opts.listing?.kicker, title,
+        badge: { strong: 'Verified', rest: 'Confirmed by the organization' },
+        empty: missing.map((m) => ({ ...pill[m], ariaLabel: `${pill[m].label} to ${title}` })),
+        emptyNote,
+      },
+      { type: 'small', lines: ['Your changes go live the moment you publish, with no waiting for approval. We add photos for you.', [{ a: 'Your dashboard', href: plansUrl }, ' keeps your page and events in one place.']] },
+      {
+        type: 'stats', label: 'Your page, last 30 days', note: 'Counted from visits to your page. A number only shows once it reaches 5.',
+        items: [
+          ...(opts.stats?.views !== undefined ? [{ figure: opts.stats.views, label: 'people opened your page' }] : []),
+          ...(searches ? [{ figure: searches.count, label: `found it searching “${searches.term}”` }] : []),
+        ],
+      },
+      { type: 'heading', text: 'Three things to do first' },
+      {
+        type: 'steps', steps: [
+          { title: 'Add your hours, phone and links', body: 'It takes about five minutes. You see a preview first, and it goes live as soon as you publish.' },
+          { title: 'Send us your photos', body: 'Reply to this email with a few. We add them to your page for you.' },
+          { title: 'Add an offer or an event', body: 'It shows on your page. You can publish once a week; need a change sooner? Reply and we’ll do it.' },
+        ],
+      },
+      { type: 'cta', cta: { label: 'Finish your page', href: claimUrl, ariaLabel: `Finish your page for ${title}` } },
+    ],
+    footer: {
+      why: `This is a service email about your claim for ${title.replace(/\.$/, '')}. You get it whether or not you're on any of our lists.`,
+      links: 'service',
+      recipient: to[0],
+    },
+  };
+  return { to, subject: spec.subject, spec };
 }

@@ -152,52 +152,25 @@ export const CTA_LABEL_QUIET = 'Have a look at the map';
 export const WELCOME = {
   subject: 'Welcome to your Monday brief from CalgaryWatch',
   /**
-   * Why this landed in their inbox, said in the first line rather than buried
-   * in the footer. Somebody who does not remember signing up reaches for the
-   * spam button long before they reach the small print, and a spam complaint
-   * costs the whole list — so the reason goes where it will actually be read.
+   * Why this landed in their inbox, said up top (the byline under the
+   * headline) rather than buried in the footer. Somebody who does not remember
+   * signing up reaches for the spam button long before the small print.
    */
   reason: `You're getting this because you asked for the Monday brief on CalgaryWatch.`,
+  /** The deck under the welcome headline, one paragraph per entry. */
   paragraphs: [
-    `Quick hello, since this is the first one.`,
-    `CalgaryWatch is a map of what's actually going on around your block — break-ins, `
-      + `road closures, water main breaks, the things you'd want a heads-up about. Some of it `
-      + `comes from neighbours who report it. Some comes straight from Calgary Police, 311 and `
-      + `511 Alberta. It all lands in one place instead of five.`,
-    `Every Monday you'll get a short read on your corner of the city: what happened near you, `
-      + `how close it was, and whether the week was busier than usual. Quiet weeks get sent `
-      + `too — that's worth knowing.`,
+    `Every Monday: what happened near home, how close it was, and whether the week was busier than usual. `
+      + `Quiet weeks get sent too.`,
   ],
-  /**
-   * How the map is fed, in three steps.
-   *
-   * Illustrated because this is the one thing about Calgary Watch people get
-   * wrong — they assume it is either all official data or all neighbours, and
-   * it is both. Three marks and six words each carry that faster than the
-   * paragraph above them does.
-   */
-  steps: [
-    { title: 'Official feeds', body: 'Calgary Police, 311 and 511 Alberta, pulled in automatically.' },
-    { title: 'Your neighbours', body: 'Anyone can report what they saw on their block.' },
-    { title: 'Monday morning', body: 'The week near you, in one short email.' },
-  ],
+  /** Where the map's reports come from, said once in the setup notice. */
+  sources: 'Built from Calgary Police, 311 and 511 Alberta releases, and reports from your neighbours.',
+  /** Heads the sample below the setup notice. */
+  sampleIntro: `From last week, near you. This is what Mondays look like.`,
   askHeading: 'One thing before you go',
-  ask: `The site just got rebuilt, and we'd like to know what you make of it. What would make `
-    + `this email worth opening on a Monday? What's missing from the map? Reply to this one — `
-    + `it comes straight to us, not a support queue.`,
-  thanks: `Thanks for being early to this.`,
-  /**
-   * Signed by the team, not by a person.
-   *
-   * A single name implies one inbox and one pair of hands, which sets an
-   * expectation about replies that a growing list cannot keep. "The Calgary
-   * Watch team" still reads as people rather than a system, and stays true
-   * whoever ends up answering.
-   */
-  signOff: 'Your neighbours at CalgaryWatch',
+  ask: `What would make this worth opening on a Monday? Reply to this one, it comes straight to us, not a support queue.`,
+  /** Signed by the desk, not by one person: a growing list cannot promise one pair of hands. */
+  signOff: 'The CalgaryWatch desk',
   signOffRole: 'calgarywatch.ca',
-  /** Introduces the digest below it, so the format explains itself once. */
-  sampleIntro: `Here's this week's, so you can see what you're in for.`,
 } as const;
 
 /**
@@ -287,3 +260,154 @@ export const COMBINED_FALLBACK = 'Nothing we’ve checked with an organizer matc
 export const COMBINED_GOING_ONLY = 'No new picks matched this week, but here’s what you said you’re going to.';
 export const COMBINED_REASON = 'You’re getting this because you turned on both the Monday brief and event picks on CalgaryWatch, '
   + 'so they arrive together. It’s built from your saved area, your interests and public reports on the map, nothing else.';
+
+// ── v4 paper: headlines, decks and the generated lines ─────────────────────
+//
+// Every line below is built from real fields only (counts, days, ring, area,
+// pick titles and times). When a fact is missing the clause is dropped, never
+// estimated.
+
+/** "Good morning, Vicky." */
+export function salutation(at: number, name: string): string {
+  return `Good ${greeting(at).toLowerCase()}, ${name}.`;
+}
+
+const areaWord = (summary: DigestSummary): string =>
+  summary.areaName && summary.areaName !== 'your area' ? displayAreaName(summary.areaName) : '';
+
+/** Where the count happened, as the headline says it. */
+export function whereWords(summary: DigestSummary): string {
+  if (summary.scope === 'city') return 'across Calgary';
+  if (summary.scope === 'community') return `in ${areaWord(summary) || 'your community'}`;
+  return 'near home';
+}
+
+export interface DayLike { label: string; count: number }
+
+/** Longest run of days with nothing, and where it sits. */
+export function quietRun(days: readonly DayLike[]): { length: number; from: number; to: number } {
+  let best = { length: 0, from: -1, to: -1 };
+  let run = 0;
+  days.forEach((d, i) => {
+    run = d.count === 0 ? run + 1 : 0;
+    if (run > best.length) best = { length: run, from: i - run + 1, to: i };
+  });
+  return best;
+}
+
+const LONG_DAY: Record<string, string> = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' };
+export const longDayName = (label: string): string => LONG_DAY[label] ?? label;
+
+/** The h1 of the Monday brief and the fact in the highlighter (the grammatical subject). */
+export function mondayHeadline(summary: DigestSummary, days: readonly DayLike[]): { text: string; highlight: string } {
+  const area = areaWord(summary);
+  if (summary.quiet) {
+    const where = summary.scope === 'city' ? 'across Calgary' : area ? `in ${area}` : 'near home';
+    return { text: `A quiet week ${where}.`, highlight: 'quiet week' };
+  }
+  const n = summary.total;
+  const count = `${summary.scope === 'city' ? String(n) : spellCap(n)} ${n === 1 ? 'report' : 'reports'}`;
+  const run = quietRun(days);
+  const firstActive = days.findIndex((d) => d.count > 0);
+  // "and none before Friday" only when the quiet stretch really opened the week.
+  const tail = summary.scope !== 'city' && run.from === 0 && run.length >= 3 && firstActive > 0
+    ? `, and none before ${longDayName(days[firstActive].label)}.`
+    : '.';
+  return { text: `${count} ${whereWords(summary)}${tail}`, highlight: count };
+}
+
+/** The deck: how it compares, the closest one, and when. Real clauses only. */
+export function mondayDeck(summary: DigestSummary, facts: { closestWalkMin?: number | null }): string {
+  if (summary.quiet) {
+    return summary.scope === 'city'
+      ? leadParagraph(summary)
+      : `Nothing was reported ${summary.ringLabel}. Quiet weeks get sent too, because it’s worth knowing when nothing happened.`;
+  }
+  const parts: string[] = [];
+  if (summary.widenedToCity) parts.push('Your own area was quiet this week, so this one covers the whole city.');
+  else if (summary.scope === 'city' && summary.needsLocation) parts.push('Your account doesn’t have a neighbourhood yet, so this is the Calgary edition.');
+  else if (!(summary.previousTotal === 0 && summary.delta === 0)) {
+    const d = Math.abs(summary.delta);
+    parts.push(summary.delta === 0 ? 'The same as last week.' : `${spellCap(d)} ${summary.delta > 0 ? 'more' : 'fewer'} than last week.`);
+  }
+  if (facts.closestWalkMin != null) {
+    parts.push(`The closest was about a ${facts.closestWalkMin}-minute walk from home.`);
+  }
+  return parts.join(' ') || leadParagraph(summary);
+}
+
+export type ConditionWordValue = 'Calm' | 'Quiet' | 'Steady' | 'Busier' | 'Busy';
+
+/**
+ * One word for the week's shape. Calm: nothing. Quiet: something on two days
+ * or fewer. Busier: more than last week. Busy: something nearly every day and
+ * not down on last week. Otherwise Steady. Always printed with the numbers.
+ */
+export function conditionsWord(summary: DigestSummary, days: readonly DayLike[]): ConditionWordValue {
+  const active = days.filter((d) => d.count > 0).length;
+  const baseline = !(summary.previousTotal === 0 && summary.delta === 0) && !summary.widenedToCity;
+  if (summary.total === 0) return 'Calm';
+  if (active <= 2) return 'Quiet';
+  if (baseline && summary.delta > 0) return 'Busier';
+  if (active >= 6 && (!baseline || summary.delta >= 0)) return 'Busy';
+  return 'Steady';
+}
+
+/** The generated sentence beside the condition word. */
+export function conditionsSentence(summary: DigestSummary, days: readonly DayLike[]): string {
+  const where = summary.scope === 'city' ? 'across Calgary' : summary.scope === 'community' ? `in ${areaWord(summary) || 'your community'}` : 'near home';
+  if (summary.total === 0) return `${spellCap(days.length)} days, nothing reported ${where}.`;
+  const firstActive = days.findIndex((d) => d.count > 0);
+  const tailAllActive = firstActive > 0 && days.slice(firstActive).every((d) => d.count > 0);
+  if (firstActive >= 2 && tailAllActive) return `Quiet until ${longDayName(days[firstActive].label)}, then something every day.`;
+  const max = Math.max(...days.map((d) => d.count));
+  const busiest = days.filter((d) => d.count === max);
+  const run = quietRun(days);
+  if (run.length >= 3) return `Nothing from ${longDayName(days[run.from].label)} to ${longDayName(days[run.to].label)}.`;
+  if (busiest.length === 1) return `Busiest on ${longDayName(busiest[0].label)}, with ${spell(max)}.`;
+  return `Something on ${spell(days.filter((d) => d.count > 0).length)} of ${spell(days.length)} days.`;
+}
+
+/** "4 days, nothing" / "All 7 days, nothing"; null under two quiet days. */
+export function quietRunLabel(days: readonly DayLike[]): string | null {
+  const run = quietRun(days);
+  if (run.length === days.length && days.length) return `All ${days.length} days, nothing`;
+  return run.length >= 2 ? `${run.length} days, nothing` : null;
+}
+
+/** "This week: 5. Inside your usual, near the top of it." */
+export function usualSentence(total: number, low: number, high: number, city = false): string {
+  const your = city ? 'the city’s usual' : 'your usual';
+  if (total > high) return `This week: ${total}. Above ${your}.`;
+  if (total < low) return `This week: ${total}. Below ${your}.`;
+  const span = high - low;
+  const near = span >= 2 && total >= high - Math.floor(span / 4) ? ', near the top of it' : span >= 2 && total <= low + Math.floor(span / 4) ? ', near the bottom of it' : '';
+  return `This week: ${total}. Inside ${your}${near}.`;
+}
+
+/** Thursday h1 on the night cover; the place (or count) goes in yellow. */
+export function thursdayHeadline(o: { area: string; mode: 'picks' | 'fallback' | 'going-only' | 'skip'; weekendOnly: boolean }): { text: string; highlight?: string } {
+  if (o.mode === 'going-only') return { text: 'Your weekend, as planned.', highlight: 'as planned' };
+  const when = o.weekendOnly ? 'this weekend' : 'in the next ten days';
+  if (o.mode === 'fallback') return { text: `Something different ${when}.`, highlight: 'Something different' };
+  return o.area
+    ? { text: `What’s on near ${o.area} ${when}.`, highlight: o.area }
+    : { text: `What’s on in Calgary ${when}.`, highlight: 'Calgary' };
+}
+
+/** "Five picks, one of them free, near home first." */
+export function picksDeck(o: { count: number; free: number; interests: string[]; area: string; mode: string }): string {
+  if (o.mode === 'going-only') return 'No new picks matched this week, so here is what you said you’re going to.';
+  if (o.mode === 'fallback') return `Nothing we’ve checked matched your interests, so here ${o.count === 1 ? 'is one thing' : `are ${spell(o.count)} things`} on anyway.`;
+  const what = o.interests.length ? ` for ${o.interests.slice(0, 2).join(' and ').toLowerCase()}` : '';
+  const free = o.free ? `, ${o.free === o.count ? (o.count === 1 ? 'and it’s free' : 'all of them free') : `${spell(o.free)} of them free`}` : '';
+  return `${spellCap(o.count)} ${o.count === 1 ? 'pick' : 'picks'}${what}${free}${o.area ? ', near home first' : ''}.`;
+}
+
+/** "Five reports near home, and five good reasons to go out." */
+export function combinedHeadline(summary: DigestSummary, listed: number, going: number): { text: string; highlight: string } {
+  const n = summary.total;
+  const safety = summary.quiet ? `A quiet week ${whereWords(summary)}` : `${summary.scope === 'city' ? String(n) : spellCap(n)} ${n === 1 ? 'report' : 'reports'} ${whereWords(summary)}`;
+  const out = listed ? `${spell(listed)} good ${listed === 1 ? 'reason' : 'reasons'} to go out` : going ? 'your plans for the week' : 'a look at what’s on';
+  return { text: `${safety}, and ${out}.`, highlight: summary.quiet ? 'quiet week' : safety };
+}

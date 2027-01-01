@@ -28,8 +28,10 @@ import { digestSendId, digestWeekKey, isValidUnsubToken } from '../../src/lib/di
 import { normalizeInterests, type Point } from '../../src/lib/eventPicks.js';
 import { eventsConsentRefusal, eventsSendId, eventsUnsubscribeUrl, type EventsDigestRecipient } from '../../src/lib/eventsDigest.js';
 import { loadInventory, processEventsUnsubscribes, readerPicks, withLineups } from './eventsShared.js';
+import { isNewLookWeek } from './newLook.js';
+import { loadRunWeather } from './runWeather.js';
 import { assertBrandingComplete, eventsEmailContent, renderEventsHtml, renderEventsText, type DigestBranding } from './render.js';
-import { letterheadImages } from './art.js';
+import { digestImages } from './art.js';
 import { loadSenderConfig, sendDigestEmail, sleep } from './send.js';
 
 const PRODUCTION_ORIGIN = 'https://calgarywatch.ca';
@@ -95,6 +97,9 @@ async function run() {
     origin,
   };
   assertBrandingComplete(branding);
+  // The one-time "new year, new look" hello, gated on this send's week key.
+  const newLook = isNewLookWeek(weekKey);
+  if (newLook) console.log(`[events] ${weekKey} is the new-look week: returning readers get the hello unless Monday gave it`);
 
   if (sender.dryRun) console.log('[events] DRY RUN — nothing will be transmitted');
   if (sender.testRecipient) console.log(`[events] TEST MODE — all mail → ${sender.testRecipient}`);
@@ -134,6 +139,10 @@ async function run() {
   console.log(`[events] ${planned.length} planned (cap ${sender.limit}, ${recipients.length} eligible)`);
   if (sender.testRecipient && planned.length !== 1) throw new Error(`A redirected test must resolve exactly one reader; resolved ${planned.length}.`);
 
+  // Weather: one city-wide fetch per run, shared by every reader. A failed
+  // fetch is "no weather"; DIGEST_WEATHER=off is the kill switch.
+  const weather = planned.length ? await loadRunWeather(now.getTime(), 'events') : null;
+
   const geocode = new Map<string, Point | null>();
   let sent = 0; let skipped = 0; let failed = 0;
 
@@ -142,8 +151,10 @@ async function run() {
     // email carried this week's picks, or the welcome was their one hello
     // for both lists. One email beats two that overlap. A redirected test
     // still sends, so the Thursday format can always be proofed.
+    let mondayHadNewLook = false;
     if (profile._mondayOn && !sender.testRecipient) {
       const monday = (await db.collection('digest_sends').doc(digestSendId(profile.uid, weekKey)).get()).data();
+      mondayHadNewLook = monday?.status === 'sent' && monday.newLook === true;
       if (monday?.status === 'sent' && (monday.kind === 'combined' || monday.coversEvents === true)) {
         console.log(`[events] skip ${profile.uid}: Monday's ${monday.kind} email covered both lists`);
         skipped += 1;
@@ -182,19 +193,27 @@ async function run() {
       const shared = {
         picks, fallback, interests: profile.eventInterests, area, displayName: profile.displayName, unsubscribeUrl, branding, at: now.getTime(),
         first: !profile.eventsWelcomeSentAt,
+        // The "new year, new look" hello, once a week per reader: not on a
+        // first Thursday (already a hello), and not if Monday already said it.
+        newLook: newLook && !!profile.eventsWelcomeSentAt && !mondayHadNewLook,
+        weather,
         offerMonday: !profile._mondayOn,
+        readerSince: profile.eventsDigestOptInAt ?? null,
+        recipient: profile.email!.trim(),
       };
       const content = eventsEmailContent(shared);
+      const html = renderEventsHtml(shared);
       const email = {
         to: profile.email!.trim(),
         subject: content.subject,
-        html: renderEventsHtml(shared),
+        html,
         text: renderEventsText(shared),
         unsubscribeUrl,
         // Replies go to a person, not the Monday reply-routing inbox (whose
         // per-send tokens only exist for the Monday ledger).
         replyTo: process.env.DIGEST_REPLY_TO?.trim() || process.env.DIGEST_SUPPORT_EMAIL?.trim() || undefined,
-        inline: letterheadImages(),
+        // Exactly the covers and marks this body references.
+        inline: digestImages(html),
       };
 
       const result = await sendDigestEmail(email, sender);
@@ -206,7 +225,7 @@ async function run() {
       } else if (result.ok) {
         providerAccepted = true;
         sent += 1;
-        await claim.set({ status: 'sent', recipientEmail: email.to, sentAt: Date.now(), providerId: result.id ?? null, subject: email.subject, mode, first: shared.first, picks: content.list.length, going: picks.going.length }, { merge: true });
+        await claim.set({ status: 'sent', recipientEmail: email.to, sentAt: Date.now(), providerId: result.id ?? null, subject: email.subject, mode, first: shared.first, picks: content.list.length, going: picks.going.length, ...(shared.newLook ? { newLook: true } : {}) }, { merge: true });
         if (!profile.eventsWelcomeSentAt) await db.collection('users').doc(profile.uid).set({ eventsWelcomeSentAt: Date.now() }, { merge: true });
         console.log(`[events] sent ${profile.uid} — ${mode}${shared.first ? ' (first)' : ''}, ${picks.going.length} going, ${content.list.length} listed`);
       } else {

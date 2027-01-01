@@ -15,6 +15,8 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import type { InlineImage } from './send.js';
+import { paperImages } from './paper/index.js';
+import { weatherImages } from './paper/weatherRender.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -76,3 +78,16 @@ export function welcomeImages(): InlineImage[] {
   }
   return cache.get('welcome')!;
 }
+
+/**
+ * The paper emails (v4): exactly the inline parts an HTML body references.
+ *
+ * Every cover, lockup and mark is kit art (scripts/digest/paper/assets.ts),
+ * read once per run. Deriving the list from the HTML, instead of keeping a
+ * hand-written list per email, means a message can never ship art it does
+ * not show, nor show art it does not ship: an unknown cid throws here,
+ * before anything is handed to the provider.
+ */
+// Weather glyphs (paper/weatherRender.ts) ride along as extra parts, so a
+// body with a weather section still ships exactly the images it shows.
+export const digestImages = (html: string): InlineImage[] => paperImages(html, weatherImages(html));

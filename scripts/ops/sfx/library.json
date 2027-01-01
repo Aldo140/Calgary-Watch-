@@ -1,0 +1,27 @@
+{
+  "items": [
+    {"name": "whoosh-1", "kind": "sfx", "seconds": 1.0, "prompt": "Fast clean cinematic whoosh transition, airy swipe, satisfying modern social media video transition, no music"},
+    {"name": "whoosh-2", "kind": "sfx", "seconds": 0.8, "prompt": "Short punchy swoosh with a satisfying low thump at the end, motion graphics transition"},
+    {"name": "whoosh-3", "kind": "sfx", "seconds": 1.2, "prompt": "Smooth reverse-swell whoosh into a soft tape stop, glossy motion design transition"},
+    {"name": "whoosh-4", "kind": "sfx", "seconds": 0.7, "prompt": "Quick digital glitch swipe transition, crisp, short, news graphics"},
+    {"name": "hit-1", "kind": "sfx", "seconds": 1.5, "prompt": "Deep cinematic boom impact with a short tail, trailer hit for a title reveal"},
+    {"name": "hit-2", "kind": "sfx", "seconds": 1.0, "prompt": "Tight punchy sub bass drop impact, satisfying modern news intro hit"},
+    {"name": "riser-1", "kind": "sfx", "seconds": 2.5, "prompt": "Tense rising swell riser building to a peak, cinematic, ends abruptly"},
+    {"name": "pop-1", "kind": "sfx", "seconds": 0.5, "prompt": "Very satisfying soft bubble pop, ASMR click for text appearing on screen"},
+    {"name": "pop-2", "kind": "sfx", "seconds": 0.5, "prompt": "Satisfying wooden clack, crisp ASMR tap, UI element landing"},
+    {"name": "tick-1", "kind": "sfx", "seconds": 0.5, "prompt": "Crisp single satisfying tick for a number counter, clean UI sound"},
+    {"name": "counter-1", "kind": "sfx", "seconds": 1.5, "prompt": "Fast rolling number counter ticking up then a satisfying ding at the end"},
+    {"name": "cash-1", "kind": "sfx", "seconds": 1.0, "prompt": "Cash register cha-ching, bright and short"},
+    {"name": "ding-1", "kind": "sfx", "seconds": 1.0, "prompt": "Clean satisfying notification ding, bright bell, short"},
+    {"name": "siren-1", "kind": "sfx", "seconds": 3.0, "prompt": "Distant police siren passing in a city at night, subtle, far away"},
+    {"name": "amb-wind", "kind": "sfx", "seconds": 20, "loop": true, "prompt": "Cold winter wind blowing over snow, gentle gusts, prairie city, ambience"},
+    {"name": "amb-city", "kind": "sfx", "seconds": 20, "loop": true, "prompt": "Soft downtown city ambience at night, distant traffic, calm"},
+    {"name": "amb-traffic", "kind": "sfx", "seconds": 20, "loop": true, "prompt": "Busy road traffic ambience, cars passing on slushy wet road in winter"},
+    {"name": "bed-news", "kind": "music", "seconds": 36, "prompt": "Modern instrumental news explainer bed, punchy trap drums, deep 808, catchy plucky synth hook, confident and urgent, 100 bpm, viral social media reel, no vocals, clean ending"},
+    {"name": "bed-curious", "kind": "music", "seconds": 36, "prompt": "Catchy curious instrumental for a fun fact explainer reel, bouncy pizzicato and marimba hook, warm bass, playful modern beat, 110 bpm, no vocals, clean ending"},
+    {"name": "bed-tense", "kind": "music", "seconds": 36, "prompt": "Dark tense instrumental for a true-crime style news reel, ticking hi-hats, low drones, heavy sub hits, suspenseful, 90 bpm, no vocals, clean ending"},
+    {"name": "bed-uplift", "kind": "music", "seconds": 36, "prompt": "Uplifting bright instrumental, upbeat pop groove, claps, warm synths, feel-good community story reel, 118 bpm, no vocals, clean ending"},
+    {"name": "bed-winter", "kind": "music", "seconds": 36, "prompt": "Crisp wintry instrumental with sleigh-bell shimmer, lo-fi hip hop drums, mellow keys, cozy but modern, 92 bpm, no vocals, clean ending"},
+    {"name": "bed-hype", "kind": "music", "seconds": 36, "prompt": "High energy instrumental, driving electronic drums, big bass drops, hype build for a viral reel, 124 bpm, no vocals, clean ending"}
+  ]
+}
